@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.data.github
+package com.sonic.fast.ai.data.github
 
 import android.content.Context
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.local.LocalCommandResult
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstall
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootSetup
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.RemoteServerManager
+import com.sonic.fast.ai.data.local.LocalCommandResult
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.local.chroot.ChrootInstall
+import com.sonic.fast.ai.data.local.chroot.ChrootSetup
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.RemoteServerManager
 import com.jcraft.jsch.ChannelExec
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -24,7 +24,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.json.JSONTokener
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * GitHub through the GitHub CLI (`gh`) of the terminal, the Ubuntu chroot, or the server in server mode: installs it
@@ -611,8 +611,8 @@ object GitHubManager {
             if (line.startsWith("SONIC_CLONED_PATH=")) path = line.removePrefix("SONIC_CLONED_PATH=").trim()
             else if (line.isNotBlank() && !line.contains('%')) log += line
         }
-        val exit = if (remote || com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.isActiveNow()) {
-            com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.cloneRepository(url, folder.orEmpty(), onLine = sink)
+        val exit = if (remote || com.sonic.fast.ai.data.local.chroot.ChrootManager.isActiveNow()) {
+            com.sonic.fast.ai.data.remote.AgyBridgeService.instance.cloneRepository(url, folder.orEmpty(), onLine = sink)
         } else {
             LocalEnvironmentManager.executeScriptLive(context, "git_clone", listOfNotNull(url, folder?.takeIf { it.isNotBlank() }), sink).exitCode
         }

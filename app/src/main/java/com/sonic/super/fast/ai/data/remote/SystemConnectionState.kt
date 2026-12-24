@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.data.remote
+package com.sonic.fast.ai.data.remote
 
 import androidx.compose.ui.graphics.Color
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Unified system connection state enum.

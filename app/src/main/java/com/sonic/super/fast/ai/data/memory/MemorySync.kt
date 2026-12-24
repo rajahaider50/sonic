@@ -1,20 +1,20 @@
-package com.sonic.`super`.fast.ai.data.memory
+package com.sonic.fast.ai.data.memory
 
-import com.sonic.`super`.fast.ai.data.agent.ChatCompletionMonitor
-import com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints
-import com.sonic.`super`.fast.ai.data.files.AttachedFiles
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences
-import com.sonic.`super`.fast.ai.data.memory.MemoryBridgeClient.SyncResult
-import com.sonic.`super`.fast.ai.data.memory.MemoryBridgeClient.Turn
-import com.sonic.`super`.fast.ai.data.remote.PromptExpansion
-import com.sonic.`super`.fast.ai.data.remote.services.AgyConversationService
-import com.sonic.`super`.fast.ai.domain.chat.TrajectoryProcessor
-import com.sonic.`super`.fast.ai.domain.chat.VoiceTurn
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.data.agent.ChatCompletionMonitor
+import com.sonic.fast.ai.data.checkpoint.ProjectCheckpoints
+import com.sonic.fast.ai.data.files.AttachedFiles
+import com.sonic.fast.ai.data.jarvis.JarvisPreferences
+import com.sonic.fast.ai.data.memory.MemoryBridgeClient.SyncResult
+import com.sonic.fast.ai.data.memory.MemoryBridgeClient.Turn
+import com.sonic.fast.ai.data.remote.PromptExpansion
+import com.sonic.fast.ai.data.remote.services.AgyConversationService
+import com.sonic.fast.ai.domain.chat.TrajectoryProcessor
+import com.sonic.fast.ai.domain.chat.VoiceTurn
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.ui.chat.ChatViewModel
 import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -109,11 +109,11 @@ object MemorySync {
         val project = ProjectCheckpoints.pathOf(c.workspaceUri)
         val title = PromptExpansion.cleanTitle(c.title)
         var revision: String? = null
-        val bridge = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl
+        val bridge = com.sonic.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl
         val rewind = rewinds.containsKey(c.id)
         suspend fun send(turns: List<Turn>, tail: Boolean): SyncResult {
             fun enabled() = AgentMemory.isOnFor(c.agent) && history == AgentMemory.saveHistory.value &&
-                bridge == com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl
+                bridge == com.sonic.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl
             if (turns.isEmpty() || !enabled()) return SyncResult()
             var result = MemoryBridgeClient.sync(project, c.agent, c.id, title, history, turns, tail, revision, rewind)
             revision = result.revision

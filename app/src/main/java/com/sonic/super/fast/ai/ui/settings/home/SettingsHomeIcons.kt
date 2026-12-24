@@ -1,5 +1,5 @@
 // Original Settings symbols. Uniform strokes follow Eta 0fbbd4b ChatActionIcons.kt (GPL-3.0).
-package com.sonic.`super`.fast.ai.ui.settings.home
+package com.sonic.fast.ai.ui.settings.home
 
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme

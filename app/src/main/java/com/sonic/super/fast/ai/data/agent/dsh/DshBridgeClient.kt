@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.data.agent.dsh
+package com.sonic.fast.ai.data.agent.dsh
 
-import com.sonic.`super`.fast.ai.data.memory.memoryPage
-import com.sonic.`super`.fast.ai.data.memory.readChatPage
-import com.sonic.`super`.fast.ai.ui.chat.ChatPerf
-import com.sonic.`super`.fast.ai.data.agent.opencode.bool
-import com.sonic.`super`.fast.ai.data.agent.opencode.long
-import com.sonic.`super`.fast.ai.data.agent.opencode.o
-import com.sonic.`super`.fast.ai.data.agent.opencode.obj
-import com.sonic.`super`.fast.ai.data.agent.opencode.str
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.AgyBridgeService
+import com.sonic.fast.ai.data.memory.memoryPage
+import com.sonic.fast.ai.data.memory.readChatPage
+import com.sonic.fast.ai.ui.chat.ChatPerf
+import com.sonic.fast.ai.data.agent.opencode.bool
+import com.sonic.fast.ai.data.agent.opencode.long
+import com.sonic.fast.ai.data.agent.opencode.o
+import com.sonic.fast.ai.data.agent.opencode.obj
+import com.sonic.fast.ai.data.agent.opencode.str
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.AgyBridgeService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.trySendBlocking
 import kotlinx.coroutines.channels.awaitClose
@@ -34,7 +34,7 @@ import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** (A Go nil slice or map comes as null: [coerceInputValues] reads it as the field's default.) */
 val DshJson = Json { ignoreUnknownKeys = true; explicitNulls = false; encodeDefaults = true; isLenient = true; coerceInputValues = true }
@@ -523,9 +523,9 @@ class DshBridgeClient(private val bridge: AgyBridgeService = AgyBridgeService.in
     suspend fun stopProcess(): Result<Unit> = runCatching { checked(execute(post("/stop")), L.agent.dshBridgeClient.deepseekHarnessDidNotStop) }
 
     /** Inspects what uninstalling DeepSeek Harness will remove (runtime/packages and optional ~/.dsh + settings). */
-    suspend fun uninstallInfo(): Result<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo> = runCatching {
+    suspend fun uninstallInfo(): Result<com.sonic.fast.ai.ui.agents.AgentUninstallInfo> = runCatching {
         val text = execute(get("/cli/uninstall-info"))
-        val info = DshJson.decodeFromString<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo>(text)
+        val info = DshJson.decodeFromString<com.sonic.fast.ai.ui.agents.AgentUninstallInfo>(text)
         if (info.success && !info.installed && info.reason.isBlank() && info.method.isBlank()) {
             error("The bridge is older than the app (no DeepSeek Harness uninstall info). Update the bridge.")
         }

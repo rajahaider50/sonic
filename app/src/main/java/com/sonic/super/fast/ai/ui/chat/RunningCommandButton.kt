@@ -1,22 +1,22 @@
 // Placement follows Eta's AgentChatBody.kt (Mangi-11/Eta 0fbbd4b, GPL-3.0).
 // Sonic keeps the count and its panel static and independent of the message list.
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.data.agent.CommandState
-import com.sonic.`super`.fast.ai.data.agent.RunningCommand
-import com.sonic.`super`.fast.ai.data.agent.RunningCommandKillScope
-import com.sonic.`super`.fast.ai.data.preferences.JumpButtonConfig
-import com.sonic.`super`.fast.ai.data.preferences.JumpButtonPosition
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.ui.components.ChatDropdownMenu
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuDivider
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuKind
-import com.sonic.`super`.fast.ai.ui.components.ChatSurface
-import com.sonic.`super`.fast.ai.ui.components.chatAnchor
-import com.sonic.`super`.fast.ai.ui.components.chatGlass
-import com.sonic.`super`.fast.ai.ui.components.formatDuration
-import com.sonic.`super`.fast.ai.ui.components.rememberChatAnchor
+import com.sonic.fast.ai.data.agent.CommandState
+import com.sonic.fast.ai.data.agent.RunningCommand
+import com.sonic.fast.ai.data.agent.RunningCommandKillScope
+import com.sonic.fast.ai.data.preferences.JumpButtonConfig
+import com.sonic.fast.ai.data.preferences.JumpButtonPosition
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.ui.components.ChatDropdownMenu
+import com.sonic.fast.ai.ui.components.ChatMenuDivider
+import com.sonic.fast.ai.ui.components.ChatMenuKind
+import com.sonic.fast.ai.ui.components.ChatSurface
+import com.sonic.fast.ai.ui.components.chatAnchor
+import com.sonic.fast.ai.ui.components.chatGlass
+import com.sonic.fast.ai.ui.components.formatDuration
+import com.sonic.fast.ai.ui.components.rememberChatAnchor
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*

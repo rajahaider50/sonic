@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.desktop.shell
+package com.sonic.fast.ai.desktop.shell
 
-import com.sonic.`super`.fast.ai.data.devicelink.*
-import com.sonic.`super`.fast.ai.desktop.profile.*
-import com.sonic.`super`.fast.ai.desktop.session.DesktopCodexController
-import com.sonic.`super`.fast.ai.desktop.transport.*
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.data.devicelink.*
+import com.sonic.fast.ai.desktop.profile.*
+import com.sonic.fast.ai.desktop.session.DesktopCodexController
+import com.sonic.fast.ai.desktop.transport.*
+import com.sonic.fast.ai.domain.model.AgentKind
 import java.io.IOException
 import java.util.UUID
 import kotlinx.coroutines.*

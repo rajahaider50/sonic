@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.agent.claude
+package com.sonic.fast.ai.data.agent.claude
 
 import android.annotation.SuppressLint
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.audio.SpeechTranscriber
+import com.sonic.fast.ai.data.audio.SpeechTranscriber
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -25,7 +25,7 @@ import okhttp3.WebSocketListener
 import okio.ByteString.Companion.toByteString
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.sqrt
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Claude Code dictation: 16 kHz mono PCM from the microphone is streamed to the bridge, which relays it to

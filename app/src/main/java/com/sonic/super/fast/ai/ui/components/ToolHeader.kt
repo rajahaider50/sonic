@@ -1,15 +1,15 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentAppShell.kt and TopBarBackdrop.kt
 // (GPL-3.0). Use the chat materials with each tool's own actions and search.
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.theme.ModernUi
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.theme.ModernUi
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalView
 import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import com.sonic.`super`.fast.ai.ui.chat.chatDrawingInsets
+import com.sonic.fast.ai.ui.chat.chatDrawingInsets
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll

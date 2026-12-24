@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.components.pet.pack
+package com.sonic.fast.ai.ui.components.pet.pack
 
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.ui.components.PetSession
-import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
-import com.sonic.`super`.fast.ai.ui.components.pet.PetSettings
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.ui.components.PetSession
+import com.sonic.fast.ai.ui.components.pet.PetKind
+import com.sonic.fast.ai.ui.components.pet.PetSettings
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory

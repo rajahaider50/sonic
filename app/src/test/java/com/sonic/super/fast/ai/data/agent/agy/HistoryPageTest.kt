@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.agent.agy
+package com.sonic.fast.ai.data.agent.agy
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

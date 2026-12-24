@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.app
+package com.sonic.fast.ai.app
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.sonic.`super`.fast.ai.data.receiver.TermuxOpenReceiver as CoreOpenReceiver
+import com.sonic.fast.ai.data.receiver.TermuxOpenReceiver as CoreOpenReceiver
 
 /**
  * Direct com.sonic.`super`.fast.ai.app.TermuxOpenReceiver implementation for shell scripts

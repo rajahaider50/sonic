@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -19,8 +19,8 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.sonic.`super`.fast.ai.data.security.UserConfirm
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.security.UserConfirm
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Shows the questions of [UserConfirm] (one at a time) on this screen. Put it once in every activity that can be in

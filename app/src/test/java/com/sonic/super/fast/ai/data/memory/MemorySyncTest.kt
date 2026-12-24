@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.data.memory
+package com.sonic.fast.ai.data.memory
 
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexTranscript
-import com.sonic.`super`.fast.ai.data.memory.MemoryBridgeClient.SyncResult
+import com.sonic.fast.ai.data.agent.codex.CodexTranscript
+import com.sonic.fast.ai.data.memory.MemoryBridgeClient.SyncResult
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
-import com.sonic.`super`.fast.ai.data.memory.MemoryBridgeClient.Turn
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.data.memory.MemoryBridgeClient.Turn
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.domain.model.MessageRole
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test

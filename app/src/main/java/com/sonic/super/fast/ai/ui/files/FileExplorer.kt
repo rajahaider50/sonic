@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.files
+package com.sonic.fast.ai.ui.files
 
-import com.sonic.`super`.fast.ai.ui.components.pageImePadding
-import com.sonic.`super`.fast.ai.ui.components.LocalBottomSpace
-import com.sonic.`super`.fast.ai.ui.components.ToolAddButton
-import com.sonic.`super`.fast.ai.ui.components.capturePage
-import com.sonic.`super`.fast.ai.ui.components.rememberPane
-import com.sonic.`super`.fast.ai.theme.ModernUi
+import com.sonic.fast.ai.ui.components.pageImePadding
+import com.sonic.fast.ai.ui.components.LocalBottomSpace
+import com.sonic.fast.ai.ui.components.ToolAddButton
+import com.sonic.fast.ai.ui.components.capturePage
+import com.sonic.fast.ai.ui.components.rememberPane
+import com.sonic.fast.ai.theme.ModernUi
 import androidx.compose.ui.platform.LocalView
-import com.sonic.`super`.fast.ai.theme.pageWallpaper
-import com.sonic.`super`.fast.ai.theme.chatPartBackground
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.theme.pageWallpaper
+import com.sonic.fast.ai.theme.chatPartBackground
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -26,7 +26,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
-import com.sonic.`super`.fast.ai.ui.components.bounceWhenNotScrollable
+import com.sonic.fast.ai.ui.components.bounceWhenNotScrollable
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -36,14 +36,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.ui.components.ToolAction
-import com.sonic.`super`.fast.ai.ui.components.ToolBack
-import com.sonic.`super`.fast.ai.ui.components.ToolMore
-import com.sonic.`super`.fast.ai.ui.components.ToolScaffold
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuDivider
-import com.sonic.`super`.fast.ai.ui.components.ToolFilter
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.ui.components.ToolAction
+import com.sonic.fast.ai.ui.components.ToolBack
+import com.sonic.fast.ai.ui.components.ToolMore
+import com.sonic.fast.ai.ui.components.ToolScaffold
+import com.sonic.fast.ai.ui.components.ChatMenuRow
+import com.sonic.fast.ai.ui.components.ChatMenuDivider
+import com.sonic.fast.ai.ui.components.ToolFilter
 import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.*
@@ -75,14 +75,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.`super`.fast.ai.data.daemon.IdeApiClient
-import com.sonic.`super`.fast.ai.data.daemon.ProjectItem
-import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
-import com.sonic.`super`.fast.ai.data.files.*
-import com.sonic.`super`.fast.ai.data.files.storage.*
-import com.sonic.`super`.fast.ai.ui.components.MarkdownDocViewerModal
+import com.sonic.fast.ai.data.daemon.IdeApiClient
+import com.sonic.fast.ai.data.daemon.ProjectItem
+import com.sonic.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.fast.ai.data.files.*
+import com.sonic.fast.ai.data.files.storage.*
+import com.sonic.fast.ai.ui.components.MarkdownDocViewerModal
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** Files picked with Copy / Cut, shared by every explorer (copy in the Files screen, paste in a picker). */
 object ExplorerClipboard {
@@ -157,7 +157,7 @@ val LocalExplorerSide = staticCompositionLocalOf { ExplorerSide.BRIDGE }
 
 /** The bridge's machine as the tab names it: the PC in use (Connect to PC), or the server. */
 private fun bridgeTabName(): String =
-    com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.pcOverride?.pcName?.takeIf { it.isNotBlank() } ?: L.common.server
+    com.sonic.fast.ai.data.preferences.AuthPreferences.pcOverride?.pcName?.takeIf { it.isNotBlank() } ?: L.common.server
 
 private data class PendingConflict(val names: List<String>, val move: Boolean, val run: (ConflictPolicy) -> Unit)
 
@@ -201,7 +201,7 @@ fun FileExplorer(
     val context = LocalContext.current
     remember { ExplorerPrefs.init(context); PhoneSource.init(context) }
     // the phone tab only makes sense while the bridge (and its files) is on another machine
-    val phoneTab = allowPhoneTab && com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
+    val phoneTab = allowPhoneTab && com.sonic.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
 
     // ----- tabs (the Files screen): each its own folder. Server / PC: always, starting with the bridge's machine and this
     // phone. Phone-only: turned on with the toolbar button. Pickers (dialogs) show the two sides as plain tabs instead.
@@ -510,7 +510,7 @@ fun FileExplorer(
 
     fun preview(e: ExplorerEntry) {
         if (e.kind == FileKind.VIDEO) {
-            com.sonic.`super`.fast.ai.ui.components.FullscreenVideo.play(context, e.path, e.name)
+            com.sonic.fast.ai.ui.components.FullscreenVideo.play(context, e.path, e.name)
         } else if (e.kind == FileKind.IMAGE) {
             imageView = e
         } else if (e.kind == FileKind.MARKDOWN) {
@@ -901,12 +901,12 @@ fun FileExplorer(
             bottom = (padding.calculateBottomPadding() - underBar).coerceAtLeast(0.dp)
         )) {
             // the phone tab without storage access: what to do, and a reload once it is allowed
-            var storageOk by remember(side, path.startsWith("/data/")) { mutableStateOf(side != ExplorerSide.PHONE || path.startsWith("/data/") || com.sonic.`super`.fast.ai.data.local.TermuxStorageSetupManager.hasStoragePermission(context)) }
+            var storageOk by remember(side, path.startsWith("/data/")) { mutableStateOf(side != ExplorerSide.PHONE || path.startsWith("/data/") || com.sonic.fast.ai.data.local.TermuxStorageSetupManager.hasStoragePermission(context)) }
             if (!storageOk) {
                 LaunchedEffect(Unit) {
                     while (!storageOk) {
                         kotlinx.coroutines.delay(1500)
-                        if (com.sonic.`super`.fast.ai.data.local.TermuxStorageSetupManager.hasStoragePermission(context)) { storageOk = true; reload(silent = false) }
+                        if (com.sonic.fast.ai.data.local.TermuxStorageSetupManager.hasStoragePermission(context)) { storageOk = true; reload(silent = false) }
                     }
                 }
             }
@@ -915,7 +915,7 @@ fun FileExplorer(
                     Icons.Outlined.PhoneAndroid, L.files.fileExplorer.allowAccessToThisPhonesFiles,
                     L.files.fileExplorer.sonicNeedsAllFilesAccessTo
                 ) {
-                    Button(onClick = { com.sonic.`super`.fast.ai.data.local.TermuxStorageSetupManager.requestStoragePermission(context) }) { Text(L.common.allow) }
+                    Button(onClick = { com.sonic.fast.ai.data.local.TermuxStorageSetupManager.requestStoragePermission(context) }) { Text(L.common.allow) }
                 }
                 !loaded && loadError == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(Modifier.semantics { contentDescription = L.common.loading }) }
                 !loaded -> EmptyState(Icons.Outlined.CloudOff, L.files.fileExplorer.filesAreNotAvailable, loadError ?: "") {
@@ -943,7 +943,7 @@ fun FileExplorer(
                 else -> Box(Modifier.fillMaxSize()) {
                     // iOS bounce at both ends, also when the folder fits on screen. Pull-to-refresh rides on it:
                     // pulling down past the top only bounces, until the pull passes refreshPullPx; letting go then refreshes.
-                    val listBounce = com.sonic.`super`.fast.ai.ui.components.rememberBouncyOverscrollEffect()
+                    val listBounce = com.sonic.fast.ai.ui.components.rememberBouncyOverscrollEffect()
                     val refreshPullPx = with(LocalDensity.current) { 72.dp.toPx() }
                     val currentRefreshing by rememberUpdatedState(refreshing)
                     val currentReload by rememberUpdatedState { reload(silent = false) }
@@ -1167,7 +1167,7 @@ fun FileExplorer(
     }
 
     imageView?.let { e ->
-        com.sonic.`super`.fast.ai.ui.components.FullScreenImageDialog(imageUrl = e.path, title = e.name, onDismiss = { imageView = null })
+        com.sonic.fast.ai.ui.components.FullScreenImageDialog(imageUrl = e.path, title = e.name, onDismiss = { imageView = null })
     }
 
     openWithFor?.let { e ->

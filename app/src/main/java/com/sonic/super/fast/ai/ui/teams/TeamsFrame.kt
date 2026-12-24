@@ -1,12 +1,12 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentAppShell.kt and AgentModelPicker.kt,
 // 2026-12-17, GPL-3.0. Keep Teams navigation and its swipeable pages.
-package com.sonic.`super`.fast.ai.ui.teams
+package com.sonic.fast.ai.ui.teams
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.ui.chat.chatDrawingInsets
-import com.sonic.`super`.fast.ai.ui.chat.headerLayout
-import com.sonic.`super`.fast.ai.ui.components.*
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.ui.chat.chatDrawingInsets
+import com.sonic.fast.ai.ui.chat.headerLayout
+import com.sonic.fast.ai.ui.components.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures

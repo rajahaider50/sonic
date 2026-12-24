@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.ui.teams
+package com.sonic.fast.ai.ui.teams
 
-import com.sonic.`super`.fast.ai.data.teams.Member
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
-import com.sonic.`super`.fast.ai.ui.chat.isEmptyDraft
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
-import com.sonic.`super`.fast.ai.ui.components.ChatToastType
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.teams.Member
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.ui.chat.isEmptyDraft
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.ChatToastType
+import com.sonic.fast.ai.i18n.L
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

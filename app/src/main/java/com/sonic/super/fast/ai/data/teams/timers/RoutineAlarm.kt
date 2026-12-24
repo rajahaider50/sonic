@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.teams.timers
+package com.sonic.fast.ai.data.teams.timers
 
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.TeamCore
 import kotlinx.coroutines.launch
 
 /**
@@ -38,7 +38,7 @@ class RoutineAlarmReceiver : BroadcastReceiver() {
         val done = goAsync()
         TeamCore.scope.launch {
             try {
-                Routines.tick(com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.startedAt)
+                Routines.tick(com.sonic.fast.ai.data.teams.mail.Scheduler.startedAt)
                 RoutineAlarm.schedule(context)
             } finally {
                 done.finish()

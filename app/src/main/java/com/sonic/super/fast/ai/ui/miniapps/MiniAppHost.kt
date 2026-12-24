@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.ui.miniapps
+package com.sonic.fast.ai.ui.miniapps
 
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.view.View
 import android.webkit.WebChromeClient
-import com.sonic.`super`.fast.ai.data.miniapps.MiniApp
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppError
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppPermissions
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.theme.ThemeManager
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.miniapps.MiniApp
+import com.sonic.fast.ai.data.miniapps.MiniAppError
+import com.sonic.fast.ai.data.miniapps.MiniAppPermissions
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.theme.ThemeManager
+import com.sonic.fast.ai.i18n.L
 
 /** What a page (MiniAppPage) needs from whatever shows it: an activity on screen, or nothing (a background task). */
 interface MiniAppHost {

@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.dsh
+package com.sonic.fast.ai.ui.dsh
 
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.components.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -55,14 +55,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshState
-import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
-import com.sonic.`super`.fast.ai.ui.components.DshAccent
+import com.sonic.fast.ai.data.agent.dsh.DshChatBackend
+import com.sonic.fast.ai.data.agent.dsh.DshState
+import com.sonic.fast.ai.ui.claude.ClaudeCard
+import com.sonic.fast.ai.ui.components.DshAccent
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 
@@ -96,7 +96,7 @@ fun DshSettingsScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             // ~/.dsh/skills, which dsh watches: a skill added or turned off applies without a restart
-            com.sonic.`super`.fast.ai.ui.settings.AgentSkillsPanel(com.sonic.`super`.fast.ai.domain.model.AgentKind.DSH)
+            com.sonic.fast.ai.ui.settings.AgentSkillsPanel(com.sonic.fast.ai.domain.model.AgentKind.DSH)
         }
         DshSettingsPage.SERVER -> DshServerPage(backend)
         DshSettingsPage.BROWSER -> DshBrowserPage(backend)
@@ -129,27 +129,27 @@ private fun DshServerPage(backend: DshChatBackend) {
         backend.settings.load()
         loading = false
     }
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
         backend.refreshCliJob()
         reload()
     }
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(jobRunning) { if (!jobRunning && job != null) reload() }
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(jobRunning) { if (!jobRunning && job != null) reload() }
     fun done(okText: String): (String?) -> Unit = { err ->
         busy = false
-        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(err ?: okText,
-            if (err == null) com.sonic.`super`.fast.ai.ui.components.ChatToastType.SUCCESS else com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR)
+        com.sonic.fast.ai.ui.components.AppToastHelper.showToast(err ?: okText,
+            if (err == null) com.sonic.fast.ai.ui.components.ChatToastType.SUCCESS else com.sonic.fast.ai.ui.components.ChatToastType.ERROR)
         scope.launch { reload() }
     }
 
     Column(Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        com.sonic.`super`.fast.ai.ui.settings.agents.AgentTarget(L.common.deepseekHarness)
+        com.sonic.fast.ai.ui.settings.agents.AgentTarget(L.common.deepseekHarness)
         val st = status
         ClaudeCard(Modifier.searchableSetting(
             SettingsSection.DSH_PAGE, L.dsh.settings.deepseekHarness, hint = L.dsh.settings.restartingOrStoppingEndsRepliesThat,
             keywords = "install update restart stop version", page = "SERVER"
         )) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                com.sonic.`super`.fast.ai.ui.agents.AgentMark(com.sonic.`super`.fast.ai.domain.model.AgentKind.DSH, size = 40.dp)
+                com.sonic.fast.ai.ui.agents.AgentMark(com.sonic.fast.ai.domain.model.AgentKind.DSH, size = 40.dp)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(L.dsh.settings.deepseekHarness, fontWeight = FontWeight.Bold, fontSize = 15.sp)
@@ -178,7 +178,7 @@ private fun DshServerPage(backend: DshChatBackend) {
             }
             if (st != null && st.installed && st.update_available) {
                 Spacer(Modifier.height(6.dp))
-                Text(L.dsh.settings.theAppsTestedVersionIsPinned(st.pinned_version), fontSize = 12.5.sp, color = com.sonic.`super`.fast.ai.theme.AppColors.warning)
+                Text(L.dsh.settings.theAppsTestedVersionIsPinned(st.pinned_version), fontSize = 12.5.sp, color = com.sonic.fast.ai.theme.AppColors.warning)
             }
             if (st != null && !st.installed) {
                 Spacer(Modifier.height(8.dp))
@@ -220,7 +220,7 @@ private fun DshServerPage(backend: DshChatBackend) {
                 Spacer(Modifier.height(6.dp))
                 Text(it, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.error, maxLines = 6, overflow = TextOverflow.Ellipsis)
             }
-            job?.let { j -> com.sonic.`super`.fast.ai.ui.settings.agents.AgentJob(j.kind, j.running, j.exit_code, j.log) }
+            job?.let { j -> com.sonic.fast.ai.ui.settings.agents.AgentJob(j.kind, j.running, j.exit_code, j.log) }
         }
 
         if (st != null && st.installed) ClaudeCard {
@@ -249,7 +249,7 @@ private fun DshServerPage(backend: DshChatBackend) {
                 listOf(10, 30, 120, 0).forEach { m ->
                     FilterChip(
                         selected = cfg.idle_stop_minutes == m,
-                        onClick = { backend.settings.setIdleStopMinutes(m) { err -> err?.let { e -> com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(e, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR) } } },
+                        onClick = { backend.settings.setIdleStopMinutes(m) { err -> err?.let { e -> com.sonic.fast.ai.ui.components.AppToastHelper.showToast(e, com.sonic.fast.ai.ui.components.ChatToastType.ERROR) } } },
                         label = { Text(if (m == 0) L.dsh.settings.never else if (m >= 60) L.settings.agents.hours(m / 60) else L.dsh.settings.mMin(m), fontSize = 12.sp) },
                         colors = FilterChipDefaults.filterChipColors(selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f), selectedLabelColor = DshAccent)
                     )
@@ -269,7 +269,7 @@ private fun DshServerPage(backend: DshChatBackend) {
         }
 
         if (st != null && st.installed && st.custom_bin.isBlank()) {
-            com.sonic.`super`.fast.ai.ui.agents.AgentUninstallCard(
+            com.sonic.fast.ai.ui.agents.AgentUninstallCard(
                 agentName = L.common.deepseekHarness,
                 jobRunning = jobRunning,
                 uninstalling = jobRunning && (job?.kind == "remove" || job?.kind == "uninstall"),
@@ -313,22 +313,22 @@ private fun DshBrowserPage(backend: DshChatBackend) {
     val restartPending by backend.settings.restartPending.collectAsState()
     var saving by remember { mutableStateOf(false) }
     var showLink by remember { mutableStateOf(false) }
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { backend.settings.load() }
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { backend.settings.load() }
     val on = config?.web == true
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(config != null && !on, "dsh.settings.browserAccess", L.dsh.settings.browserAccess) {
+    com.sonic.fast.ai.ui.settings.search.searchDependency(config != null && !on, "dsh.settings.browserAccess", L.dsh.settings.browserAccess) {
         it == "dsh.settings.openInABrowser"
     }
     Column(Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow {
-            com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting(
+        com.sonic.fast.ai.ui.settings.components.SettingsCardRow {
+            com.sonic.fast.ai.ui.settings.search.SearchableSetting(
                 SettingsSection.DSH_PAGE, L.dsh.settings.browserAccess, hint = L.dsh.settings.dshAlsoServesItsOwnWeb,
                 keywords = "web address login", page = "BROWSER"
             ) {
-                com.sonic.`super`.fast.ai.ui.settings.components.SettingsSwitch(L.dsh.settings.browserAccess, on, { v ->
+                com.sonic.fast.ai.ui.settings.components.SettingsSwitch(L.dsh.settings.browserAccess, on, { v ->
                     saving = true
                     backend.settings.setWeb(v) { err ->
                         saving = false
-                        err?.let { com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(it, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR) }
+                        err?.let { com.sonic.fast.ai.ui.components.AppToastHelper.showToast(it, com.sonic.fast.ai.ui.components.ChatToastType.ERROR) }
                     }
                 }, enabled = config != null && !saving, hint = L.dsh.settings.dshAlsoServesItsOwnWeb)
             }
@@ -357,7 +357,7 @@ private fun DshBrowserPage(backend: DshChatBackend) {
 @Composable
 private fun DshPermissionsPage(backend: DshChatBackend) {
     val approvals by backend.approvals.collectAsState()
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { backend.refreshApprovals() }
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { backend.refreshApprovals() }
     Column(Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         ClaudeCard {
             Muted(L.settings.agents.projectHint)
@@ -367,13 +367,13 @@ private fun DshPermissionsPage(backend: DshChatBackend) {
                     SettingsSection.DSH_PAGE, L.dsh.settings.newChatsStartWith, keywords = "approval mode ask auto permission", page = "PERMISSIONS"
                 )
             )
-            com.sonic.`super`.fast.ai.data.agent.dsh.DshApprovals.MODES.forEach { m ->
-                com.sonic.`super`.fast.ai.ui.claude.PickerOption(
-                    title = com.sonic.`super`.fast.ai.ui.dsh.dshApprovalLabel(m),
-                    description = com.sonic.`super`.fast.ai.ui.dsh.dshApprovalDescription(m),
-                    color = com.sonic.`super`.fast.ai.ui.dsh.dshApprovalColor(m),
+            com.sonic.fast.ai.data.agent.dsh.DshApprovals.MODES.forEach { m ->
+                com.sonic.fast.ai.ui.claude.PickerOption(
+                    title = com.sonic.fast.ai.ui.dsh.dshApprovalLabel(m),
+                    description = com.sonic.fast.ai.ui.dsh.dshApprovalDescription(m),
+                    color = com.sonic.fast.ai.ui.dsh.dshApprovalColor(m),
                     selected = m == approvals.default,
-                    icon = com.sonic.`super`.fast.ai.ui.dsh.dshApprovalIcon(m),
+                    icon = com.sonic.fast.ai.ui.dsh.dshApprovalIcon(m),
                     onClick = { backend.setDefaultApprovalMode(m) }
                 )
             }

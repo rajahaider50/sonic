@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.ui.claude
+package com.sonic.fast.ai.ui.claude
 
-import com.sonic.`super`.fast.ai.ui.components.AgentControlMenu
-import com.sonic.`super`.fast.ai.ui.components.ContextDropdown
-import com.sonic.`super`.fast.ai.ui.components.ContextMeter
-import com.sonic.`super`.fast.ai.ui.components.ContextTokenRow
+import com.sonic.fast.ai.ui.components.AgentControlMenu
+import com.sonic.fast.ai.ui.components.ContextDropdown
+import com.sonic.fast.ai.ui.components.ContextMeter
+import com.sonic.fast.ai.ui.components.ContextTokenRow
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import com.sonic.`super`.fast.ai.ui.models.ModelPickerPanel
-import com.sonic.`super`.fast.ai.ui.models.ModelResults
-import com.sonic.`super`.fast.ai.ui.models.ModelUsage
-import com.sonic.`super`.fast.ai.ui.models.QuotaControls
-import com.sonic.`super`.fast.ai.ui.models.QuotaModel
-import com.sonic.`super`.fast.ai.ui.models.selectedModelRow
+import com.sonic.fast.ai.ui.models.ModelPickerPanel
+import com.sonic.fast.ai.ui.models.ModelResults
+import com.sonic.fast.ai.ui.models.ModelUsage
+import com.sonic.fast.ai.ui.models.QuotaControls
+import com.sonic.fast.ai.ui.models.QuotaModel
+import com.sonic.fast.ai.ui.models.selectedModelRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.widthIn
@@ -74,25 +74,25 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAccountManager
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend
-import com.sonic.`super`.fast.ai.data.agent.claude.contextLabel
-import com.sonic.`super`.fast.ai.data.agent.claude.thinkingLabel
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeQuotaGroups
-import com.sonic.`super`.fast.ai.theme.QuotaAmber
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
-import com.sonic.`super`.fast.ai.theme.QuotaRed
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.ModelGroupPrefs
-import com.sonic.`super`.fast.ai.domain.model.QuotaAgent
-import com.sonic.`super`.fast.ai.ui.agents.SheetSectionLabel
-import com.sonic.`super`.fast.ai.ui.components.ClaudeAccent
+import com.sonic.fast.ai.data.agent.claude.ClaudeAccountManager
+import com.sonic.fast.ai.data.agent.claude.ClaudeChatBackend
+import com.sonic.fast.ai.data.agent.claude.contextLabel
+import com.sonic.fast.ai.data.agent.claude.thinkingLabel
+import com.sonic.fast.ai.data.agent.claude.ClaudeQuotaGroups
+import com.sonic.fast.ai.theme.QuotaAmber
+import com.sonic.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.theme.QuotaRed
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.ModelGroupPrefs
+import com.sonic.fast.ai.domain.model.QuotaAgent
+import com.sonic.fast.ai.ui.agents.SheetSectionLabel
+import com.sonic.fast.ai.ui.components.ClaudeAccent
 import kotlinx.coroutines.delay
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
-import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
 
 /** Provider chips of the Claude model menu besides "@provider": every model, and the Claude plan's own. */
 private const val FILTER_ALL = "all"
@@ -122,7 +122,7 @@ fun ClaudeControlsStrip(
     account: ClaudeAccountManager,
     onOpenContext: () -> Unit,
     /** Subagents this chat started (and theirs), newest first: the agents chip, shown once there is one. */
-    subagents: List<com.sonic.`super`.fast.ai.domain.model.Conversation> = emptyList(),
+    subagents: List<com.sonic.fast.ai.domain.model.Conversation> = emptyList(),
     /** Opens a subagent's chat (Back returns here). */
     onOpenSubagent: (String) -> Unit = {}
 ) {
@@ -160,7 +160,7 @@ fun ClaudeControlsStrip(
         AgentKind.CLAUDE,
         indicator = when {
             mode != "default" -> permissionModeColor(mode)
-            running > 0 -> com.sonic.`super`.fast.ai.theme.AppColors.success
+            running > 0 -> com.sonic.fast.ai.theme.AppColors.success
             !thinking -> ClaudeAccent
             else -> null
         },
@@ -191,7 +191,7 @@ fun ClaudeControlsStrip(
             Section(
                 L.claude.chatControls.subagents, Icons.AutoMirrored.Filled.CallSplit,
                 "$running / ${subagents.size}",
-                if (running > 0) com.sonic.`super`.fast.ai.theme.AppColors.success else MaterialTheme.colorScheme.onSurfaceVariant
+                if (running > 0) com.sonic.fast.ai.theme.AppColors.success else MaterialTheme.colorScheme.onSurfaceVariant
             ) {
                 SubagentsMenuHeader(subagents.size, running)
                 subagentTree(subagents).forEach { row ->
@@ -260,7 +260,7 @@ fun ClaudeModelPicker(
     apiModelsOnly: Boolean,
     onDismiss: () -> Unit
 ) {
-    val confirmChoice = com.sonic.`super`.fast.ai.ui.components.rememberChatConfirmation()
+    val confirmChoice = com.sonic.fast.ai.ui.components.rememberChatConfirmation()
     val models by backend.modelInfos.collectAsState()
     val fallback by backend.availableModels.collectAsState()
     val selected by backend.selectedModelId.collectAsState()
@@ -292,7 +292,7 @@ fun ClaudeModelPicker(
     }
 
     // Claude's own models need the Claude login; the providers' models only their key
-    val signedOut = accountState == com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus.SIGNED_OUT
+    val signedOut = accountState == com.sonic.fast.ai.data.agent.claude.ClaudeStatus.SIGNED_OUT
     val allRows = when {
         signedOut || apiModelsOnly -> emptyList()
         models.isNotEmpty() -> models.map { Triple(it.value, it.displayName.ifBlank { it.value }, it.description) }
@@ -304,10 +304,10 @@ fun ClaudeModelPicker(
     // provider chips once a custom provider has models: All, the Claude plan, then each provider. The last one
     // picked comes back; one that is gone falls back to the Claude plan (All while signed out of Claude)
     val chips = if (customSections.isEmpty()) emptyList() else buildList {
-        add(com.sonic.`super`.fast.ai.ui.models.ProviderChip(FILTER_ALL, L.models.providerFilter.all, allRows.size + customCount))
-        if (!apiModelsOnly) add(com.sonic.`super`.fast.ai.ui.models.ProviderChip(FILTER_PLAN, L.common.claude, allRows.size, ClaudeChatBackend.providerOf(selected).isEmpty()))
+        add(com.sonic.fast.ai.ui.models.ProviderChip(FILTER_ALL, L.models.providerFilter.all, allRows.size + customCount))
+        if (!apiModelsOnly) add(com.sonic.fast.ai.ui.models.ProviderChip(FILTER_PLAN, L.common.claude, allRows.size, ClaudeChatBackend.providerOf(selected).isEmpty()))
         customSections.forEach { p ->
-            add(com.sonic.`super`.fast.ai.ui.models.ProviderChip("@${p.id}", p.name, p.models.size, ClaudeChatBackend.providerOf(selected) == p.id))
+            add(com.sonic.fast.ai.ui.models.ProviderChip("@${p.id}", p.name, p.models.size, ClaudeChatBackend.providerOf(selected) == p.id))
         }
     }
     val shownFilter = when {
@@ -350,7 +350,7 @@ fun ClaudeModelPicker(
             if (found.isEmpty()) null else provider to found
         }
         val filters: (@Composable () -> Unit)? = if (chips.isEmpty()) null else ({
-            com.sonic.`super`.fast.ai.ui.models.ProviderFilterRow(chips, shownFilter, ClaudeAccent, Modifier.padding(bottom = 8.dp)) {
+            com.sonic.fast.ai.ui.models.ProviderFilterRow(chips, shownFilter, ClaudeAccent, Modifier.padding(bottom = 8.dp)) {
                 providerFilter = it
                 backend.setPickerProvider(it)
             }
@@ -412,13 +412,13 @@ fun ClaudeModelPicker(
                             if (desc.isNotBlank()) {
                                 Text(
                                     desc, fontSize = 12.sp, lineHeight = 16.sp,
-                                    color = if (warnDesc) com.sonic.`super`.fast.ai.theme.QuotaAmber else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                    color = if (warnDesc) com.sonic.fast.ai.theme.QuotaAmber else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                                 )
                             }
                         }
                         if (isSel) {
                             Spacer(Modifier.width(8.dp))
-                            com.sonic.`super`.fast.ai.ui.models.ActiveModelBadge(accent)
+                            com.sonic.fast.ai.ui.models.ActiveModelBadge(accent)
                         }
                     }
                 }
@@ -427,7 +427,7 @@ fun ClaudeModelPicker(
 
         ModelResults(selectedRow, query, shownFilter, filters, usageSummary) {
             if (term.isNotEmpty() && (!showPlan || rows.isEmpty()) && matches.isEmpty()) {
-                item { com.sonic.`super`.fast.ai.ui.models.NoModelMatches() }
+                item { com.sonic.fast.ai.ui.models.NoModelMatches() }
             }
             planSections.forEach { (group, groupRows) ->
                 val accent = if (group == null) ClaudeAccent else claudeGroupColor(planGroups.indexOf(group))
@@ -435,7 +435,7 @@ fun ClaudeModelPicker(
                     if (group != null) {
                         // The plan's 5h and 7d allowance is already shown above search results.
                         val extra = if (group.id == ClaudeQuotaGroups.ALL) emptyList() else group.weekly.take(1)
-                        com.sonic.`super`.fast.ai.ui.models.QuotaGroupHeader(group.title, accent, groupRows.size, extra)
+                        com.sonic.fast.ai.ui.models.QuotaGroupHeader(group.title, accent, groupRows.size, extra)
                     } else {
                         SheetSectionLabel(
                             if (customSections.isEmpty()) L.claude.chatControls.model else L.common.claude,
@@ -551,7 +551,7 @@ fun ClaudeUsageDialog(account: ClaudeAccountManager, backend: ClaudeChatBackend,
         title = {
             Column {
                 Text(L.claude.chatControls.usage, fontWeight = FontWeight.Bold)
-                val plan = (usage?.subscription_type ?: status?.auth?.subscriptionType)?.let { com.sonic.`super`.fast.ai.ui.agents.claudePlanLabel(it) }
+                val plan = (usage?.subscription_type ?: status?.auth?.subscriptionType)?.let { com.sonic.fast.ai.ui.agents.claudePlanLabel(it) }
                 Text(
                     listOfNotNull(L.common.claudeCode, plan?.let { "$it plan" }).joinToString(" · "),
                     fontSize = 12.sp,
@@ -674,13 +674,13 @@ fun ReadOnlySubagentNote(agentType: String?, modifier: Modifier = Modifier) {
 
 
 /** One row of the subagents tree: the subagent, how deep it is, and how many it started itself. */
-private data class SubagentTreeItem(val conv: com.sonic.`super`.fast.ai.domain.model.Conversation, val depth: Int, val children: Int)
+private data class SubagentTreeItem(val conv: com.sonic.fast.ai.domain.model.Conversation, val depth: Int, val children: Int)
 
 /**
  * The chat's subagents as the side bar shows them: each under the chat or subagent that started it, newest first at
  * every level.
  */
-private fun subagentTree(agents: List<com.sonic.`super`.fast.ai.domain.model.Conversation>): List<SubagentTreeItem> {
+private fun subagentTree(agents: List<com.sonic.fast.ai.domain.model.Conversation>): List<SubagentTreeItem> {
     val ids = agents.mapTo(HashSet()) { it.id }
     val byParent = agents.groupBy { a -> a.parentConversationId?.takeIf { it in ids } }
     val out = ArrayList<SubagentTreeItem>()
@@ -696,7 +696,7 @@ private fun subagentTree(agents: List<com.sonic.`super`.fast.ai.domain.model.Con
 
 @Composable
 private fun SubagentsMenuHeader(total: Int, running: Int) {
-    val green = com.sonic.`super`.fast.ai.theme.AppColors.success
+    val green = com.sonic.fast.ai.theme.AppColors.success
     val muted = MaterialTheme.colorScheme.onSurface
     Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 12.dp, top = 6.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.AutoMirrored.Filled.CallSplit, null, tint = ClaudeAccent, modifier = Modifier.size(16.dp))
@@ -730,7 +730,7 @@ private fun SubagentsMenuHeader(total: Int, running: Int) {
 @Composable
 private fun SubagentTreeRow(row: SubagentTreeItem, onClick: () -> Unit) {
     val a = row.conv
-    val green = com.sonic.`super`.fast.ai.theme.AppColors.success
+    val green = com.sonic.fast.ai.theme.AppColors.success
     val nested = row.depth > 0
     val guide = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f)
     val name = a.subagentRole?.takeIf { it.isNotBlank() } ?: a.title.ifBlank { L.claude.chatControls.subagent }

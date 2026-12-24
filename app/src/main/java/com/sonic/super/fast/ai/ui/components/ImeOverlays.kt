@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -37,7 +37,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun overlayReady(dismissIme: Boolean, onDismissRequest: () -> Unit): Boolean {
-    if (!com.sonic.`super`.fast.ai.ui.navigation.LocalBranchActive.current) return false
+    if (!com.sonic.fast.ai.ui.navigation.LocalBranchActive.current) return false
     val ime = WindowInsets.ime
     val target = WindowInsets.imeAnimationTarget
     val density = LocalDensity.current

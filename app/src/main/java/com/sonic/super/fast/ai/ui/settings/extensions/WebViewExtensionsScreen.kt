@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.fast.ai.ui.settings.agents.AgentCard
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.home.DirectoryLinks
 import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.semantics.*
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.activity.result.contract.ActivityResultContracts
@@ -26,15 +26,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.ui.browser.BrowserExtension
-import com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager
-import com.sonic.`super`.fast.ai.ui.browser.PluginRepo
-import com.sonic.`super`.fast.ai.ui.browser.PluginRepositories
-import com.sonic.`super`.fast.ai.ui.browser.PluginVersions
-import com.sonic.`super`.fast.ai.ui.browser.RepoPlugin
+import com.sonic.fast.ai.ui.browser.BrowserExtension
+import com.sonic.fast.ai.ui.browser.BrowserExtensionManager
+import com.sonic.fast.ai.ui.browser.PluginRepo
+import com.sonic.fast.ai.ui.browser.PluginRepositories
+import com.sonic.fast.ai.ui.browser.PluginVersions
+import com.sonic.fast.ai.ui.browser.RepoPlugin
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

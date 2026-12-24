@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data
+package com.sonic.fast.ai.data
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow

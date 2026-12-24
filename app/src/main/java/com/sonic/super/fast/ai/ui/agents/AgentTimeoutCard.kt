@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.agents
+package com.sonic.fast.ai.ui.agents
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -40,8 +40,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.claude.ClaudeCard
 
 private const val MIN_CUSTOM_TIMEOUT_SEC = 10
 private const val MAX_CUSTOM_TIMEOUT_SEC = 86_400

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.privatespace
+package com.sonic.fast.ai.ui.privatespace
 
 import android.app.Activity
 import android.hardware.biometrics.BiometricManager

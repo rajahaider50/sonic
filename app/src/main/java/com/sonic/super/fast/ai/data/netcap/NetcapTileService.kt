@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.netcap
+package com.sonic.fast.ai.data.netcap
 
 import android.annotation.SuppressLint
 import android.app.PendingIntent
@@ -10,7 +10,7 @@ import android.net.VpnService
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -43,7 +43,7 @@ class NetcapTileService : TileService() {
         if (apps.isEmpty() || VpnService.prepare(c) != null) {
             // pick apps / allow the VPN first: in the page
             val open = {
-                val i = com.sonic.`super`.fast.ai.ui.netcap.NetFloating.openIntent(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                val i = com.sonic.fast.ai.ui.netcap.NetFloating.openIntent(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 if (Build.VERSION.SDK_INT >= 34) {
                     startActivityAndCollapse(PendingIntent.getActivity(this, 79, i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
                 } else {
@@ -57,7 +57,7 @@ class NetcapTileService : TileService() {
         qsTile?.apply { state = Tile.STATE_ACTIVE; if (Build.VERSION.SDK_INT >= 29) subtitle = L.netcap.screen.starting; updateTile() }
         scope.launch {
             NetcapVpnService.startCapture(c, apps).exceptionOrNull()?.let {
-                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(it.message ?: it.toString())
+                com.sonic.fast.ai.ui.components.AppToastHelper.showToast(it.message ?: it.toString())
             }
             showState()
         }

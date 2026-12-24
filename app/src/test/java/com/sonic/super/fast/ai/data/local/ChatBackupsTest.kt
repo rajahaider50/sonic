@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.local
+package com.sonic.fast.ai.data.local
 
-import com.sonic.`super`.fast.ai.data.local.ChatBackups.Agent
+import com.sonic.fast.ai.data.local.ChatBackups.Agent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assume.assumeTrue

@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.components.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import android.content.Intent
 import android.net.Uri
@@ -24,17 +24,17 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.adb.AdbConnectManager
-import com.sonic.`super`.fast.ai.data.adb.DeviceAccess
-import com.sonic.`super`.fast.ai.data.adb.RootShell
-import com.sonic.`super`.fast.ai.data.adb.ShizukuShell
-import com.sonic.`super`.fast.ai.data.automation.AndroidAutomation
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.data.adb.AdbConnectManager
+import com.sonic.fast.ai.data.adb.DeviceAccess
+import com.sonic.fast.ai.data.adb.RootShell
+import com.sonic.fast.ai.data.adb.ShizukuShell
+import com.sonic.fast.ai.data.automation.AndroidAutomation
+import com.sonic.fast.ai.theme.QuotaGreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 
 /**
  * Android Automation has no on/off switch: it is "on" once the user grants the Accessibility service here,
@@ -117,7 +117,7 @@ fun AndroidAutomationScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbCo
             }
         }
 
-        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(true, "settings.androidAutomation.accessibilityService",
+        com.sonic.fast.ai.ui.settings.search.searchDependency(true, "settings.androidAutomation.accessibilityService",
             L.settings.androidAutomation.accessibilityService) {
             (running && it == "settings.androidAutomation.openAccessibility") ||
                 (!running && it == "settings.androidAutomation.turnOffInAccessibility")
@@ -197,9 +197,9 @@ fun AndroidAutomationScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbCo
             SettingsSection.ADB_CONNECT.title, onClick = onOpenAdbConnect)))
 
         // 4. Virtual screen (Android 11+): apps the AI opens run on a hidden second screen
-        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!com.sonic.`super`.fast.ai.data.vscreen.VScreen.isSupported(),
+        com.sonic.fast.ai.ui.settings.search.searchDependency(!com.sonic.fast.ai.data.vscreen.VScreen.isSupported(),
             "settings.androidAutomation.screenshots", L.settings.androidAutomation.screenshots) { it.startsWith("vscreen.settingsCard.") }
-        if (com.sonic.`super`.fast.ai.data.vscreen.VScreen.isSupported()) com.sonic.`super`.fast.ai.ui.vscreen.VScreenSettingsCard(cardBg, cardBorder, accessReady)
+        if (com.sonic.fast.ai.data.vscreen.VScreen.isSupported()) com.sonic.fast.ai.ui.vscreen.VScreenSettingsCard(cardBg, cardBorder, accessReady)
 
         // Next step
         SettingsCardRow {

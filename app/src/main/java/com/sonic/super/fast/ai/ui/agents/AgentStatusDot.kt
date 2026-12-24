@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.agents
+package com.sonic.fast.ai.ui.agents
 
-import com.sonic.`super`.fast.ai.ui.foundation.LocalReducedMotion
+import com.sonic.fast.ai.ui.foundation.LocalReducedMotion
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable

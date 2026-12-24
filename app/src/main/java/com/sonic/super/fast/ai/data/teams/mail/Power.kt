@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.teams.mail
+package com.sonic.fast.ai.data.teams.mail
 
 import android.content.Context
 import android.content.Intent

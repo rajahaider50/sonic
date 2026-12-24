@@ -1,36 +1,36 @@
-package com.sonic.`super`.fast.ai.data.agent.codex
+package com.sonic.fast.ai.data.agent.codex
 
-import com.sonic.`super`.fast.ai.data.agent.queue.QueueDelivery
-import com.sonic.`super`.fast.ai.data.agent.queue.QueueDeliveryResult
-import com.sonic.`super`.fast.ai.data.agent.queue.PendingMessage
-import com.sonic.`super`.fast.ai.data.agent.queue.QueueTurn
-import com.sonic.`super`.fast.ai.data.agent.AgentChatBackend
-import com.sonic.`super`.fast.ai.data.agent.RunningCommand
-import com.sonic.`super`.fast.ai.data.agent.CommandState
-import com.sonic.`super`.fast.ai.data.agent.RunningCommandKillScope
-import com.sonic.`super`.fast.ai.data.agent.canStop
-import com.sonic.`super`.fast.ai.data.agent.AttachedFileBlocks
-import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
-import com.sonic.`super`.fast.ai.data.agent.PromptText
-import com.sonic.`super`.fast.ai.data.agent.claude.isBridgeUnreachable
-import com.sonic.`super`.fast.ai.data.agent.opencode.a
-import com.sonic.`super`.fast.ai.data.agent.opencode.bool
-import com.sonic.`super`.fast.ai.data.agent.opencode.dbl
-import com.sonic.`super`.fast.ai.data.agent.opencode.long
-import com.sonic.`super`.fast.ai.data.agent.opencode.o
-import com.sonic.`super`.fast.ai.data.agent.opencode.obj
-import com.sonic.`super`.fast.ai.data.agent.opencode.str
-import com.sonic.`super`.fast.ai.data.memory.MemoryPageTooLarge
-import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto
-import com.sonic.`super`.fast.ai.domain.chat.BridgeEventCursor
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.AiModel
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.domain.model.ModelFamily
-import com.sonic.`super`.fast.ai.domain.model.QueuedMessage
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.data.agent.queue.QueueDelivery
+import com.sonic.fast.ai.data.agent.queue.QueueDeliveryResult
+import com.sonic.fast.ai.data.agent.queue.PendingMessage
+import com.sonic.fast.ai.data.agent.queue.QueueTurn
+import com.sonic.fast.ai.data.agent.AgentChatBackend
+import com.sonic.fast.ai.data.agent.RunningCommand
+import com.sonic.fast.ai.data.agent.CommandState
+import com.sonic.fast.ai.data.agent.RunningCommandKillScope
+import com.sonic.fast.ai.data.agent.canStop
+import com.sonic.fast.ai.data.agent.AttachedFileBlocks
+import com.sonic.fast.ai.data.agent.ChatSessionStore
+import com.sonic.fast.ai.data.agent.PromptText
+import com.sonic.fast.ai.data.agent.claude.isBridgeUnreachable
+import com.sonic.fast.ai.data.agent.opencode.a
+import com.sonic.fast.ai.data.agent.opencode.bool
+import com.sonic.fast.ai.data.agent.opencode.dbl
+import com.sonic.fast.ai.data.agent.opencode.long
+import com.sonic.fast.ai.data.agent.opencode.o
+import com.sonic.fast.ai.data.agent.opencode.obj
+import com.sonic.fast.ai.data.agent.opencode.str
+import com.sonic.fast.ai.data.memory.MemoryPageTooLarge
+import com.sonic.fast.ai.data.remote.dto.AskQuestionResponseItemDto
+import com.sonic.fast.ai.domain.chat.BridgeEventCursor
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.AiModel
+import com.sonic.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.domain.model.ModelFamily
+import com.sonic.fast.ai.domain.model.QueuedMessage
+import com.sonic.fast.ai.domain.model.ToolCall
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -58,7 +58,7 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import java.util.UUID
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** Whether Codex can be used, as the chat screen and the settings show it. */
 enum class CodexState(private val labelText: () -> String) {
@@ -270,7 +270,7 @@ class CodexChatBackend(
 
     private val _slashCommands = MutableStateFlow(BUILTIN_COMMANDS)
     /** Codex's commands and the skills it has, for the "/" menu of a Codex chat. */
-    val slashCommands: StateFlow<List<com.sonic.`super`.fast.ai.data.remote.SlashCommandItem>> = _slashCommands.asStateFlow()
+    val slashCommands: StateFlow<List<com.sonic.fast.ai.data.remote.SlashCommandItem>> = _slashCommands.asStateFlow()
     // skill name → SKILL.md path (a "/name" message is sent as that skill)
     @Volatile private var skillPaths: Map<String, String> = emptyMap()
 
@@ -584,7 +584,7 @@ class CodexChatBackend(
         return CodexRateLimits(window(o.o("primary")), window(o.o("secondary")), o.str("planType"))
     }
 
-    suspend fun uninstallInfo(): Result<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo> = client.uninstallInfo()
+    suspend fun uninstallInfo(): Result<com.sonic.fast.ai.ui.agents.AgentUninstallInfo> = client.uninstallInfo()
 
     /** Installs ("install"), updates ("update"), or uninstalls ("uninstall") Codex on the server and follows the job's log. */
     fun startCliJob(action: String, deleteData: Boolean = false) {
@@ -1767,7 +1767,7 @@ class CodexChatBackend(
             skillPaths = skills.mapNotNull { sk -> sk.str("name")?.let { n -> sk.str("path")?.let { n to it } } }.toMap()
             _slashCommands.value = BUILTIN_COMMANDS + skills.mapNotNull { sk ->
                 val n = sk.str("name") ?: return@mapNotNull null
-                com.sonic.`super`.fast.ai.data.remote.SlashCommandItem(
+                com.sonic.fast.ai.data.remote.SlashCommandItem(
                     name = n, command = "/$n",
                     description = sk.str("shortDescription")?.ifBlank { null } ?: sk.str("description").orEmpty(),
                     type = "skill", argumentHint = L.agent.codexChatBackend.whatToDo
@@ -2634,14 +2634,14 @@ class CodexChatBackend(
         /** Codex's own commands in the "/" menu of a Codex chat. */
         internal val SESSION_COMMANDS = setOf("/fork", "/stop", "/compact", "/review")
         val BUILTIN_COMMANDS get() = listOf(
-            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("compact", "/compact", L.agent.codexChatBackend.summarizeTheChatSoFarTo, "command"),
-            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("review", "/review", L.agent.codexChatBackend.reviewTheUncommittedChangesOrReview, "command"),
-            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("plan", "/plan", L.agent.codexChatBackend.planModePlanBeforeChangingAnything, "command"),
-            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("fork", "/fork", L.agent.codexChatBackend.copyThisChatIntoANew, "command"),
-            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("model", "/model", L.agent.codexChatBackend.pickTheModel, "app"),
-            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("status", "/status", L.agent.codexChatBackend.accountUsageLimitsAndSettings, "app"),
-            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("mcp", "/mcp", L.agent.codexChatBackend.mcpServersCodexCanUse, "app"),
-            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("new", "/new", L.agent.codexChatBackend.startANewCodexChat, "app")
+            com.sonic.fast.ai.data.remote.SlashCommandItem("compact", "/compact", L.agent.codexChatBackend.summarizeTheChatSoFarTo, "command"),
+            com.sonic.fast.ai.data.remote.SlashCommandItem("review", "/review", L.agent.codexChatBackend.reviewTheUncommittedChangesOrReview, "command"),
+            com.sonic.fast.ai.data.remote.SlashCommandItem("plan", "/plan", L.agent.codexChatBackend.planModePlanBeforeChangingAnything, "command"),
+            com.sonic.fast.ai.data.remote.SlashCommandItem("fork", "/fork", L.agent.codexChatBackend.copyThisChatIntoANew, "command"),
+            com.sonic.fast.ai.data.remote.SlashCommandItem("model", "/model", L.agent.codexChatBackend.pickTheModel, "app"),
+            com.sonic.fast.ai.data.remote.SlashCommandItem("status", "/status", L.agent.codexChatBackend.accountUsageLimitsAndSettings, "app"),
+            com.sonic.fast.ai.data.remote.SlashCommandItem("mcp", "/mcp", L.agent.codexChatBackend.mcpServersCodexCanUse, "app"),
+            com.sonic.fast.ai.data.remote.SlashCommandItem("new", "/new", L.agent.codexChatBackend.startANewCodexChat, "app")
         )
     }
 }

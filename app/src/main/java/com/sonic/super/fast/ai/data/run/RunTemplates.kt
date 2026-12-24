@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.data.run
+package com.sonic.fast.ai.data.run
 
 import android.content.Context
-import com.sonic.`super`.fast.ai.data.ide.RunConfigManager
-import com.sonic.`super`.fast.ai.data.ide.RunConfiguration
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.ide.RunConfigManager
+import com.sonic.fast.ai.data.ide.RunConfiguration
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import org.json.JSONObject
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** A ready-made command the Run panel suggests for a folder ("Suggested"); saved to the project only when added. */
 data class RunTemplate(

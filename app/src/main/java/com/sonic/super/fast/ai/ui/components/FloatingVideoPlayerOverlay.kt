@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -30,11 +30,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import coil.compose.AsyncImage
-import com.sonic.`super`.fast.ai.data.media.YouTubeMediaSessionManager
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
+import com.sonic.fast.ai.data.media.YouTubeMediaSessionManager
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.theme.isAppInDarkTheme
 import kotlin.math.roundToInt
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Floating in-app controller for active YouTube playback across Chat, IDE, Browser, and Terminal.
@@ -65,9 +65,9 @@ fun FloatingVideoPlayerOverlay(
     var offsetY by remember { mutableStateOf(screenHeightPx * 0.25f) }
 
     val isDark = isAppInDarkTheme()
-    val bgColor = com.sonic.`super`.fast.ai.theme.AppColors.card
-    val borderColor = com.sonic.`super`.fast.ai.theme.AppColors.border
-    val contentColor = com.sonic.`super`.fast.ai.theme.AppColors.onBackground
+    val bgColor = com.sonic.fast.ai.theme.AppColors.card
+    val borderColor = com.sonic.fast.ai.theme.AppColors.border
+    val contentColor = com.sonic.fast.ai.theme.AppColors.onBackground
 
     Box(
         modifier = modifier

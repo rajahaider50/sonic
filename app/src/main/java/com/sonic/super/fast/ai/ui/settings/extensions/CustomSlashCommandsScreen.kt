@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.settings.components.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.lazy.itemsIndexed
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -15,11 +15,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.data.remote.CustomSlashCommand
-import com.sonic.`super`.fast.ai.data.remote.CustomSlashCommands
-import com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.remote.CustomSlashCommand
+import com.sonic.fast.ai.data.remote.CustomSlashCommands
+import com.sonic.fast.ai.ui.browser.BrowserExtensionManager
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 
 @Composable
 fun CustomSlashCommandsScreen() {
@@ -32,7 +32,7 @@ fun CustomSlashCommandsScreen() {
             loaded = true
         }
     }
-    val target = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+    val target = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
     var creating by rememberSaveable { mutableStateOf(target in setOf("common.name",
         "settings.customSlashCommands.descriptionShownInTheList", "settings.customSlashCommands.expandsTo",
@@ -102,7 +102,7 @@ private fun CustomSlashCommandDialog(initial: CustomSlashCommand?, onDismiss: ()
     val plugin = plugins.firstOrNull { it.id == pluginId }
     val skills = plugin?.skills.orEmpty()
 
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(plugin == null || skills.isEmpty(),
+    com.sonic.fast.ai.ui.settings.search.searchDependency(plugin == null || skills.isEmpty(),
         "settings.customSlashCommands.plugin", L.settings.customSlashCommands.plugin) {
         it == "settings.customSlashCommands.skill"
     }
@@ -125,7 +125,7 @@ private fun CustomSlashCommandDialog(initial: CustomSlashCommand?, onDismiss: ()
                 val template = expansion.trim()
                 Text("/" + name + " " + args, fontFamily = FontFamily.Monospace)
                 if (template.isNotBlank() || pluginId.isNotBlank()) Text(
-                    com.sonic.`super`.fast.ai.data.remote.PromptExpansion.commandPreview(template, args),
+                    com.sonic.fast.ai.data.remote.PromptExpansion.commandPreview(template, args),
                     style = MaterialTheme.typography.bodyMedium, maxLines = 6, overflow = TextOverflow.Ellipsis)
                 if (plugin != null) Text(listOf(plugin.name, skill).filter { it.isNotBlank() }.joinToString(" · "))
                 SettingsRule(0.dp)

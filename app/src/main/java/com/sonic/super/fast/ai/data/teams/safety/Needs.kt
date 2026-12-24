@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.data.teams.safety
+package com.sonic.fast.ai.data.teams.safety
 
-import com.sonic.`super`.fast.ai.data.attention.AttentionHub
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.store.TeamsDb
+import com.sonic.fast.ai.data.attention.AttentionHub
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.store.TeamsDb
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -49,7 +49,7 @@ object TeamNeeds {
                 itemId = p.optString("item"), text = p.optString("text"), tool = p.optString("tool"), why = p.optString("why"),
                 options = p.optJSONArray("options")?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty(), createdAt = r[7] as Long)
         }
-        com.sonic.`super`.fast.ai.data.attention.AgentNotifier.setTeamWaiting(_items.value.size)
+        com.sonic.fast.ai.data.attention.AgentNotifier.setTeamWaiting(_items.value.size)
     }
 
     /** [quiet]: a level-1 item (team rule suggestions, lessons to approve): in the list, never a notification. */
@@ -61,7 +61,7 @@ object TeamNeeds {
         c.db.putNeed(id, kind, memberId, taskId, chatId, payload.toString(), if (quiet) 1 else 3)
         reload()
         val item = _items.value.firstOrNull { it.id == id } ?: return
-        if (!quiet) com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.onNeeds(item)
+        if (!quiet) com.sonic.fast.ai.data.teams.attention.TeamNotifier.onNeeds(item)
         c.bump()
     }
 
@@ -69,7 +69,7 @@ object TeamNeeds {
     fun drop(id: String) {
         if (_items.value.none { it.id == id }) return
         c.db.resolveNeed(id)
-        com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.clearNeeds(id)
+        com.sonic.fast.ai.data.teams.attention.TeamNotifier.clearNeeds(id)
         reload()
         c.bump()
     }
@@ -89,25 +89,25 @@ object TeamNeeds {
                 }
                 "question" -> item.chatId?.let { AttentionHub.answer(it, item.itemId, "answer", answer = text ?: action) }
                 "setup" -> {
-                    val agent = runCatching { com.sonic.`super`.fast.ai.domain.model.AgentKind.valueOf(item.itemId) }.getOrNull()
+                    val agent = runCatching { com.sonic.fast.ai.domain.model.AgentKind.valueOf(item.itemId) }.getOrNull()
                     if (agent != null) {
                         val co = c.files.readCompany()
                         c.saveCompany(co.copy(globalTools = co.globalTools + (agent.name to if (action == "allow") "allowed" else "declined")))
                     }
                 }
                 // a lead's team rule suggestion / a lesson the user wanted to see first (docs/teams/05-growth.md)
-                "rule" -> com.sonic.`super`.fast.ai.data.teams.growth.Growth.answerRule(item, accept = action == "accept", text = text?.takeIf { it.isNotBlank() })
-                "lesson" -> com.sonic.`super`.fast.ai.data.teams.growth.Growth.answerLesson(item, keep = action == "accept", text = text?.takeIf { it.isNotBlank() })
+                "rule" -> com.sonic.fast.ai.data.teams.growth.Growth.answerRule(item, accept = action == "accept", text = text?.takeIf { it.isNotBlank() })
+                "lesson" -> com.sonic.fast.ai.data.teams.growth.Growth.answerLesson(item, keep = action == "accept", text = text?.takeIf { it.isNotBlank() })
                 // a member's routine suggestion: only the user's Accept creates it (docs/teams/04-tasks.md § Recurring)
-                "routine" -> com.sonic.`super`.fast.ai.data.teams.timers.Routines.answerSuggestion(item, accept = action == "accept")
+                "routine" -> com.sonic.fast.ai.data.teams.timers.Routines.answerSuggestion(item, accept = action == "accept")
                 "budget" -> if (action == "raise") {
                     val co = c.files.readCompany()
                     c.saveCompany(co.copy(capRaisedOn = Budget.today()))
-                    com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.kick()
+                    com.sonic.fast.ai.data.teams.mail.Scheduler.kick()
                 }
             }
             c.db.resolveNeed(item.id)
-            com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.clearNeeds(item.id)
+            com.sonic.fast.ai.data.teams.attention.TeamNotifier.clearNeeds(item.id)
             reload()
             c.bump()
         }

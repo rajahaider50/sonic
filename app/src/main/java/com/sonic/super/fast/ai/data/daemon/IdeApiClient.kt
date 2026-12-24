@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.daemon
+package com.sonic.fast.ai.data.daemon
 
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -18,7 +18,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 data class ProjectItem(
     val name: String,
@@ -35,30 +35,30 @@ fun mergeProjects(
     // one entry per folder however it is spelled (`file:///c:/My%20App` from a chat, `c:\My App` from the bridge)
     val seenPaths = mutableSetOf<String>()
     val bridgePaths = daemonProjects.filter { it.path.isNotBlank() }
-        .associate { com.sonic.`super`.fast.ai.data.remote.HostFileUri.folderKey(it.path) to it.path }
+        .associate { com.sonic.fast.ai.data.remote.HostFileUri.folderKey(it.path) to it.path }
 
     // 1. Add local workspace paths from chat history
     for (uri in chatWorkspaceUris) {
-        val chatPath = com.sonic.`super`.fast.ai.data.remote.HostFileUri.toPath(uri).trimEnd('/')
+        val chatPath = com.sonic.fast.ai.data.remote.HostFileUri.toPath(uri).trimEnd('/')
         if (chatPath.isBlank()) continue
-        val key = com.sonic.`super`.fast.ai.data.remote.HostFileUri.folderKey(chatPath)
+        val key = com.sonic.fast.ai.data.remote.HostFileUri.folderKey(chatPath)
         if (!seenPaths.add(key)) continue
         // the bridge's own spelling when it lists the folder too: that is what it gets sent back
         val path = bridgePaths[key] ?: chatPath
-        val name = com.sonic.`super`.fast.ai.data.remote.HostFileUri.name(path).ifBlank { L.daemon.ideApiClient.workspace }
+        val name = com.sonic.fast.ai.data.remote.HostFileUri.name(path).ifBlank { L.daemon.ideApiClient.workspace }
         list.add(ProjectItem(name = name, path = path, isCustom = false))
     }
 
     // 2. Add daemon & saved projects
     daemonProjects.forEach { proj ->
-        if (proj.path.isNotBlank() && seenPaths.add(com.sonic.`super`.fast.ai.data.remote.HostFileUri.folderKey(proj.path))) {
+        if (proj.path.isNotBlank() && seenPaths.add(com.sonic.fast.ai.data.remote.HostFileUri.folderKey(proj.path))) {
             list.add(proj)
         }
     }
 
     // 3. Add active project if not already present
     activeProject?.let {
-        if (it.path.isNotBlank() && seenPaths.add(com.sonic.`super`.fast.ai.data.remote.HostFileUri.folderKey(it.path))) {
+        if (it.path.isNotBlank() && seenPaths.add(com.sonic.fast.ai.data.remote.HostFileUri.folderKey(it.path))) {
             list.add(it)
         }
     }
@@ -142,7 +142,7 @@ object IdeApiClient {
         get() = AuthPreferences.currentBridgeHttpUrl
         set(value) { AuthPreferences.currentBridgeHttpUrl = value }
 
-    val okHttpClient: OkHttpClient get() = com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.client
+    val okHttpClient: OkHttpClient get() = com.sonic.fast.ai.data.remote.AgyBridgeService.instance.client
     private val client: OkHttpClient get() = okHttpClient
 
     private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()

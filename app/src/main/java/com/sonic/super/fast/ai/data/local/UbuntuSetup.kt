@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.local
+package com.sonic.fast.ai.data.local
 
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootSetup
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.local.chroot.ChrootSetup
+import com.sonic.fast.ai.i18n.L
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch

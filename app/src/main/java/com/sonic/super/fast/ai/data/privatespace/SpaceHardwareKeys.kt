@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.privatespace
+package com.sonic.fast.ai.data.privatespace
 
 import android.app.KeyguardManager
 import android.content.Context

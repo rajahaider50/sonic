@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.data.power.BatteryAccess
-import com.sonic.`super`.fast.ai.data.power.WorkPower
-import com.sonic.`super`.fast.ai.domain.power.PowerOptions
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.rememberBatteryExemption
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionColumn
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.data.power.BatteryAccess
+import com.sonic.fast.ai.data.power.WorkPower
+import com.sonic.fast.ai.domain.power.PowerOptions
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.rememberBatteryExemption
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.connections.ConnectionCard
+import com.sonic.fast.ai.ui.settings.connections.ConnectionColumn
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*

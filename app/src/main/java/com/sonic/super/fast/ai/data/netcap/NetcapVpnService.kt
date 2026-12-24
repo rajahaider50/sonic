@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.netcap
+package com.sonic.fast.ai.data.netcap
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -18,10 +18,10 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
-import com.sonic.`super`.fast.ai.MainActivity
-import com.sonic.`super`.fast.ai.R
-import com.sonic.`super`.fast.ai.data.netcap.NetcapCaptureRequests.Request
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.MainActivity
+import com.sonic.fast.ai.R
+import com.sonic.fast.ai.data.netcap.NetcapCaptureRequests.Request
+import com.sonic.fast.ai.i18n.L
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -119,7 +119,7 @@ class NetcapVpnService : VpnService() {
         }
         request.result.complete(result)
         watchNetwork()
-        com.sonic.`super`.fast.ai.ui.netcap.NetFloating.attach(applicationContext)
+        com.sonic.fast.ai.ui.netcap.NetFloating.attach(applicationContext)
         statsJob = scope.launch {
             // The live count is available while the page or bubble has the stream open.
             combine(NetcapManager.state, NetStore.state, NetStore.connected) { m, s, live -> (if (live) s.sessionFlows else m.flows) to s.capture.paused }
@@ -286,7 +286,7 @@ class NetcapVpnService : VpnService() {
                 return PendingIntent.getService(context, code, intent, pendingFlags())
             }
             // a tap opens the Network page (in the main app, or the Interceptor window when that was used last)
-            val open = PendingIntent.getActivity(context, 0, com.sonic.`super`.fast.ai.ui.netcap.NetFloating.openIntent(context), pendingFlags())
+            val open = PendingIntent.getActivity(context, 0, com.sonic.fast.ai.ui.netcap.NetFloating.openIntent(context), pendingFlags())
             return NotificationCompat.Builder(context, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notif_sonic)
                 .setContentTitle(if (paused) L.netcap.ui.notifPaused else if (root) L.netcap.service.capturingRoot else L.netcap.service.capturing)
@@ -374,7 +374,7 @@ class NetcapVpnService : VpnService() {
         fun restartWith(context: Context, apps: List<String>) {
             captureScope.launch {
                 val r = startCapture(context, apps)
-                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
+                com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
                     r.exceptionOrNull()?.let { it.message ?: it.toString() } ?: L.netcap.ui.captureRestarted(apps.size)
                 )
             }

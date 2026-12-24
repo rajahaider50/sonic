@@ -1,22 +1,22 @@
-package com.sonic.`super`.fast.ai.desktop.render
+package com.sonic.fast.ai.desktop.render
 
-import com.sonic.`super`.fast.ai.desktop.profile.DesktopAppearancePrefs
-import com.sonic.`super`.fast.ai.desktop.theme.DesktopTheme
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
-import com.sonic.`super`.fast.ai.domain.model.ToolType
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.theme.LocalChatType
-import com.sonic.`super`.fast.ai.ui.components.AlertType
-import com.sonic.`super`.fast.ai.ui.components.FileLinkHandler
-import com.sonic.`super`.fast.ai.ui.components.LocalChatWorkspace
-import com.sonic.`super`.fast.ai.ui.components.LocalFileLinkHandler
-import com.sonic.`super`.fast.ai.ui.components.MarkdownBlock
-import com.sonic.`super`.fast.ai.ui.components.StemKind
-import com.sonic.`super`.fast.ai.ui.components.TableAlignment
+import com.sonic.fast.ai.desktop.profile.DesktopAppearancePrefs
+import com.sonic.fast.ai.desktop.theme.DesktopTheme
+import com.sonic.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.domain.model.ToolType
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.theme.LocalChatType
+import com.sonic.fast.ai.ui.components.AlertType
+import com.sonic.fast.ai.ui.components.FileLinkHandler
+import com.sonic.fast.ai.ui.components.LocalChatWorkspace
+import com.sonic.fast.ai.ui.components.LocalFileLinkHandler
+import com.sonic.fast.ai.ui.components.MarkdownBlock
+import com.sonic.fast.ai.ui.components.StemKind
+import com.sonic.fast.ai.ui.components.TableAlignment
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
@@ -430,7 +430,7 @@ class DesktopMarkdownRenderTest {
         // Heavy macro math (> 8 \newcommand definitions) degrades to raw LaTeX fallback; huge >40k code renders async safely
         val heavyMath = (1..10).joinToString("\n") { """\newcommand{\m$it}{x_$it}""" } + "\n\\m1"
         val hugeCode = (1..1_200).joinToString("\n") { "val item_$it = \"${"a".repeat(30)}\"" }
-        assertTrue(hugeCode.length > com.sonic.`super`.fast.ai.ui.components.CodeBlockCache.ASYNC_HIGHLIGHT_CHARS)
+        assertTrue(hugeCode.length > com.sonic.fast.ai.ui.components.CodeBlockCache.ASYNC_HIGHLIGHT_CHARS)
 
         val blocks = listOf(
             MarkdownBlock.Paragraph("Safe [docs](https://example.com) and blocked [xss](javascript:alert(1)) and file [App.kt](src/App.kt)"),

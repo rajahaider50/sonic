@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.agent.codex
+package com.sonic.fast.ai.data.agent.codex
 
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import kotlinx.serialization.Serializable
 
 // ---------------------------------------------------------------- custom providers (/api/codex/providers)

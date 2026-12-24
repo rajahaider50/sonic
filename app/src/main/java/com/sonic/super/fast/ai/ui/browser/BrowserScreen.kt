@@ -1,17 +1,17 @@
-package com.sonic.`super`.fast.ai.ui.browser
+package com.sonic.fast.ai.ui.browser
 
-import com.sonic.`super`.fast.ai.AppViewMode
-import com.sonic.`super`.fast.ai.ui.components.BottomBarSidePadding
-import com.sonic.`super`.fast.ai.ui.components.BottomBarVerticalPadding
-import com.sonic.`super`.fast.ai.ui.components.EmbeddedTabs
-import com.sonic.`super`.fast.ai.ui.components.LocalEmbeddedNavigation
-import com.sonic.`super`.fast.ai.ui.components.pageDrawingInsets
-import com.sonic.`super`.fast.ai.ui.components.pageImePadding
-import com.sonic.`super`.fast.ai.ui.components.ChatPickerSheet
-import com.sonic.`super`.fast.ai.ui.components.ChatHeaderButton
-import com.sonic.`super`.fast.ai.ui.components.bouncyVerticalScroll
-import com.sonic.`super`.fast.ai.ui.components.showFilePickerUnavailable
-import com.sonic.`super`.fast.ai.ui.components.tryLaunchFilePicker
+import com.sonic.fast.ai.AppViewMode
+import com.sonic.fast.ai.ui.components.BottomBarSidePadding
+import com.sonic.fast.ai.ui.components.BottomBarVerticalPadding
+import com.sonic.fast.ai.ui.components.EmbeddedTabs
+import com.sonic.fast.ai.ui.components.LocalEmbeddedNavigation
+import com.sonic.fast.ai.ui.components.pageDrawingInsets
+import com.sonic.fast.ai.ui.components.pageImePadding
+import com.sonic.fast.ai.ui.components.ChatPickerSheet
+import com.sonic.fast.ai.ui.components.ChatHeaderButton
+import com.sonic.fast.ai.ui.components.bouncyVerticalScroll
+import com.sonic.fast.ai.ui.components.showFilePickerUnavailable
+import com.sonic.fast.ai.ui.components.tryLaunchFilePicker
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -61,9 +61,9 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.ui.components.ToolHeader
-import com.sonic.`super`.fast.ai.ui.components.navigationPillGlass
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.ui.components.ToolHeader
+import com.sonic.fast.ai.ui.components.navigationPillGlass
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.AddToHomeScreen
@@ -86,7 +86,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.graphicsLayer
-import com.sonic.`super`.fast.ai.ui.components.hiddenWhileOffscreen
+import com.sonic.fast.ai.ui.components.hiddenWhileOffscreen
 import androidx.compose.ui.graphics.toArgb
 
 import androidx.compose.ui.input.pointer.pointerInput
@@ -110,10 +110,10 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.theme.ClaudeTerracotta
 import java.net.URLEncoder
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -167,7 +167,7 @@ fun BrowserScreen(
 ) {
     val sessionManager = BrowserSessionManager.instance
     val tabs = sessionManager.tabs
-    val isDarkTheme = com.sonic.`super`.fast.ai.theme.isAppInDarkTheme()
+    val isDarkTheme = com.sonic.fast.ai.theme.isAppInDarkTheme()
     var activeTabId by remember { mutableStateOf(sessionManager.activeTabId) }
     
     // Use TextFieldValue to support select-all on click / focus
@@ -368,7 +368,7 @@ fun BrowserScreen(
     val barBackgroundColor = MaterialTheme.colorScheme.surface
     if (!view.isInEditMode) {
         val activity = view.context as? Activity
-        if (activity != null && activity !is com.sonic.`super`.fast.ai.ui.bubble.FloatingChatActivity && isVisible) {
+        if (activity != null && activity !is com.sonic.fast.ai.ui.bubble.FloatingChatActivity && isVisible) {
             DisposableEffect(isDarkTheme, isVisible, barBackgroundColor) {
                 val window = activity.window
                 val insetsController = WindowCompat.getInsetsController(window, view)
@@ -538,9 +538,9 @@ fun BrowserScreen(
                         ) {
                             val badgeTint = when {
                                 isAddressFocused || !hasActivePage -> MaterialTheme.colorScheme.onSurfaceVariant
-                                isHttps -> com.sonic.`super`.fast.ai.theme.AppColors.success
+                                isHttps -> com.sonic.fast.ai.theme.AppColors.success
                                 isLocal -> ClaudeTerracotta
-                                else -> com.sonic.`super`.fast.ai.theme.AppColors.warning
+                                else -> com.sonic.fast.ai.theme.AppColors.warning
                             }
                             Box(
                                 modifier = Modifier
@@ -780,7 +780,7 @@ fun BrowserScreen(
                 .pageImePadding()
         ) {
             // Persistent WebViews in fixed full-screen overlay architecture
-            val coveredForTalkBack = com.sonic.`super`.fast.ai.ui.components.LocalCoveredForTalkBack.current
+            val coveredForTalkBack = com.sonic.fast.ai.ui.components.LocalCoveredForTalkBack.current
             tabs.forEach { tab ->
                 key(tab.id) {
                     val isActive = tab.id == activeTabId
@@ -857,7 +857,7 @@ fun BrowserScreen(
                         )
 
                         // Browser MCP agent: cursor, clicks and a glowing frame drawn over the page
-                        com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserAgentOverlay(tab.id, topInset = if (tab.agentLocked) 62.dp else 10.dp)
+                        com.sonic.fast.ai.ui.browser.mcp.BrowserAgentOverlay(tab.id, topInset = if (tab.agentLocked) 62.dp else 10.dp)
 
                         if (tab.blocksUserInput) {
                             BrowserAiLockOverlay(
@@ -869,12 +869,12 @@ fun BrowserScreen(
 
                         // Browser MCP explicit lock (browser_lock): touches blocked, draggable Unlock pill
                         if (tab.agentLocked) {
-                            com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserAgentLockOverlay(
-                                onUnlock = { com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserAgentLock.unlockByUser(tab) }
+                            com.sonic.fast.ai.ui.browser.mcp.BrowserAgentLockOverlay(
+                                onUnlock = { com.sonic.fast.ai.ui.browser.mcp.BrowserAgentLock.unlockByUser(tab) }
                             )
                         }
                         // A page alert/confirm/prompt the tab is waiting on
-                        com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserJsDialogCard(tab)
+                        com.sonic.fast.ai.ui.browser.mcp.BrowserJsDialogCard(tab)
                     }
                 }
             }
@@ -1016,7 +1016,7 @@ fun BrowserScreen(
     }
 
     if (showCdpEndpoint) {
-        com.sonic.`super`.fast.ai.ui.browser.mcp.CdpEndpointSheet(onDismiss = { showCdpEndpoint = false })
+        com.sonic.fast.ai.ui.browser.mcp.CdpEndpointSheet(onDismiss = { showCdpEndpoint = false })
     }
 
     if (showClearDataConfirm) {
@@ -1185,7 +1185,7 @@ private fun BrowserMenuSheet(
     val url = activeTab?.url.orEmpty()
     val host = if (hasActivePage) browserDisplayHost(url) else L.browser.screen.startPage
     val title = if (hasActivePage) activeTab?.title?.takeIf { it.isNotBlank() } ?: host else L.browser.screen.newTab
-    val endpoint by com.sonic.`super`.fast.ai.ui.browser.mcp.CdpEndpoint.state.collectAsState()
+    val endpoint by com.sonic.fast.ai.ui.browser.mcp.CdpEndpoint.state.collectAsState()
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     ChatPickerSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
@@ -1223,7 +1223,7 @@ private fun BrowserMenuSheet(
             BrowserMenuGroup {
                 if (hasActivePage) {
                     BrowserMenuRow(Icons.AutoMirrored.Rounded.AddToHomeScreen, L.common.addToHomeScreen) {
-                        closeThen { com.sonic.`super`.fast.ai.data.homescreen.HomeShortcuts.pinWeb(context, title, url) }
+                        closeThen { com.sonic.fast.ai.data.homescreen.HomeShortcuts.pinWeb(context, title, url) }
                     }
                 }
                 BrowserMenuRow(Icons.Outlined.DesktopWindows, L.browser.screen.desktop,
@@ -1290,9 +1290,9 @@ private fun RowScope.BrowserQuickAction(
 
 @Composable
 private fun browserMenuFill(): Color {
-    val opacity = if (com.sonic.`super`.fast.ai.theme.isAppInDarkTheme()) 0.10f else 0.05f
+    val opacity = if (com.sonic.fast.ai.theme.isAppInDarkTheme()) 0.10f else 0.05f
     return MaterialTheme.colorScheme.onSurface.copy(alpha = opacity)
-        .compositeOver(com.sonic.`super`.fast.ai.theme.AppColors.card.copy(alpha = 1f))
+        .compositeOver(com.sonic.fast.ai.theme.AppColors.card.copy(alpha = 1f))
 }
 
 @Composable
@@ -1554,7 +1554,7 @@ private fun SearchHistoryOverlay(
                                 .graphicsLayer { rotationZ = 135f } // North-East Arrow
                         )
                     }
-                    HorizontalDivider(color = com.sonic.`super`.fast.ai.theme.AppColors.border)
+                    HorizontalDivider(color = com.sonic.fast.ai.theme.AppColors.border)
                 }
 
                 if (filteredHistory.isEmpty()) {
@@ -2011,9 +2011,9 @@ private fun TabOverviewScreen(
             ) {
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = com.sonic.`super`.fast.ai.theme.AppColors.inverseSurface,
+                    color = com.sonic.fast.ai.theme.AppColors.inverseSurface,
                     shadowElevation = 8.dp,
-                    border = BorderStroke(1.dp, com.sonic.`super`.fast.ai.theme.AppColors.border)
+                    border = BorderStroke(1.dp, com.sonic.fast.ai.theme.AppColors.border)
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
@@ -2147,7 +2147,7 @@ private fun TabCardView(
                         imageVector = if (tab.url.startsWith("https://")) Icons.Default.Lock else Icons.Outlined.Language,
                         contentDescription = null,
                         modifier = Modifier.size(14.dp),
-                        tint = if (tab.url.startsWith("https://")) com.sonic.`super`.fast.ai.theme.AppColors.success else MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = if (tab.url.startsWith("https://")) com.sonic.fast.ai.theme.AppColors.success else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
@@ -2276,8 +2276,8 @@ fun BrowserDiagnosticOverlay(
         modifier = Modifier
             .fillMaxSize()
             .background(
-                if (isDark) com.sonic.`super`.fast.ai.theme.AppColors.background.copy(alpha = 0.94f)
-                else com.sonic.`super`.fast.ai.theme.AppColors.background.copy(alpha = 0.96f)
+                if (isDark) com.sonic.fast.ai.theme.AppColors.background.copy(alpha = 0.94f)
+                else com.sonic.fast.ai.theme.AppColors.background.copy(alpha = 0.96f)
             )
             .padding(20.dp),
         contentAlignment = Alignment.Center
@@ -2285,9 +2285,9 @@ fun BrowserDiagnosticOverlay(
         Card(
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(
-                containerColor = com.sonic.`super`.fast.ai.theme.AppColors.card
+                containerColor = com.sonic.fast.ai.theme.AppColors.card
             ),
-            border = BorderStroke(1.dp, com.sonic.`super`.fast.ai.theme.AppColors.border),
+            border = BorderStroke(1.dp, com.sonic.fast.ai.theme.AppColors.border),
             elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
             modifier = Modifier
                 .fillMaxWidth()
@@ -2320,7 +2320,7 @@ fun BrowserDiagnosticOverlay(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = com.sonic.`super`.fast.ai.theme.AppColors.onBackground,
+                    color = com.sonic.fast.ai.theme.AppColors.onBackground,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.semantics {
                         heading()
@@ -2334,8 +2334,8 @@ fun BrowserDiagnosticOverlay(
                 if (targetUrl.isNotBlank() && targetUrl != "about:blank") {
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.fill,
-                        border = BorderStroke(0.8.dp, com.sonic.`super`.fast.ai.theme.AppColors.border),
+                        color = com.sonic.fast.ai.theme.AppColors.fill,
+                        border = BorderStroke(0.8.dp, com.sonic.fast.ai.theme.AppColors.border),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
@@ -2343,7 +2343,7 @@ fun BrowserDiagnosticOverlay(
                             style = TextStyle(
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 12.sp,
-                                color = com.sonic.`super`.fast.ai.theme.AppColors.onBackground
+                                color = com.sonic.fast.ai.theme.AppColors.onBackground
                             ),
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
@@ -2358,7 +2358,7 @@ fun BrowserDiagnosticOverlay(
                 Text(
                     text = description,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = com.sonic.`super`.fast.ai.theme.AppColors.textSecondary,
+                    color = com.sonic.fast.ai.theme.AppColors.textSecondary,
                     textAlign = TextAlign.Center,
                     lineHeight = 20.sp
                 )
@@ -2405,7 +2405,7 @@ fun BrowserDiagnosticOverlay(
                     AnimatedVisibility(visible = showDetails) {
                         Surface(
                             shape = RoundedCornerShape(8.dp),
-                            color = com.sonic.`super`.fast.ai.theme.AppColors.fill,
+                            color = com.sonic.fast.ai.theme.AppColors.fill,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = 8.dp)
@@ -2418,7 +2418,7 @@ fun BrowserDiagnosticOverlay(
                                         style = TextStyle(
                                             fontFamily = FontFamily.Monospace,
                                             fontSize = 11.sp,
-                                            color = if (log.level == "ERROR") com.sonic.`super`.fast.ai.theme.AppColors.danger else errColor
+                                            color = if (log.level == "ERROR") com.sonic.fast.ai.theme.AppColors.danger else errColor
                                         ),
                                         maxLines = 3,
                                         overflow = TextOverflow.Ellipsis,
@@ -2537,7 +2537,7 @@ private fun BrowserAiLockOverlay(busy: Boolean, onScreen: Boolean, onUnlock: () 
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
                         modifier = Modifier.height(28.dp)
                     ) {
-                        Text(L.browser.screen.unlock, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = com.sonic.`super`.fast.ai.theme.AppColors.warning)
+                        Text(L.browser.screen.unlock, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = com.sonic.fast.ai.theme.AppColors.warning)
                     }
                 }
             }

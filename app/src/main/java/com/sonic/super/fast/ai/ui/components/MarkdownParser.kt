@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.domain.chat.JsonTrajectoryParser
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
-import com.sonic.`super`.fast.ai.domain.model.ToolType
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.domain.chat.JsonTrajectoryParser
+import com.sonic.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.domain.model.ToolType
+import com.sonic.fast.ai.i18n.L
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.currentCoroutineContext

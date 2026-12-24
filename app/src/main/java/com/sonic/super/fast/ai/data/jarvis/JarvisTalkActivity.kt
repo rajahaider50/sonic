@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.jarvis
+package com.sonic.fast.ai.data.jarvis
 
-import com.sonic.`super`.fast.ai.SafeActivity
+import com.sonic.fast.ai.SafeActivity
 import android.os.Bundle
 import android.util.Log
 

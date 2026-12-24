@@ -1,20 +1,20 @@
-package com.sonic.`super`.fast.ai.ui.miniapps
+package com.sonic.fast.ai.ui.miniapps
 
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.util.Base64
 import androidx.core.content.FileProvider
-import com.sonic.`super`.fast.ai.data.miniapps.MiniApp
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppConsole
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppInstaller
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppKeyBackup
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppNet
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppPageHandle
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppPermissions
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppRuntime
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning
-import com.sonic.`super`.fast.ai.data.miniapps.MiniApps
+import com.sonic.fast.ai.data.miniapps.MiniApp
+import com.sonic.fast.ai.data.miniapps.MiniAppConsole
+import com.sonic.fast.ai.data.miniapps.MiniAppInstaller
+import com.sonic.fast.ai.data.miniapps.MiniAppKeyBackup
+import com.sonic.fast.ai.data.miniapps.MiniAppNet
+import com.sonic.fast.ai.data.miniapps.MiniAppPageHandle
+import com.sonic.fast.ai.data.miniapps.MiniAppPermissions
+import com.sonic.fast.ai.data.miniapps.MiniAppRuntime
+import com.sonic.fast.ai.data.miniapps.MiniAppSigning
+import com.sonic.fast.ai.data.miniapps.MiniApps
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -701,7 +701,7 @@ object MiniAppDevMcp {
         val uri = FileProvider.getUriForFile(context, context.packageName + ".fileprovider", f)
         val startedAt = System.currentTimeMillis()
         withContext(Dispatchers.Main) {
-            context.startActivity(com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.signOwn(context,
+            context.startActivity(com.sonic.fast.ai.data.files.IncomingUriGuard.signOwn(context,
                 Intent(context, MiniAppInstallActivity::class.java).setAction(Intent.ACTION_VIEW).setDataAndType(uri, MiniAppSigning.MIME)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)))
         }

@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.preferences
+package com.sonic.fast.ai.data.preferences
 
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.AgentKind
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json

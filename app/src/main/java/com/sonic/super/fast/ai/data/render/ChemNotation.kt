@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.render
+package com.sonic.fast.ai.data.render
 
 /**
  * mhchem-style chemistry in math, drawn natively: `\ce{...}` (and `\pu{...}`) is rewritten into plain LaTeX that

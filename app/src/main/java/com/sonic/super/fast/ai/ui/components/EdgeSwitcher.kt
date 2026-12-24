@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.data.preferences.EdgeExpansion
-import com.sonic.`super`.fast.ai.data.preferences.EdgeHandleDesign
-import com.sonic.`super`.fast.ai.data.preferences.SwitcherAppearance
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.data.preferences.EdgeExpansion
+import com.sonic.fast.ai.data.preferences.EdgeHandleDesign
+import com.sonic.fast.ai.data.preferences.SwitcherAppearance
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ClaudeTerracotta
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ScrollState

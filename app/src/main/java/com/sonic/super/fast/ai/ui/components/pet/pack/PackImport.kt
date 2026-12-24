@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components.pet.pack
+package com.sonic.fast.ai.ui.components.pet.pack
 
 import org.json.JSONArray
 import org.json.JSONObject

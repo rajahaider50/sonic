@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.ide
+package com.sonic.fast.ai.ui.ide
 
-import com.sonic.`super`.fast.ai.ui.components.terminalKeySemantics
-import com.sonic.`super`.fast.ai.ui.components.SelectTextSheet
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
-import com.sonic.`super`.fast.ai.ui.components.addReadOutputA11yAction
-import com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn
+import com.sonic.fast.ai.ui.components.terminalKeySemantics
+import com.sonic.fast.ai.ui.components.SelectTextSheet
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.components.addReadOutputA11yAction
+import com.sonic.fast.ai.ui.components.rememberTalkBackOn
 import android.content.Context
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -33,14 +33,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.sonic.`super`.fast.ai.data.local.LocalPtySession
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.data.local.LocalPtySession
+import com.sonic.fast.ai.theme.ClaudeTerracotta
 import com.termux.terminal.TerminalSession
 import com.termux.view.TerminalView
 import com.termux.view.TerminalViewClient
 import java.util.UUID
 import kotlinx.coroutines.flow.first
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 data class IdeExecutionRequest(
     val id: String = UUID.randomUUID().toString(),
@@ -72,7 +72,7 @@ fun IdeExecutionRunnerSheet(
 
     // Remote mode: the command runs on the server, in its own tmux session reached over SSH (a PC in use only when it
     // allows a shell for this phone; otherwise here)
-    val remoteRun = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.remoteShell
+    val remoteRun = com.sonic.fast.ai.data.preferences.AuthPreferences.remoteShell
     val runSessionName = remember(sessionKey) { "sonic-run-" + UUID.randomUUID().toString().take(8) }
 
     val ptySession = remember(sessionKey) {
@@ -80,7 +80,7 @@ fun IdeExecutionRunnerSheet(
         val escapedCmd = displayCmd.replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$")
         val wrappedCmd = "echo -e \"\\033[1;32m▶ $escapedCmd\\033[0m\"; $displayCmd"
         if (remoteRun) {
-            val prefs = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences(context)
+            val prefs = com.sonic.fast.ai.data.preferences.AuthPreferences(context)
             val (host, port, user, pass) = kotlinx.coroutines.runBlocking(kotlinx.coroutines.Dispatchers.IO) {
                 listOf(
                     prefs.termuxSshHost.first(), prefs.termuxSshPort.first().toString(),
@@ -119,7 +119,7 @@ fun IdeExecutionRunnerSheet(
         onDispose {
             if (remoteRun) {
                 ptySession.close()
-                com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.killTmuxSession(runSessionName)
+                com.sonic.fast.ai.data.remote.RemoteServerManager.killTmuxSession(runSessionName)
             } else {
                 closeWithChildren(ptySession)
             }
@@ -158,7 +158,7 @@ fun IdeExecutionRunnerSheet(
     }
 
     Surface(
-        color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
+        color = com.sonic.fast.ai.theme.AppColors.editorBg,
         modifier = modifier.fillMaxSize()
     ) {
         Column(
@@ -170,8 +170,8 @@ fun IdeExecutionRunnerSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(com.sonic.`super`.fast.ai.theme.AppColors.editorPanel)
-                    .border(BorderStroke(0.5.dp, com.sonic.`super`.fast.ai.theme.AppColors.editorBorder))
+                    .background(com.sonic.fast.ai.theme.AppColors.editorPanel)
+                    .border(BorderStroke(0.5.dp, com.sonic.fast.ai.theme.AppColors.editorBorder))
                     .padding(horizontal = 12.dp, vertical = 8.dp)
             ) {
                 Row(
@@ -183,7 +183,7 @@ fun IdeExecutionRunnerSheet(
                         modifier = Modifier
                             .size(10.dp)
                             .clip(CircleShape)
-                            .background(if (!isExited) com.sonic.`super`.fast.ai.theme.AppColors.success else com.sonic.`super`.fast.ai.theme.AppColors.danger)
+                            .background(if (!isExited) com.sonic.fast.ai.theme.AppColors.success else com.sonic.fast.ai.theme.AppColors.danger)
                     )
 
                     Column {
@@ -200,7 +200,7 @@ fun IdeExecutionRunnerSheet(
                             fontSize = 11.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            color = if (!isExited) com.sonic.`super`.fast.ai.theme.AppColors.success else com.sonic.`super`.fast.ai.theme.AppColors.danger
+                            color = if (!isExited) com.sonic.fast.ai.theme.AppColors.success else com.sonic.fast.ai.theme.AppColors.danger
                         )
                     }
                 }
@@ -239,7 +239,7 @@ fun IdeExecutionRunnerSheet(
                         Icon(
                             imageVector = Icons.Default.Stop,
                             contentDescription = L.common.stop,
-                            tint = if (!isExited) com.sonic.`super`.fast.ai.theme.AppColors.danger else Color.DarkGray,
+                            tint = if (!isExited) com.sonic.fast.ai.theme.AppColors.danger else Color.DarkGray,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -282,7 +282,7 @@ fun IdeExecutionRunnerSheet(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .background(com.sonic.`super`.fast.ai.theme.ThemeTerminal.bg)
+                    .background(com.sonic.fast.ai.theme.ThemeTerminal.bg)
                     .padding(horizontal = 4.dp, vertical = 2.dp)
             ) {
                 key(sessionKey) {
@@ -409,8 +409,8 @@ fun IdeExecutionRunnerSheet(
 
             // Bottom Extra Keys Bar (Quick access to terminal navigation)
             Surface(
-                color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
-                border = BorderStroke(0.5.dp, com.sonic.`super`.fast.ai.theme.AppColors.editorBorder),
+                color = com.sonic.fast.ai.theme.AppColors.editorBg,
+                border = BorderStroke(0.5.dp, com.sonic.fast.ai.theme.AppColors.editorBorder),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -473,7 +473,7 @@ fun IdeExecutionRunnerSheet(
 }
 
 /** Kills the command and everything it started (see RunManager.killTree). */
-private fun closeWithChildren(session: LocalPtySession) = com.sonic.`super`.fast.ai.data.run.RunManager.killTree(session)
+private fun closeWithChildren(session: LocalPtySession) = com.sonic.fast.ai.data.run.RunManager.killTree(session)
 
 @Composable
 private fun IdeTermKey(
@@ -509,23 +509,23 @@ private fun IdeTermKey(
     }
 
     val backgroundColor = when {
-        isPressed -> com.sonic.`super`.fast.ai.theme.AppColors.editorLine
+        isPressed -> com.sonic.fast.ai.theme.AppColors.editorLine
         isLocked -> ClaudeTerracotta.copy(alpha = 0.5f)
         isActive -> ClaudeTerracotta.copy(alpha = 0.25f)
-        else -> com.sonic.`super`.fast.ai.theme.AppColors.editorPanel
+        else -> com.sonic.fast.ai.theme.AppColors.editorPanel
     }
 
     val textColor = when {
         isPressed -> Color.White
         isLocked -> Color.White
         isActive -> ClaudeTerracotta
-        else -> com.sonic.`super`.fast.ai.theme.AppColors.editorText
+        else -> com.sonic.fast.ai.theme.AppColors.editorText
     }
 
     val border = when {
         isLocked -> BorderStroke(1.dp, ClaudeTerracotta)
         isActive -> BorderStroke(0.5.dp, ClaudeTerracotta.copy(alpha = 0.5f))
-        else -> BorderStroke(0.5.dp, com.sonic.`super`.fast.ai.theme.AppColors.editorBorder)
+        else -> BorderStroke(0.5.dp, com.sonic.fast.ai.theme.AppColors.editorBorder)
     }
 
     Surface(

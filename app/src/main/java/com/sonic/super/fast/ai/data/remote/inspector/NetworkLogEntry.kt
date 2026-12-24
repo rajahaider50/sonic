@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.remote.inspector
+package com.sonic.fast.ai.data.remote.inspector
 
 import java.text.SimpleDateFormat
 import java.util.Date

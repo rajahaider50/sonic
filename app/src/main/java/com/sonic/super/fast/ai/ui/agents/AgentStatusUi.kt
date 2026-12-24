@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.agents
+package com.sonic.fast.ai.ui.agents
 
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -48,20 +48,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeCliStatus
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexState
-import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
-import com.sonic.`super`.fast.ai.data.remote.SystemConnectionState
-import com.sonic.`super`.fast.ai.data.remote.SystemStatus
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.components.AgentLogo
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
-import com.sonic.`super`.fast.ai.ui.components.accent
-import com.sonic.`super`.fast.ai.ui.components.label
-import com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.agent.claude.ClaudeCliStatus
+import com.sonic.fast.ai.data.agent.claude.ClaudeStatus
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeState
+import com.sonic.fast.ai.data.agent.codex.CodexState
+import com.sonic.fast.ai.data.remote.AgyHubClient
+import com.sonic.fast.ai.data.remote.SystemConnectionState
+import com.sonic.fast.ai.data.remote.SystemStatus
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.components.AgentLogo
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.components.accent
+import com.sonic.fast.ai.ui.components.label
+import com.sonic.fast.ai.ui.components.rememberTalkBackOn
+import com.sonic.fast.ai.i18n.L
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -158,7 +158,7 @@ fun agyStatusEntry(
  * Antigravity cannot run because agy is missing: the hub stopped with the bridge's "agy is not installed at …" error, or
  * the bridge said so when asked about the agy CLI.
  */
-fun agyNotInstalled(state: SystemConnectionState, cli: com.sonic.`super`.fast.ai.data.remote.BridgeInfo.AgyCli?): Boolean =
+fun agyNotInstalled(state: SystemConnectionState, cli: com.sonic.fast.ai.data.remote.BridgeInfo.AgyCli?): Boolean =
     state.status == SystemStatus.ERROR &&
         ((state as? SystemConnectionState.Connected)?.error?.startsWith("agy is not installed") == true || cli?.installed == false)
 
@@ -205,8 +205,8 @@ fun claudeStatusEntry(
 }
 
 fun openCodeStatusEntry(
-    state: com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState,
-    status: com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeStatus?,
+    state: com.sonic.fast.ai.data.agent.opencode.OpenCodeState,
+    status: com.sonic.fast.ai.data.agent.opencode.OpenCodeStatus?,
     serverRestarting: Boolean,
     onSetup: () -> Unit,
     onRestartServer: () -> Unit,
@@ -238,9 +238,9 @@ fun openCodeStatusEntry(
 }
 
 fun codexStatusEntry(
-    state: com.sonic.`super`.fast.ai.data.agent.codex.CodexState,
-    status: com.sonic.`super`.fast.ai.data.agent.codex.CodexStatus?,
-    account: com.sonic.`super`.fast.ai.data.agent.codex.CodexAccount?,
+    state: com.sonic.fast.ai.data.agent.codex.CodexState,
+    status: com.sonic.fast.ai.data.agent.codex.CodexStatus?,
+    account: com.sonic.fast.ai.data.agent.codex.CodexAccount?,
     hasCustomModels: Boolean,
     serverRestarting: Boolean,
     onSetup: () -> Unit,
@@ -288,17 +288,17 @@ fun codexStatusEntry(
 }
 
 fun dshStatusEntry(
-    state: com.sonic.`super`.fast.ai.data.agent.dsh.DshState,
-    status: com.sonic.`super`.fast.ai.data.agent.dsh.DshStatus?,
+    state: com.sonic.fast.ai.data.agent.dsh.DshState,
+    status: com.sonic.fast.ai.data.agent.dsh.DshStatus?,
     serverRestarting: Boolean,
     onSetup: () -> Unit,
     onRestartServer: () -> Unit,
     onRetry: () -> Unit
 ): AgentStatusEntry {
     val color = when (state) {
-        com.sonic.`super`.fast.ai.data.agent.dsh.DshState.READY -> SystemStatus.READY.dotColor
-        com.sonic.`super`.fast.ai.data.agent.dsh.DshState.CHECKING -> SystemStatus.STARTING.dotColor
-        com.sonic.`super`.fast.ai.data.agent.dsh.DshState.OFFLINE, com.sonic.`super`.fast.ai.data.agent.dsh.DshState.DISABLED, com.sonic.`super`.fast.ai.data.agent.dsh.DshState.OUTDATED -> SystemStatus.OFFLINE.dotColor
+        com.sonic.fast.ai.data.agent.dsh.DshState.READY -> SystemStatus.READY.dotColor
+        com.sonic.fast.ai.data.agent.dsh.DshState.CHECKING -> SystemStatus.STARTING.dotColor
+        com.sonic.fast.ai.data.agent.dsh.DshState.OFFLINE, com.sonic.fast.ai.data.agent.dsh.DshState.DISABLED, com.sonic.fast.ai.data.agent.dsh.DshState.OUTDATED -> SystemStatus.OFFLINE.dotColor
         else -> ClaudeStatus.ERROR.dotColor
     }
     if (serverRestarting) {
@@ -306,17 +306,17 @@ fun dshStatusEntry(
     }
     fun entry(detail: String? = null, action: AgentStatusAction? = null) = AgentStatusEntry(
         AgentKind.DSH, state.label, color, detail, action,
-        pending = state == com.sonic.`super`.fast.ai.data.agent.dsh.DshState.CHECKING,
-        isReady = state == com.sonic.`super`.fast.ai.data.agent.dsh.DshState.READY
+        pending = state == com.sonic.fast.ai.data.agent.dsh.DshState.CHECKING,
+        isReady = state == com.sonic.fast.ai.data.agent.dsh.DshState.READY
     )
     return when (state) {
-        com.sonic.`super`.fast.ai.data.agent.dsh.DshState.CHECKING -> entry(L.agents.agentStatusUi.startingWaitingForTheServer)
-        com.sonic.`super`.fast.ai.data.agent.dsh.DshState.READY -> entry(status?.version?.takeIf { it.isNotBlank() }?.let { L.agents.agentStatusUi.dshVersion(it) })
-        com.sonic.`super`.fast.ai.data.agent.dsh.DshState.NOT_INSTALLED -> entry(L.agents.agentStatusUi.deepseekHarnessIsNotInstalledYet, AgentStatusAction(L.common.install, onSetup))
-        com.sonic.`super`.fast.ai.data.agent.dsh.DshState.DISABLED -> entry(L.agents.agentStatusUi.theServerWasStartedWithDeepseek, AgentStatusAction(L.common.restart, onRestartServer))
-        com.sonic.`super`.fast.ai.data.agent.dsh.DshState.OUTDATED -> entry(L.agents.agentStatusUi.thisServerHasNoDeepseekHarness, AgentStatusAction(L.common.restart, onRestartServer))
-        com.sonic.`super`.fast.ai.data.agent.dsh.DshState.OFFLINE -> entry(L.agents.agentStatusUi.theServerIsNotRunning, AgentStatusAction(L.common.start, onRestartServer))
-        com.sonic.`super`.fast.ai.data.agent.dsh.DshState.ERROR -> entry(status?.error, AgentStatusAction(L.common.retry, onRetry))
+        com.sonic.fast.ai.data.agent.dsh.DshState.CHECKING -> entry(L.agents.agentStatusUi.startingWaitingForTheServer)
+        com.sonic.fast.ai.data.agent.dsh.DshState.READY -> entry(status?.version?.takeIf { it.isNotBlank() }?.let { L.agents.agentStatusUi.dshVersion(it) })
+        com.sonic.fast.ai.data.agent.dsh.DshState.NOT_INSTALLED -> entry(L.agents.agentStatusUi.deepseekHarnessIsNotInstalledYet, AgentStatusAction(L.common.install, onSetup))
+        com.sonic.fast.ai.data.agent.dsh.DshState.DISABLED -> entry(L.agents.agentStatusUi.theServerWasStartedWithDeepseek, AgentStatusAction(L.common.restart, onRestartServer))
+        com.sonic.fast.ai.data.agent.dsh.DshState.OUTDATED -> entry(L.agents.agentStatusUi.thisServerHasNoDeepseekHarness, AgentStatusAction(L.common.restart, onRestartServer))
+        com.sonic.fast.ai.data.agent.dsh.DshState.OFFLINE -> entry(L.agents.agentStatusUi.theServerIsNotRunning, AgentStatusAction(L.common.start, onRestartServer))
+        com.sonic.fast.ai.data.agent.dsh.DshState.ERROR -> entry(status?.error, AgentStatusAction(L.common.retry, onRetry))
     }
 }
 

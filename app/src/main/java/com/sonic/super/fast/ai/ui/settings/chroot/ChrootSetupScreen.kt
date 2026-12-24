@@ -1,27 +1,27 @@
-package com.sonic.`super`.fast.ai.ui.settings.chroot
+package com.sonic.fast.ai.ui.settings.chroot
 
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootBind
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootConfig
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootDnsMode
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootFound
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstall
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstallRequest
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstallStep
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstaller
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootNsMode
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootPackageBundle
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootScripts
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootSource
-import com.sonic.`super`.fast.ai.data.local.chroot.UbuntuRelease
+import com.sonic.fast.ai.data.local.chroot.ChrootBind
+import com.sonic.fast.ai.data.local.chroot.ChrootConfig
+import com.sonic.fast.ai.data.local.chroot.ChrootDnsMode
+import com.sonic.fast.ai.data.local.chroot.ChrootFound
+import com.sonic.fast.ai.data.local.chroot.ChrootInstall
+import com.sonic.fast.ai.data.local.chroot.ChrootInstallRequest
+import com.sonic.fast.ai.data.local.chroot.ChrootInstallStep
+import com.sonic.fast.ai.data.local.chroot.ChrootInstaller
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.local.chroot.ChrootNsMode
+import com.sonic.fast.ai.data.local.chroot.ChrootPackageBundle
+import com.sonic.fast.ai.data.local.chroot.ChrootScripts
+import com.sonic.fast.ai.data.local.chroot.ChrootSource
+import com.sonic.fast.ai.data.local.chroot.UbuntuRelease
 import androidx.compose.material3.MaterialTheme
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.activity.compose.BackHandler
-import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -90,10 +90,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material3.AlertDialog
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard
+import com.sonic.fast.ai.ui.settings.connections.ConnectionCard
 
 /** The full-page Ubuntu chroot setup, shown over whatever opened it (first-launch installer, Settings). */
 @Composable
@@ -106,7 +106,7 @@ fun ChrootSetupDialog(onDismiss: () -> Unit, restore: Boolean = false, activate:
             Box(Modifier.systemBarsPadding().imePadding()) {
                 // the normal build has no Linux bridge for the chroot: every way in (first-launch installer, Settings)
                 // lands on the page that installs the chroot build instead
-                if (com.sonic.`super`.fast.ai.BuildConfig.HAS_CHROOT) ChrootSetupScreen(onClose = onDismiss, restore = restore, activate = activate, onDone = onDone)
+                if (com.sonic.fast.ai.BuildConfig.HAS_CHROOT) ChrootSetupScreen(onClose = onDismiss, restore = restore, activate = activate, onDone = onDone)
                 else ChrootBuildScreen(onClose = onDismiss)
             }
         }
@@ -241,7 +241,7 @@ fun ChrootSetupScreen(
     val inAppStorage = ChrootManager.isInAppStorage(context, path)
 
     // the screen stays on while installing
-    com.sonic.`super`.fast.ai.ui.components.KeepScreenOn(state.running)
+    com.sonic.fast.ai.ui.components.KeepScreenOn(state.running)
 
     val installing = state.running || state.result != null || state.error != null
     // The form fields live above the current panel, including while a system picker covers it.

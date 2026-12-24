@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.privatespace
+package com.sonic.fast.ai.data.privatespace
 
 import android.content.BroadcastReceiver
 import android.content.ClipData
@@ -1023,7 +1023,7 @@ object PrivateSpace {
             putBoolean(EXTRA_IS_SENSITIVE, true)
             putBoolean(CLIP_MARK, true)
         }
-        if (!com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(app, clip)) return false
+        if (!com.sonic.fast.ai.data.clipboard.SafeClipboard.copy(app, clip)) return false
         val seconds = _settings.value.clipboardSeconds
         clipClear?.let { main.removeCallbacks(it) }
         val r = Runnable {

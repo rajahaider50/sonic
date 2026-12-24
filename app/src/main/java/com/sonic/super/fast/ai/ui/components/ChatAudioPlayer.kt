@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import android.media.MediaPlayer
 import android.net.Uri
@@ -26,9 +26,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.theme.ClaudeTerracotta
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -37,7 +37,7 @@ import androidx.annotation.RequiresApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 @RequiresApi(Build.VERSION_CODES.M)
 private class InMemoryMediaDataSource(private val data: ByteArray) : android.media.MediaDataSource() {

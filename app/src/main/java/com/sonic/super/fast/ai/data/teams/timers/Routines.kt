@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.data.teams.timers
+package com.sonic.fast.ai.data.teams.timers
 
-import com.sonic.`super`.fast.ai.data.teams.ChatKind
-import com.sonic.`super`.fast.ai.data.teams.ChatLine
-import com.sonic.`super`.fast.ai.data.teams.Member
-import com.sonic.`super`.fast.ai.data.teams.Routine
-import com.sonic.`super`.fast.ai.data.teams.TaskStatus
-import com.sonic.`super`.fast.ai.data.teams.TeamChat
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.TeamTask
-import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
-import com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds
-import com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine
+import com.sonic.fast.ai.data.teams.ChatKind
+import com.sonic.fast.ai.data.teams.ChatLine
+import com.sonic.fast.ai.data.teams.Member
+import com.sonic.fast.ai.data.teams.Routine
+import com.sonic.fast.ai.data.teams.TaskStatus
+import com.sonic.fast.ai.data.teams.TeamChat
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.TeamTask
+import com.sonic.fast.ai.data.teams.health.MemberHealth
+import com.sonic.fast.ai.data.teams.safety.TeamNeeds
+import com.sonic.fast.ai.data.teams.tasks.TaskEngine
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -123,9 +123,9 @@ object Routines {
         if (!h.ok) return "${m.name} can't work: ${h.reason}"
         c.db.tasks("routineId = ?", arrayOf(r.id)).firstOrNull { !it.settled }?.let { return "the last run (#${it.num}) is still going" }
         if (manual) return null
-        if (!r.alsoAtNight && com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.isQuiet()) return "quiet hours"
-        if (com.sonic.`super`.fast.ai.data.teams.mail.Power.low(c.app)) return "battery saver, low battery or a hot phone"
-        if (com.sonic.`super`.fast.ai.data.teams.safety.Budget.exhausted()) return "today's team budget is used"
+        if (!r.alsoAtNight && com.sonic.fast.ai.data.teams.attention.TeamNotifier.isQuiet()) return "quiet hours"
+        if (com.sonic.fast.ai.data.teams.mail.Power.low(c.app)) return "battery saver, low battery or a hot phone"
+        if (com.sonic.fast.ai.data.teams.safety.Budget.exhausted()) return "today's team budget is used"
         if (runsToday(r) >= MAX_RUNS_PER_DAY) return "$MAX_RUNS_PER_DAY runs today already"
         return null
     }
@@ -168,7 +168,7 @@ object Routines {
                     val body = "⏰ ${r.title}\n\n$text"
                     val seq = c.db.addLine(ChatLine(chatId = chat.id, speaker = r.memberId, text = body, taskRef = t.id, level = level))
                     c.db.putChat(chat.copy(updatedAt = System.currentTimeMillis()))
-                    if (m != null) com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.onLine(chat, m, body, level, seq)
+                    if (m != null) com.sonic.fast.ai.data.teams.attention.TeamNotifier.onLine(chat, m, body, level, seq)
                     save(r) { it.put("failsInRow", 0).put("last", "posted").put("result", text.take(600)) }
                 }
             }

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.jarvis
+package com.sonic.fast.ai.ui.jarvis
 
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -76,19 +76,19 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisController
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisController.Phase
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisTasks
+import com.sonic.fast.ai.data.jarvis.JarvisController
+import com.sonic.fast.ai.data.jarvis.JarvisController.Phase
+import com.sonic.fast.ai.data.jarvis.JarvisPreferences
+import com.sonic.fast.ai.data.jarvis.JarvisTasks
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
 
 internal val Cyan = Color(0xFF22D3EE)
 internal val Blue = Color(0xFF3B82F6)
@@ -388,7 +388,7 @@ internal fun ActivityCard(
  */
 @Composable
 private fun SendMeter(progress: Float, holding: Boolean, auto: Boolean) {
-    val phrase = remember { com.sonic.`super`.fast.ai.data.jarvis.JarvisPhrases.exampleSend() }
+    val phrase = remember { com.sonic.fast.ai.data.jarvis.JarvisPhrases.exampleSend() }
     val hint = when {
         holding -> if (phrase != null) L.jarvis.overlay.waitingSayPhraseOrTapSend(phrase) else L.jarvis.overlay.waitingForYouTapSend
         auto -> if (phrase != null) L.jarvis.overlay.pauseToSendOrSayPhrase(phrase) else L.jarvis.overlay.pauseToSend
@@ -729,7 +729,7 @@ fun SiriWaves(phase: Phase, level: Float, modifier: Modifier = Modifier) {
 @Composable
 fun IdleOrb(size: Dp, activeTasks: Int, attention: Boolean) {
     // the user's own picture (Settings → Jarvis → Screen & look → Custom avatar), else the robot
-    val avatar = jarvisAvatar()?.get(if (attention) com.sonic.`super`.fast.ai.data.jarvis.JarvisAvatar.Slot.ATTENTION else com.sonic.`super`.fast.ai.data.jarvis.JarvisAvatar.Slot.IDLE)
+    val avatar = jarvisAvatar()?.get(if (attention) com.sonic.fast.ai.data.jarvis.JarvisAvatar.Slot.ATTENTION else com.sonic.fast.ai.data.jarvis.JarvisAvatar.Slot.IDLE)
     val fill = if (avatar != null) JarvisPreferences.avatarScale.state.collectAsState().value.coerceIn(0.6f, 1f) else 1f
     Canvas(Modifier.size(size)) {
         val c = Offset(this.size.width / 2, this.size.height / 2)
@@ -784,9 +784,9 @@ fun JarvisOrb(phase: Phase, level: Float, size: Dp) {
     val color = accentOf(phase)
     val avatar = jarvisAvatar()?.get(
         when (phase) {
-            Phase.LISTENING -> com.sonic.`super`.fast.ai.data.jarvis.JarvisAvatar.Slot.LISTENING
-            Phase.SPEAKING -> com.sonic.`super`.fast.ai.data.jarvis.JarvisAvatar.Slot.SPEAKING
-            else -> com.sonic.`super`.fast.ai.data.jarvis.JarvisAvatar.Slot.THINKING
+            Phase.LISTENING -> com.sonic.fast.ai.data.jarvis.JarvisAvatar.Slot.LISTENING
+            Phase.SPEAKING -> com.sonic.fast.ai.data.jarvis.JarvisAvatar.Slot.SPEAKING
+            else -> com.sonic.fast.ai.data.jarvis.JarvisAvatar.Slot.THINKING
         }
     )
     val fill = if (avatar != null) JarvisPreferences.avatarScale.state.collectAsState().value.coerceIn(0.6f, 1f) else 1f

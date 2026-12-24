@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.browser.mcp
+package com.sonic.fast.ai.ui.browser.mcp
 
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import android.content.Context
 import android.net.Uri
 import android.os.SystemClock
@@ -52,9 +52,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.ui.browser.BrowserAutomationScripts
-import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
-import com.sonic.`super`.fast.ai.ui.browser.BrowserTabSession
+import com.sonic.fast.ai.ui.browser.BrowserAutomationScripts
+import com.sonic.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.fast.ai.ui.browser.BrowserTabSession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -257,7 +257,7 @@ fun BrowserAgentLockOverlay(onUnlock: () -> Unit, modifier: Modifier = Modifier)
             Text(L.browser.browserAgentLock.aiControlsThisTab, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium)
             Spacer(Modifier.width(2.dp))
             TextButton(onClick = onUnlock, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp), modifier = Modifier.height(30.dp)) {
-                Text(L.browser.screen.unlock, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = com.sonic.`super`.fast.ai.theme.AppColors.warning)
+                Text(L.browser.screen.unlock, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = com.sonic.fast.ai.theme.AppColors.warning)
             }
         }
     }

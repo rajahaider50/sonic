@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.data.teams
+package com.sonic.fast.ai.data.teams
 
-import com.sonic.`super`.fast.ai.data.teams.share.PlanMember
-import com.sonic.`super`.fast.ai.data.teams.share.PlanRoutine
-import com.sonic.`super`.fast.ai.data.teams.share.PlanTeam
-import com.sonic.`super`.fast.ai.data.teams.share.TeamPlan
-import com.sonic.`super`.fast.ai.data.teams.share.TeamShare
+import com.sonic.fast.ai.data.teams.share.PlanMember
+import com.sonic.fast.ai.data.teams.share.PlanRoutine
+import com.sonic.fast.ai.data.teams.share.PlanTeam
+import com.sonic.fast.ai.data.teams.share.TeamPlan
+import com.sonic.fast.ai.data.teams.share.TeamShare
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

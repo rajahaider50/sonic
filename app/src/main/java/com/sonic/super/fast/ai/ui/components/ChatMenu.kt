@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.ui.foundation.LocalUiWindowChrome
+import com.sonic.fast.ai.ui.foundation.LocalUiWindowChrome
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.ui.semantics.selected

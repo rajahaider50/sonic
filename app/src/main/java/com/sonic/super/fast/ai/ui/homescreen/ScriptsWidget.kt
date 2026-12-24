@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.homescreen
+package com.sonic.fast.ai.ui.homescreen
 
 import android.content.Context
 import androidx.compose.runtime.Composable
@@ -38,10 +38,10 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
-import com.sonic.`super`.fast.ai.R
-import com.sonic.`super`.fast.ai.data.homescreen.HomeLinks
-import com.sonic.`super`.fast.ai.data.homescreen.HomeScripts
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.R
+import com.sonic.fast.ai.data.homescreen.HomeLinks
+import com.sonic.fast.ai.data.homescreen.HomeScripts
+import com.sonic.fast.ai.i18n.L
 
 /**
  * The Scripts widget, like Termux:Widget: the files in ~/.shortcuts (each opens a terminal tab running it) and in

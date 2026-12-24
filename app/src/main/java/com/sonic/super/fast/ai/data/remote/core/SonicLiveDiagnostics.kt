@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.remote.core
+package com.sonic.fast.ai.data.remote.core
 
-import com.sonic.`super`.fast.ai.data.daemon.IdeApiClient
+import com.sonic.fast.ai.data.daemon.IdeApiClient
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

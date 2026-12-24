@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.data.teams.tasks
+package com.sonic.fast.ai.data.teams.tasks
 
-import com.sonic.`super`.fast.ai.data.teams.ChatLine
-import com.sonic.`super`.fast.ai.data.teams.Letter
-import com.sonic.`super`.fast.ai.data.teams.Place
-import com.sonic.`super`.fast.ai.data.teams.TaskStatus
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.TeamTask
-import com.sonic.`super`.fast.ai.data.teams.mail.Scheduler
+import com.sonic.fast.ai.data.teams.ChatLine
+import com.sonic.fast.ai.data.teams.Letter
+import com.sonic.fast.ai.data.teams.Place
+import com.sonic.fast.ai.data.teams.TaskStatus
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.TeamTask
+import com.sonic.fast.ai.data.teams.mail.Scheduler
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
@@ -135,7 +135,7 @@ object TaskEngine {
     fun reviewVerdict(t: TeamTask, reviewer: String, text: String) {
         if (t.settled) return
         val pass = text.trim().trimStart('*', '#', ' ').uppercase().startsWith("PASS")
-        if (!text.startsWith("PASS (the reviewer could not check")) com.sonic.`super`.fast.ai.data.teams.growth.Growth.onReview(t, reviewer, pass, text)
+        if (!text.startsWith("PASS (the reviewer could not check")) com.sonic.fast.ai.data.teams.growth.Growth.onReview(t, reviewer, pass, text)
         when {
             pass -> {
                 update(t.copy(status = TaskStatus.DONE, note = "reviewed by ${nameOf(reviewer)}: pass", doneAt = now()))
@@ -168,7 +168,7 @@ object TaskEngine {
         refreshCards(t)
         // a routine's run: its words go to the routine's chat (or nowhere: NOTHING NEW), no report
         if (t.routineId != null && t.parent == null) {
-            com.sonic.`super`.fast.ai.data.teams.timers.Routines.onRunSettled(t)
+            com.sonic.fast.ai.data.teams.timers.Routines.onRunSettled(t)
             return
         }
         val fails = if (t.status == TaskStatus.FAILED) (failsInRow[t.rootId] ?: 0) + 1 else 0
@@ -182,7 +182,7 @@ object TaskEngine {
             val chat = t.cardChat ?: siblings.firstNotNullOfOrNull { it.cardChat }
             if (chat != null) {
                 val seq = c.db.addLine(ChatLine(chatId = chat, speaker = "core", text = report, taskRef = t.id, level = 2))
-                c.db.chat(chat)?.let { com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.onCore(it, "Task #${t.num}", report, seq) }
+                c.db.chat(chat)?.let { com.sonic.fast.ai.data.teams.attention.TeamNotifier.onCore(it, "Task #${t.num}", report, seq) }
             }
             c.bump()
             return
@@ -219,7 +219,7 @@ object TaskEngine {
             t.cardChat?.let { chat ->
                 val text = "${nameOf(t.owner)} $label about #${t.num}: $question\n(Answer on the task: tap its card.)"
                 val seq = c.db.addLine(ChatLine(chatId = chat, speaker = "core", text = text, taskRef = t.id, level = 2))
-                c.db.chat(chat)?.let { com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.onCore(it, "Task #${t.num}", text, seq) }
+                c.db.chat(chat)?.let { com.sonic.fast.ai.data.teams.attention.TeamNotifier.onCore(it, "Task #${t.num}", text, seq) }
             }
             c.bump()
             return

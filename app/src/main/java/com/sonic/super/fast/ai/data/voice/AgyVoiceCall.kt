@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.voice
+package com.sonic.fast.ai.data.voice
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -19,7 +19,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import exa.language_server_pb.Model
 import exa.remote_agent_proxy_pb.VoiceClientMessage
 import exa.remote_agent_proxy_pb.VoiceServerMessage
@@ -56,7 +56,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Antigravity voice mode: a live spoken call with the agent about one AGY chat (what the Antigravity desktop app calls
@@ -147,7 +147,7 @@ object AgyVoiceCall {
     private var carryLog: List<String> = emptyList()
 
     private val client: OkHttpClient by lazy {
-        OkHttpClient.Builder().proxySelector(com.sonic.`super`.fast.ai.data.remote.core.LocalDirectProxySelector)
+        OkHttpClient.Builder().proxySelector(com.sonic.fast.ai.data.remote.core.LocalDirectProxySelector)
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(0, TimeUnit.MILLISECONDS)
             .writeTimeout(20, TimeUnit.SECONDS)

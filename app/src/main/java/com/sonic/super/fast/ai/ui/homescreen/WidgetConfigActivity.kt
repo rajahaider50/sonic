@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.homescreen
+package com.sonic.fast.ai.ui.homescreen
 
-import com.sonic.`super`.fast.ai.redirectToAlphaPreview
+import com.sonic.fast.ai.redirectToAlphaPreview
 import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.os.Bundle
-import com.sonic.`super`.fast.ai.SafeComponentActivity
+import com.sonic.fast.ai.SafeComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
@@ -65,19 +65,19 @@ import androidx.glance.appwidget.state.getAppWidgetState
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.lifecycle.lifecycleScope
-import com.sonic.`super`.fast.ai.data.homescreen.HomeAction
-import com.sonic.`super`.fast.ai.data.homescreen.HomeChat
-import com.sonic.`super`.fast.ai.data.homescreen.HomeIcons
-import com.sonic.`super`.fast.ai.data.homescreen.HomePrefs
-import com.sonic.`super`.fast.ai.data.homescreen.HomeSnapshot
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.theme.GeminiTheme
-import com.sonic.`super`.fast.ai.theme.isSystemInDarkThemeRobust
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.data.homescreen.HomeAction
+import com.sonic.fast.ai.data.homescreen.HomeChat
+import com.sonic.fast.ai.data.homescreen.HomeIcons
+import com.sonic.fast.ai.data.homescreen.HomePrefs
+import com.sonic.fast.ai.data.homescreen.HomeSnapshot
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.theme.GeminiTheme
+import com.sonic.fast.ai.theme.isSystemInDarkThemeRobust
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * A widget's setup screen, opened when it is placed (and from its settings on Android 12+): which chats the Chats

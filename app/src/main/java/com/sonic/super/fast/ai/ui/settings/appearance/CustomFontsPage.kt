@@ -1,17 +1,17 @@
-package com.sonic.`super`.fast.ai.ui.settings.appearance
+package com.sonic.fast.ai.ui.settings.appearance
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.theme.CustomFonts
-import com.sonic.`super`.fast.ai.theme.FontOption
-import com.sonic.`super`.fast.ai.theme.FontTarget
-import com.sonic.`super`.fast.ai.theme.ThemeTerminal
-import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
-import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
-import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.theme.CustomFonts
+import com.sonic.fast.ai.theme.FontOption
+import com.sonic.fast.ai.theme.FontTarget
+import com.sonic.fast.ai.theme.ThemeTerminal
+import com.sonic.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.fast.ai.ui.settings.LocalSettingsReady
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -91,7 +91,7 @@ internal fun CustomFontsPage(chatScale: Float, fromTerminal: Boolean) {
             }
         }
     }
-    val row = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+    val row = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
     var area by rememberSaveable { mutableStateOf(when (row) {
         "settings.fonts.chat" -> FontTarget.CHAT
         "settings.dialog.terminalFont" -> FontTarget.TERMINAL
@@ -103,10 +103,10 @@ internal fun CustomFontsPage(chatScale: Float, fromTerminal: Boolean) {
     }) }
     val saved = CustomFonts.savedFile(area)
     val busy = updating != null || choosing != null
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(saved == null, "settings.alpha.importFont", L.settings.alpha.importFont) {
+    com.sonic.fast.ai.ui.settings.search.searchDependency(saved == null, "settings.alpha.importFont", L.settings.alpha.importFont) {
         it == "settings.fonts.remove" || it == "settings.alpha.replaceFont"
     }
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(saved != null, "settings.alpha.replaceFont", L.settings.alpha.replaceFont) {
+    com.sonic.fast.ai.ui.settings.search.searchDependency(saved != null, "settings.alpha.replaceFont", L.settings.alpha.replaceFont) {
         it == "settings.alpha.importFont"
     }
     SettingsForm {
@@ -212,7 +212,7 @@ private fun Families(target: FontTarget, busy: Boolean, choose: (FontTarget, Str
                     FontOption.DEFAULT -> FontFamily.Default
                     FontOption.SERIF -> FontFamily.Serif
                     FontOption.MONO -> FontFamily.Monospace
-                    FontOption.JETBRAINS -> com.sonic.`super`.fast.ai.theme.ChatMono
+                    FontOption.JETBRAINS -> com.sonic.fast.ai.theme.ChatMono
                     FontOption.FILE -> imported ?: FontFamily.Default
                 }
                 CheckedSetting(name, current.option.name == key, family, !busy, L.settings.alpha.specimen) { choose(target, key) }
@@ -227,7 +227,7 @@ private fun FontSample(target: FontTarget, chatScale: Float) {
     val colors = MaterialTheme.colorScheme
     val canvas = when (target) {
         FontTarget.APP -> colors.surface
-        FontTarget.CHAT -> com.sonic.`super`.fast.ai.theme.LocalChatScheme.current.material.surface
+        FontTarget.CHAT -> com.sonic.fast.ai.theme.LocalChatScheme.current.material.surface
         FontTarget.TERMINAL -> ThemeTerminal.bg
         FontTarget.EDITOR -> AppColors.editorBg
     }
@@ -240,8 +240,8 @@ private fun FontSample(target: FontTarget, chatScale: Float) {
     }
     if (target == FontTarget.TERMINAL) {
         val app = LocalContext.current.applicationContext
-        val prefs = remember(app) { com.sonic.`super`.fast.ai.data.preferences.AuthPreferences(app) }
-        com.sonic.`super`.fast.ai.ui.settings.terminal.ShellPreview(prefs, warning = if (uneven) L.settings.fonts.proportional else null)
+        val prefs = remember(app) { com.sonic.fast.ai.data.preferences.AuthPreferences(app) }
+        com.sonic.fast.ai.ui.settings.terminal.ShellPreview(prefs, warning = if (uneven) L.settings.fonts.proportional else null)
         return
     }
     SettingsPreview {

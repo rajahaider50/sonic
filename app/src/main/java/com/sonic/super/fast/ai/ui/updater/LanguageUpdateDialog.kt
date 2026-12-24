@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.ui.updater
+package com.sonic.fast.ai.ui.updater
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.i18n.LanguageRepo
-import com.sonic.`super`.fast.ai.i18n.LanguageUpdateCheck
-import com.sonic.`super`.fast.ai.ui.settings.CodeBadge
-import com.sonic.`super`.fast.ai.ui.settings.byLine
-import com.sonic.`super`.fast.ai.ui.settings.repoErrorText
-import com.sonic.`super`.fast.ai.ui.settings.shortDate
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.LanguageRepo
+import com.sonic.fast.ai.i18n.LanguageUpdateCheck
+import com.sonic.fast.ai.ui.settings.CodeBadge
+import com.sonic.fast.ai.ui.settings.byLine
+import com.sonic.fast.ai.ui.settings.repoErrorText
+import com.sonic.fast.ai.ui.settings.shortDate
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -84,8 +84,8 @@ fun LanguageUpdateDialog(offer: LanguageUpdateCheck.Offer, onNotNow: () -> Unit,
 
     val primary = MaterialTheme.colorScheme.primary
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
-    val success = com.sonic.`super`.fast.ai.theme.AppColors.success
-    val danger = com.sonic.`super`.fast.ai.theme.AppColors.danger
+    val success = com.sonic.fast.ai.theme.AppColors.success
+    val danger = com.sonic.fast.ai.theme.AppColors.danger
 
     Dialog(
         onDismissRequest = { if (!busy) { if (step == Step.DONE) onDone() else onNotNow() } },

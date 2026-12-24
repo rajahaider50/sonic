@@ -1,19 +1,19 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.preferences.PillMode
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.PillMode
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.preferences.EdgeExpansion
-import com.sonic.`super`.fast.ai.data.preferences.EdgeHandleDesign
-import com.sonic.`super`.fast.ai.data.preferences.SwitcherAppearance
-import com.sonic.`super`.fast.ai.ui.components.EdgeGrip
-import com.sonic.`super`.fast.ai.ui.settings.chat.pillPageIcon
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.components.floatingSwitcherHandleIcon
+import com.sonic.fast.ai.data.preferences.EdgeExpansion
+import com.sonic.fast.ai.data.preferences.EdgeHandleDesign
+import com.sonic.fast.ai.data.preferences.SwitcherAppearance
+import com.sonic.fast.ai.ui.components.EdgeGrip
+import com.sonic.fast.ai.ui.settings.chat.pillPageIcon
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.components.floatingSwitcherHandleIcon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,8 +28,8 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
 
 private const val MIN_PILL_SCALE = 0.6f
 private const val MAX_PILL_SCALE = 1.4f
@@ -90,7 +90,7 @@ internal fun SwitcherStyleAndSizeOptions(
     val context = LocalContext.current
     val prefs = remember(context) { AuthPreferences(context) }
     val scope = rememberCoroutineScope()
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(true, "settings.switcherOverviewSettings.pillStyle",
+    com.sonic.fast.ai.ui.settings.search.searchDependency(true, "settings.switcherOverviewSettings.pillStyle",
         L.settings.switcherOverviewSettings.pillStyle) {
         (isRightEdge && it == "settings.dialog.collapsedIcon") ||
             (isRightEdge && it == "settings.switcherOverviewSettings.switcherPillSize") ||
@@ -229,7 +229,7 @@ internal fun SwitcherPageOverviewOptions(
     val overviewAvailable = mode.hasOverview || bottomNavigation.enabled
     val twoFingerTap by prefs.pageOverviewTwoFingerTap.collectAsState(initial = prefs.getPageOverviewTwoFingerTapSync())
     val overviewPillScale by prefs.overviewPillScale.collectAsState(initial = prefs.getOverviewPillScaleSync())
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(true, "settings.switcherOverviewSettings.pageOverview",
+    com.sonic.fast.ai.ui.settings.search.searchDependency(true, "settings.switcherOverviewSettings.pageOverview",
         L.settings.switcherOverviewSettings.pageOverview) {
         (!mode.separateOverview && it == "settings.switcherOverviewSettings.overviewPillSize") ||
             (!overviewAvailable && it in setOf("settings.switcherOverviewSettings.overviewLayout",
@@ -403,7 +403,7 @@ fun SwitcherBehaviorAndLockOptions(panel: Boolean) {
                 onChange = { on -> scope.launch { prefs.saveFloatingSwitcherLongPressLock(on) } }
             )
         }
-        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!longPressLock, "settings.switcherOverviewSettings.longPressLock",
+        com.sonic.fast.ai.ui.settings.search.searchDependency(!longPressLock, "settings.switcherOverviewSettings.longPressLock",
             L.settings.switcherOverviewSettings.longPressLock) { it == "settings.switcherOverviewSettings.longPressLockDuration" }
         if (longPressLock) {
             Spacer(modifier = Modifier.height(10.dp))

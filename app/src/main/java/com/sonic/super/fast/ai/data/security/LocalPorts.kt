@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.security
+package com.sonic.fast.ai.data.security
 
 import java.util.concurrent.ConcurrentHashMap
 

@@ -1,35 +1,35 @@
-package com.sonic.`super`.fast.ai.ui.settings.chat
+package com.sonic.fast.ai.ui.settings.chat
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ModernUi
-import com.sonic.`super`.fast.ai.ui.settings.*
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.`super`.fast.ai.ui.components.AgentLogo
-import com.sonic.`super`.fast.ai.ui.drawer.SessionTitle
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ModernUi
+import com.sonic.fast.ai.ui.settings.*
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.components.AgentLogo
+import com.sonic.fast.ai.ui.drawer.SessionTitle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.sonic.`super`.fast.ai.ui.components.ChatActionIcon
-import com.sonic.`super`.fast.ai.ui.components.NewChatIconSize
-import com.sonic.`super`.fast.ai.ui.components.ChatActionSlot
-import com.sonic.`super`.fast.ai.ui.components.UsageMetric
+import com.sonic.fast.ai.ui.components.ChatActionIcon
+import com.sonic.fast.ai.ui.components.NewChatIconSize
+import com.sonic.fast.ai.ui.components.ChatActionSlot
+import com.sonic.fast.ai.ui.components.UsageMetric
 import androidx.compose.ui.semantics.*
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.data.preferences.ReplyCostSetting
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.data.preferences.ReplyCostSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextOverflow
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.fast.ai.ui.components.LocalTalkBackOn
 import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
 import kotlinx.coroutines.launch
 
@@ -49,10 +49,10 @@ internal fun ChatNavigationPage(
     onToggleShowMessageStats: (Boolean) -> Unit
 ) {
     if (section == AGENT_STEPS) {
-        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!groupAgentSteps,
+        com.sonic.fast.ai.ui.settings.search.searchDependency(!groupAgentSteps,
             "settings.dialog.groupAgentSteps", L.settings.dialog.groupAgentSteps) { it == "settings.dialog.foldAfterStepsInARow" }
     }
-    if (section == AGENT_STEPS) com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!groupAgentSteps || groupStepsMin > 3,
+    if (section == AGENT_STEPS) com.sonic.fast.ai.ui.settings.search.searchDependency(!groupAgentSteps || groupStepsMin > 3,
         "settings.dialog.groupAgentSteps", L.settings.dialog.groupAgentSteps) { it == "settings.alpha.tryExpand" }
     if (section == CHAT_LINKS) {
         LinkSettings()
@@ -64,8 +64,8 @@ internal fun ChatNavigationPage(
             SettingsPreview {
                 Text(L.settings.eta.answer)
                 if (showMessageStats) {
-                    val duration = com.sonic.`super`.fast.ai.ui.components.formatDuration(2000L)
-                    val price = if (cost) com.sonic.`super`.fast.ai.ui.components.formatCost(.003) else null
+                    val duration = com.sonic.fast.ai.ui.components.formatDuration(2000L)
+                    val price = if (cost) com.sonic.fast.ai.ui.components.formatCost(.003) else null
                     val description = listOfNotNull(L.components.a11y.tokenUsage(96, 32),
                         L.components.tokenUsageDetails.cacheRead + " 48", duration, price).joinToString(", ")
                     FlowRow(Modifier.clearAndSetSemantics { contentDescription = description },
@@ -259,9 +259,9 @@ private fun SessionSample(team: Boolean) {
                 team -> L.settings.alpha.minutes(12)
                 else -> L.settings.eta.sampleProject + " · " + L.settings.alpha.minutes(2)
             })
-        if (team) com.sonic.`super`.fast.ai.ui.drawer.TeamMarker(marker, L.common.teams) { size ->
-            com.sonic.`super`.fast.ai.ui.teams.TeamsEmblemIcon(size)
-        } else com.sonic.`super`.fast.ai.ui.drawer.SessionMarker(marker, L.common.claude) { size, mono ->
+        if (team) com.sonic.fast.ai.ui.drawer.TeamMarker(marker, L.common.teams) { size ->
+            com.sonic.fast.ai.ui.teams.TeamsEmblemIcon(size)
+        } else com.sonic.fast.ai.ui.drawer.SessionMarker(marker, L.common.claude) { size, mono ->
             AgentLogo(AgentKind.CLAUDE, Modifier.size(size), monochrome = mono)
         }
     }
@@ -270,13 +270,13 @@ private fun SessionSample(team: Boolean) {
 @Composable
 private fun HeaderSample(items: List<String>, floating: Boolean, telemetry: Boolean) {
     val density = LocalDensity.current
-    val insets = com.sonic.`super`.fast.ai.ui.chat.chatDrawingInsets()
+    val insets = com.sonic.fast.ai.ui.chat.chatDrawingInsets()
     val direction = LocalLayoutDirection.current
     val pixels = LocalWindowInfo.current.containerSize.width - insets.getLeft(density, direction) - insets.getRight(density, direction)
     val width = with(density) { pixels.toDp() } - GlassTopAppBarDefaults.HorizontalPadding * 2
     val center = with(density) { 112.sp.toDp().coerceAtLeast(112.dp) }
-    val shortcuts = com.sonic.`super`.fast.ai.ui.chat.eligibleHeaderItems(items, !floating, !floating, floating)
-    val layout = com.sonic.`super`.fast.ai.ui.chat.headerLayout(shortcuts, floating, telemetry, width, center, LocalTalkBackOn.current)
+    val shortcuts = com.sonic.fast.ai.ui.chat.eligibleHeaderItems(items, !floating, !floating, floating)
+    val layout = com.sonic.fast.ai.ui.chat.headerLayout(shortcuts, floating, telemetry, width, center, LocalTalkBackOn.current)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val scale = (maxWidth / width.coerceAtLeast(1.dp)).coerceIn(.15f, 1f)
         val slot = Modifier.size(ChatActionSlot * scale)
@@ -305,7 +305,7 @@ private fun HeaderSample(items: List<String>, floating: Boolean, telemetry: Bool
 internal fun LayoutKey(section: SettingsSection, items: List<String>, floating: Boolean, telemetry: Boolean,
     handle: String, pages: List<String>, orientation: String) {
     val edge = rememberFloatingSwitcherStyle() == "RIGHT_EDGE"
-    val network by com.sonic.`super`.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
+    val network by com.sonic.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
     SettingsPreview(label = if (section == FLOATING_PILLS) L.settings.personal.pillSetup else L.settings.alpha.layout) {
         if (section == CHAT_NAVIGATION) {
             HeaderSample(items, floating, telemetry)

@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.sonic.super.fast.ai.chatengine"
+    namespace = "com.sonic.fast.ai.chatengine"
     compileSdk = 37
     compileSdkMinor = 2
     defaultConfig {

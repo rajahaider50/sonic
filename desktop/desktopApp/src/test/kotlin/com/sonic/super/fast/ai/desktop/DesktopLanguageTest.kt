@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.desktop
+package com.sonic.fast.ai.desktop
 
-import com.sonic.`super`.fast.ai.i18n.I18n
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.I18n
+import com.sonic.fast.ai.i18n.L
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 /** Freeze slot widths at press time. Logical coordinates run from the first tab
  * toward the last in either layout direction. */

@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.ui.navigation
+package com.sonic.fast.ai.ui.navigation
 
-import com.sonic.`super`.fast.ai.AppViewMode
-import com.sonic.`super`.fast.ai.data.local.LocalTerminalManager
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.agents.AgentStatusEntry
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
-import com.sonic.`super`.fast.ai.ui.drawer.HistoryPaneState
-import com.sonic.`super`.fast.ai.ui.drawer.rememberHistoryPaneState
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsLaunch
-import com.sonic.`super`.fast.ai.ui.teams.TeamsEntry
-import com.sonic.`super`.fast.ai.ui.teams.TeamsNav
+import com.sonic.fast.ai.AppViewMode
+import com.sonic.fast.ai.data.local.LocalTerminalManager
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.agents.AgentStatusEntry
+import com.sonic.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.ui.drawer.HistoryPaneState
+import com.sonic.fast.ai.ui.drawer.rememberHistoryPaneState
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.navigation.SettingsLaunch
+import com.sonic.fast.ai.ui.teams.TeamsEntry
+import com.sonic.fast.ai.ui.teams.TeamsNav
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.OnBackPressedDispatcherOwner
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
@@ -156,9 +156,9 @@ internal class WindowNavigation(
         } else open(AppViewMode.CHAT, chat = target)
     }
 
-    fun dsh(page: com.sonic.`super`.fast.ai.ui.dsh.DshSettingsPage?) {
+    fun dsh(page: com.sonic.fast.ai.ui.dsh.DshSettingsPage?) {
         if (page == null) settings(SettingsSection.DSH)
-        else settings(SettingsLaunch(com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsRoute.Dsh(page)))
+        else settings(SettingsLaunch(com.sonic.fast.ai.ui.settings.navigation.SettingsRoute.Dsh(page)))
     }
 
     fun settings(section: SettingsSection) = settings(SettingsLaunch(section))

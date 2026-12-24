@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.vscreen
+package com.sonic.fast.ai.data.vscreen
 
 import android.content.Context
 import android.content.Intent

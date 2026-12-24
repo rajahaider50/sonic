@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.data.memory
+package com.sonic.fast.ai.data.memory
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.AgyBridgeService
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.AgyBridgeService
+import com.sonic.fast.ai.domain.model.AgentKind
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName

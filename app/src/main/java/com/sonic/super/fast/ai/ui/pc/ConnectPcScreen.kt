@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.ui.pc
+package com.sonic.fast.ai.ui.pc
 
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Computer
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.AppModalBottomSheet
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -28,20 +28,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.`super`.fast.ai.data.pc.PcConnect
-import com.sonic.`super`.fast.ai.data.pc.PcConnect.PairedPc
+import com.sonic.fast.ai.data.pc.PcConnect
+import com.sonic.fast.ai.data.pc.PcConnect.PairedPc
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
-import com.sonic.`super`.fast.ai.ui.settings.connections.*
-import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.fast.ai.ui.settings.connections.*
+import com.sonic.fast.ai.ui.settings.home.DirectoryLinks
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.viewModelScope
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 
 /** The pairing port VS Code uses when the user types the address by hand (it is shown next to the code there). */
 private const val DEFAULT_PAIR_PORT = 1250
@@ -126,8 +126,8 @@ fun ConnectPcScreen(onTerminal: () -> Unit) {
     var renaming by remember { mutableStateOf<PairedPc?>(null) }
     var removing by remember { mutableStateOf<PairedPc?>(null) }
 
-    val ssh by com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!enabled, "pc.connectPc.connectToPc", L.pc.connectPc.connectToPc) { true }
+    val ssh by com.sonic.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
+    com.sonic.fast.ai.ui.settings.search.searchDependency(!enabled, "pc.connectPc.connectToPc", L.pc.connectPc.connectToPc) { true }
     ConnectionColumn {
         // the feature switch: on only makes it available, it does not connect
         ConnectionCard {
@@ -165,16 +165,16 @@ fun ConnectPcScreen(onTerminal: () -> Unit) {
                     Box(Modifier.size(9.dp).background(if (active != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f), CircleShape))
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        active?.name ?: if (com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.storedRemoteMode) L.pc.connectPc.yourServerSettingsServers else L.common.thisPhone,
+                        active?.name ?: if (com.sonic.fast.ai.data.preferences.AuthPreferences.storedRemoteMode) L.pc.connectPc.yourServerSettingsServers else L.common.thisPhone,
                         fontWeight = FontWeight.SemiBold, fontSize = 15.sp, modifier = Modifier.weight(1f)
                     )
                     if (active != null) OutlinedButton(onClick = { switchBack = true }) { Text(PcConnect.ownModeLabel()) }
                 }
                 if (active != null) {
                     Text(if (ssh.connected) L.settings.connections.connected else L.pc.connectPc.notReachableMessage(ssh.message))
-                    if (!ssh.connected) TextButton(onClick = { com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.start(context, force = false) },
+                    if (!ssh.connected) TextButton(onClick = { com.sonic.fast.ai.data.remote.RemoteServerManager.start(context, force = false) },
                         modifier = Modifier.searchableSetting(SettingsSection.CONNECT_PC, L.common.retry)) { Text(L.common.retry) }
-                    if (active.shellAllowed && ssh.connected) TextButton(onClick = { com.sonic.`super`.fast.ai.data.local.LocalTerminalManager.createNewSession(context); onTerminal() },
+                    if (active.shellAllowed && ssh.connected) TextButton(onClick = { com.sonic.fast.ai.data.local.LocalTerminalManager.createNewSession(context); onTerminal() },
                         modifier = Modifier.searchableSetting(SettingsSection.CONNECT_PC, L.settings.connections.terminalPc)) { Text(L.settings.connections.terminalPc) }
                 }
             }
@@ -443,7 +443,7 @@ private fun PickPc(onPick: (name: String, host: String, port: Int) -> Unit) {
                     Text(pc.name, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                     Text(pc.host, fontSize = 11.5.sp, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
                 }
-                com.sonic.`super`.fast.ai.ui.settings.home.HomeChevron()
+                com.sonic.fast.ai.ui.settings.home.HomeChevron()
             }
         }
     }
@@ -512,14 +512,14 @@ private fun CodeEntry(name: String, host: String, port: Int, onBack: () -> Unit,
 fun PcDrawerButton(onClick: () -> Unit) {
     val pcs by PcConnect.pcs.collectAsState()
     val activeId by PcConnect.activeId.collectAsState()
-    val ssh by com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
+    val ssh by com.sonic.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
     val inUse = pcs.any { it.id == activeId } && PcConnect.active() != null
     val color = when {
         !inUse -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
         ssh.connected -> MaterialTheme.colorScheme.primary
-        else -> com.sonic.`super`.fast.ai.theme.AppColors.warning
+        else -> com.sonic.fast.ai.theme.AppColors.warning
     }
-    com.sonic.`super`.fast.ai.ui.drawer.HistoryShortcut(
+    com.sonic.fast.ai.ui.drawer.HistoryShortcut(
         MiuixIcons.Symbol.Computer, L.pc.connectPc.connectToPc, tint = color,
         status = if (!inUse) null else if (ssh.connected) L.pc.connectPc.pcConnected else L.pc.connectPc.pcNotReachable,
         onClick = onClick
@@ -538,7 +538,7 @@ fun PcUnreachablePrompt() {
     val activeId by PcConnect.activeId.collectAsState()
     val enabled by PcConnect.enabled.collectAsState()
     val pc = pcs.firstOrNull { it.id == activeId }?.takeIf { enabled }
-    val ssh by com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
+    val ssh by com.sonic.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
     var show by remember { mutableStateOf(false) }
     var asked by remember { mutableStateOf(false) }
     var retryTick by remember { mutableStateOf(0) }
@@ -549,7 +549,7 @@ fun PcUnreachablePrompt() {
         // the connection gets its chance first
         delay(12_000)
         while (true) {
-            if (com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.sshState.value.connected) return@LaunchedEffect
+            if (com.sonic.fast.ai.data.remote.RemoteServerManager.sshState.value.connected) return@LaunchedEffect
             if (PcConnect.reachableAddress(pc, 2_000) == null) {
                 show = true
                 asked = true
@@ -565,7 +565,7 @@ fun PcUnreachablePrompt() {
     val back = PcConnect.ownModeLabel()
     AlertDialog(
         onDismissRequest = { if (!busy) show = false },
-        icon = { Icon(osIcon(pc.os), null, tint = com.sonic.`super`.fast.ai.theme.AppColors.warning) },
+        icon = { Icon(osIcon(pc.os), null, tint = com.sonic.fast.ai.theme.AppColors.warning) },
         title = { Text(L.pc.connectPc.nameIsNotReachable(pc.name), fontWeight = FontWeight.Bold, fontSize = 17.sp) },
         text = {
             Text(
@@ -584,7 +584,7 @@ fun PcUnreachablePrompt() {
                 TextButton(enabled = !busy, onClick = {
                     show = false
                     asked = false
-                    com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.start(context, force = false)
+                    com.sonic.fast.ai.data.remote.RemoteServerManager.start(context, force = false)
                     retryTick++
                 }) { Text(L.common.retry) }
                 TextButton(enabled = !busy, onClick = { show = false }) { Text(L.pc.connectPc.keepWaiting) }
@@ -603,24 +603,24 @@ fun PcQuickSheet(onDismiss: () -> Unit, onManage: () -> Unit) {
     val activeId by PcConnect.activeId.collectAsState()
     val active = pcs.firstOrNull { it.id == activeId }
     val reach = rememberReachability(pcs)
-    val sshState by com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
+    val sshState by com.sonic.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
     var showAdd by rememberSaveable { mutableStateOf(false) }
     var switchTarget by remember { mutableStateOf<PairedPc?>(null) }
     var switchBack by remember { mutableStateOf(false) }
 
-    AppModalBottomSheet(onDismissRequest = onDismiss, sheetState = com.sonic.`super`.fast.ai.ui.components.rememberSheetStateFullUnderTalkBack()) {
+    AppModalBottomSheet(onDismissRequest = onDismiss, sheetState = com.sonic.fast.ai.ui.components.rememberSheetStateFullUnderTalkBack()) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(L.pc.connectPc.connectToPc, fontWeight = FontWeight.Bold, fontSize = 18.sp)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(L.pc.connectPc.nowUsing, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                 Box(Modifier.size(8.dp).background(if (active != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f), CircleShape))
                 Spacer(Modifier.width(6.dp))
-                Text(active?.name ?: if (com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.storedRemoteMode) L.pc.connectPc.yourServer else L.common.thisPhone,
+                Text(active?.name ?: if (com.sonic.fast.ai.data.preferences.AuthPreferences.storedRemoteMode) L.pc.connectPc.yourServer else L.common.thisPhone,
                     fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
             }
             // the PC in use cannot be reached: why, and the way back is the button below
             if (active != null && !sshState.connected) {
-                Text(L.pc.connectPc.notReachableMessage(sshState.message), fontSize = 12.sp, color = com.sonic.`super`.fast.ai.theme.AppColors.warning)
+                Text(L.pc.connectPc.notReachableMessage(sshState.message), fontSize = 12.sp, color = com.sonic.fast.ai.theme.AppColors.warning)
             }
             if (pcs.isEmpty()) Hint(L.pc.connectPc.noPcPairedYet)
             pcs.forEach { pc ->
@@ -640,7 +640,7 @@ fun PcQuickSheet(onDismiss: () -> Unit, onManage: () -> Unit) {
                         }
                         val (label, color) = when {
                             inUse && sshState.connected -> L.pc.connectPc.inUseConnected to MaterialTheme.colorScheme.primary
-                            inUse -> L.pc.connectPc.inUseNotReachable to com.sonic.`super`.fast.ai.theme.AppColors.warning
+                            inUse -> L.pc.connectPc.inUseNotReachable to com.sonic.fast.ai.theme.AppColors.warning
                             reach[pc.id] == true -> L.pc.connectPc.reachable to MaterialTheme.colorScheme.primary
                             reach[pc.id] == false -> L.pc.connectPc.notReachable to MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
                             else -> "…" to MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
@@ -664,7 +664,7 @@ fun PcQuickSheet(onDismiss: () -> Unit, onManage: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Icon(Icons.Outlined.Computer, null, Modifier.size(24.dp))
                 Text(L.pc.connectPc.managePcs, Modifier.weight(1f), fontSize = 16.sp, fontWeight = FontWeight.Medium)
-                com.sonic.`super`.fast.ai.ui.settings.home.HomeChevron()
+                com.sonic.fast.ai.ui.settings.home.HomeChevron()
             }
         }
     }
@@ -688,7 +688,7 @@ fun PcServersNotice(onOpenConnectPc: () -> Unit) {
                 Spacer(Modifier.width(10.dp))
                 Text(active?.name ?: L.pc.connectPc.aPc, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
             }
-            val connection by com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
+            val connection by com.sonic.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
             Text(if (connection.connected) L.settings.connections.connected else L.pc.connectPc.notReachableMessage(connection.message))
             Hint(L.pc.connectPc.connectToPcIsInUse)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

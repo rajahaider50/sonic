@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.ui.browser
+package com.sonic.fast.ai.ui.browser
 
 import android.content.Context
 import android.util.Log
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.local.isAliveCompat
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.local.isAliveCompat
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -24,7 +24,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.TimeUnit
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 data class BrowserExtension(
     val id: String,
@@ -131,12 +131,12 @@ class BrowserExtensionManager private constructor() {
     private var packaged = false
     var lastError by androidx.compose.runtime.mutableStateOf<String?>(null)
         private set
-    private val http = OkHttpClient.Builder().proxySelector(com.sonic.`super`.fast.ai.data.remote.core.LocalDirectProxySelector).readTimeout(210, TimeUnit.SECONDS).connectTimeout(3, TimeUnit.SECONDS).build()
+    private val http = OkHttpClient.Builder().proxySelector(com.sonic.fast.ai.data.remote.core.LocalDirectProxySelector).readTimeout(210, TimeUnit.SECONDS).connectTimeout(3, TimeUnit.SECONDS).build()
 
     fun runtimeFile(context: Context) = File(context.filesDir, "browser-runtime/extension-host.mjs")
-    fun hostPort() = com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer.EXTENSION_HOST_PORT
+    fun hostPort() = com.sonic.fast.ai.data.remote.AndroidLocalBridgeServer.EXTENSION_HOST_PORT
 
-    private fun deviceId() = appContext?.let { com.sonic.`super`.fast.ai.data.remote.LocalServerAuth.key(it) }.orEmpty()
+    private fun deviceId() = appContext?.let { com.sonic.fast.ai.data.remote.LocalServerAuth.key(it) }.orEmpty()
 
     fun init(context: Context) {
         appContext = context.applicationContext
@@ -164,8 +164,8 @@ class BrowserExtensionManager private constructor() {
         val left = runCatching {
             File("/sdcard/sonic/extensions").listFiles().orEmpty().any { it.isDirectory && File(it, "manifest.json").isFile }
         }.getOrDefault(false)
-        if (left) com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.browser.extensionManager.pluginsInSdcardSonicExtensionsNo,
-            com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
+        if (left) com.sonic.fast.ai.ui.components.AppToastHelper.showToast(L.browser.extensionManager.pluginsInSdcardSonicExtensionsNo,
+            com.sonic.fast.ai.ui.components.ChatToastType.INFO)
         prefs.edit().putBoolean("sdcard_plugins_noted", true).apply()
     }
 
@@ -216,7 +216,7 @@ class BrowserExtensionManager private constructor() {
         if (AuthPreferences.currentRemoteMode) {
             // Remote mode: the plugin host runs on the server (Node.js there), reached through an SSH port forward
             try {
-                com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.ensureExtensionHost(context)
+                com.sonic.fast.ai.data.remote.RemoteServerManager.ensureExtensionHost(context)
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
                 throw IllegalStateException(e.message ?: "The browser-plugin host could not start on the server", e)
@@ -227,7 +227,7 @@ class BrowserExtensionManager private constructor() {
             // the local server key goes in the environment (AGY_DEVICE_ID), never on the command line
             val command = mutableListOf(node.absolutePath, "--experimental-vm-modules", runtimeFile(context).absolutePath,
                 "--serve", "--port", hostPort().toString(), "--root", File(context.filesDir, "browser-extensions").absolutePath,
-                "--bridge-url", "http://127.0.0.1:${com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer.instance.boundPort}")
+                "--bridge-url", "http://127.0.0.1:${com.sonic.fast.ai.data.remote.AndroidLocalBridgeServer.instance.boundPort}")
             // only the built-in plugins (--root) load as a whole at start; ~/extensions' plugins load one by one after
             // approval ([init] → refreshExtensions)
             val builder = ProcessBuilder(command).directory(LocalEnvironmentManager.getHomeDir(context)).redirectErrorStream(true)
@@ -314,7 +314,7 @@ class BrowserExtensionManager private constructor() {
         request("/tab/prepare", JSONObject().put("nativeId", tab.id))
     }
 
-    fun isHostRunning() = if (AuthPreferences.currentRemoteMode) com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.extensionHostReady else hostProcess?.isAliveCompat == true
+    fun isHostRunning() = if (AuthPreferences.currentRemoteMode) com.sonic.fast.ai.data.remote.RemoteServerManager.extensionHostReady else hostProcess?.isAliveCompat == true
 
     /**
      * Closes the host's DevTools session for [tab] (Google sign-in must load without one), then runs
@@ -439,7 +439,7 @@ class BrowserExtensionManager private constructor() {
         val extension = loadExtensions().firstOrNull { it.id == id } ?: error("Extension not found")
         if (!extension.needsApproval) return true
         val context = appContext ?: error("Extension manager is not initialized")
-        val ok = com.sonic.`super`.fast.ai.data.security.UserConfirm.ask(context, L.browser.extensionManager.turnOnName(extension.name),
+        val ok = com.sonic.fast.ai.data.security.UserConfirm.ask(context, L.browser.extensionManager.turnOnName(extension.name),
             L.browser.extensionManager.nameIsInFolderAndYou(extension.name, File(extension.dirPath).parent.orEmpty()),
             L.browser.extensionManager.turnOn)
         if (ok) PluginBridge.approve(id)
@@ -571,7 +571,7 @@ class BrowserExtensionManager private constructor() {
                     append("\n").append(L.browser.extensionManager.fromCommitCommit("${installed.source.repo}@${it.take(12)}"))
                 }
             }
-            val ok = com.sonic.`super`.fast.ai.data.security.UserConfirm.ask(
+            val ok = com.sonic.fast.ai.data.security.UserConfirm.ask(
                 ctx,
                 if (previous != null && previous.version != installed.version)
                     L.browser.extensionManager.updateNameFromFromToTo(installed.name, previous.version, installed.version)

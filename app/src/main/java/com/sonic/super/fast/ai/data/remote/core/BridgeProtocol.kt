@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.remote.core
+package com.sonic.fast.ai.data.remote.core
 
 import org.json.JSONArray
 import org.json.JSONObject

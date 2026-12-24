@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
-import com.sonic.`super`.fast.ai.domain.model.ToolType
-import com.sonic.`super`.fast.ai.ui.components.MarkdownBlock
-import com.sonic.`super`.fast.ai.ui.components.ToolOutcome
-import com.sonic.`super`.fast.ai.ui.components.outcome
+import com.sonic.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.domain.model.ToolType
+import com.sonic.fast.ai.ui.components.MarkdownBlock
+import com.sonic.fast.ai.ui.components.ToolOutcome
+import com.sonic.fast.ai.ui.components.outcome
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test

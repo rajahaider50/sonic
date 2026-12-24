@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.homescreen
+package com.sonic.fast.ai.data.homescreen
 
 import android.app.KeyguardManager
 import android.app.PendingIntent
@@ -14,9 +14,9 @@ import android.service.controls.actions.CommandAction
 import android.service.controls.actions.ControlAction
 import android.service.controls.templates.StatelessTemplate
 import androidx.annotation.RequiresApi
-import com.sonic.`super`.fast.ai.R
-import com.sonic.`super`.fast.ai.data.run.RunStatus
-import com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher
+import com.sonic.fast.ai.R
+import com.sonic.fast.ai.data.run.RunStatus
+import com.sonic.fast.ai.data.voice.VoiceCallLauncher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.Flow
 import java.util.function.Consumer
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * The scripts of ~/.shortcuts as buttons in Android's Device controls (Android 11+: the power menu; 12+: the Device

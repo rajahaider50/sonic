@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

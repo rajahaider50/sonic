@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.claude
+package com.sonic.fast.ai.ui.claude
 
 import android.content.Intent
 import android.net.Uri
@@ -43,9 +43,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAccountManager
-import com.sonic.`super`.fast.ai.ui.components.ClaudeAccent
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.agent.claude.ClaudeAccountManager
+import com.sonic.fast.ai.ui.components.ClaudeAccent
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Claude sign-in: the bridge starts the CLI's OAuth flow. The browser link redirects to the CLI's local callback

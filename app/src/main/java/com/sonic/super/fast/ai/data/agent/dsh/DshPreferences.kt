@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.agent.dsh
+package com.sonic.fast.ai.data.agent.dsh
 
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow

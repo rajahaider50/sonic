@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.data.render.RenderComponent
+import com.sonic.fast.ai.data.render.RenderComponent
 
 /** The STEM blocks a fenced code block can be (by its language), each drawn from the downloaded bundle on Android or shown as labeled source on desktop. */
 enum class StemKind(val component: RenderComponent, val label: String, val lang: String, val interactive: Boolean) {

@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.ui.jarvis
+package com.sonic.fast.ai.ui.jarvis
 
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisController
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences as P
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.agents.AgentStatusEntry
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
+import com.sonic.fast.ai.data.jarvis.JarvisController
+import com.sonic.fast.ai.data.jarvis.JarvisPreferences as P
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.agents.AgentStatusEntry
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchDependency
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons

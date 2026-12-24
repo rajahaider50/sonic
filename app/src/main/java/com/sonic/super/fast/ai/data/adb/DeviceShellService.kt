@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.adb
+package com.sonic.fast.ai.data.adb
 
 import android.os.Binder
 import android.os.Parcel

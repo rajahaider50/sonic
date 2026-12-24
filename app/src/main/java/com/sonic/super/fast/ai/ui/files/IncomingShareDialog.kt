@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.files
+package com.sonic.fast.ai.ui.files
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -28,9 +28,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.SubcomposeAsyncImage
-import com.sonic.`super`.fast.ai.data.files.*
+import com.sonic.fast.ai.data.files.*
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 private const val MAX_EDITOR_TEXT = 20L * 1024 * 1024
 private const val MAX_EDITOR_BINARY = 2L * 1024 * 1024

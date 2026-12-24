@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.settings.components
+package com.sonic.fast.ai.ui.settings.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -35,7 +35,7 @@ internal fun Modifier.settingsFocusRing(): Modifier {
 @Composable
 internal fun settingsCardColor(): Color {
     val c = MaterialTheme.colorScheme
-    return if (com.sonic.`super`.fast.ai.theme.isAppInDarkTheme() && c.surface == Color.Black) Color(0xFF1B1B1B) else c.surfaceContainer
+    return if (com.sonic.fast.ai.theme.isAppInDarkTheme() && c.surface == Color.Black) Color(0xFF1B1B1B) else c.surfaceContainer
 }
 
 @Composable
@@ -65,7 +65,7 @@ internal fun SettingsDetailRow(
 
 @Composable
 internal fun SettingsPreview(
-    description: String? = null, label: String = com.sonic.`super`.fast.ai.i18n.L.settings.alpha.preview,
+    description: String? = null, label: String = com.sonic.fast.ai.i18n.L.settings.alpha.preview,
     content: @Composable ColumnScope.() -> Unit
 ) {
     SettingsCardRow {

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.i18n
+package com.sonic.fast.ai.i18n
 
 import org.json.JSONArray
 import org.json.JSONObject
@@ -400,7 +400,7 @@ object LanguageMcp {
                             return error("Use a plain language name (letters, spaces and -, at most 40 characters), e.g. Nepali.")
                         }
                         // every chat's context gets this text: only the user decides it
-                        if (!com.sonic.`super`.fast.ai.data.security.UserConfirm.ask(context, L.i18n.languageMcp.changeTheAiReplyLanguage,
+                        if (!com.sonic.fast.ai.data.security.UserConfirm.ask(context, L.i18n.languageMcp.changeTheAiReplyLanguage,
                                 L.i18n.languageMcp.anAgentOrAppWantsEvery(lang))) {
                             return error("The user did not allow it: the reply language was not changed.")
                         }

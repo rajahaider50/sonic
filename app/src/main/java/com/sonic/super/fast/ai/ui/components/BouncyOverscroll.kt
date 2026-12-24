@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate

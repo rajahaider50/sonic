@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.netcap
+package com.sonic.fast.ai.data.netcap
 
 import android.content.Context
 import android.net.ConnectivityManager
@@ -7,8 +7,8 @@ import android.net.LocalSocket
 import android.os.Build
 import android.system.OsConstants
 import android.util.Log
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -63,8 +63,8 @@ object NetcapManager {
     private const val KEY_DEV_URL = "dev_engine_url"
 
     /** Engine API (MCP) and proxy ports: release 8777/8787, debug 8778/8788 (next to the app's other ports). */
-    val apiPort: Int get() = com.sonic.`super`.fast.ai.BuildConfig.BROWSER_MCP_PORT + 10
-    val proxyPort: Int get() = com.sonic.`super`.fast.ai.BuildConfig.BROWSER_MCP_PORT + 20
+    val apiPort: Int get() = com.sonic.fast.ai.BuildConfig.BROWSER_MCP_PORT + 10
+    val proxyPort: Int get() = com.sonic.fast.ai.BuildConfig.BROWSER_MCP_PORT + 20
 
     enum class Engine { STOPPED, DOWNLOADING, STARTING, RUNNING, ERROR, DOWNLOAD_FAILED }
 

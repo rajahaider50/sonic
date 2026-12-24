@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.i18n
+package com.sonic.fast.ai.i18n
 
 import android.content.Context
 import androidx.compose.runtime.getValue

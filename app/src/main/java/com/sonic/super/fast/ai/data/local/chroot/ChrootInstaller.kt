@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.local.chroot
+package com.sonic.fast.ai.data.local.chroot
 
 import android.content.Context
 import android.net.Uri
@@ -23,7 +23,7 @@ import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 enum class UbuntuRelease(val version: String, val label: String) {
     NOBLE("24.04", "Ubuntu 24.04 LTS (Noble)"),

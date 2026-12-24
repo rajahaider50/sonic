@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.teams
+package com.sonic.fast.ai.ui.teams
 
-import com.sonic.`super`.fast.ai.ui.components.pageImePadding
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.pageImePadding
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -41,18 +41,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.data.teams.Access
-import com.sonic.`super`.fast.ai.data.teams.Member
-import com.sonic.`super`.fast.ai.data.teams.MemberLook
-import com.sonic.`super`.fast.ai.data.teams.ModelChoice
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
-import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.data.teams.Access
+import com.sonic.fast.ai.data.teams.Member
+import com.sonic.fast.ai.data.teams.MemberLook
+import com.sonic.fast.ai.data.teams.ModelChoice
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.health.MemberHealth
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.ui.components.pet.PetKind
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 
 /** Roles to start from: the soul text they suggest (the user can rewrite it). */
 private val ROLES = listOf(
@@ -71,10 +71,10 @@ fun MemberEditor(vm: ChatViewModel, memberId: String?, onDone: (createdId: Strin
     val members by TeamCore.members.collectAsState()
     val old = members.firstOrNull { it.id == memberId }
     if (memberId != null && old == null) {
-        val active = com.sonic.`super`.fast.ai.ui.navigation.LocalBranchActive.current
+        val active = com.sonic.fast.ai.ui.navigation.LocalBranchActive.current
         androidx.compose.runtime.LaunchedEffect(active) {
             if (active) {
-                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.teams.screen.targetUnavailable)
+                com.sonic.fast.ai.ui.components.AppToastHelper.showToast(L.teams.screen.targetUnavailable)
                 onDone(null)
             }
         }

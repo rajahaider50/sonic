@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.dsh
+package com.sonic.fast.ai.ui.dsh
 
-import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.fast.ai.ui.components.AppModalBottomSheet
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -28,7 +28,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import com.sonic.`super`.fast.ai.ui.settings.components.settingsScroll
+import com.sonic.fast.ai.ui.settings.components.settingsScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
@@ -90,37 +90,37 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshBuiltinProvider
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshConfig
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshCustomModel
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshCustomProvider
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshFetchedModel
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshModel
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshProviderTestResult
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshSettings
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.agents.ProviderPart
-import com.sonic.`super`.fast.ai.ui.settings.agents.ProviderParts
-import com.sonic.`super`.fast.ai.ui.settings.agents.rememberEditorClose
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.theme.QuotaAmber
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
-import com.sonic.`super`.fast.ai.theme.QuotaRed
-import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
-import com.sonic.`super`.fast.ai.ui.components.ChatToastType
-import com.sonic.`super`.fast.ai.ui.components.DshAccent
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.data.agent.dsh.DshBuiltinProvider
+import com.sonic.fast.ai.data.agent.dsh.DshConfig
+import com.sonic.fast.ai.data.agent.dsh.DshCustomModel
+import com.sonic.fast.ai.data.agent.dsh.DshCustomProvider
+import com.sonic.fast.ai.data.agent.dsh.DshFetchedModel
+import com.sonic.fast.ai.data.agent.dsh.DshModel
+import com.sonic.fast.ai.data.agent.dsh.DshProviderTestResult
+import com.sonic.fast.ai.data.agent.dsh.DshSettings
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.agents.ProviderPart
+import com.sonic.fast.ai.ui.settings.agents.ProviderParts
+import com.sonic.fast.ai.ui.settings.agents.rememberEditorClose
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.theme.QuotaAmber
+import com.sonic.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.theme.QuotaRed
+import com.sonic.fast.ai.ui.claude.ClaudeCard
+import com.sonic.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.ChatToastType
+import com.sonic.fast.ai.ui.components.DshAccent
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
-import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
 
 private fun providersToast(msg: String, ok: Boolean = true) =
     AppToastHelper.showToast(msg, if (ok) ChatToastType.SUCCESS else ChatToastType.ERROR)
@@ -308,7 +308,7 @@ private fun mergeFetched(m: DshCustomModel, f: DshFetchedModel) = m.copy(
  * bridge (`/api/dsh/config`); a change while dsh runs applies when it restarts (by itself, once no reply runs).
  */
 @Composable
-fun DshProvidersPage(backend: com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend) {
+fun DshProvidersPage(backend: com.sonic.fast.ai.data.agent.dsh.DshChatBackend) {
     val settings = backend.settings
     val scope = rememberCoroutineScope()
     val config by settings.config.collectAsState()
@@ -322,7 +322,7 @@ fun DshProvidersPage(backend: com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBa
     var savingTimeout by remember { mutableStateOf(false) }
     val muted = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
 
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
         settings.refresh()
         if (backend.models.value.isEmpty()) backend.refreshModels()
     }
@@ -354,7 +354,7 @@ fun DshProvidersPage(backend: com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBa
         loadError?.let { ProvNote(it, QuotaRed) }
         val cfg = config
         if (cfg != null) {
-            com.sonic.`super`.fast.ai.ui.agents.AgentTimeoutCard(
+            com.sonic.fast.ai.ui.agents.AgentTimeoutCard(
                 seconds = cfg.response_timeout_sec,
                 presets = listOf(0, 90, 180, 600, 900, 1800),
                 zeroLabel = L.agents.timeout.default5Min,
@@ -943,7 +943,7 @@ private fun ProvTestResult(r: DshProviderTestResult) {
 private fun ProvEditor(
     initial: DshCustomProvider,
     cfg: DshConfig,
-    backend: com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend,
+    backend: com.sonic.fast.ai.data.agent.dsh.DshChatBackend,
     onDismiss: () -> Unit
 ) {
     val settings = backend.settings

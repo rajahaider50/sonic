@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.app
+package com.sonic.fast.ai.app
 
-import com.sonic.`super`.fast.ai.data.service.SonicService
+import com.sonic.fast.ai.data.service.SonicService
 
 /**
  * Direct com.sonic.`super`.fast.ai.app.TermuxService implementation for shell commands

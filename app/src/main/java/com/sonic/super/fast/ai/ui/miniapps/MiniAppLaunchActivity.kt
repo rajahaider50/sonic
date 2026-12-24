@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.ui.miniapps
+package com.sonic.fast.ai.ui.miniapps
 
-import com.sonic.`super`.fast.ai.redirectToAlphaPreview
-import com.sonic.`super`.fast.ai.SafeActivity
+import com.sonic.fast.ai.redirectToAlphaPreview
+import com.sonic.fast.ai.SafeActivity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppNotify
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppRuntime
-import com.sonic.`super`.fast.ai.data.miniapps.MiniApps
+import com.sonic.fast.ai.data.miniapps.MiniAppNotify
+import com.sonic.fast.ai.data.miniapps.MiniAppRuntime
+import com.sonic.fast.ai.data.miniapps.MiniApps
 import org.json.JSONObject
 
 /**
@@ -35,8 +35,8 @@ class MiniAppLaunchActivity : SafeActivity() {
             val notifAction = intent.getStringExtra(MiniAppNotify.EXTRA_ACTION) ?: "tap"
             // a notification event only from the app's own notification (signed for this app, tag and action): an
             // intent:// link on a website reaches this screen too, and must not press the app's buttons
-            if (notif != null && com.sonic.`super`.fast.ai.data.security.AppIntentKey.isTrusted(
-                    this, intent, com.sonic.`super`.fast.ai.data.security.AppIntentKey.miniAppNotification(app.id, notif, notifAction))
+            if (notif != null && com.sonic.fast.ai.data.security.AppIntentKey.isTrusted(
+                    this, intent, com.sonic.fast.ai.data.security.AppIntentKey.miniAppNotification(app.id, notif, notifAction))
             ) {
                 val event = JSONObject().put("id", notif).put("action", notifAction)
                 // the app is coming forward: the event waits for its page to be on screen

@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.data.homescreen
+package com.sonic.fast.ai.data.homescreen
 
 import android.content.Intent
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.run.RunPanel
-import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.run.RunPanel
+import com.sonic.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.fast.ai.ui.chat.ChatViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** MainActivity's side of a home-screen link ([HomeLinks.ACTION_SHOW], forwarded by [HomeLaunchActivity]). */
 object HomeRouter {
@@ -22,7 +22,7 @@ object HomeRouter {
         val trusted = HomeLinks.isTrusted(activity, intent)
         intent.action = Intent.ACTION_MAIN
         intent.data = null
-        intent.removeExtra(com.sonic.`super`.fast.ai.data.security.AppIntentKey.EXTRA_SIG)
+        intent.removeExtra(com.sonic.fast.ai.data.security.AppIntentKey.EXTRA_SIG)
         intent.removeExtra(HomeLinks.EXTRA_KEY)
         target ?: return
         when (target) {
@@ -50,10 +50,10 @@ object HomeRouter {
                 if (target.background) HomeScripts.runInBackground(activity, target) else HomeScripts.runInTerminal(activity, vm, target)
             }
             HomeLinks.Target.TeamNeeds -> {
-                com.sonic.`super`.fast.ai.ui.teams.TeamsNav.openNeeds()
+                com.sonic.fast.ai.ui.teams.TeamsNav.openNeeds()
             }
             is HomeLinks.Target.TeamChat -> {
-                com.sonic.`super`.fast.ai.ui.teams.TeamsNav.openChat(target.id)
+                com.sonic.fast.ai.ui.teams.TeamsNav.openChat(target.id)
             }
             is HomeLinks.Target.RunEntry -> {
                 RunPanel.show(target.id)
@@ -68,8 +68,8 @@ object HomeRouter {
         }
     }
 
-    private fun openChat(activity: ComponentActivity, vm: ChatViewModel, agent: com.sonic.`super`.fast.ai.domain.model.AgentKind, id: String) {
-        vm.requestedMainChat.value = com.sonic.`super`.fast.ai.ui.navigation.ChatTarget(id, agent)
+    private fun openChat(activity: ComponentActivity, vm: ChatViewModel, agent: com.sonic.fast.ai.domain.model.AgentKind, id: String) {
+        vm.requestedMainChat.value = com.sonic.fast.ai.ui.navigation.ChatTarget(id, agent)
         HomeSnapshot.markSeen(id)
         HomeShortcuts.reportUsed(activity, id)
     }

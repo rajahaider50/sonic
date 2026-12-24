@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.desktop.session
+package com.sonic.fast.ai.desktop.session
 
-import com.sonic.`super`.fast.ai.data.devicelink.*
-import com.sonic.`super`.fast.ai.data.agent.AgentChatBackend
-import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
-import com.sonic.`super`.fast.ai.data.agent.queue.*
-import com.sonic.`super`.fast.ai.desktop.profile.*
-import com.sonic.`super`.fast.ai.desktop.transport.*
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
-import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.data.devicelink.*
+import com.sonic.fast.ai.data.agent.AgentChatBackend
+import com.sonic.fast.ai.data.agent.ChatSessionStore
+import com.sonic.fast.ai.data.agent.queue.*
+import com.sonic.fast.ai.desktop.profile.*
+import com.sonic.fast.ai.desktop.transport.*
+import com.sonic.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.Conversation
 import java.io.IOException
 import java.nio.file.Files
 import kotlinx.coroutines.*
@@ -66,7 +66,7 @@ internal class DesktopChatSessionTest {
     }
 
     private class Backend(val store: ChatSessionStore, val scope: CoroutineScope) : AgentChatBackend {
-        override val kind = com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX
+        override val kind = com.sonic.fast.ai.domain.model.AgentKind.CODEX
         override val conversations = store.conversations
         override val currentConversation = store.currentConversation
         override val messages = store.messages

@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.ui.files
+package com.sonic.fast.ai.ui.files
 
-import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
-import com.sonic.`super`.fast.ai.data.files.ExplorerSide
-import com.sonic.`super`.fast.ai.data.files.FileKinds.formatSize
-import com.sonic.`super`.fast.ai.data.files.storage.*
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.fast.ai.data.files.ExplorerSide
+import com.sonic.fast.ai.data.files.FileKinds.formatSize
+import com.sonic.fast.ai.data.files.storage.*
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
 import android.content.Context
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*

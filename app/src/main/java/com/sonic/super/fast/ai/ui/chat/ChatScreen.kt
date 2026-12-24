@@ -1,20 +1,20 @@
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.AppViewMode
-import com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.theme.EtaSurface
-import com.sonic.`super`.fast.ai.theme.LocalChatScheme
-import com.sonic.`super`.fast.ai.ui.components.BottomBarSidePadding
-import com.sonic.`super`.fast.ai.ui.components.BottomBarVerticalPadding
-import com.sonic.`super`.fast.ai.ui.components.pageImeTarget
-import com.sonic.`super`.fast.ai.ui.components.EmbeddedTabs
-import com.sonic.`super`.fast.ai.ui.components.ChatWindow
-import com.sonic.`super`.fast.ai.ui.components.ChatHeaderBand
-import com.sonic.`super`.fast.ai.ui.components.ChatToast
-import com.sonic.`super`.fast.ai.ui.components.ChatToastType
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
-import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.fast.ai.AppViewMode
+import com.sonic.fast.ai.data.agent.agy.AgyProvider
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.theme.EtaSurface
+import com.sonic.fast.ai.theme.LocalChatScheme
+import com.sonic.fast.ai.ui.components.BottomBarSidePadding
+import com.sonic.fast.ai.ui.components.BottomBarVerticalPadding
+import com.sonic.fast.ai.ui.components.pageImeTarget
+import com.sonic.fast.ai.ui.components.EmbeddedTabs
+import com.sonic.fast.ai.ui.components.ChatWindow
+import com.sonic.fast.ai.ui.components.ChatHeaderBand
+import com.sonic.fast.ai.ui.components.ChatToast
+import com.sonic.fast.ai.ui.components.ChatToastType
+import com.sonic.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.rememberFilePickerLauncher
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -47,11 +47,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import com.sonic.`super`.fast.ai.ui.components.LocalRevealBlock
-import com.sonic.`super`.fast.ai.ui.components.RevealBlock
-import com.sonic.`super`.fast.ai.ui.components.LocalWorkContext
-import com.sonic.`super`.fast.ai.ui.components.WorkContext
-import com.sonic.`super`.fast.ai.ui.components.isWork
+import com.sonic.fast.ai.ui.components.LocalRevealBlock
+import com.sonic.fast.ai.ui.components.RevealBlock
+import com.sonic.fast.ai.ui.components.LocalWorkContext
+import com.sonic.fast.ai.ui.components.WorkContext
+import com.sonic.fast.ai.ui.components.isWork
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.shape.CircleShape
@@ -66,7 +66,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -92,72 +92,72 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.collectAsState
-import com.sonic.`super`.fast.ai.data.daemon.FileNode
-import com.sonic.`super`.fast.ai.data.daemon.IdeApiClient
-import com.sonic.`super`.fast.ai.data.daemon.ProjectItem
-import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexState
-import com.sonic.`super`.fast.ai.data.agent.codex.codexProviderOf
-import com.sonic.`super`.fast.ai.domain.model.AiModel
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.components.AgentControls
-import com.sonic.`super`.fast.ai.ui.components.accent
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.domain.model.ToolType
-import com.sonic.`super`.fast.ai.theme.*
+import com.sonic.fast.ai.data.daemon.FileNode
+import com.sonic.fast.ai.data.daemon.IdeApiClient
+import com.sonic.fast.ai.data.daemon.ProjectItem
+import com.sonic.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.fast.ai.data.agent.claude.ClaudeChatBackend
+import com.sonic.fast.ai.data.agent.claude.ClaudeStatus
+import com.sonic.fast.ai.data.agent.codex.CodexState
+import com.sonic.fast.ai.data.agent.codex.codexProviderOf
+import com.sonic.fast.ai.domain.model.AiModel
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.components.AgentControls
+import com.sonic.fast.ai.ui.components.accent
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.ToolType
+import com.sonic.fast.ai.theme.*
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import com.sonic.`super`.fast.ai.ui.components.ActiveContextSummaryCard
-import com.sonic.`super`.fast.ai.ui.components.AttachmentSelectorBottomSheet
-import com.sonic.`super`.fast.ai.ui.components.ChatInputBar
-import com.sonic.`super`.fast.ai.ui.components.ChatTelemetryDialog
-import com.sonic.`super`.fast.ai.ui.components.LiveSummarizingCard
-import com.sonic.`super`.fast.ai.ui.components.MessageBubble
-import com.sonic.`super`.fast.ai.ui.components.RawPayloadDialog
-import com.sonic.`super`.fast.ai.ui.components.TerminalInspectorDialog
-import com.sonic.`super`.fast.ai.ui.components.LocalTerminalDialog
-import com.sonic.`super`.fast.ai.ui.components.LocalTerminalContent
-import com.sonic.`super`.fast.ai.ui.settings.LocalToolsInstallDialog
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup
-import com.sonic.`super`.fast.ai.ui.drawer.ChatHistoryDrawer
-import com.sonic.`super`.fast.ai.ui.drawer.HistoryPane
-import com.sonic.`super`.fast.ai.ui.drawer.HistoryRef
-import com.sonic.`super`.fast.ai.ui.models.AgyModelPicker
-import com.sonic.`super`.fast.ai.ui.models.ThinkingSelectorBottomSheet
-import com.sonic.`super`.fast.ai.ui.navigation.LocalWindowNavigation
-import com.sonic.`super`.fast.ai.ui.navigation.LocalDrawerSlide
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsLaunch
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsRoute
-import com.sonic.`super`.fast.ai.ui.components.MarkdownBlock
-import com.sonic.`super`.fast.ai.ui.components.MarkdownBlockView
-import com.sonic.`super`.fast.ai.ui.components.isSelectableText
-import com.sonic.`super`.fast.ai.ui.components.isFeedText
-import com.sonic.`super`.fast.ai.ui.components.feedPlainText
-import com.sonic.`super`.fast.ai.ui.components.feedselect.FeedSelectionLayer
-import com.sonic.`super`.fast.ai.ui.components.feedselect.LocalFeedIsland
-import com.sonic.`super`.fast.ai.ui.components.feedselect.LocalFeedItem
-import com.sonic.`super`.fast.ai.ui.components.feedselect.rememberFeedSelectionState
-import com.sonic.`super`.fast.ai.ui.components.parseMarkdownBlocks
-import com.sonic.`super`.fast.ai.ui.components.UserMessageBubble
-import com.sonic.`super`.fast.ai.ui.components.AssistantMessageFooter
-import com.sonic.`super`.fast.ai.ui.components.ThinkingAccordion
-import com.sonic.`super`.fast.ai.ui.components.ConnectionStatusBadge
-import com.sonic.`super`.fast.ai.ui.components.FileLinkHandler
-import com.sonic.`super`.fast.ai.ui.components.LocalFileLinkHandler
-import com.sonic.`super`.fast.ai.ui.components.FileDetailsDialog
-import com.sonic.`super`.fast.ai.ui.components.MarkdownDocViewerModal
-import com.sonic.`super`.fast.ai.ui.components.SharedChatViewerModal
-import com.sonic.`super`.fast.ai.ui.components.SharedChatLoadingDialog
-import com.sonic.`super`.fast.ai.ui.components.ProjectPickerDialog
-import com.sonic.`super`.fast.ai.ui.components.ToolCallExpansionCache
-import com.sonic.`super`.fast.ai.ui.components.CodeBlockExpansionCache
-import com.sonic.`super`.fast.ai.ui.bubble.FloatingChatActivity
-import com.sonic.`super`.fast.ai.ui.drawer.ArtifactsDrawerContent
+import com.sonic.fast.ai.ui.components.ActiveContextSummaryCard
+import com.sonic.fast.ai.ui.components.AttachmentSelectorBottomSheet
+import com.sonic.fast.ai.ui.components.ChatInputBar
+import com.sonic.fast.ai.ui.components.ChatTelemetryDialog
+import com.sonic.fast.ai.ui.components.LiveSummarizingCard
+import com.sonic.fast.ai.ui.components.MessageBubble
+import com.sonic.fast.ai.ui.components.RawPayloadDialog
+import com.sonic.fast.ai.ui.components.TerminalInspectorDialog
+import com.sonic.fast.ai.ui.components.LocalTerminalDialog
+import com.sonic.fast.ai.ui.components.LocalTerminalContent
+import com.sonic.fast.ai.ui.settings.LocalToolsInstallDialog
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.ui.onboarding.FirstSetup
+import com.sonic.fast.ai.ui.drawer.ChatHistoryDrawer
+import com.sonic.fast.ai.ui.drawer.HistoryPane
+import com.sonic.fast.ai.ui.drawer.HistoryRef
+import com.sonic.fast.ai.ui.models.AgyModelPicker
+import com.sonic.fast.ai.ui.models.ThinkingSelectorBottomSheet
+import com.sonic.fast.ai.ui.navigation.LocalWindowNavigation
+import com.sonic.fast.ai.ui.navigation.LocalDrawerSlide
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.navigation.SettingsLaunch
+import com.sonic.fast.ai.ui.settings.navigation.SettingsRoute
+import com.sonic.fast.ai.ui.components.MarkdownBlock
+import com.sonic.fast.ai.ui.components.MarkdownBlockView
+import com.sonic.fast.ai.ui.components.isSelectableText
+import com.sonic.fast.ai.ui.components.isFeedText
+import com.sonic.fast.ai.ui.components.feedPlainText
+import com.sonic.fast.ai.ui.components.feedselect.FeedSelectionLayer
+import com.sonic.fast.ai.ui.components.feedselect.LocalFeedIsland
+import com.sonic.fast.ai.ui.components.feedselect.LocalFeedItem
+import com.sonic.fast.ai.ui.components.feedselect.rememberFeedSelectionState
+import com.sonic.fast.ai.ui.components.parseMarkdownBlocks
+import com.sonic.fast.ai.ui.components.UserMessageBubble
+import com.sonic.fast.ai.ui.components.AssistantMessageFooter
+import com.sonic.fast.ai.ui.components.ThinkingAccordion
+import com.sonic.fast.ai.ui.components.ConnectionStatusBadge
+import com.sonic.fast.ai.ui.components.FileLinkHandler
+import com.sonic.fast.ai.ui.components.LocalFileLinkHandler
+import com.sonic.fast.ai.ui.components.FileDetailsDialog
+import com.sonic.fast.ai.ui.components.MarkdownDocViewerModal
+import com.sonic.fast.ai.ui.components.SharedChatViewerModal
+import com.sonic.fast.ai.ui.components.SharedChatLoadingDialog
+import com.sonic.fast.ai.ui.components.ProjectPickerDialog
+import com.sonic.fast.ai.ui.components.ToolCallExpansionCache
+import com.sonic.fast.ai.ui.components.CodeBlockExpansionCache
+import com.sonic.fast.ai.ui.bubble.FloatingChatActivity
+import com.sonic.fast.ai.ui.drawer.ArtifactsDrawerContent
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -171,11 +171,11 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.ui.cloud.cloudProjectsSection
-import com.sonic.`super`.fast.ai.ui.components.hiddenWhileOffscreen
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.cloud.cloudProjectsSection
+import com.sonic.fast.ai.ui.components.hiddenWhileOffscreen
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
 
 enum class ScrollDirection { UP, DOWN }
 
@@ -355,7 +355,7 @@ fun ChatScreen(
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(Unit) {
-        val detach = com.sonic.`super`.fast.ai.data.audio.ChatReadAloud.attachHost()
+        val detach = com.sonic.fast.ai.data.audio.ChatReadAloud.attachHost()
         onDispose(detach)
     }
     DisposableEffect(lifecycleOwner) {
@@ -374,18 +374,18 @@ fun ChatScreen(
 
     val conversations by viewModel.conversations.collectAsState(context = Dispatchers.Default)
     val jarvisConversations by viewModel.jarvisConversations.collectAsState(context = Dispatchers.Default)
-    val jarvisEnabled by com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences.enabled.state.collectAsState()
+    val jarvisEnabled by com.sonic.fast.ai.data.jarvis.JarvisPreferences.enabled.state.collectAsState()
     val currentConv by viewModel.currentConversation.collectAsState()
     // a Claude Code subagent's transcript: it can only be read
     val isReadOnlyChat = currentConv?.readOnly == true
     val newChatAgent by viewModel.newChatAgent.collectAsState()
-    val isClaudeChat = currentConv?.agent == com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE
-    val isOpenCodeChat = currentConv?.agent == com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE
-    val isCodexChat = currentConv?.agent == com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX
+    val isClaudeChat = currentConv?.agent == com.sonic.fast.ai.domain.model.AgentKind.CLAUDE
+    val isOpenCodeChat = currentConv?.agent == com.sonic.fast.ai.domain.model.AgentKind.OPENCODE
+    val isCodexChat = currentConv?.agent == com.sonic.fast.ai.domain.model.AgentKind.CODEX
     /** An on-device chat (the app runs the model itself: no server, tools or app context). */
-    val isLocalChat = currentConv?.agent == com.sonic.`super`.fast.ai.domain.model.AgentKind.LOCAL
+    val isLocalChat = currentConv?.agent == com.sonic.fast.ai.domain.model.AgentKind.LOCAL
     /** A DeepSeek Harness chat (inside the content lambdas use com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen(): capture limit). */
-    val isDshChat = currentConv?.agent == com.sonic.`super`.fast.ai.domain.model.AgentKind.DSH
+    val isDshChat = currentConv?.agent == com.sonic.fast.ai.domain.model.AgentKind.DSH
     /** The chat on screen is Antigravity's (its hub, bridge banners and sign-in apply). */
     val isAgyChat = !isClaudeChat && !isOpenCodeChat && !isCodexChat && !isLocalChat && !isDshChat
     val openCodeBackend = viewModel.openCodeBackend
@@ -395,7 +395,7 @@ fun ChatScreen(
     val openCodeModelsError by openCodeBackend.modelsError.collectAsState()
     LaunchedEffect(Unit) {
         openCodeBackend.toasts.collect {
-            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(it, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
+            com.sonic.fast.ai.ui.components.AppToastHelper.showToast(it, com.sonic.fast.ai.ui.components.ChatToastType.INFO)
         }
     }
     val codexBackend = viewModel.codexBackend
@@ -409,12 +409,12 @@ fun ChatScreen(
     val codexModelsError by codexBackend.modelsError.collectAsState()
     LaunchedEffect(Unit) {
         codexBackend.toasts.collect {
-            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(it, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
+            com.sonic.fast.ai.ui.components.AppToastHelper.showToast(it, com.sonic.fast.ai.ui.components.ChatToastType.INFO)
         }
     }
     LaunchedEffect(Unit) {
         viewModel.dshBackend.toasts.collect {
-            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(it, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
+            com.sonic.fast.ai.ui.components.AppToastHelper.showToast(it, com.sonic.fast.ai.ui.components.ChatToastType.INFO)
         }
     }
     val dshPending by viewModel.dshBackend.pendingApprovals.collectAsState()
@@ -422,17 +422,17 @@ fun ChatScreen(
     val dshStatus by viewModel.dshBackend.status.collectAsState()
     val dshModelsError by viewModel.dshBackend.modelsError.collectAsState()
     // a fresh Jarvis text chat has the agent picker too; switching starts it again with that agent, still a Jarvis chat
-    val jarvisManagers by com.sonic.`super`.fast.ai.data.jarvis.JarvisManagers.managers.collectAsState()
+    val jarvisManagers by com.sonic.fast.ai.data.jarvis.JarvisManagers.managers.collectAsState()
     val isJarvisTextChat = currentConv?.id?.let { it in jarvisManagers.keys } == true
     val isFreshNewChat = currentConv == null || currentConv?.title == "New Chat"
     // switching the agent of a new chat starts it again under a new id: the text typed so far goes along to it (read
     // when the chat changes, see the draft effect below)
     val carryDraftToNewChat = remember { booleanArrayOf(false) }
-    val pickAgent: (com.sonic.`super`.fast.ai.domain.model.AgentKind) -> Unit = { agent ->
+    val pickAgent: (com.sonic.fast.ai.domain.model.AgentKind) -> Unit = { agent ->
         val id = currentConv?.id
         if (isJarvisTextChat && id != null) {
             if (currentConv?.agent != agent) carryDraftToNewChat[0] = true
-            com.sonic.`super`.fast.ai.data.jarvis.JarvisController.switchTextChatAgent(id, agent)
+            com.sonic.fast.ai.data.jarvis.JarvisController.switchTextChatAgent(id, agent)
         } else if (viewModel.setNewChatAgent(agent)) {
             carryDraftToNewChat[0] = true
         }
@@ -444,7 +444,7 @@ fun ChatScreen(
     var showClaudeLogin by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         viewModel.claudeAccount.messages.collect {
-            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(it, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
+            com.sonic.fast.ai.ui.components.AppToastHelper.showToast(it, com.sonic.fast.ai.ui.components.ChatToastType.INFO)
         }
     }
     // True while none of the newest message's rows is on screen (the user reads older messages while a reply may be
@@ -494,7 +494,7 @@ fun ChatScreen(
     val activeInstances by viewModel.activeInstances.collectAsState()
     val isActivelyRunning by viewModel.isCurrentChatActivelyRunning.collectAsState()
     // TalkBack on: the chat speaks "Reply finished", approvals and questions (ChatTalkBackAnnouncer); off: nothing runs
-    val talkBackOn = com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn()
+    val talkBackOn = com.sonic.fast.ai.ui.components.rememberTalkBackOn()
     val isBackgroundActive by viewModel.isCurrentChatBackgroundActive.collectAsState()
     val queuedMessages by viewModel.queuedMessages.collectAsState()
     val quotaSummary by viewModel.quotaSummary.collectAsState()
@@ -508,8 +508,8 @@ fun ChatScreen(
     var showThemePanel by remember { mutableStateOf(false) }
     // Connect to PC: the side bar's PC button and its sheet
     val pcContext = LocalContext.current
-    LaunchedEffect(Unit) { com.sonic.`super`.fast.ai.data.pc.PcConnect.init(pcContext) }
-    val pcConnectEnabled by com.sonic.`super`.fast.ai.data.pc.PcConnect.enabled.collectAsState()
+    LaunchedEffect(Unit) { com.sonic.fast.ai.data.pc.PcConnect.init(pcContext) }
+    val pcConnectEnabled by com.sonic.fast.ai.data.pc.PcConnect.enabled.collectAsState()
     var showPcSheet by remember { mutableStateOf(false) }
     val agyHubUrl by viewModel.agyHubUrl.collectAsState(initial = AuthPreferences.currentHubUrl)
     val groupChatsByWorkspace by viewModel.groupChatsByWorkspace.collectAsState()
@@ -520,7 +520,7 @@ fun ChatScreen(
     val chatHeaderItems by viewModel.chatHeaderItems.collectAsState()
     // a chat's actions (rename, archive, export…): the sidebar's long-press sheet and the header's ⋮ menu share them
     val chatDrawerActions = remember(viewModel) {
-        com.sonic.`super`.fast.ai.ui.drawer.ClaudeDrawerActions(
+        com.sonic.fast.ai.ui.drawer.ClaudeDrawerActions(
             loadMessages = { id ->
                 if (viewModel.openCodeBackend.conversations.value.any { it.id == id }) viewModel.loadOpenCodeMessages(id)
                 else if (viewModel.codexBackend.conversations.value.any { it.id == id }) viewModel.loadCodexMessages(id)
@@ -557,11 +557,11 @@ fun ChatScreen(
     var showLocalTerminalDialog by rememberSaveable { mutableStateOf(false) }
     var showLocalToolsInstallDialog by remember { mutableStateOf(false) }
     var showLocalServerOutputDialog by remember { mutableStateOf(false) }
-    val serverStatus by com.sonic.`super`.fast.ai.data.local.LocalServerManager.status.collectAsState()
-    val isLocalRunning = serverStatus is com.sonic.`super`.fast.ai.data.local.LocalServerStatus.Running
-    val isLocalStarting = serverStatus is com.sonic.`super`.fast.ai.data.local.LocalServerStatus.Starting
-    val isLocalStopped = serverStatus is com.sonic.`super`.fast.ai.data.local.LocalServerStatus.Stopped
-    val isLocalError = serverStatus is com.sonic.`super`.fast.ai.data.local.LocalServerStatus.Error
+    val serverStatus by com.sonic.fast.ai.data.local.LocalServerManager.status.collectAsState()
+    val isLocalRunning = serverStatus is com.sonic.fast.ai.data.local.LocalServerStatus.Running
+    val isLocalStarting = serverStatus is com.sonic.fast.ai.data.local.LocalServerStatus.Starting
+    val isLocalStopped = serverStatus is com.sonic.fast.ai.data.local.LocalServerStatus.Stopped
+    val isLocalError = serverStatus is com.sonic.fast.ai.data.local.LocalServerStatus.Error
     var showRawPayloadDialog by remember { mutableStateOf<String?>(null) }
     var showChatTelemetryDialog by remember { mutableStateOf(false) }
     val showSettingsDialog = navigation.history.top.isSettings
@@ -579,12 +579,12 @@ fun ChatScreen(
     }
 
     // Antigravity cloud agents (Remote Agents): cloud projects, through the hub
-    LaunchedEffect(Unit) { com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.init(context) }
-    val cloudProjects by com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.projects.collectAsState()
+    LaunchedEffect(Unit) { com.sonic.fast.ai.data.agent.agy.AgyCloud.init(context) }
+    val cloudProjects by com.sonic.fast.ai.data.agent.agy.AgyCloud.projects.collectAsState()
     // off by default (Settings → Antigravity → Cloud agents): then nothing cloud is asked for or shown
-    val cloudEnabled by com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.enabled.collectAsState()
+    val cloudEnabled by com.sonic.fast.ai.data.agent.agy.AgyCloud.enabled.collectAsState()
     LaunchedEffect(systemConnectionState.canSend, cloudEnabled) {
-        if (systemConnectionState.canSend && cloudEnabled) com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.refreshProjects()
+        if (systemConnectionState.canSend && cloudEnabled) com.sonic.fast.ai.data.agent.agy.AgyCloud.refreshProjects()
     }
     var showCloudProjects by remember { mutableStateOf(false) }
     var showCloudCreate by remember { mutableStateOf(false) }
@@ -594,20 +594,20 @@ fun ChatScreen(
     var showCloudRunCommand by remember { mutableStateOf(false) }
 
     // Antigravity voice call (a live spoken call with the agent about the chat on screen)
-    val voiceCall by com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.state.collectAsState()
+    val voiceCall by com.sonic.fast.ai.data.voice.AgyVoiceCall.state.collectAsState()
     val agyPickedModel by viewModel.agyBackend.selectedModelId.collectAsState()
     val beginVoiceCall: () -> Unit = {
         val title = currentConv?.title?.takeIf { it.isNotBlank() && it != "New Chat" } ?: if (isCodexChat) "Codex voice" else L.chat.screen.voiceChat
         if (isCodexChat) {
-            com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.startCodex(context, title) { codexBackend.prepareVoiceCall() }
+            com.sonic.fast.ai.data.voice.AgyVoiceCall.startCodex(context, title) { codexBackend.prepareVoiceCall() }
         } else {
-            com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.start(context, title) { viewModel.agyBackend.prepareVoiceCall() }
+            com.sonic.fast.ai.data.voice.AgyVoiceCall.start(context, title) { viewModel.agyBackend.prepareVoiceCall() }
         }
     }
     val voiceCallPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) beginVoiceCall()
-        else com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
-            L.chat.screen.voiceCallsNeedMicrophoneAccess, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
+        else com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
+            L.chat.screen.voiceCallsNeedMicrophoneAccess, com.sonic.fast.ai.ui.components.ChatToastType.ERROR
         )
     }
     val callWithMicPermission: () -> Unit = {
@@ -619,36 +619,36 @@ fun ChatScreen(
     // before the first call: pick a voice (swipe through them and hear each one)
     var showVoicePicker by remember { mutableStateOf(false) }
     val onStartVoiceCall: () -> Unit = {
-        com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences.init(context)
+        com.sonic.fast.ai.data.voice.AgyVoicePreferences.init(context)
         when {
-            voiceCall.active -> com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.setMinimized(false)
+            voiceCall.active -> com.sonic.fast.ai.data.voice.AgyVoiceCall.setMinimized(false)
             isCodexChat -> {
-                if (codexState != com.sonic.`super`.fast.ai.data.agent.codex.CodexState.READY) {
-                    com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
-                        "Connect Codex to start a voice call (Settings → Codex).", com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
+                if (codexState != com.sonic.fast.ai.data.agent.codex.CodexState.READY) {
+                    com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
+                        "Connect Codex to start a voice call (Settings → Codex).", com.sonic.fast.ai.ui.components.ChatToastType.ERROR
                     )
                 } else {
                     callWithMicPermission()
                 }
             }
-            !systemConnectionState.canSend -> com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
-                L.chat.screen.startTheServerToCallAntigravity, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
+            !systemConnectionState.canSend -> com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
+                L.chat.screen.startTheServerToCallAntigravity, com.sonic.fast.ai.ui.components.ChatToastType.ERROR
             )
             // agy refuses voice calls for cloud chats (its /voice/ws answers 404 for them)
-            currentConv?.cloudProjectId != null -> com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
-                com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.CLOUD_CHAT_NO_VOICE, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO
+            currentConv?.cloudProjectId != null -> com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
+                com.sonic.fast.ai.data.voice.AgyVoiceCall.CLOUD_CHAT_NO_VOICE, com.sonic.fast.ai.ui.components.ChatToastType.INFO
             )
-            !com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences.picked.value -> showVoicePicker = true
+            !com.sonic.fast.ai.data.voice.AgyVoicePreferences.picked.value -> showVoicePicker = true
             else -> callWithMicPermission()
         }
     }
     if (windowVisible && showVoicePicker) {
-        com.sonic.`super`.fast.ai.ui.voice.AgyVoicePickerDialog(
-            initialVoice = com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences.voice.value,
+        com.sonic.fast.ai.ui.voice.AgyVoicePickerDialog(
+            initialVoice = com.sonic.fast.ai.data.voice.AgyVoicePreferences.voice.value,
             actionLabel = { L.chat.screen.callWithValue(it) },
             onChoose = { name ->
-                com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences.setVoice(name)
-                com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences.setPicked()
+                com.sonic.fast.ai.data.voice.AgyVoicePreferences.setVoice(name)
+                com.sonic.fast.ai.data.voice.AgyVoicePreferences.setPicked()
                 showVoicePicker = false
                 callWithMicPermission()
             },
@@ -657,22 +657,22 @@ fun ChatScreen(
     }
     // the voice agent moved the call to another chat (it started a new one): show that chat
     LaunchedEffect(Unit) {
-        com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.conversationMoved.collect { id -> viewModel.selectConversation(id) }
+        com.sonic.fast.ai.data.voice.AgyVoiceCall.conversationMoved.collect { id -> viewModel.selectConversation(id) }
     }
     // the Voice call tile or shortcut opened the app (it was not running, or not ready to call out of sight): once the
     // server is up, open the last chat that had a call and call as the call button does (voice picker, mic permission)
     val startVoiceCallNow by rememberUpdatedState(onStartVoiceCall)
     LaunchedEffect(Unit) {
-        com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher.pending.collect { at ->
+        com.sonic.fast.ai.data.voice.VoiceCallLauncher.pending.collect { at ->
             if (at == 0L) return@collect
             val serverUp = kotlinx.coroutines.withTimeoutOrNull(90_000) {
                 viewModel.systemConnectionState.firstOrNull { it.canSend }
             } != null
-            if (!com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher.consumePending()) return@collect
+            if (!com.sonic.fast.ai.data.voice.VoiceCallLauncher.consumePending()) return@collect
             when {
-                com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.state.value.active -> com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.setMinimized(false)
-                !serverUp -> com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
-                    L.chat.screen.startTheServerToCallAntigravity, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
+                com.sonic.fast.ai.data.voice.AgyVoiceCall.state.value.active -> com.sonic.fast.ai.data.voice.AgyVoiceCall.setMinimized(false)
+                !serverUp -> com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
+                    L.chat.screen.startTheServerToCallAntigravity, com.sonic.fast.ai.ui.components.ChatToastType.ERROR
                 )
                 else -> {
                     viewModel.openLastCallChat()
@@ -683,7 +683,7 @@ fun ChatScreen(
     }
     // the model picked for the chat changed during the call: the agent plans with it from now on
     LaunchedEffect(agyPickedModel, voiceCall.inCall) {
-        if (voiceCall.inCall) com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.setPlanModel(viewModel.agyBackend.planModelNumber())
+        if (voiceCall.inCall) com.sonic.fast.ai.data.voice.AgyVoiceCall.setPlanModel(viewModel.agyBackend.planModelNumber())
     }
 
     val pendingApprovals by viewModel.pendingApprovals.collectAsState()
@@ -754,31 +754,31 @@ fun ChatScreen(
     // sign-out, show the sign-in (as after a fresh start) instead of only the error; custom-provider chats need no login
     val claudeNeedsLogin by claudeBackend.needsLogin.collectAsState()
     LaunchedEffect(claudeNeedsLogin, claudeChatState) {
-        if (claudeNeedsLogin && isClaudeChat && claudeChatState == com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus.SIGNED_OUT) showClaudeLogin = true
+        if (claudeNeedsLogin && isClaudeChat && claudeChatState == com.sonic.fast.ai.data.agent.claude.ClaudeStatus.SIGNED_OUT) showClaudeLogin = true
     }
     val openClaudeSetup = {
-        navigation.settings(SettingsLaunch(SettingsRoute.Claude(com.sonic.`super`.fast.ai.ui.claude.ClaudeSettingsPage.ACCOUNT)))
+        navigation.settings(SettingsLaunch(SettingsRoute.Claude(com.sonic.fast.ai.ui.claude.ClaudeSettingsPage.ACCOUNT)))
     }
-    val serverRestarting = serverStatus is com.sonic.`super`.fast.ai.data.local.LocalServerStatus.Starting ||
-        serverStatus is com.sonic.`super`.fast.ai.data.local.LocalServerStatus.Stopping
+    val serverRestarting = serverStatus is com.sonic.fast.ai.data.local.LocalServerStatus.Starting ||
+        serverStatus is com.sonic.fast.ai.data.local.LocalServerStatus.Stopping
     val restartLocalServer = {
-        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(if (AuthPreferences.currentRemoteMode) L.chat.screen.restartingTheServerOverSsh else L.chat.screen.restartingTheLocalServer, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
-        com.sonic.`super`.fast.ai.data.local.LocalServerManager.restartServer(context)
+        com.sonic.fast.ai.ui.components.AppToastHelper.showToast(if (AuthPreferences.currentRemoteMode) L.chat.screen.restartingTheServerOverSsh else L.chat.screen.restartingTheLocalServer, com.sonic.fast.ai.ui.components.ChatToastType.INFO)
+        com.sonic.fast.ai.data.local.LocalServerManager.restartServer(context)
     }
     val recheckClaude = {
-        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.screen.checkingClaudeCode, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
+        com.sonic.fast.ai.ui.components.AppToastHelper.showToast(L.chat.screen.checkingClaudeCode, com.sonic.fast.ai.ui.components.ChatToastType.INFO)
         viewModel.claudeAccount.refreshStatus()
     }
-    val agyCliInfo by com.sonic.`super`.fast.ai.data.remote.BridgeInfo.agyCli.collectAsState()
-    val agyNotInstalled = com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY in enabledAgents &&
-        com.sonic.`super`.fast.ai.ui.agents.agyNotInstalled(systemConnectionState, agyCliInfo)
+    val agyCliInfo by com.sonic.fast.ai.data.remote.BridgeInfo.agyCli.collectAsState()
+    val agyNotInstalled = com.sonic.fast.ai.domain.model.AgentKind.AGY in enabledAgents &&
+        com.sonic.fast.ai.ui.agents.agyNotInstalled(systemConnectionState, agyCliInfo)
     // installs right away; Settings → Antigravity → Account & CLI shows the progress (the hub starts when it is done)
     val installAgy = {
-        com.sonic.`super`.fast.ai.data.remote.BridgeInfo.installAgy()
+        com.sonic.fast.ai.data.remote.BridgeInfo.installAgy()
         navigation.settings(SettingsLaunch(SettingsSection.AGY_CLI))
     }
     val remoteDisconnected = AuthPreferences.isRemoteEndpoint() &&
-        systemConnectionState is com.sonic.`super`.fast.ai.data.remote.SystemConnectionState.Offline && hubStatus.status != "stopped"
+        systemConnectionState is com.sonic.fast.ai.data.remote.SystemConnectionState.Offline && hubStatus.status != "stopped"
     var reconnectGrace by remember(remoteDisconnected) { mutableStateOf(remoteDisconnected) }
     LaunchedEffect(remoteDisconnected) {
         if (remoteDisconnected) {
@@ -786,8 +786,8 @@ fun ChatScreen(
             reconnectGrace = false
         }
     }
-    val agyEntry = if (com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY in enabledAgents) {
-        com.sonic.`super`.fast.ai.ui.agents.agyStatusEntry(
+    val agyEntry = if (com.sonic.fast.ai.domain.model.AgentKind.AGY in enabledAgents) {
+        com.sonic.fast.ai.ui.agents.agyStatusEntry(
             state = systemConnectionState,
             remoteDisconnected = remoteDisconnected,
             reconnectGrace = reconnectGrace,
@@ -798,7 +798,7 @@ fun ChatScreen(
             onSignIn = { viewModel.loginToAgyHub(force = true) },
             onCheckAuth = { viewModel.checkAgyAuthStatus(userInitiated = true) },
             onRetry = {
-                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.screen.reconnectingToAntigravity, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
+                com.sonic.fast.ai.ui.components.AppToastHelper.showToast(L.chat.screen.reconnectingToAntigravity, com.sonic.fast.ai.ui.components.ChatToastType.INFO)
                 viewModel.retryConnections()
             },
             onRestartServer = restartLocalServer,
@@ -808,8 +808,8 @@ fun ChatScreen(
             onProvider = openAgyProvider
         )
     } else null
-    val claudeEntry = if (com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE in enabledAgents) {
-        com.sonic.`super`.fast.ai.ui.agents.claudeStatusEntry(
+    val claudeEntry = if (com.sonic.fast.ai.domain.model.AgentKind.CLAUDE in enabledAgents) {
+        com.sonic.fast.ai.ui.agents.claudeStatusEntry(
             state = claudeState,
             status = claudeStatus,
             hasCustomModels = claudeHasCustomModels,
@@ -821,22 +821,22 @@ fun ChatScreen(
             onRetry = recheckClaude
         )
     } else null
-    val openCodeEntry = if (com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE in enabledAgents) {
-        com.sonic.`super`.fast.ai.ui.agents.openCodeStatusEntry(
+    val openCodeEntry = if (com.sonic.fast.ai.domain.model.AgentKind.OPENCODE in enabledAgents) {
+        com.sonic.fast.ai.ui.agents.openCodeStatusEntry(
             state = openCodeState,
             status = openCodeStatus,
             serverRestarting = serverRestarting,
             // installs right away; Settings → OpenCode shows the progress
             onSetup = {
                 viewModel.openCodeBackend.startCliJob("install")
-                navigation.settings(SettingsLaunch(SettingsRoute.OpenCode(com.sonic.`super`.fast.ai.ui.opencode.OpenCodeSettingsPage.SERVER)))
+                navigation.settings(SettingsLaunch(SettingsRoute.OpenCode(com.sonic.fast.ai.ui.opencode.OpenCodeSettingsPage.SERVER)))
             },
             onRestartServer = restartLocalServer,
             onRetry = { viewModel.openCodeBackend.retryConnections() }
         )
     } else null
-    val codexEntry = if (com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX in enabledAgents) {
-        com.sonic.`super`.fast.ai.ui.agents.codexStatusEntry(
+    val codexEntry = if (com.sonic.fast.ai.domain.model.AgentKind.CODEX in enabledAgents) {
+        com.sonic.fast.ai.ui.agents.codexStatusEntry(
             state = codexState,
             status = codexStatus,
             account = codexAccount,
@@ -845,24 +845,24 @@ fun ChatScreen(
             // installs right away; Settings → Codex shows the progress
             onSetup = {
                 codexBackend.startCliJob("install")
-                navigation.settings(SettingsLaunch(SettingsRoute.Codex(com.sonic.`super`.fast.ai.ui.codex.CodexSettingsPage.ACCOUNT)))
+                navigation.settings(SettingsLaunch(SettingsRoute.Codex(com.sonic.fast.ai.ui.codex.CodexSettingsPage.ACCOUNT)))
             },
             // starts the sign-in; Settings → Codex shows the code or the browser link
             onSignIn = {
-                codexBackend.startLogin(deviceCode = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode)
-                navigation.settings(SettingsLaunch(SettingsRoute.Codex(com.sonic.`super`.fast.ai.ui.codex.CodexSettingsPage.ACCOUNT)))
+                codexBackend.startLogin(deviceCode = com.sonic.fast.ai.data.preferences.AuthPreferences.currentRemoteMode)
+                navigation.settings(SettingsLaunch(SettingsRoute.Codex(com.sonic.fast.ai.ui.codex.CodexSettingsPage.ACCOUNT)))
             },
             onRestartServer = restartLocalServer,
             onRetry = { codexBackend.retryConnections() }
         )
     } else null
-    val dshEntry = if (com.sonic.`super`.fast.ai.domain.model.AgentKind.DSH in enabledAgents) {
-        com.sonic.`super`.fast.ai.ui.agents.dshStatusEntry(
+    val dshEntry = if (com.sonic.fast.ai.domain.model.AgentKind.DSH in enabledAgents) {
+        com.sonic.fast.ai.ui.agents.dshStatusEntry(
             state = dshState,
             status = dshStatus,
             serverRestarting = serverRestarting,
             // asks first (6 minutes, 1.1 GB) on Settings → DeepSeek Harness → Install & server
-            onSetup = { navigation.dsh(com.sonic.`super`.fast.ai.ui.dsh.DshSettingsPage.SERVER) },
+            onSetup = { navigation.dsh(com.sonic.fast.ai.ui.dsh.DshSettingsPage.SERVER) },
             onRestartServer = restartLocalServer,
             onRetry = { viewModel.dshBackend.retryConnections() }
         )
@@ -870,32 +870,32 @@ fun ChatScreen(
     val agentEntries = listOfNotNull(agyEntry, claudeEntry, openCodeEntry, codexEntry, dshEntry)
 
     // Codex's "/" commands that open a screen of the app instead of going to Codex
-    val handleCodexCommand: (com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend.AppCommand) -> Unit = { cmd ->
+    val handleCodexCommand: (com.sonic.fast.ai.data.agent.codex.CodexChatBackend.AppCommand) -> Unit = { cmd ->
         when (cmd) {
-            com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend.AppCommand.MODEL_PICKER -> openChatModelSelector()
-            com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend.AppCommand.SETTINGS -> { navigation.settings(SettingsLaunch(SettingsSection.CODEX)) }
-            com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend.AppCommand.MCP -> {
-                navigation.settings(SettingsLaunch(SettingsRoute.Codex(com.sonic.`super`.fast.ai.ui.codex.CodexSettingsPage.MCP)))
+            com.sonic.fast.ai.data.agent.codex.CodexChatBackend.AppCommand.MODEL_PICKER -> openChatModelSelector()
+            com.sonic.fast.ai.data.agent.codex.CodexChatBackend.AppCommand.SETTINGS -> { navigation.settings(SettingsLaunch(SettingsSection.CODEX)) }
+            com.sonic.fast.ai.data.agent.codex.CodexChatBackend.AppCommand.MCP -> {
+                navigation.settings(SettingsLaunch(SettingsRoute.Codex(com.sonic.fast.ai.ui.codex.CodexSettingsPage.MCP)))
             }
-            com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend.AppCommand.NEW_CHAT -> viewModel.startNewChat(com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX)
+            com.sonic.fast.ai.data.agent.codex.CodexChatBackend.AppCommand.NEW_CHAT -> viewModel.startNewChat(com.sonic.fast.ai.domain.model.AgentKind.CODEX)
         }
     }
 
     // Slash commands Claude's CLI only shows in a terminal: the app opens its own screen instead
-    val handleClaudeCommand: (com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAppCommand) -> Unit = { cmd ->
+    val handleClaudeCommand: (com.sonic.fast.ai.data.agent.claude.ClaudeAppCommand) -> Unit = { cmd ->
         when (cmd) {
-            com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAppCommand.Usage -> showClaudeUsage = true
-            com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAppCommand.Context -> showClaudeContext = true
-            com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAppCommand.ModelPicker -> openChatModelSelector()
-            com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAppCommand.Mcp -> {
-                navigation.settings(SettingsLaunch(SettingsRoute.Claude(com.sonic.`super`.fast.ai.ui.claude.ClaudeSettingsPage.MCP)))
+            com.sonic.fast.ai.data.agent.claude.ClaudeAppCommand.Usage -> showClaudeUsage = true
+            com.sonic.fast.ai.data.agent.claude.ClaudeAppCommand.Context -> showClaudeContext = true
+            com.sonic.fast.ai.data.agent.claude.ClaudeAppCommand.ModelPicker -> openChatModelSelector()
+            com.sonic.fast.ai.data.agent.claude.ClaudeAppCommand.Mcp -> {
+                navigation.settings(SettingsLaunch(SettingsRoute.Claude(com.sonic.fast.ai.ui.claude.ClaudeSettingsPage.MCP)))
             }
-            com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAppCommand.Settings -> {
-                navigation.settings(SettingsLaunch(SettingsRoute.Claude(com.sonic.`super`.fast.ai.ui.claude.ClaudeSettingsPage.DEFAULTS)))
+            com.sonic.fast.ai.data.agent.claude.ClaudeAppCommand.Settings -> {
+                navigation.settings(SettingsLaunch(SettingsRoute.Claude(com.sonic.fast.ai.ui.claude.ClaudeSettingsPage.DEFAULTS)))
             }
-            com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAppCommand.NewChat -> viewModel.startNewChat(com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE)
-            is com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAppCommand.Done ->
-                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(cmd.message, com.sonic.`super`.fast.ai.ui.components.ChatToastType.SUCCESS)
+            com.sonic.fast.ai.data.agent.claude.ClaudeAppCommand.NewChat -> viewModel.startNewChat(com.sonic.fast.ai.domain.model.AgentKind.CLAUDE)
+            is com.sonic.fast.ai.data.agent.claude.ClaudeAppCommand.Done ->
+                com.sonic.fast.ai.ui.components.AppToastHelper.showToast(cmd.message, com.sonic.fast.ai.ui.components.ChatToastType.SUCCESS)
         }
     }
     var showAccountsDialog by remember { mutableStateOf(false) }
@@ -907,7 +907,7 @@ fun ChatScreen(
     }
 
     LaunchedEffect(Unit) {
-        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.toastFlow.collect { toast ->
+        com.sonic.fast.ai.ui.components.AppToastHelper.toastFlow.collect { toast ->
             currentToast = toast
         }
     }
@@ -1024,7 +1024,7 @@ fun ChatScreen(
             inputExpanded = false
             ToolCallExpansionCache.setChat(conversationKey)
             CodeBlockExpansionCache.setChat(conversationKey)
-            com.sonic.`super`.fast.ai.data.audio.ChatReadAloud.stop()
+            com.sonic.fast.ai.data.audio.ChatReadAloud.stop()
         }
     }
     // A setup failure didn't reach the agent. Return the unsent text without overwriting new typing.
@@ -1055,12 +1055,12 @@ fun ChatScreen(
     }
     // Run panel → "Send to chat": a run's command and output land in the message box (added after any draft), not sent
     if (!isInFloatingWindow) {
-        val runHandoff by com.sonic.`super`.fast.ai.data.run.RunPanel.chatHandoff.collectAsState()
+        val runHandoff by com.sonic.fast.ai.data.run.RunPanel.chatHandoff.collectAsState()
         LaunchedEffect(runHandoff) {
             val text = runHandoff ?: return@LaunchedEffect
             val current = inputState.text.toString()
             inputState.setTextAndPlaceCursorAtEnd(if (current.isBlank()) text else current.trimEnd() + "\n\n" + text)
-            com.sonic.`super`.fast.ai.data.run.RunPanel.chatHandoff.value = null
+            com.sonic.fast.ai.data.run.RunPanel.chatHandoff.value = null
         }
     }
     // The `/` and `@` popups depend only on the command / mention being typed, so ordinary typing doesn't redraw this screen
@@ -1073,19 +1073,19 @@ fun ChatScreen(
     var pendingMessageAction by remember { mutableStateOf<PendingMessageAction?>(null) }
     // Project checkpoints: the open chat's restore points, the "go back" sheet, and the one-time "track this project?"
     val messageCheckpoints by viewModel.messageCheckpoints.collectAsState()
-    val checkpointSettings by com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.settings.collectAsState()
-    var restoreSheetFor by remember { mutableStateOf<Pair<ChatMessage, com.sonic.`super`.fast.ai.data.checkpoint.CheckpointSummary>?>(null) }
-    var trackProjectAsk by remember { mutableStateOf<com.sonic.`super`.fast.ai.data.checkpoint.CheckpointProjectState?>(null) }
+    val checkpointSettings by com.sonic.fast.ai.data.checkpoint.ProjectCheckpoints.settings.collectAsState()
+    var restoreSheetFor by remember { mutableStateOf<Pair<ChatMessage, com.sonic.fast.ai.data.checkpoint.CheckpointSummary>?>(null) }
+    var trackProjectAsk by remember { mutableStateOf<com.sonic.fast.ai.data.checkpoint.CheckpointProjectState?>(null) }
     val askedTrackProjects = remember { mutableSetOf<String>() }
-    val newChatProjectPath = com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.pathOf(currentConv?.workspaceUri)
+    val newChatProjectPath = com.sonic.fast.ai.data.checkpoint.ProjectCheckpoints.pathOf(currentConv?.workspaceUri)
     val newChatEmpty = messages.isEmpty()
     LaunchedEffect(newChatProjectPath, newChatEmpty, checkpointSettings?.mode, currentConv?.isCloud) {
         val path = newChatProjectPath ?: return@LaunchedEffect
         if (!newChatEmpty || currentConv?.isCloud == true) return@LaunchedEffect
-        if (checkpointSettings?.mode != com.sonic.`super`.fast.ai.data.checkpoint.CheckpointSettings.MODE_SELECTED) return@LaunchedEffect
+        if (checkpointSettings?.mode != com.sonic.fast.ai.data.checkpoint.CheckpointSettings.MODE_SELECTED) return@LaunchedEffect
         if (path in askedTrackProjects) return@LaunchedEffect
         delay(400) // the project picker closes first
-        val st = com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.projectState(path).getOrNull() ?: return@LaunchedEffect
+        val st = com.sonic.fast.ai.data.checkpoint.ProjectCheckpoints.projectState(path).getOrNull() ?: return@LaunchedEffect
         if (st.shouldAsk) {
             askedTrackProjects.add(path)
             trackProjectAsk = st
@@ -1096,8 +1096,8 @@ fun ChatScreen(
     val isConversationsLoading by viewModel.isConversationsLoading.collectAsState()
     val hasReceivedInitialSync by viewModel.hasReceivedInitialSync.collectAsState()
     val isLoadingConversation by remember(screenFeedState) { derivedStateOf { screenFeedState.value.loadingFor(currentConv?.id) } }
-    val cachedCommands by com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.commands.collectAsState()
-    val allSlashCommands = if (isAgyChat) com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.forCurrentWorkspace(cachedCommands)
+    val cachedCommands by com.sonic.fast.ai.data.remote.SlashCommandsCache.commands.collectAsState()
+    val allSlashCommands = if (isAgyChat) com.sonic.fast.ai.data.remote.SlashCommandsCache.forCurrentWorkspace(cachedCommands)
         else emptyList()
     val codexSlashCommands by codexBackend.slashCommands.collectAsState()
     val openCodeSlashCommands by openCodeBackend.slashCommands.collectAsState()
@@ -1113,13 +1113,13 @@ fun ChatScreen(
             isOpenCodeChat -> openCodeBackend.refreshSlashCommands()
             isLocalChat || isDshChat -> {}
             // Antigravity's list is the chat's own (read again only when the chat, its folder or model changed)
-            systemConnectionState.isHubOnline -> com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.getCommands(agyHubUrl)
+            systemConnectionState.isHubOnline -> com.sonic.fast.ai.data.remote.SlashCommandsCache.getCommands(agyHubUrl)
         }
     }
 
     LaunchedEffect(agyHubUrl, systemConnectionState) {
         if (systemConnectionState.isHubOnline) {
-            com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.getCommands(agyHubUrl)
+            com.sonic.fast.ai.data.remote.SlashCommandsCache.getCommands(agyHubUrl)
             val curId = currentConv?.id
             val isExisting = currentConv != null && currentConv?.title != "New Chat" && conversations.any { it.id == currentConv?.id }
             if (!curId.isNullOrBlank() && curId != "new" && isExisting && messages.isEmpty()) {
@@ -1142,9 +1142,9 @@ fun ChatScreen(
         }
     }
     // Antigravity voice calls of this chat (saved by the hub) and the one going on now, as markers in the chat
-    val agyVoiceChats by com.sonic.`super`.fast.ai.data.voice.AgyVoiceChats.chats.collectAsState()
+    val agyVoiceChats by com.sonic.fast.ai.data.voice.AgyVoiceChats.chats.collectAsState()
     LaunchedEffect(currentConv?.id, isAgyChat) {
-        if (isAgyChat) currentConv?.id?.let { com.sonic.`super`.fast.ai.data.voice.AgyVoiceChats.refresh(it) }
+        if (isAgyChat) currentConv?.id?.let { com.sonic.fast.ai.data.voice.AgyVoiceChats.refresh(it) }
     }
     val voiceCallItems = remember(agyVoiceChats, currentConv?.id, isAgyChat, voiceCall.active, voiceCall.conversationId, voiceCall.startedAtWall) {
         val id = currentConv?.id
@@ -1161,15 +1161,15 @@ fun ChatScreen(
             }.sortedBy { it.startedAt }
         }
     }
-    var openVoiceTranscript by remember { mutableStateOf<com.sonic.`super`.fast.ai.data.voice.VoiceChatRecord?>(null) }
+    var openVoiceTranscript by remember { mutableStateOf<com.sonic.fast.ai.data.voice.VoiceChatRecord?>(null) }
     openVoiceTranscript?.let { rec ->
-        com.sonic.`super`.fast.ai.ui.voice.AgyVoiceTranscriptSheet(rec) { openVoiceTranscript = null }
+        com.sonic.fast.ai.ui.voice.AgyVoiceTranscriptSheet(rec) { openVoiceTranscript = null }
     }
     // Keep manual choices for this chat. Newly grouped steps start folded, even during a reply.
     // (back from a chat opened from this one, the pills that were open are open again: see ChatViewStash)
     val openStepGroups = remember(currentConv?.id) {
         mutableStateMapOf<String, Boolean>().apply {
-            com.sonic.`super`.fast.ai.ui.components.ChatViewStash.takeGroups(currentConv?.id)?.let { putAll(it) }
+            com.sonic.fast.ai.ui.components.ChatViewStash.takeGroups(currentConv?.id)?.let { putAll(it) }
         }
     }
     val linkOpenGroups by rememberUpdatedState(openStepGroups)
@@ -1285,13 +1285,13 @@ fun ChatScreen(
     val workContext = remember(convKey) { WorkContext { shouldAutoScroll = false } }
     var isUserDragging by remember { mutableStateOf(false) }
 
-    val focusCoordinator = com.sonic.`super`.fast.ai.ui.components.LocalAppFocusCoordinator.current
+    val focusCoordinator = com.sonic.fast.ai.ui.components.LocalAppFocusCoordinator.current
     val chatInputFocusRequester = remember { androidx.compose.ui.focus.FocusRequester() }
 
     val chatCanFocus by rememberUpdatedState(windowVisible)
     DisposableEffect(focusCoordinator) {
         focusCoordinator.registerScreen(
-            mode = com.sonic.`super`.fast.ai.AppViewMode.CHAT,
+            mode = com.sonic.fast.ai.AppViewMode.CHAT,
             onRequestFocus = {
                 try {
                     if (chatCanFocus) chatInputFocusRequester.requestFocus()
@@ -1302,7 +1302,7 @@ fun ChatScreen(
             }
         )
         onDispose {
-            focusCoordinator.unregisterScreen(com.sonic.`super`.fast.ai.AppViewMode.CHAT)
+            focusCoordinator.unregisterScreen(com.sonic.fast.ai.AppViewMode.CHAT)
         }
     }
 
@@ -1372,13 +1372,13 @@ fun ChatScreen(
     var userSentMessageTrigger by remember { mutableStateOf(0) }
     // Antigravity: "Compact now" (context dialog) sends /compact, when the hub has it and the chat is free
     val agyCompact: (() -> Unit)? = if (isAgyChat && !isActivelyRunning && attachments.isEmpty() &&
-        allSlashCommands.any { it.type == "command" && it.name.equals(com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.COMPACT, ignoreCase = true) }
+        allSlashCommands.any { it.type == "command" && it.name.equals(com.sonic.fast.ai.data.remote.SlashCommandsCache.COMPACT, ignoreCase = true) }
     ) ({
-        viewModel.sendMessage("/${com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.COMPACT}")
+        viewModel.sendMessage("/${com.sonic.fast.ai.data.remote.SlashCommandsCache.COMPACT}")
         userSentMessageTrigger++
     }) else null
 
-    val isDarkTheme = com.sonic.`super`.fast.ai.theme.isAppInDarkTheme()
+    val isDarkTheme = com.sonic.fast.ai.theme.isAppInDarkTheme()
 
     // Background prewarm to ensure zero UI-thread lag during scroll (recent window of 12 messages)
     LaunchedEffect(messages.size, isDarkTheme) {
@@ -1394,7 +1394,7 @@ fun ChatScreen(
     LaunchedEffect(userSentMessageTrigger) {
         if (userSentMessageTrigger > 0) {
             shouldAutoScroll = true
-            promptsAtSend = rowMessages.count { it.role == com.sonic.`super`.fast.ai.domain.model.MessageRole.USER }
+            promptsAtSend = rowMessages.count { it.role == com.sonic.fast.ai.domain.model.MessageRole.USER }
             if (feedItems.isNotEmpty()) listState.scrollToItem(feedItems.size)
             delay(3_000)
             promptsAtSend = -1
@@ -1403,7 +1403,7 @@ fun ChatScreen(
     LaunchedEffect(feedSnapshot) {
         val before = promptsAtSend
         if (before >= 0 && feedItems.isNotEmpty() &&
-            rowMessages.count { it.role == com.sonic.`super`.fast.ai.domain.model.MessageRole.USER } > before) {
+            rowMessages.count { it.role == com.sonic.fast.ai.domain.model.MessageRole.USER } > before) {
             promptsAtSend = -1
             listState.scrollToItem(feedItems.size)
         }
@@ -1417,7 +1417,7 @@ fun ChatScreen(
 
     // The end of a turn is one step: the working row stays until the reply's footer (tokens, actions) exists, then
     // the two cross-fade in place while the end of the chat stays pinned (no animated scroll afterwards)
-    val lastIsAssistantWithText = lastMsg?.role == com.sonic.`super`.fast.ai.domain.model.MessageRole.ASSISTANT && lastMsg.content.isNotEmpty()
+    val lastIsAssistantWithText = lastMsg?.role == com.sonic.fast.ai.domain.model.MessageRole.ASSISTANT && lastMsg.content.isNotEmpty()
     val footerShown = feedItems.lastOrNull() is ChatFeedItem.AssistantFooter
     var tailFinishing by remember(convKey) { mutableStateOf(false) }
     var wasRunning by remember(convKey) { mutableStateOf(isRunningOrStreaming) }
@@ -1495,7 +1495,7 @@ fun ChatScreen(
                 claudeModelsError != null -> L.chat.screen.modelsUnavailable
                 else -> L.chat.screen.chooseModel
             },
-            family = com.sonic.`super`.fast.ai.domain.model.ModelFamily.CLAUDE
+            family = com.sonic.fast.ai.domain.model.ModelFamily.CLAUDE
         )
     } else if (isOpenCodeChat) {
         enabledModels.find { it.id == selectedModelId } ?: AiModel(
@@ -1516,7 +1516,7 @@ fun ChatScreen(
                 selectedModelId.isNotBlank() -> selectedModelId
                 else -> L.chat.screen.chooseModel
             },
-            family = com.sonic.`super`.fast.ai.domain.model.ModelFamily.OTHER
+            family = com.sonic.fast.ai.domain.model.ModelFamily.OTHER
         )
     } else if (isDshChat) {
         enabledModels.find { it.id == selectedModelId } ?: AiModel(
@@ -1527,7 +1527,7 @@ fun ChatScreen(
                 dshModelsError != null -> L.chat.screen.noModels
                 else -> L.chat.screen.chooseModel
             },
-            family = com.sonic.`super`.fast.ai.domain.model.ModelFamily.OTHER
+            family = com.sonic.fast.ai.domain.model.ModelFamily.OTHER
         )
     } else if (customAgy && enabledModels.isEmpty()) {
         AiModel("", if (isRefreshingModels || agyProvider.busy) L.chat.screen.loadingModels else L.chat.screen.modelsUnavailable)
@@ -1535,8 +1535,8 @@ fun ChatScreen(
     // The picker and its animated anchor both name the model without the effort tier.
     val composerModel = remember(isAgyChat, currentModel, enabledModels) {
         if (isAgyChat && currentModel.baseName.isNotBlank() &&
-            enabledModels.count { com.sonic.`super`.fast.ai.domain.model.AgyQuotaGroups.modelKey(it) ==
-                com.sonic.`super`.fast.ai.domain.model.AgyQuotaGroups.modelKey(currentModel) } > 1
+            enabledModels.count { com.sonic.fast.ai.domain.model.AgyQuotaGroups.modelKey(it) ==
+                com.sonic.fast.ai.domain.model.AgyQuotaGroups.modelKey(currentModel) } > 1
         ) currentModel.copy(displayName = currentModel.baseName) else currentModel
     }
     val currentQuota = quotas.find { it.modelId == selectedModelId }
@@ -1555,25 +1555,25 @@ fun ChatScreen(
     val emptyHistory = remember { mutableStateListOf<String>() }
     val conversationBackStack = navigation.history.chatVisit?.conversations ?: emptyHistory
 
-    val startJarvisChat: (com.sonic.`super`.fast.ai.domain.model.AgentKind?) -> Unit = { agent ->
-        com.sonic.`super`.fast.ai.ui.teams.TeamsNav.closeMainChat()
+    val startJarvisChat: (com.sonic.fast.ai.domain.model.AgentKind?) -> Unit = { agent ->
+        com.sonic.fast.ai.ui.teams.TeamsNav.closeMainChat()
         conversationBackStack.clear()
-        val problem = com.sonic.`super`.fast.ai.data.jarvis.JarvisController.startTextChat(agent)
+        val problem = com.sonic.fast.ai.data.jarvis.JarvisController.startTextChat(agent)
         if (problem != null) android.widget.Toast.makeText(context, problem, android.widget.Toast.LENGTH_LONG).show()
         else drawerState.closeForChat()
     }
     val showJarvisShortcut = jarvisEnabled && !isJarvisTextChat
     var showJarvisModeConfirmation by rememberSaveable { mutableStateOf(false) }
-    val teamList by com.sonic.`super`.fast.ai.data.teams.TeamCore.chatList.collectAsState(context = Dispatchers.Default)
+    val teamList by com.sonic.fast.ai.data.teams.TeamCore.chatList.collectAsState(context = Dispatchers.Default)
     val newChatAgentPicker: @Composable () -> Unit = {
-        val teamMembers by com.sonic.`super`.fast.ai.data.teams.TeamCore.members.collectAsState()
-        val teamVersion by com.sonic.`super`.fast.ai.data.teams.TeamCore.version.collectAsState()
-        val teamPending by com.sonic.`super`.fast.ai.data.teams.TeamCore.pending.collectAsState()
-        val teamsAvailable = !isInFloatingWindow && com.sonic.`super`.fast.ai.data.teams.TeamCore.attached && (teamMembers.isNotEmpty() || teamList.chats.isNotEmpty())
+        val teamMembers by com.sonic.fast.ai.data.teams.TeamCore.members.collectAsState()
+        val teamVersion by com.sonic.fast.ai.data.teams.TeamCore.version.collectAsState()
+        val teamPending by com.sonic.fast.ai.data.teams.TeamCore.pending.collectAsState()
+        val teamsAvailable = !isInFloatingWindow && com.sonic.fast.ai.data.teams.TeamCore.attached && (teamMembers.isNotEmpty() || teamList.chats.isNotEmpty())
         val linkedTeamMember = remember(currentConv?.id, teamPending, teamVersion) {
-            if (com.sonic.`super`.fast.ai.data.teams.TeamCore.attached) com.sonic.`super`.fast.ai.data.teams.TeamCore.memberOfChat(currentConv?.id) else null
+            if (com.sonic.fast.ai.data.teams.TeamCore.attached) com.sonic.fast.ai.data.teams.TeamCore.memberOfChat(currentConv?.id) else null
         }
-        com.sonic.`super`.fast.ai.ui.components.AgentPicker(
+        com.sonic.fast.ai.ui.components.AgentPicker(
             selected = currentConv?.agent ?: newChatAgent,
             onSelect = pickAgent,
             agents = enabledAgents,
@@ -1581,7 +1581,7 @@ fun ChatScreen(
             statusLabels = agentEntries.associate { it.agent to it.label },
             onNewJarvisChat = if (showJarvisShortcut) { { showJarvisModeConfirmation = true } } else null,
             teamsSelected = linkedTeamMember != null,
-            onOpenTeams = if (teamsAvailable) { { com.sonic.`super`.fast.ai.ui.teams.TeamsOverlayState.showNewChatPicker.value = true } } else null
+            onOpenTeams = if (teamsAvailable) { { com.sonic.fast.ai.ui.teams.TeamsOverlayState.showNewChatPicker.value = true } } else null
         )
     }
 
@@ -1591,7 +1591,7 @@ fun ChatScreen(
         { targetId ->
             val currentId = currentConv?.id
             if (!currentId.isNullOrBlank() && !currentId.equals(targetId, ignoreCase = true)) {
-                com.sonic.`super`.fast.ai.ui.components.ChatViewStash.save(currentId, linkOpenGroups.toMap())
+                com.sonic.fast.ai.ui.components.ChatViewStash.save(currentId, linkOpenGroups.toMap())
                 conversationBackStack.add(currentId)
             }
             viewModel.selectConversation(targetId)
@@ -1625,7 +1625,7 @@ fun ChatScreen(
     val currentUriHandler = androidx.compose.ui.platform.LocalUriHandler.current
 
     // tapped paths that are not Markdown: text opens in the IDE, anything else (video, PDF, archive…) asks which app
-    val fileLinkOpener = com.sonic.`super`.fast.ai.ui.files.rememberFileLinkOpener(
+    val fileLinkOpener = com.sonic.fast.ai.ui.files.rememberFileLinkOpener(
         onOpenedInIde = onNavigateToIde,
         onPreviewMarkdown = { mdPath ->
             scope.launch {
@@ -1640,7 +1640,7 @@ fun ChatScreen(
         },
         onShowFolder = onNavigateToFiles?.let { showFiles ->
             { folder: String ->
-                com.sonic.`super`.fast.ai.data.files.ExplorerNav.open("screen", folder)
+                com.sonic.fast.ai.data.files.ExplorerNav.open("screen", folder)
                 showFiles()
             }
         }
@@ -1685,7 +1685,7 @@ fun ChatScreen(
                 if (target != null) {
                     val currentId = currentConv?.id
                     if (!currentId.isNullOrBlank() && !currentId.equals(target.id, ignoreCase = true)) {
-                        com.sonic.`super`.fast.ai.ui.components.ChatViewStash.save(currentId, linkOpenGroups.toMap())
+                        com.sonic.fast.ai.ui.components.ChatViewStash.save(currentId, linkOpenGroups.toMap())
                         conversationBackStack.add(currentId)
                     }
                     viewModel.selectConversation(target.id)
@@ -1694,17 +1694,17 @@ fun ChatScreen(
                     // not in the chat list (yet): a subagent's chat, opened from its tool card. Its agent follows from the
                     // id (Claude "agent-<id>", OpenCode "ses_…") or, for Antigravity, from the chat it was opened in.
                     val kind = when {
-                        cleanId.startsWith("agent-") -> com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE
-                        cleanId.startsWith("ses_") -> com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE
+                        cleanId.startsWith("agent-") -> com.sonic.fast.ai.domain.model.AgentKind.CLAUDE
+                        cleanId.startsWith("ses_") -> com.sonic.fast.ai.domain.model.AgentKind.OPENCODE
                         // a dsh subagent's chat (its id is a bare uuid): opened from a card in a dsh chat
-                        currentConv?.agent == com.sonic.`super`.fast.ai.domain.model.AgentKind.DSH -> com.sonic.`super`.fast.ai.domain.model.AgentKind.DSH
-                        currentConv?.agent == com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY && cleanId.matches(Regex("[0-9a-fA-F-]{16,}")) ->
-                            com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY
+                        currentConv?.agent == com.sonic.fast.ai.domain.model.AgentKind.DSH -> com.sonic.fast.ai.domain.model.AgentKind.DSH
+                        currentConv?.agent == com.sonic.fast.ai.domain.model.AgentKind.AGY && cleanId.matches(Regex("[0-9a-fA-F-]{16,}")) ->
+                            com.sonic.fast.ai.domain.model.AgentKind.AGY
                         else -> null
                     }
                     if (kind != null) {
                         currentConv?.id?.takeIf { it.isNotBlank() }?.let { currentId ->
-                            com.sonic.`super`.fast.ai.ui.components.ChatViewStash.save(currentId, linkOpenGroups.toMap())
+                            com.sonic.fast.ai.ui.components.ChatViewStash.save(currentId, linkOpenGroups.toMap())
                             conversationBackStack.add(currentId)
                         }
                         viewModel.selectConversation(cleanId, kind)
@@ -1718,7 +1718,7 @@ fun ChatScreen(
     }
 
     LaunchedEffect(fileLinkHandler) {
-        com.sonic.`super`.fast.ai.ui.components.ActiveFileLinkHandlerHolder.current = fileLinkHandler
+        com.sonic.fast.ai.ui.components.ActiveFileLinkHandlerHolder.current = fileLinkHandler
     }
 
     var pendingChatLinkUrl by remember { mutableStateOf<String?>(null) }
@@ -1733,7 +1733,7 @@ fun ChatScreen(
                     fileLinkHandler.onOpenConversation(convId)
                 } else if (uri.startsWith("http://", ignoreCase = true) || uri.startsWith("https://", ignoreCase = true)) {
                     when (viewModel.authPreferences.getChatLinkOpenModeSync().uppercase()) {
-                        "IN_APP" -> com.sonic.`super`.fast.ai.ui.components.openUrlInBuiltInBrowser(context, uri, currentOnNavigateToBrowser)
+                        "IN_APP" -> com.sonic.fast.ai.ui.components.openUrlInBuiltInBrowser(context, uri, currentOnNavigateToBrowser)
                         "EXTERNAL" -> runCatching { currentUriHandler.openUri(uri) }.onFailure { e ->
                             Log.e("ChatScreen", "Failed to open external URI: $uri", e)
                             AppToastHelper.showToast(L.chat.linkOpener.couldNotOpenExternal, ChatToastType.ERROR)
@@ -1756,7 +1756,7 @@ fun ChatScreen(
     val newChat: () -> Unit = {
         navigation.rememberMainChat()
         drawerState.closeForChat()
-        com.sonic.`super`.fast.ai.ui.teams.TeamsNav.closeMainChat()
+        com.sonic.fast.ai.ui.teams.TeamsNav.closeMainChat()
         conversationBackStack.clear()
         // A second New chat must not overwrite an unsent shared draft.
         val keepDraft = activeDraftKey == "new" && (inputState.text.isNotEmpty() || attachments.isNotEmpty() || isUploadingAttachment)
@@ -1777,19 +1777,19 @@ fun ChatScreen(
                 ?: chat?.title?.takeIf { it.isNotBlank() } ?: L.chat.screen.antigravityChat
             val displayedProjectName = when {
                 chat?.isCloud == true -> "☁ " + (cloudProjects.firstOrNull { it.id == chat.cloudProjectId }?.name
-                    ?: com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.projectName(chat.cloudProjectId) ?: L.chat.screen.cloud)
-                chat != null && chat.workspaceUri.isNotBlank() -> com.sonic.`super`.fast.ai.data.remote.HostFileUri.name(chat.workspaceUri).ifBlank { L.common.workspace }
+                    ?: com.sonic.fast.ai.data.agent.agy.AgyCloud.projectName(chat.cloudProjectId) ?: L.chat.screen.cloud)
+                chat != null && chat.workspaceUri.isNotBlank() -> com.sonic.fast.ai.data.remote.HostFileUri.name(chat.workspaceUri).ifBlank { L.common.workspace }
                 canChooseProject -> L.chat.screen.selectProject
                 else -> L.chat.screen.outside
             }
             val showStatus = isLocalToolsInstalled || AuthPreferences.currentRemoteMode ||
-                LocalEnvironmentManager.isInstalled(context) || systemConnectionState.status != com.sonic.`super`.fast.ai.data.remote.SystemStatus.OFFLINE
+                LocalEnvironmentManager.isInstalled(context) || systemConnectionState.status != com.sonic.fast.ai.data.remote.SystemStatus.OFFLINE
             val shortcuts = eligibleHeaderItems(chatHeaderItems, onNavigateToNotes != null, onNavigateToFiles != null, isInFloatingWindow)
             ChatHeader(
                 title = displayedChatTitle, project = displayedProjectName, canChooseProject = canChooseProject,
                 pinTarget = chat?.takeIf { !newChatEmpty && !it.readOnly && !isInFloatingWindow },
                 menuTarget = (listedConversation ?: chat)?.takeIf {
-                    !newChatEmpty && it.id.isNotBlank() && com.sonic.`super`.fast.ai.ui.drawer.conversationHasActions(it)
+                    !newChatEmpty && it.id.isNotBlank() && com.sonic.fast.ai.ui.drawer.conversationHasActions(it)
                 },
                 agents = agentEntries, showStatus = showStatus,
                 awakeReasons = screenAwakeReasons.takeIf { it.isNotEmpty() },
@@ -1810,7 +1810,7 @@ fun ChatScreen(
                         "browser" -> onNavigateToBrowser()
                         "notes" -> onNavigateToNotes?.invoke()
                         "files" -> onNavigateToFiles?.invoke()
-                        "run" -> com.sonic.`super`.fast.ai.data.run.RunPanel.show()
+                        "run" -> com.sonic.fast.ai.data.run.RunPanel.show()
                         "telemetry" -> showChatTelemetryDialog = true
                         "minimize" -> onMinimizeWindow()
                         "fullscreen" -> onOpenFullScreen()
@@ -1842,12 +1842,12 @@ fun ChatScreen(
 
     // Keep the drawer's captures out of the chat content lambda so its DEX constructor fits in an invoke instruction.
     val drawerContent: @Composable () -> Unit = {
-        val teamMembers by com.sonic.`super`.fast.ai.data.teams.TeamCore.members.collectAsState()
-        val teamStartup by com.sonic.`super`.fast.ai.data.teams.TeamCore.startupState.collectAsState()
-        val teamSpeaking by com.sonic.`super`.fast.ai.data.teams.chats.ChatEngine.speaking.collectAsState()
-        val selectedTeamChat by com.sonic.`super`.fast.ai.ui.teams.TeamsNav.mainChatId.collectAsState()
+        val teamMembers by com.sonic.fast.ai.data.teams.TeamCore.members.collectAsState()
+        val teamStartup by com.sonic.fast.ai.data.teams.TeamCore.startupState.collectAsState()
+        val teamSpeaking by com.sonic.fast.ai.data.teams.chats.ChatEngine.speaking.collectAsState()
+        val selectedTeamChat by com.sonic.fast.ai.ui.teams.TeamsNav.mainChatId.collectAsState()
         val teamChats = teamList.chats
-        val teamsAvailable = !isInFloatingWindow && teamStartup == com.sonic.`super`.fast.ai.data.teams.TeamCore.StartupState.READY &&
+        val teamsAvailable = !isInFloatingWindow && teamStartup == com.sonic.fast.ai.data.teams.TeamCore.StartupState.READY &&
             (teamMembers.isNotEmpty() || teamChats.isNotEmpty())
         ChatHistoryDrawer(
             pane = drawerState,
@@ -1863,30 +1863,30 @@ fun ChatScreen(
             teamChatUnread = teamList.unread,
             onSelectTeamChat = { chatId ->
                 drawerState.closeForChat()
-                com.sonic.`super`.fast.ai.ui.teams.TeamsNav.openChatInMain(chatId)
+                com.sonic.fast.ai.ui.teams.TeamsNav.openChatInMain(chatId)
             },
             onNewGroupChat = if (teamMembers.isNotEmpty()) {
                 {
                     drawerState.close()
-                    com.sonic.`super`.fast.ai.ui.teams.TeamsOverlayState.showNewGroup.value = true
+                    com.sonic.fast.ai.ui.teams.TeamsOverlayState.showNewGroup.value = true
                 }
             } else null,
             onNewMemberChat = if (teamMembers.isNotEmpty()) {
                 {
                     drawerState.close()
-                    com.sonic.`super`.fast.ai.ui.teams.TeamsOverlayState.showMemberPick.value = true
+                    com.sonic.fast.ai.ui.teams.TeamsOverlayState.showMemberPick.value = true
                 }
             } else null,
             onOpenTeamsHub = {
                 drawerState.close()
-                com.sonic.`super`.fast.ai.ui.teams.TeamsNav.open()
+                com.sonic.fast.ai.ui.teams.TeamsNav.open()
             },
             onDeleteTeamChat = { chatId ->
-                if (com.sonic.`super`.fast.ai.ui.teams.TeamsNav.mainChatId.value == chatId) com.sonic.`super`.fast.ai.ui.teams.TeamsNav.closeMainChat()
-                com.sonic.`super`.fast.ai.data.teams.TeamCore.deleteChat(chatId)
+                if (com.sonic.fast.ai.ui.teams.TeamsNav.mainChatId.value == chatId) com.sonic.fast.ai.ui.teams.TeamsNav.closeMainChat()
+                com.sonic.fast.ai.data.teams.TeamCore.deleteChat(chatId)
             },
             onMuteTeamChat = { chatId, until ->
-                com.sonic.`super`.fast.ai.data.teams.TeamCore.muteChat(chatId, until)
+                com.sonic.fast.ai.data.teams.TeamCore.muteChat(chatId, until)
             },
             currentConversationId = currentConv?.id,
             activeInstances = activeInstances,
@@ -1912,7 +1912,7 @@ fun ChatScreen(
             },
             onForkConversation = { id ->
                 drawerState.closeForChat()
-                com.sonic.`super`.fast.ai.ui.teams.TeamsNav.closeMainChat()
+                com.sonic.fast.ai.ui.teams.TeamsNav.closeMainChat()
                 conversationBackStack.clear()
                 viewModel.forkConversation(id)
             },
@@ -1938,8 +1938,8 @@ fun ChatScreen(
             },
             // the sidebar stays open: the picker floats over it so the new look shows on the sidebar and the chat
             onOpenThemes = { showThemePanel = !showThemePanel },
-            pcButton = if (pcConnectEnabled) ({ com.sonic.`super`.fast.ai.ui.pc.PcDrawerButton(onClick = { showPcSheet = true }) }) else null,
-            agyEnabled =com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY in enabledAgents,
+            pcButton = if (pcConnectEnabled) ({ com.sonic.fast.ai.ui.pc.PcDrawerButton(onClick = { showPcSheet = true }) }) else null,
+            agyEnabled =com.sonic.fast.ai.domain.model.AgentKind.AGY in enabledAgents,
             onOpenAccounts = if (agentEntries.isEmpty()) null else ({ showAccountsDialog = true }),
             claudeActions = chatDrawerActions
         )
@@ -1954,7 +1954,7 @@ fun ChatScreen(
             val mentionProjectPath = when {
                 currentConv?.isCloud == true -> null
                 currentConv == null -> activeChatProject?.path
-                else -> com.sonic.`super`.fast.ai.ui.components.LocalChatWorkspace.current?.takeIf { it.isNotBlank() }
+                else -> com.sonic.fast.ai.ui.components.LocalChatWorkspace.current?.takeIf { it.isNotBlank() }
             }
             val scopeKey = Triple(convKey, currentConv?.agent ?: newChatAgent, mentionProjectPath)
             var slashDismissed by remember(scopeKey, slashTrigger) { mutableStateOf(false) }
@@ -1975,34 +1975,34 @@ fun ChatScreen(
                     isClaudeChat -> viewModel.claudeBackend.refreshInfoForChat()
                     isCodexChat -> viewModel.codexBackend.refreshSkills()
                     isOpenCodeChat -> viewModel.openCodeBackend.refreshSlashCommands()
-                    com.sonic.`super`.fast.ai.ui.dsh.dshChatOnScreenNow() -> viewModel.dshBackend.refreshSkills()
-                    systemConnectionState.isHubOnline -> com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.refresh(agyHubUrl)
+                    com.sonic.fast.ai.ui.dsh.dshChatOnScreenNow() -> viewModel.dshBackend.refreshSkills()
+                    systemConnectionState.isHubOnline -> com.sonic.fast.ai.data.remote.SlashCommandsCache.refresh(agyHubUrl)
                 }
             }
 
             // `/plu:` browses custom Sonic plugins and their skills; custom commands join the normal list
-            val customCommands = com.sonic.`super`.fast.ai.data.remote.CustomSlashCommands.commands.toList()
-            val installedPlugins = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance.extensions.toList()
+            val customCommands = com.sonic.fast.ai.data.remote.CustomSlashCommands.commands.toList()
+            val installedPlugins = com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance.extensions.toList()
             val slashSuggestions = remember(scopeKey, slashQuery, effectiveSlashCommands, isSlashActive, slash?.nothingBefore, customCommands, installedPlugins) {
                 if (!isSlashActive) return@remember emptyList()
                 val candidates = if (slashQuery.startsWith("plu:", ignoreCase = true)) {
-                    com.sonic.`super`.fast.ai.data.remote.PromptExpansion.pluginSuggestions(slashQuery.substring(4))
+                    com.sonic.fast.ai.data.remote.PromptExpansion.pluginSuggestions(slashQuery.substring(4))
                 } else {
-                    com.sonic.`super`.fast.ai.data.remote.PromptExpansion.baseSlashItems(slash?.nothingBefore == true) + effectiveSlashCommands
+                    com.sonic.fast.ai.data.remote.PromptExpansion.baseSlashItems(slash?.nothingBefore == true) + effectiveSlashCommands
                 }
                 slashMatches(candidates, slashQuery)
             }
 
             // a Claude command that needs no argument runs on tap (when nothing else is typed and no turn runs);
             // Antigravity's /compact too (its other commands list no arguments, yet most take a task)
-            val slashRunsOnTap: (com.sonic.`super`.fast.ai.data.remote.SlashCommandItem) -> Boolean = { item ->
-                (isClaudeChat || ((isCodexChat || com.sonic.`super`.fast.ai.ui.dsh.dshChatOnScreenNow()) && item.type == "command") ||
-                    (isAgyChat && item.type == "command" && item.name.equals(com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.COMPACT, ignoreCase = true))) &&
+            val slashRunsOnTap: (com.sonic.fast.ai.data.remote.SlashCommandItem) -> Boolean = { item ->
+                (isClaudeChat || ((isCodexChat || com.sonic.fast.ai.ui.dsh.dshChatOnScreenNow()) && item.type == "command") ||
+                    (isAgyChat && item.type == "command" && item.name.equals(com.sonic.fast.ai.data.remote.SlashCommandsCache.COMPACT, ignoreCase = true))) &&
                     item.type != "app" && item.type != "plugin" && item.type != "custom" && item.argumentHint.isBlank() &&
                     slash?.nothingBefore == true && !isActivelyRunning && attachments.isEmpty() &&
                     !isUploadingAttachment && !isTranscribingAudio && !needsApiModel
             }
-            val overlays = com.sonic.`super`.fast.ai.ui.components.LocalChatOverlays.current
+            val overlays = com.sonic.fast.ai.ui.components.LocalChatOverlays.current
             val slashVisible = slashSuggestions.isNotEmpty() && !drawerState.revealed && !showArtifactsDrawer && !showSettingsDialog
             BackHandler(enabled = windowVisible && slashVisible && overlays?.menu == null) { slashDismissed = true }
             androidx.compose.animation.AnimatedVisibility(
@@ -2025,22 +2025,22 @@ fun ChatScreen(
                         val before = inputState.text.substring(0, slashIndex)
                         val appCmd = if (isClaudeChat && item.type == "app") viewModel.claudeBackend.appCommand(item.command) else null
                         val codexCmd = if (isCodexChat && item.type == "app") viewModel.codexBackend.appCommand(item.command) else null
-                        val agyContext = isAgyChat && item.type == "app" && item.name == com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.APP_CONTEXT
+                        val agyContext = isAgyChat && item.type == "app" && item.name == com.sonic.fast.ai.data.remote.SlashCommandsCache.APP_CONTEXT
                         when {
-                            appCmd == com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAppCommand.ModelPicker ||
-                                codexCmd == com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend.AppCommand.MODEL_PICKER ||
-                                (item.type == "app" && com.sonic.`super`.fast.ai.ui.dsh.dshChatOnScreenNow() &&
-                                    viewModel.dshBackend.appCommand(item.command) == com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend.AppCommand.MODEL_PICKER) -> {
+                            appCmd == com.sonic.fast.ai.data.agent.claude.ClaudeAppCommand.ModelPicker ||
+                                codexCmd == com.sonic.fast.ai.data.agent.codex.CodexChatBackend.AppCommand.MODEL_PICKER ||
+                                (item.type == "app" && com.sonic.fast.ai.ui.dsh.dshChatOnScreenNow() &&
+                                    viewModel.dshBackend.appCommand(item.command) == com.sonic.fast.ai.data.agent.dsh.DshChatBackend.AppCommand.MODEL_PICKER) -> {
                                 inputState.setTextAndPlaceCursorAtEnd(before)
                                 openChatModelSelector()
                             }
-                            item.type == "app" && com.sonic.`super`.fast.ai.ui.dsh.dshChatOnScreenNow() -> {
+                            item.type == "app" && com.sonic.fast.ai.ui.dsh.dshChatOnScreenNow() -> {
                                 inputState.setTextAndPlaceCursorAtEnd(before)
                                 focusManager.clearFocus(force = true)
                                 keyboardController?.hide()
-                                com.sonic.`super`.fast.ai.ui.dsh.runDshAppCommand(item.command, openChatModelSelector, navigation::dsh)
+                                com.sonic.fast.ai.ui.dsh.runDshAppCommand(item.command, openChatModelSelector, navigation::dsh)
                             }
-                            agyContext || appCmd == com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAppCommand.Context -> {
+                            agyContext || appCmd == com.sonic.fast.ai.data.agent.claude.ClaudeAppCommand.Context -> {
                                 inputState.setTextAndPlaceCursorAtEnd(before)
                                 if (agyContext) showAgyContext = true else showClaudeContext = true
                             }
@@ -2086,7 +2086,7 @@ fun ChatScreen(
             // (by path when the text has a "/") once something is typed. A new keystroke (or removing the @,
             // sending, leaving) cancels the running search.
             var fileSuggestions by remember(scopeKey, mention) {
-                mutableStateOf<List<com.sonic.`super`.fast.ai.data.files.ExplorerEntry>>(emptyList())
+                mutableStateOf<List<com.sonic.fast.ai.data.files.ExplorerEntry>>(emptyList())
             }
             LaunchedEffect(scopeKey, mention) {
                 if (!isAtMentioning || atQuery.isBlank() || mentionProjectPath.isNullOrBlank()) {
@@ -2094,7 +2094,7 @@ fun ChatScreen(
                     return@LaunchedEffect
                 }
                 delay(250) // wait for a pause in typing
-                fileSuggestions = com.sonic.`super`.fast.ai.data.files.FileExplorerApi.searchFileNames(mentionProjectPath, atQuery, filesOnly = false).distinctBy { it.path }
+                fileSuggestions = com.sonic.fast.ai.data.files.FileExplorerApi.searchFileNames(mentionProjectPath, atQuery, filesOnly = false).distinctBy { it.path }
             }
 
             BackHandler(enabled = windowVisible && fileSuggestions.isNotEmpty() && !drawerState.revealed && !showArtifactsDrawer) {
@@ -2176,7 +2176,7 @@ fun ChatScreen(
 
     val chatAccessories: @Composable ColumnScope.() -> Unit = {
         // Active Read Aloud Mini-Bar (Pause / Stop / Speed for both full replies and selected text)
-        com.sonic.`super`.fast.ai.ui.components.ChatReadAloudBar(visible = !inputExpanded)
+        com.sonic.fast.ai.ui.components.ChatReadAloudBar(visible = !inputExpanded)
 
         contextSend?.takeIf(viewModel::ownsContextSend)?.let { pending ->
             Surface(
@@ -2314,18 +2314,18 @@ fun ChatScreen(
 
         // Agent prompts docked above the input (both agents): permission requests, then questions
         val dshPendingNow = viewModel.dshBackend.pendingApprovals.collectAsState().value
-        val dshOnScreen = com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen()
+        val dshOnScreen = com.sonic.fast.ai.ui.dsh.isDshChatOnScreen()
         val approvalItems = remember(pendingApprovals, claudePending, openCodePending, codexPending, isClaudeChat, isOpenCodeChat, isCodexChat, dshPendingNow, dshOnScreen) {
             if (dshOnScreen) {
-                com.sonic.`super`.fast.ai.ui.dsh.dshApprovalItems(dshPendingNow, viewModel.dshBackend, messages)
+                com.sonic.fast.ai.ui.dsh.dshApprovalItems(dshPendingNow, viewModel.dshBackend, messages)
             } else if (isCodexChat) {
-                com.sonic.`super`.fast.ai.ui.codex.codexApprovalItems(codexPending, viewModel.codexBackend, messages)
+                com.sonic.fast.ai.ui.codex.codexApprovalItems(codexPending, viewModel.codexBackend, messages)
             } else if (isOpenCodeChat) {
-                com.sonic.`super`.fast.ai.ui.opencode.openCodeApprovalItems(openCodePending, viewModel.openCodeBackend)
+                com.sonic.fast.ai.ui.opencode.openCodeApprovalItems(openCodePending, viewModel.openCodeBackend)
             } else if (isClaudeChat) {
-                com.sonic.`super`.fast.ai.ui.claude.claudeApprovalItems(claudePending, viewModel.claudeBackend)
+                com.sonic.fast.ai.ui.claude.claudeApprovalItems(claudePending, viewModel.claudeBackend)
             } else {
-                com.sonic.`super`.fast.ai.ui.agents.agyApprovalItems(
+                com.sonic.fast.ai.ui.agents.agyApprovalItems(
                     pendingApprovals,
                     onApprove = { toolCall, msgId, scope -> viewModel.approveAndExecuteTerminalTool(toolCall, msgId, scope) },
                     onReject = { toolCall, msgId, reason -> viewModel.rejectTerminalTool(toolCall, msgId, reason) }
@@ -2333,14 +2333,14 @@ fun ChatScreen(
             }
         }
         // keep the last requests on screen while the panel animates away
-        val lastApprovalItems = remember(convKey) { arrayOf(emptyList<com.sonic.`super`.fast.ai.ui.agents.ApprovalItem>()) }
+        val lastApprovalItems = remember(convKey) { arrayOf(emptyList<com.sonic.fast.ai.ui.agents.ApprovalItem>()) }
         SideEffect { if (approvalItems.isNotEmpty()) lastApprovalItems[0] = approvalItems }
         AnimatedVisibility(
             visible = approvalItems.isNotEmpty(),
             enter = expandVertically() + fadeIn(),
             exit = shrinkVertically() + fadeOut()
         ) {
-            com.sonic.`super`.fast.ai.ui.agents.AgentApprovalPanel(
+            com.sonic.fast.ai.ui.agents.AgentApprovalPanel(
                 items = approvalItems.ifEmpty { lastApprovalItems[0] },
                 active = approvalItems.isNotEmpty(),
                 onAllowAll = if (dshOnScreen) {
@@ -2372,8 +2372,8 @@ fun ChatScreen(
             viewModel.codexBackend.asyncQuestion.collectAsState().value?.takeIf { it.threadId == currentConv?.id }
         } else null
         val pendingQuestion = remember(messages, currentConv?.agent, asyncQuestion) {
-            com.sonic.`super`.fast.ai.ui.agents.findPendingQuestion(currentConv?.agent ?: AgentKind.AGY, messages)
-                ?: asyncQuestion?.let { com.sonic.`super`.fast.ai.ui.agents.PendingQuestion(AgentKind.CODEX, it.call, it.turnId) }
+            com.sonic.fast.ai.ui.agents.findPendingQuestion(currentConv?.agent ?: AgentKind.AGY, messages)
+                ?: asyncQuestion?.let { com.sonic.fast.ai.ui.agents.PendingQuestion(AgentKind.CODEX, it.call, it.turnId) }
         }
         if (talkBackOn) {
             ChatTalkBackAnnouncer(
@@ -2391,7 +2391,7 @@ fun ChatScreen(
             exit = shrinkVertically() + fadeOut()
         ) {
             pendingQuestion?.let { q ->
-                com.sonic.`super`.fast.ai.ui.agents.AgentQuestionPanel(
+                com.sonic.fast.ai.ui.agents.AgentQuestionPanel(
                     question = q,
                     active = approvalItems.isEmpty(),
                     onSubmit = { responses, summary -> viewModel.submitUserChoices(q.toolCall, q.messageId, responses, summary) },
@@ -2410,14 +2410,14 @@ fun ChatScreen(
                     enter = expandVertically() + fadeIn(),
                     exit = shrinkVertically() + fadeOut()
                 ) {
-                    com.sonic.`super`.fast.ai.ui.claude.ClaudeStartupNotice(claudeStartup ?: "")
+                    com.sonic.fast.ai.ui.claude.ClaudeStartupNotice(claudeStartup ?: "")
                 }
                 if (messages.isNotEmpty() && !serverRestarting) {
-                    com.sonic.`super`.fast.ai.ui.claude.ClaudeStatusBanner(
+                    com.sonic.fast.ai.ui.claude.ClaudeStatusBanner(
                         state = claudeChatState,
                         onSignIn = { showClaudeLogin = true },
                         onSetup = openClaudeSetup,
-                        onRestartServer = { com.sonic.`super`.fast.ai.data.local.LocalServerManager.restartServer(context) },
+                        onRestartServer = { com.sonic.fast.ai.data.local.LocalServerManager.restartServer(context) },
                         onRetry = { viewModel.claudeAccount.refreshStatus() }
                     )
                 }
@@ -2429,7 +2429,7 @@ fun ChatScreen(
         val showAgentPicker = !inputExpanded && isFreshNewChat && newChatEmpty && voiceCallItems.isEmpty() && !isReadOnlyChat
         AgentControls(picker = if (showAgentPicker) newChatAgentPicker else null) {
             if (isClaudeChat && !isReadOnlyChat) {
-                com.sonic.`super`.fast.ai.ui.claude.ClaudeControlsStrip(
+                com.sonic.fast.ai.ui.claude.ClaudeControlsStrip(
                     viewModel.claudeBackend,
                     account = viewModel.claudeAccount,
                     onOpenContext = { showClaudeContext = true },
@@ -2439,16 +2439,16 @@ fun ChatScreen(
                 )
             }
             if (isOpenCodeChat) {
-                com.sonic.`super`.fast.ai.ui.opencode.OpenCodeControlsStrip(viewModel.openCodeBackend)
+                com.sonic.fast.ai.ui.opencode.OpenCodeControlsStrip(viewModel.openCodeBackend)
             }
             if (isCodexChat) {
-                com.sonic.`super`.fast.ai.ui.codex.CodexControlsStrip(viewModel.codexBackend)
+                com.sonic.fast.ai.ui.codex.CodexControlsStrip(viewModel.codexBackend)
             }
-            if (com.sonic.`super`.fast.ai.ui.local.isLocalChatOnScreen()) {
-                com.sonic.`super`.fast.ai.ui.local.LocalControlsStripOnScreen()
+            if (com.sonic.fast.ai.ui.local.isLocalChatOnScreen()) {
+                com.sonic.fast.ai.ui.local.LocalControlsStripOnScreen()
             }
-            if (com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen()) {
-                com.sonic.`super`.fast.ai.ui.dsh.DshControlsStripOnScreen()
+            if (com.sonic.fast.ai.ui.dsh.isDshChatOnScreen()) {
+                com.sonic.fast.ai.ui.dsh.DshControlsStripOnScreen()
             }
             // Antigravity chat: permission preset, thinking level, context window
             if (isAgyChat && !isReadOnlyChat) {
@@ -2467,32 +2467,32 @@ fun ChatScreen(
         if (!inputExpanded) {
             // a Teams member's chat: who it is (tap opens the member's page)
             if (!isInFloatingWindow) {
-                com.sonic.`super`.fast.ai.ui.teams.TeamMemberStrip(vm = viewModel, chatId = currentConv?.id)
-                com.sonic.`super`.fast.ai.ui.teams.TeamChatMenuDialogs(viewModel)
+                com.sonic.fast.ai.ui.teams.TeamMemberStrip(vm = viewModel, chatId = currentConv?.id)
+                com.sonic.fast.ai.ui.teams.TeamChatMenuDialogs(viewModel)
             }
 
             // Jarvis chat: its command strip (mission, teams' tasks, voice replies, autopilot)
             if (jarvisEnabled && currentConv != null && (isJarvisTextChat || jarvisConversations.any { it.id == currentConv?.id })) {
                 val jarvisToolsMissing = remember(messages) {
-                    messages.lastOrNull { it.role == com.sonic.`super`.fast.ai.domain.model.MessageRole.ASSISTANT }?.content
-                        ?.contains(com.sonic.`super`.fast.ai.data.jarvis.JarvisSkill.MCP_MISSING) == true
+                    messages.lastOrNull { it.role == com.sonic.fast.ai.domain.model.MessageRole.ASSISTANT }?.content
+                        ?.contains(com.sonic.fast.ai.data.jarvis.JarvisSkill.MCP_MISSING) == true
                 }
-                com.sonic.`super`.fast.ai.ui.jarvis.JarvisCommandStrip(chatId = currentConv!!.id, onOpenChat = openJarvisLinkedChat, toolsMissing = jarvisToolsMissing)
+                com.sonic.fast.ai.ui.jarvis.JarvisCommandStrip(chatId = currentConv!!.id, onOpenChat = openJarvisLinkedChat, toolsMissing = jarvisToolsMissing)
             }
 
             // a minimized Antigravity voice call
-            com.sonic.`super`.fast.ai.ui.voice.AgyVoiceCallPill(
+            com.sonic.fast.ai.ui.voice.AgyVoiceCallPill(
                 agentWorking = isActivelyRunning && currentConv?.id == voiceCall.conversationId
             )
 
             // an Antigravity cloud chat: its project, web preview, run a command, the chat on the web
             if (isAgyChat && currentConv?.isCloud == true) {
-                com.sonic.`super`.fast.ai.ui.cloud.CloudChatStrip(
+                com.sonic.fast.ai.ui.cloud.CloudChatStrip(
                     projectName = cloudProjects.firstOrNull { it.id == currentConv?.cloudProjectId }?.name,
                     onProject = { showCloudProjects = true },
                     onPreview = {
-                        if (messages.isEmpty()) com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
-                            L.chat.screen.sendTheCloudAgentAMessage, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO
+                        if (messages.isEmpty()) com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
+                            L.chat.screen.sendTheCloudAgentAMessage, com.sonic.fast.ai.ui.components.ChatToastType.INFO
                         ) else showCloudPreview = true
                     },
                     onRunCommand = { showCloudRunCommand = true }
@@ -2503,8 +2503,8 @@ fun ChatScreen(
         // a subagent's chat can only be read: a note instead of the input
         if (isReadOnlyChat) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                com.sonic.`super`.fast.ai.ui.components.AgentControlsButton(48.dp)
-                com.sonic.`super`.fast.ai.ui.claude.ReadOnlySubagentNote(currentConv?.subagentTypeName, Modifier.weight(1f))
+                com.sonic.fast.ai.ui.components.AgentControlsButton(48.dp)
+                com.sonic.fast.ai.ui.claude.ReadOnlySubagentNote(currentConv?.subagentTypeName, Modifier.weight(1f))
             }
         }
     }
@@ -2522,12 +2522,12 @@ fun ChatScreen(
             agent = currentConv?.agent ?: newChatAgent,
             isOnline = if (isAgyChat && (isReconnecting || agyReadFailed)) false
                 else if (isAgyChat && customAgy) systemConnectionState.isReady && enabledModels.isNotEmpty() && currentConv?.isCloud != true
-                else if (com.sonic.`super`.fast.ai.ui.local.isLocalChatOnScreen()) com.sonic.`super`.fast.ai.ui.local.localStateOnScreen() == com.sonic.`super`.fast.ai.data.agent.local.LocalState.READY
-                else if (com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen()) !com.sonic.`super`.fast.ai.ui.dsh.dshStateOnScreen().isBlocking
-                else if (isCodexChat) codexState != com.sonic.`super`.fast.ai.data.agent.codex.CodexState.OFFLINE && codexState != com.sonic.`super`.fast.ai.data.agent.codex.CodexState.NOT_INSTALLED && codexState != com.sonic.`super`.fast.ai.data.agent.codex.CodexState.DISABLED && codexState != com.sonic.`super`.fast.ai.data.agent.codex.CodexState.OUTDATED
+                else if (com.sonic.fast.ai.ui.local.isLocalChatOnScreen()) com.sonic.fast.ai.ui.local.localStateOnScreen() == com.sonic.fast.ai.data.agent.local.LocalState.READY
+                else if (com.sonic.fast.ai.ui.dsh.isDshChatOnScreen()) !com.sonic.fast.ai.ui.dsh.dshStateOnScreen().isBlocking
+                else if (isCodexChat) codexState != com.sonic.fast.ai.data.agent.codex.CodexState.OFFLINE && codexState != com.sonic.fast.ai.data.agent.codex.CodexState.NOT_INSTALLED && codexState != com.sonic.fast.ai.data.agent.codex.CodexState.DISABLED && codexState != com.sonic.fast.ai.data.agent.codex.CodexState.OUTDATED
                 else if (isOpenCodeChat) !openCodeState.isBlocking else if (isClaudeChat) !claudeState.isBlocking else systemConnectionState.canSend,
             isAuth = when {
-                needsApiModel || com.sonic.`super`.fast.ai.ui.local.isLocalChatOnScreen() || com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen() || isOpenCodeChat -> true
+                needsApiModel || com.sonic.fast.ai.ui.local.isLocalChatOnScreen() || com.sonic.fast.ai.ui.dsh.isDshChatOnScreen() || isOpenCodeChat -> true
                 isCodexChat -> codexState != CodexState.SIGNED_OUT
                 isClaudeChat -> !claudeChatState.needsSignIn
                 else -> customAgy || systemConnectionState.isAuth
@@ -2535,29 +2535,29 @@ fun ChatScreen(
             needsApiModel = needsApiModel,
             offlineMessage = if (isAgyChat && isReconnecting) L.chat.screen.reconnectingToAntigravity
             else if (isAgyChat && agyReadFailed) L.chat.screen.antigravityDisconnected
-            else if (com.sonic.`super`.fast.ai.ui.local.isLocalChatOnScreen()) L.chat.screen.downloadTheRuntimeAndAModel2
-            else if (com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen()) when (com.sonic.`super`.fast.ai.ui.dsh.dshStateOnScreen()) {
-                com.sonic.`super`.fast.ai.data.agent.dsh.DshState.NOT_INSTALLED -> L.chat.screen.dshIsNotInstalledOnThe
-                com.sonic.`super`.fast.ai.data.agent.dsh.DshState.DISABLED, com.sonic.`super`.fast.ai.data.agent.dsh.DshState.OUTDATED -> L.chat.screen.restartTheServerToUseDsh
+            else if (com.sonic.fast.ai.ui.local.isLocalChatOnScreen()) L.chat.screen.downloadTheRuntimeAndAModel2
+            else if (com.sonic.fast.ai.ui.dsh.isDshChatOnScreen()) when (com.sonic.fast.ai.ui.dsh.dshStateOnScreen()) {
+                com.sonic.fast.ai.data.agent.dsh.DshState.NOT_INSTALLED -> L.chat.screen.dshIsNotInstalledOnThe
+                com.sonic.fast.ai.data.agent.dsh.DshState.DISABLED, com.sonic.fast.ai.data.agent.dsh.DshState.OUTDATED -> L.chat.screen.restartTheServerToUseDsh
                 else -> L.chat.screen.theServerIsOfflineStartIt
             }
             else if (isCodexChat) when (codexState) {
-                com.sonic.`super`.fast.ai.data.agent.codex.CodexState.NOT_INSTALLED -> L.chat.screen.codexIsNotInstalledOnThe
-                com.sonic.`super`.fast.ai.data.agent.codex.CodexState.DISABLED, com.sonic.`super`.fast.ai.data.agent.codex.CodexState.OUTDATED -> L.chat.screen.restartTheServerToUseCodex
+                com.sonic.fast.ai.data.agent.codex.CodexState.NOT_INSTALLED -> L.chat.screen.codexIsNotInstalledOnThe
+                com.sonic.fast.ai.data.agent.codex.CodexState.DISABLED, com.sonic.fast.ai.data.agent.codex.CodexState.OUTDATED -> L.chat.screen.restartTheServerToUseCodex
                 else -> L.chat.screen.theServerIsOfflineStartIt
             } else if (isOpenCodeChat) when (openCodeState) {
-                com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState.NOT_INSTALLED -> L.chat.screen.opencodeIsNotInstalledOnThe
-                com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState.DISABLED, com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState.OUTDATED -> L.chat.screen.restartTheServerToUseOpencode
+                com.sonic.fast.ai.data.agent.opencode.OpenCodeState.NOT_INSTALLED -> L.chat.screen.opencodeIsNotInstalledOnThe
+                com.sonic.fast.ai.data.agent.opencode.OpenCodeState.DISABLED, com.sonic.fast.ai.data.agent.opencode.OpenCodeState.OUTDATED -> L.chat.screen.restartTheServerToUseOpencode
                 else -> L.chat.screen.theServerIsOfflineStartIt
             } else if (isClaudeChat) when (claudeState) {
-                com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus.NOT_INSTALLED -> L.chat.screen.claudeCodeIsNotInstalledSet
-                com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus.BRIDGE_OUTDATED -> L.chat.screen.restartTheLocalServerToUse
+                com.sonic.fast.ai.data.agent.claude.ClaudeStatus.NOT_INSTALLED -> L.chat.screen.claudeCodeIsNotInstalledSet
+                com.sonic.fast.ai.data.agent.claude.ClaudeStatus.BRIDGE_OUTDATED -> L.chat.screen.restartTheLocalServerToUse
                 else -> L.chat.screen.theLocalServerIsOfflineStart
             } else if (agyNotInstalled) L.chat.screen.antigravityAgyIsNotInstalledInstall
             else if (customAgy && agyProvider.busy) L.common.restarting
             else if (customAgy && currentConv?.isCloud == true) L.agyProvider.cloud
             else if (customAgy && systemConnectionState.isReady && enabledModels.isEmpty()) L.agyProvider.empty
-            else if (customAgy && (agyProvider.pending || systemConnectionState.status == com.sonic.`super`.fast.ai.data.remote.SystemStatus.ERROR)) L.agyProvider.failed
+            else if (customAgy && (agyProvider.pending || systemConnectionState.status == com.sonic.fast.ai.data.remote.SystemStatus.ERROR)) L.agyProvider.failed
             else L.chat.screen.serverIsOfflineStartTheServer,
             selectedModel = composerModel,
             quota = currentQuota,
@@ -2570,7 +2570,7 @@ fun ChatScreen(
             isBackgroundActive = isBackgroundActive,
             onSendMessage = { text ->
                 // dsh's "/model", "/settings"…: the app's screens
-                if (attachments.isEmpty() && com.sonic.`super`.fast.ai.ui.dsh.runDshAppCommand(text, openChatModelSelector, navigation::dsh)) {
+                if (attachments.isEmpty() && com.sonic.fast.ai.ui.dsh.runDshAppCommand(text, openChatModelSelector, navigation::dsh)) {
                     viewModel.clearDraft(activeDraftKey)
                     inputState.clearText()
                     inputExpanded = false
@@ -2590,8 +2590,8 @@ fun ChatScreen(
                     return@ChatInputBar
                 }
                 // Antigravity's /context is the app's dialog (the hub has no such command)
-                if (isAgyChat && attachments.isEmpty() && text.trim().equals("/${com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.APP_CONTEXT}", ignoreCase = true) &&
-                    !com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.isHubCommand(com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.APP_CONTEXT)) {
+                if (isAgyChat && attachments.isEmpty() && text.trim().equals("/${com.sonic.fast.ai.data.remote.SlashCommandsCache.APP_CONTEXT}", ignoreCase = true) &&
+                    !com.sonic.fast.ai.data.remote.SlashCommandsCache.isHubCommand(com.sonic.fast.ai.data.remote.SlashCommandsCache.APP_CONTEXT)) {
                     showAgyContext = true
                     viewModel.clearDraft(activeDraftKey)
                     inputState.clearText()
@@ -2603,9 +2603,9 @@ fun ChatScreen(
                 } else emptyList()
                 if (unreadable.isNotEmpty()) {
                     // Claude models cannot read audio or video: say so instead of sending a file it would reject
-                    com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
+                    com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
                         L.chat.screen.claudeCantReadAudioOrVideo,
-                        com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
+                        com.sonic.fast.ai.ui.components.ChatToastType.ERROR
                     )
                     return@ChatInputBar
                 }
@@ -2628,9 +2628,9 @@ fun ChatScreen(
             onAddAttachment = { viewModel.addAttachment(it) },
             onAttachClick = { showAttachmentSelector = true },
             isTranscribingAudio = isTranscribingAudio,
-            speechManager = if (isClaudeChat) viewModel.claudeVoice else if (isCodexChat || isOpenCodeChat || com.sonic.`super`.fast.ai.ui.local.isLocalChatOnScreen() || com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen()) viewModel.codexVoice else viewModel.speechManager,
+            speechManager = if (isClaudeChat) viewModel.claudeVoice else if (isCodexChat || isOpenCodeChat || com.sonic.fast.ai.ui.local.isLocalChatOnScreen() || com.sonic.fast.ai.ui.dsh.isDshChatOnScreen()) viewModel.codexVoice else viewModel.speechManager,
             // Claude, Codex, dsh and the on-device chat cannot take audio: a voice note becomes text
-            voiceNotesAsText = isClaudeChat || isCodexChat || com.sonic.`super`.fast.ai.ui.local.isLocalChatOnScreen() || com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen(),
+            voiceNotesAsText = isClaudeChat || isCodexChat || com.sonic.fast.ai.ui.local.isLocalChatOnScreen() || com.sonic.fast.ai.ui.dsh.isDshChatOnScreen(),
             // dictation everywhere (the phone or Claude turns speech into text); voice notes (audio the model
             // hears) only for Antigravity: Claude, Codex, OpenCode and the on-device chat take no audio
             voiceEnabled = true,
@@ -2649,11 +2649,11 @@ fun ChatScreen(
         )
     }
 
-    val selectedGroup by com.sonic.`super`.fast.ai.ui.teams.TeamsNav.mainChatId.collectAsState()
+    val selectedGroup by com.sonic.fast.ai.ui.teams.TeamsNav.mainChatId.collectAsState()
     val teamPane = selectedGroup?.takeUnless { isInFloatingWindow }
     var groupExpanded by remember(teamPane) { mutableStateOf(false) }
     val chatContent: @Composable (String?) -> Unit = { activeTeamChatId ->
-        com.sonic.`super`.fast.ai.ui.agents.BridgeVersionDialog()
+        com.sonic.fast.ai.ui.agents.BridgeVersionDialog()
         if (!customAgy && pendingLoginUrl != null) {
             val targetUrl = pendingLoginUrl!!
             val remoteSignIn = AuthPreferences.currentRemoteMode
@@ -2704,7 +2704,7 @@ fun ChatScreen(
                                 Text(
                                     text = it,
                                     fontSize = 12.sp,
-                                    color = if (it.startsWith("✓")) com.sonic.`super`.fast.ai.theme.AppColors.success else Color.Red
+                                    color = if (it.startsWith("✓")) com.sonic.fast.ai.theme.AppColors.success else Color.Red
                                 )
                             }
                         }
@@ -2815,10 +2815,10 @@ fun ChatScreen(
             )
         }
         BackHandler(enabled = windowVisible && !isInFloatingWindow && activeTeamChatId != null && !drawerState.revealed) {
-            com.sonic.`super`.fast.ai.ui.teams.TeamsNav.closeMainChat()
+            com.sonic.fast.ai.ui.teams.TeamsNav.closeMainChat()
         }
         if (!isInFloatingWindow && activeTeamChatId != null) {
-            com.sonic.`super`.fast.ai.ui.teams.TeamChatMainScaffold(
+            com.sonic.fast.ai.ui.teams.TeamChatMainScaffold(
                 vm = viewModel,
                 chatId = activeTeamChatId,
                 isVisible = windowVisible && !drawerState.revealed,
@@ -2828,7 +2828,7 @@ fun ChatScreen(
                 onBottomAreaTopChanged = onBottomAreaTopChanged,
                 onOpenDrawer = { drawerState.show() },
                 onNewChat = newChat,
-                onChatDeleted = { com.sonic.`super`.fast.ai.ui.teams.TeamsNav.closeMainChat() }
+                onChatDeleted = { com.sonic.fast.ai.ui.teams.TeamsNav.closeMainChat() }
             )
         } else ChatFrame(
             expanded = inputExpanded,
@@ -2839,10 +2839,10 @@ fun ChatScreen(
             suggestions = chatSuggestions
         ) { edges ->
             val sysStatus = systemConnectionState.status
-            val isServerInitializing = sysStatus == com.sonic.`super`.fast.ai.data.remote.SystemStatus.STARTING || sysStatus == com.sonic.`super`.fast.ai.data.remote.SystemStatus.ACQUIRING_CSRF || (sysStatus == com.sonic.`super`.fast.ai.data.remote.SystemStatus.OFFLINE && isInitialGracePeriod)
-            val isServerStopped = sysStatus == com.sonic.`super`.fast.ai.data.remote.SystemStatus.OFFLINE &&
+            val isServerInitializing = sysStatus == com.sonic.fast.ai.data.remote.SystemStatus.STARTING || sysStatus == com.sonic.fast.ai.data.remote.SystemStatus.ACQUIRING_CSRF || (sysStatus == com.sonic.fast.ai.data.remote.SystemStatus.OFFLINE && isInitialGracePeriod)
+            val isServerStopped = sysStatus == com.sonic.fast.ai.data.remote.SystemStatus.OFFLINE &&
                 !remoteDisconnected && !isInitialGracePeriod
-            val needsSkippedBootstrap = sysStatus == com.sonic.`super`.fast.ai.data.remote.SystemStatus.OFFLINE &&
+            val needsSkippedBootstrap = sysStatus == com.sonic.fast.ai.data.remote.SystemStatus.OFFLINE &&
                 FirstSetup.linux == FirstSetup.Linux.SKIPPED && !AuthPreferences.isRemoteEndpoint() &&
                 remember(context, isLocalToolsInstalled, showLocalToolsInstallDialog) {
                     !LocalEnvironmentManager.isInstalled(context)
@@ -2888,8 +2888,8 @@ fun ChatScreen(
                     ) {
                         if (needsSkippedBootstrap) {
                             val supportsBootstrap = !LocalEnvironmentManager.isUnsupported32BitDevice()
-                            com.sonic.`super`.fast.ai.ui.agents.AgentSetupPrompt(
-                                agent = com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY,
+                            com.sonic.fast.ai.ui.agents.AgentSetupPrompt(
+                                agent = com.sonic.fast.ai.domain.model.AgentKind.AGY,
                                 title = L.chat.screen.linuxSetupWasSkipped,
                                 message = if (supportsBootstrap) L.chat.screen.antigravityNeedsBootstrap
                                     else L.onboarding.linuxSetup.unsupportedText,
@@ -2904,12 +2904,12 @@ fun ChatScreen(
                                 }
                             )
                         } else {
-                            com.sonic.`super`.fast.ai.ui.components.ServerStoppedPromptCard()
+                            com.sonic.fast.ai.ui.components.ServerStoppedPromptCard()
                         }
                     }
                 }
             } else if (isAgyChat && isServerInitializing && messages.isEmpty()) {
-                com.sonic.`super`.fast.ai.ui.components.EngineWarmingUpView(
+                com.sonic.fast.ai.ui.components.EngineWarmingUpView(
                     modifier = edges.emptyPageModifier().verticalScroll(emptyScrollState)
                 )
             } else if (!conversationError.isNullOrBlank() && messages.isEmpty() && (isExistingConversation || currentConv != null) && !agyMissingHere) {
@@ -2967,7 +2967,7 @@ fun ChatScreen(
                 }
             } else if (isExistingChat) {
                 // an empty area first: rows that come within 150 ms (most opens) never flash the skeleton
-                com.sonic.`super`.fast.ai.ui.components.ConversationLoadingSkeleton(modifier = edges.emptyPageModifier(), appearAfterMs = 150)
+                com.sonic.fast.ai.ui.components.ConversationLoadingSkeleton(modifier = edges.emptyPageModifier(), appearAfterMs = 150)
             } else if (messages.isEmpty() && voiceCallItems.isEmpty()) {
                 BoxWithConstraints(
                     modifier = edges.emptyPageModifier()
@@ -2985,14 +2985,14 @@ fun ChatScreen(
                         verticalArrangement = Arrangement.Center
                     ) {
                         if (!isNetworkConnected) {
-                            com.sonic.`super`.fast.ai.ui.components.NewChatOfflinePromptCard(
+                            com.sonic.fast.ai.ui.components.NewChatOfflinePromptCard(
                                 modifier = Modifier.padding(bottom = 20.dp)
                             )
                         }
 
                         if (needsApiModel && !serverRestarting) {
-                            com.sonic.`super`.fast.ai.ui.agents.AgentSetupPrompt(
-                                agent = if (isCodexChat) com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX else com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE,
+                            com.sonic.fast.ai.ui.agents.AgentSetupPrompt(
+                                agent = if (isCodexChat) com.sonic.fast.ai.domain.model.AgentKind.CODEX else com.sonic.fast.ai.domain.model.AgentKind.CLAUDE,
                                 title = L.common.apiConfigured,
                                 message = L.chat.screen.chooseCustomProviderModel,
                                 statusColor = QuotaGreen,
@@ -3001,78 +3001,78 @@ fun ChatScreen(
                                 secondaryLabel = L.common.accountCli,
                                 onSecondary = {
                                     if (isCodexChat) {
-                                        navigation.settings(SettingsLaunch(SettingsRoute.Codex(com.sonic.`super`.fast.ai.ui.codex.CodexSettingsPage.ACCOUNT)))
+                                        navigation.settings(SettingsLaunch(SettingsRoute.Codex(com.sonic.fast.ai.ui.codex.CodexSettingsPage.ACCOUNT)))
                                     } else openClaudeSetup()
                                 }
                             )
                         } else if (isClaudeChat && claudeChatState != ClaudeStatus.READY) {
-                            com.sonic.`super`.fast.ai.ui.claude.ClaudeStatusPrompt(
+                            com.sonic.fast.ai.ui.claude.ClaudeStatusPrompt(
                                 state = claudeChatState,
                                 error = claudeStatusError,
                                 onSignIn = { showClaudeLogin = true },
                                 onSetup = openClaudeSetup,
-                                onRestartServer = { com.sonic.`super`.fast.ai.data.local.LocalServerManager.restartServer(context) },
+                                onRestartServer = { com.sonic.fast.ai.data.local.LocalServerManager.restartServer(context) },
                                 onRetry = { viewModel.claudeAccount.refreshStatus() },
                                 onServerLogs = { showLocalServerOutputDialog = true },
                                 serverStarting = serverRestarting
                             )
-                        } else if (isOpenCodeChat && openCodeState != com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState.READY) {
-                            com.sonic.`super`.fast.ai.ui.agents.AgentSetupPrompt(
-                                agent = com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE,
+                        } else if (isOpenCodeChat && openCodeState != com.sonic.fast.ai.data.agent.opencode.OpenCodeState.READY) {
+                            com.sonic.fast.ai.ui.agents.AgentSetupPrompt(
+                                agent = com.sonic.fast.ai.domain.model.AgentKind.OPENCODE,
                                 title = when (openCodeState) {
-                                    com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState.CHECKING -> L.chat.screen.startingOpencode
-                                    com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState.NOT_INSTALLED -> L.chat.screen.opencodeIsNotInstalled
+                                    com.sonic.fast.ai.data.agent.opencode.OpenCodeState.CHECKING -> L.chat.screen.startingOpencode
+                                    com.sonic.fast.ai.data.agent.opencode.OpenCodeState.NOT_INSTALLED -> L.chat.screen.opencodeIsNotInstalled
                                     else -> L.chat.screen.opencodeIsUnavailable
                                 },
-                                message = if (openCodeState == com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState.CHECKING)
+                                message = if (openCodeState == com.sonic.fast.ai.data.agent.opencode.OpenCodeState.CHECKING)
                                     L.chat.screen.waitingForTheServerToCome
                                 else openCodeEntry?.detail ?: openCodeState.label,
                                 statusColor = openCodeEntry?.color,
                                 actionLabel = openCodeEntry?.action?.label,
                                 onAction = { openCodeEntry?.action?.onClick?.invoke() },
-                                secondaryLabel = if (openCodeState == com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState.CHECKING) null else L.common.serverLogs,
+                                secondaryLabel = if (openCodeState == com.sonic.fast.ai.data.agent.opencode.OpenCodeState.CHECKING) null else L.common.serverLogs,
                                 onSecondary = { showLocalServerOutputDialog = true }
                             )
-                        } else if (isCodexChat && codexState != com.sonic.`super`.fast.ai.data.agent.codex.CodexState.READY) {
-                            com.sonic.`super`.fast.ai.ui.agents.AgentSetupPrompt(
-                                agent = com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX,
+                        } else if (isCodexChat && codexState != com.sonic.fast.ai.data.agent.codex.CodexState.READY) {
+                            com.sonic.fast.ai.ui.agents.AgentSetupPrompt(
+                                agent = com.sonic.fast.ai.domain.model.AgentKind.CODEX,
                                 title = when (codexState) {
-                                    com.sonic.`super`.fast.ai.data.agent.codex.CodexState.CHECKING -> L.chat.screen.startingCodex
-                                    com.sonic.`super`.fast.ai.data.agent.codex.CodexState.NOT_INSTALLED -> L.chat.screen.codexIsNotInstalled
-                                    com.sonic.`super`.fast.ai.data.agent.codex.CodexState.SIGNED_OUT -> L.chat.screen.signInToCodex
+                                    com.sonic.fast.ai.data.agent.codex.CodexState.CHECKING -> L.chat.screen.startingCodex
+                                    com.sonic.fast.ai.data.agent.codex.CodexState.NOT_INSTALLED -> L.chat.screen.codexIsNotInstalled
+                                    com.sonic.fast.ai.data.agent.codex.CodexState.SIGNED_OUT -> L.chat.screen.signInToCodex
                                     else -> L.chat.screen.codexIsUnavailable
                                 },
-                                message = if (codexState == com.sonic.`super`.fast.ai.data.agent.codex.CodexState.CHECKING)
+                                message = if (codexState == com.sonic.fast.ai.data.agent.codex.CodexState.CHECKING)
                                     L.chat.screen.waitingForTheServerToCome
                                 else codexEntry?.detail ?: codexState.label,
                                 statusColor = codexEntry?.color,
                                 actionLabel = codexEntry?.action?.label,
                                 onAction = { codexEntry?.action?.onClick?.invoke() },
-                                secondaryLabel = if (codexState == com.sonic.`super`.fast.ai.data.agent.codex.CodexState.CHECKING) null else L.common.serverLogs,
+                                secondaryLabel = if (codexState == com.sonic.fast.ai.data.agent.codex.CodexState.CHECKING) null else L.common.serverLogs,
                                 onSecondary = { showLocalServerOutputDialog = true }
                             )
-                        } else if (com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen() && com.sonic.`super`.fast.ai.ui.dsh.dshStateOnScreen() != com.sonic.`super`.fast.ai.data.agent.dsh.DshState.READY) {
-                            com.sonic.`super`.fast.ai.ui.dsh.DshSetupPromptOnScreen(
-                                entry = agentEntries.firstOrNull { it.agent == com.sonic.`super`.fast.ai.domain.model.AgentKind.DSH },
+                        } else if (com.sonic.fast.ai.ui.dsh.isDshChatOnScreen() && com.sonic.fast.ai.ui.dsh.dshStateOnScreen() != com.sonic.fast.ai.data.agent.dsh.DshState.READY) {
+                            com.sonic.fast.ai.ui.dsh.DshSetupPromptOnScreen(
+                                entry = agentEntries.firstOrNull { it.agent == com.sonic.fast.ai.domain.model.AgentKind.DSH },
                                 onServerLogs = { showLocalServerOutputDialog = true }
                             )
-                        } else if (com.sonic.`super`.fast.ai.ui.local.isLocalChatOnScreen() && com.sonic.`super`.fast.ai.ui.local.localStateOnScreen() != com.sonic.`super`.fast.ai.data.agent.local.LocalState.READY) {
-                            val localState = com.sonic.`super`.fast.ai.ui.local.localStateOnScreen()
-                            com.sonic.`super`.fast.ai.ui.agents.AgentSetupPrompt(
-                                agent = com.sonic.`super`.fast.ai.domain.model.AgentKind.LOCAL,
+                        } else if (com.sonic.fast.ai.ui.local.isLocalChatOnScreen() && com.sonic.fast.ai.ui.local.localStateOnScreen() != com.sonic.fast.ai.data.agent.local.LocalState.READY) {
+                            val localState = com.sonic.fast.ai.ui.local.localStateOnScreen()
+                            com.sonic.fast.ai.ui.agents.AgentSetupPrompt(
+                                agent = com.sonic.fast.ai.domain.model.AgentKind.LOCAL,
                                 title = localState.label,
                                 message = when (localState) {
-                                    com.sonic.`super`.fast.ai.data.agent.local.LocalState.UNAVAILABLE -> L.chat.screen.onDeviceModelsRunInsideThis
-                                    com.sonic.`super`.fast.ai.data.agent.local.LocalState.NO_RUNTIME, com.sonic.`super`.fast.ai.data.agent.local.LocalState.NO_MODEL -> L.chat.screen.downloadTheRuntimeAndAModel
-                                    com.sonic.`super`.fast.ai.data.agent.local.LocalState.OFFLINE -> L.chat.screen.theServerDidNotAnswerStart
+                                    com.sonic.fast.ai.data.agent.local.LocalState.UNAVAILABLE -> L.chat.screen.onDeviceModelsRunInsideThis
+                                    com.sonic.fast.ai.data.agent.local.LocalState.NO_RUNTIME, com.sonic.fast.ai.data.agent.local.LocalState.NO_MODEL -> L.chat.screen.downloadTheRuntimeAndAModel
+                                    com.sonic.fast.ai.data.agent.local.LocalState.OFFLINE -> L.chat.screen.theServerDidNotAnswerStart
                                     else -> L.chat.screen.checkingTheDownloadedModels
                                 },
-                                actionLabel = if (localState == com.sonic.`super`.fast.ai.data.agent.local.LocalState.CHECKING) null else L.chat.screen.openOnDeviceSettings,
+                                actionLabel = if (localState == com.sonic.fast.ai.data.agent.local.LocalState.CHECKING) null else L.chat.screen.openOnDeviceSettings,
                                 onAction = { navigation.settings(SettingsSection.LOCAL) }
                             )
                         } else if (isAgyChat && agyNotInstalled) {
-                            com.sonic.`super`.fast.ai.ui.agents.AgentSetupPrompt(
-                                agent = com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY,
+                            com.sonic.fast.ai.ui.agents.AgentSetupPrompt(
+                                agent = com.sonic.fast.ai.domain.model.AgentKind.AGY,
                                 title = L.chat.screen.antigravityIsNotInstalled,
                                 message = agyEntry?.detail ?: L.chat.screen.antigravityAgyIsNotInstalledYet,
                                 statusColor = agyEntry?.color,
@@ -3085,8 +3085,8 @@ fun ChatScreen(
                             if (agyProvider.busy || agyEntry?.pending == true) {
                                 Text(agyEntry?.label ?: L.common.restarting)
                             } else {
-                                com.sonic.`super`.fast.ai.ui.agents.AgentSetupPrompt(
-                                    agent = com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY,
+                                com.sonic.fast.ai.ui.agents.AgentSetupPrompt(
+                                    agent = com.sonic.fast.ai.domain.model.AgentKind.AGY,
                                     title = L.agyProvider.title,
                                     message = agyEntry?.detail ?: L.agyProvider.failed,
                                     statusColor = agyEntry?.color,
@@ -3094,19 +3094,19 @@ fun ChatScreen(
                                     onAction = agyEntry?.action?.onClick ?: openAgyProvider
                                 )
                             }
-                        } else when (if (isClaudeChat || isOpenCodeChat || isCodexChat || com.sonic.`super`.fast.ai.ui.local.isLocalChatOnScreen() || com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen()) null else systemConnectionState.status) {
-                            com.sonic.`super`.fast.ai.data.remote.SystemStatus.CHECKING_AUTH -> {
-                                com.sonic.`super`.fast.ai.ui.components.NewChatCheckingAuthPromptCard()
+                        } else when (if (isClaudeChat || isOpenCodeChat || isCodexChat || com.sonic.fast.ai.ui.local.isLocalChatOnScreen() || com.sonic.fast.ai.ui.dsh.isDshChatOnScreen()) null else systemConnectionState.status) {
+                            com.sonic.fast.ai.data.remote.SystemStatus.CHECKING_AUTH -> {
+                                com.sonic.fast.ai.ui.components.NewChatCheckingAuthPromptCard()
                             }
-                            com.sonic.`super`.fast.ai.data.remote.SystemStatus.UNAUTHENTICATED -> {
+                            com.sonic.fast.ai.data.remote.SystemStatus.UNAUTHENTICATED -> {
                                 if (isNetworkConnected) {
-                                    com.sonic.`super`.fast.ai.ui.components.NewChatSignInPromptCard(
+                                    com.sonic.fast.ai.ui.components.NewChatSignInPromptCard(
                                         onSignInClick = { viewModel.loginToAgyHub(force = true) }
                                     )
                                 }
                             }
                             else -> if (isJarvisTextChat) {
-                                com.sonic.`super`.fast.ai.ui.jarvis.JarvisChatWelcome { example ->
+                                com.sonic.fast.ai.ui.jarvis.JarvisChatWelcome { example ->
                                     inputState.setTextAndPlaceCursorAtEnd(example)
                                 }
                             } else {
@@ -3129,23 +3129,23 @@ fun ChatScreen(
             } else {
                 val currentDensity = androidx.compose.ui.platform.LocalDensity.current
                 // messages keep Android's font size × the chat slider: the app text size is taken back out
-                val appFontScale = com.sonic.`super`.fast.ai.theme.LocalAppFontScale.current
+                val appFontScale = com.sonic.fast.ai.theme.LocalAppFontScale.current
                 val customDensity = remember(currentDensity, chatFontScale, appFontScale) {
                     androidx.compose.ui.unit.Density(
                         density = currentDensity.density,
-                        fontScale = com.sonic.`super`.fast.ai.theme.AppFontScale.forMessages(currentDensity.fontScale, appFontScale, chatFontScale)
+                        fontScale = com.sonic.fast.ai.theme.AppFontScale.forMessages(currentDensity.fontScale, appFontScale, chatFontScale)
                     )
                 }
 
                 // web views of this chat's blocks stay alive while the chat is open; all destroyed when it is left
-                val chatWebViewCache = remember(currentConv?.id) { com.sonic.`super`.fast.ai.ui.components.ChatWebViewCache(context) }
+                val chatWebViewCache = remember(currentConv?.id) { com.sonic.fast.ai.ui.components.ChatWebViewCache(context) }
                 DisposableEffect(chatWebViewCache) { onDispose { chatWebViewCache.close() } }
 
                 // The chat's text selection (feedselect). Its index of the feed is built only while text is
                 // selected (looked up from then on), so streaming and scrolling cost nothing extra otherwise.
                 val feedIndex = remember { FeedIndex() }
-                val feedIsDark = com.sonic.`super`.fast.ai.theme.isAppInDarkTheme()
-                val feedLinkHandler = com.sonic.`super`.fast.ai.ui.components.LocalFileLinkHandler.current
+                val feedIsDark = com.sonic.fast.ai.theme.isAppInDarkTheme()
+                val feedLinkHandler = com.sonic.fast.ai.ui.components.LocalFileLinkHandler.current
                 val feedSelection = rememberFeedSelectionState(
                     indexOf = { key -> feedIndex.indexOf(feedItems, key) },
                     keyAt = { i -> feedItems.getOrNull(i)?.key },
@@ -3153,7 +3153,7 @@ fun ChatScreen(
                         feedItems.getOrNull(feedIndex.indexOf(feedItems, key))?.let { item ->
                             // as shown: Markdown inline text turned into the text on screen
                             feedItemPlainText(item) { md ->
-                                com.sonic.`super`.fast.ai.ui.components.MarkdownTextCache
+                                com.sonic.fast.ai.ui.components.MarkdownTextCache
                                     .getOrCompute(md, false, feedIsDark, customDensity, feedLinkHandler).annotatedString.text
                             }
                         }
@@ -3170,14 +3170,14 @@ fun ChatScreen(
 
                 CompositionLocalProvider(
                     androidx.compose.ui.platform.LocalDensity provides customDensity,
-                    com.sonic.`super`.fast.ai.theme.LocalChatType provides ChatType.answer,
+                    com.sonic.fast.ai.theme.LocalChatType provides ChatType.answer,
                     LocalWorkContext provides workContext,
-                    com.sonic.`super`.fast.ai.ui.components.LocalQuestionPanelActive provides true,
-                    com.sonic.`super`.fast.ai.ui.components.LocalChatWebViewCache provides chatWebViewCache
+                    com.sonic.fast.ai.ui.components.LocalQuestionPanelActive provides true,
+                    com.sonic.fast.ai.ui.components.LocalChatWebViewCache provides chatWebViewCache
                 ) {
                         // iOS-style vertical bounce at the top and bottom (also for a short chat that cannot scroll);
                         // only this list: code blocks and other sideways scrollers keep Android's own edge effect
-                        val chatBounce = com.sonic.`super`.fast.ai.ui.components.rememberBouncyLazyScroll(listState, edgeFeedback = true)
+                        val chatBounce = com.sonic.fast.ai.ui.components.rememberBouncyLazyScroll(listState, edgeFeedback = true)
                         FeedSelectionLayer(
                             state = feedSelection,
                             listState = listState,
@@ -3193,8 +3193,8 @@ fun ChatScreen(
                             afterRows = {
                                 if (showWorkingRow) {
                                     item(key = "working_spinner", contentType = "working_spinner") {
-                                        com.sonic.`super`.fast.ai.ui.components.AgentWorkingSpinner(
-                                            color = if (isClaudeChat) com.sonic.`super`.fast.ai.ui.components.ClaudeAccent else if (isOpenCodeChat) com.sonic.`super`.fast.ai.ui.components.OpenCodeAccent else if (isCodexChat) com.sonic.`super`.fast.ai.ui.components.CodexAccent else if (com.sonic.`super`.fast.ai.ui.local.isLocalChatOnScreen()) com.sonic.`super`.fast.ai.ui.components.LocalAccent else if (com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen()) com.sonic.`super`.fast.ai.ui.components.DshAccent else com.sonic.`super`.fast.ai.ui.components.AgyAccent,
+                                        com.sonic.fast.ai.ui.components.AgentWorkingSpinner(
+                                            color = if (isClaudeChat) com.sonic.fast.ai.ui.components.ClaudeAccent else if (isOpenCodeChat) com.sonic.fast.ai.ui.components.OpenCodeAccent else if (isCodexChat) com.sonic.fast.ai.ui.components.CodexAccent else if (com.sonic.fast.ai.ui.local.isLocalChatOnScreen()) com.sonic.fast.ai.ui.components.LocalAccent else if (com.sonic.fast.ai.ui.dsh.isDshChatOnScreen()) com.sonic.fast.ai.ui.components.DshAccent else com.sonic.fast.ai.ui.components.AgyAccent,
                                             compacting = (isClaudeChat && claudeCompacting) || (isAgyChat && agyCompacting),
                                             // "Clauding" only in Claude chats
                                             claude = isClaudeChat,
@@ -3232,7 +3232,7 @@ fun ChatScreen(
                                         if (feedItem.message.isStreaming) {
                                             LiveSummarizingCard(
                                                 // (an agent compacting its own chat: its name)
-                                                modelName = summarizingModelName.ifBlank { if (com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen()) L.common.deepseekHarness else "AI" },
+                                                modelName = summarizingModelName.ifBlank { if (com.sonic.fast.ai.ui.dsh.isDshChatOnScreen()) L.common.deepseekHarness else "AI" },
                                                 pendingQueuedMessage = pendingQueuedUserMessage
                                             )
                                         } else {
@@ -3251,15 +3251,15 @@ fun ChatScreen(
                                         }
                                     }
                                 }
-                                is ChatFeedItem.Divider -> com.sonic.`super`.fast.ai.ui.components.WaveDivider(label = feedItem.label)
+                                is ChatFeedItem.Divider -> com.sonic.fast.ai.ui.components.WaveDivider(label = feedItem.label)
                                 is ChatFeedItem.OlderLoader -> FeedOlderLoaderRow(
                                     stopped = feedWindow.olderStopped, onRetry = retryEarlier
                                 )
-                                is ChatFeedItem.VoiceCall -> com.sonic.`super`.fast.ai.ui.voice.VoiceCallMarker(feedItem) {
-                                    if (feedItem.live) com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.setMinimized(false)
+                                is ChatFeedItem.VoiceCall -> com.sonic.fast.ai.ui.voice.VoiceCallMarker(feedItem) {
+                                    if (feedItem.live) com.sonic.fast.ai.data.voice.AgyVoiceCall.setMinimized(false)
                                     else openVoiceTranscript = feedItem.record
                                 }
-                                is ChatFeedItem.JarvisEvent -> Box(entrance) { com.sonic.`super`.fast.ai.ui.jarvis.JarvisEventCard(
+                                is ChatFeedItem.JarvisEvent -> Box(entrance) { com.sonic.fast.ai.ui.jarvis.JarvisEventCard(
                                     raw = feedItem.message.content,
                                     onOpenChat = openJarvisLinkedChat
                                 ) }
@@ -3277,7 +3277,7 @@ fun ChatScreen(
                                             isLastUserMessage = true,
                                             isDevModeEnabled = isDevModeEnabled,
                                             // (dsh can't take a sent message back)
-                                            canEdit = !isReadOnlyChat && !com.sonic.`super`.fast.ai.ui.dsh.dshChatOnScreenNow(),
+                                            canEdit = !isReadOnlyChat && !com.sonic.fast.ai.ui.dsh.dshChatOnScreenNow(),
                                             onEdit = { targetMsg ->
                                                 // asks first when replies follow this prompt (editing deletes them):
                                                 // judged on the messages on screen when tapped, so the row doesn't
@@ -3344,15 +3344,15 @@ fun ChatScreen(
                                         val island = feedItem.block is MarkdownBlock.AgentTool
                                         CompositionLocalProvider(
                                             LocalRevealBlock provides reveal,
-                                            com.sonic.`super`.fast.ai.ui.components.LocalWorkStep provides if (feedItem.block.isWork) {
-                                                com.sonic.`super`.fast.ai.ui.components.WorkStep(
+                                            com.sonic.fast.ai.ui.components.LocalWorkStep provides if (feedItem.block.isWork) {
+                                                com.sonic.fast.ai.ui.components.WorkStep(
                                                     feedItem.key,
                                                     active = feedItem.messageId == lastMsg?.id && isRunningOrStreaming &&
                                                         index >= workRows.trailingWorkStart,
                                                     connect = (next as? ChatFeedItem.AssistantBlock)?.block?.isWork == true
                                                 )
                                             } else null,
-                                            com.sonic.`super`.fast.ai.ui.components.LocalWebViewSlot provides feedItem.key,
+                                            com.sonic.fast.ai.ui.components.LocalWebViewSlot provides feedItem.key,
                                             LocalFeedItem provides if (island || feedItem.block.isFeedText) feedItem.key else null,
                                             LocalFeedIsland provides if (island) feedItem.key else null
                                         ) {
@@ -3447,12 +3447,12 @@ fun ChatScreen(
 
     CompositionLocalProvider(
         LocalFileLinkHandler provides fileLinkHandler,
-        com.sonic.`super`.fast.ai.ui.components.LocalChatWorkspace provides currentConv?.workspaceUri?.takeIf { it.isNotBlank() }?.let { com.sonic.`super`.fast.ai.data.remote.HostFileUri.toPath(it) },
+        com.sonic.fast.ai.ui.components.LocalChatWorkspace provides currentConv?.workspaceUri?.takeIf { it.isNotBlank() }?.let { com.sonic.fast.ai.data.remote.HostFileUri.toPath(it) },
         androidx.compose.ui.platform.LocalUriHandler provides safeUriHandler,
-        com.sonic.`super`.fast.ai.ui.components.LocalSnackbarHostState provides snackbarHostState
+        com.sonic.fast.ai.ui.components.LocalSnackbarHostState provides snackbarHostState
     ) {
         EtaSurface(LocalChatScheme.current) {
-            val settingsSlide = LocalDrawerSlide.current.takeIf { navigation.pane == com.sonic.`super`.fast.ai.AppViewMode.CHAT }
+            val settingsSlide = LocalDrawerSlide.current.takeIf { navigation.pane == com.sonic.fast.ai.AppViewMode.CHAT }
             // Keep the same glass backing until Settings actually covers the drawer.
             val settingsCoverPage = settingsSlide?.covered ?: showSettingsDialog
             val editorExpanded = if (teamPane != null) groupExpanded else inputExpanded
@@ -3479,7 +3479,7 @@ fun ChatScreen(
 
     // Teams overlays (New Chat Teams picker, New Group dialog, Member DM picker)
     if (windowVisible && !isInFloatingWindow) {
-        com.sonic.`super`.fast.ai.ui.teams.TeamsMainOverlays(
+        com.sonic.fast.ai.ui.teams.TeamsMainOverlays(
             vm = viewModel,
             currentChatId = currentConv?.id
         )
@@ -3487,13 +3487,13 @@ fun ChatScreen(
 
     // Antigravity cloud agents: projects and connections, preview, run a command
     if (windowVisible && (showCloudProjects || showCloudCreate)) {
-        com.sonic.`super`.fast.ai.ui.cloud.CloudProjectsDialog(
+        com.sonic.fast.ai.ui.cloud.CloudProjectsDialog(
             startWithCreate = showCloudCreate,
             onStartChatIn = { projectId ->
                 showCloudProjects = false
                 showCloudCreate = false
-                com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.select(projectId)
-                viewModel.startNewChat(com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY, useSharedDraft = true)
+                com.sonic.fast.ai.data.agent.agy.AgyCloud.select(projectId)
+                viewModel.startNewChat(com.sonic.fast.ai.domain.model.AgentKind.AGY, useSharedDraft = true)
                 viewModel.agyBackend.setNewChatCloudProject(projectId)
             },
             onDismiss = { showCloudProjects = false; showCloudCreate = false }
@@ -3501,27 +3501,27 @@ fun ChatScreen(
     }
     if (showCloudPreview && currentConv?.isCloud == true) {
         val previewConvId = currentConv!!.id
-        val previewPorts = remember(messages) { com.sonic.`super`.fast.ai.ui.cloud.cloudPreviewPorts(messages) }
+        val previewPorts = remember(messages) { com.sonic.fast.ai.ui.cloud.cloudPreviewPorts(messages) }
         // first: which port, and in the app or in the system browser
-        com.sonic.`super`.fast.ai.ui.cloud.CloudPreviewChooser(
+        com.sonic.fast.ai.ui.cloud.CloudPreviewChooser(
             suggestedPorts = previewPorts,
             onOpenInApp = { port -> showCloudPreview = false; cloudPreviewInApp = previewConvId to port },
             onOpenInBrowser = { port ->
                 showCloudPreview = false
                 runCatching {
                     // served on this phone through the hub, so the system browser can show the VM's page
-                    val url = com.sonic.`super`.fast.ai.data.agent.agy.CloudPreviewServer.urlFor(previewConvId, port)
+                    val url = com.sonic.fast.ai.data.agent.agy.CloudPreviewServer.urlFor(previewConvId, port)
                     context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                 }.onFailure {
-                    com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.screen.couldntOpenTheBrowserMessage(it.message), com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR)
+                    com.sonic.fast.ai.ui.components.AppToastHelper.showToast(L.chat.screen.couldntOpenTheBrowserMessage(it.message), com.sonic.fast.ai.ui.components.ChatToastType.ERROR)
                 }
             },
             onDismiss = { showCloudPreview = false }
         )
     }
     cloudPreviewInApp?.let { (convId, port) ->
-        val previewPorts = remember(messages) { com.sonic.`super`.fast.ai.ui.cloud.cloudPreviewPorts(messages) }
-        com.sonic.`super`.fast.ai.ui.cloud.CloudPreviewDialog(
+        val previewPorts = remember(messages) { com.sonic.fast.ai.ui.cloud.cloudPreviewPorts(messages) }
+        com.sonic.fast.ai.ui.cloud.CloudPreviewDialog(
             conversationId = convId,
             suggestedPorts = previewPorts,
             initialPort = port,
@@ -3529,9 +3529,9 @@ fun ChatScreen(
         )
     }
     if (windowVisible && showCloudRunCommand) {
-        com.sonic.`super`.fast.ai.ui.cloud.CloudRunCommandDialog(
+        com.sonic.fast.ai.ui.cloud.CloudRunCommandDialog(
             onRun = { cmd ->
-                viewModel.sendMessage(com.sonic.`super`.fast.ai.ui.cloud.cloudRunCommandPrompt(cmd))
+                viewModel.sendMessage(com.sonic.fast.ai.ui.cloud.cloudRunCommandPrompt(cmd))
                 userSentMessageTrigger++
             },
             onDismiss = { showCloudRunCommand = false }
@@ -3539,7 +3539,7 @@ fun ChatScreen(
     }
 
     // the Antigravity voice call screen (Back minimizes it to the pill above the message box)
-    if (windowVisible) com.sonic.`super`.fast.ai.ui.voice.AgyVoiceCallScreen(
+    if (windowVisible) com.sonic.fast.ai.ui.voice.AgyVoiceCallScreen(
         agentWorking = isActivelyRunning && currentConv?.id == voiceCall.conversationId,
         onOpenAgySettings = {
             navigation.settings(SettingsLaunch(SettingsSection.AGY_CLI))
@@ -3547,30 +3547,30 @@ fun ChatScreen(
     )
 
     // The agent-specific content is mounted only while the anchored menu is visible.
-    if (windowVisible && isClaudeChat) com.sonic.`super`.fast.ai.ui.claude.ClaudeProviderSwitchDialog(viewModel.claudeBackend)
-    com.sonic.`super`.fast.ai.ui.models.ModelPickerDropdown(
+    if (windowVisible && isClaudeChat) com.sonic.fast.ai.ui.claude.ClaudeProviderSwitchDialog(viewModel.claudeBackend)
+    com.sonic.fast.ai.ui.models.ModelPickerDropdown(
         expanded = windowVisible && showModelSelector,
         name = composerModel.displayName,
         modelCount = enabledModels.size,
         onDismiss = { showModelSelector = false }
     ) { dismiss ->
         if (isClaudeChat) {
-            com.sonic.`super`.fast.ai.ui.claude.ClaudeModelPicker(viewModel.claudeBackend, viewModel.claudeAccount, apiModelsOnly = apiModelsOnly, onDismiss = dismiss)
+            com.sonic.fast.ai.ui.claude.ClaudeModelPicker(viewModel.claudeBackend, viewModel.claudeAccount, apiModelsOnly = apiModelsOnly, onDismiss = dismiss)
         } else if (isCodexChat) {
-            com.sonic.`super`.fast.ai.ui.codex.CodexModelPicker(
+            com.sonic.fast.ai.ui.codex.CodexModelPicker(
                 viewModel.codexBackend,
                 apiModelsOnly = apiModelsOnly,
                 onDismiss = dismiss
             )
-        } else if (com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen()) {
-            com.sonic.`super`.fast.ai.ui.dsh.DshModelPickerOnScreen(dismiss)
-        } else if (com.sonic.`super`.fast.ai.ui.local.isLocalChatOnScreen()) {
-            com.sonic.`super`.fast.ai.ui.local.LocalModelPicker(
+        } else if (com.sonic.fast.ai.ui.dsh.isDshChatOnScreen()) {
+            com.sonic.fast.ai.ui.dsh.DshModelPickerOnScreen(dismiss)
+        } else if (com.sonic.fast.ai.ui.local.isLocalChatOnScreen()) {
+            com.sonic.fast.ai.ui.local.LocalModelPicker(
                 viewModel.localBackend,
                 onDismiss = dismiss
             )
         } else if (isOpenCodeChat) {
-            com.sonic.`super`.fast.ai.ui.opencode.OpenCodeModelPicker(
+            com.sonic.fast.ai.ui.opencode.OpenCodeModelPicker(
                 viewModel.openCodeBackend,
                 onDismiss = dismiss
             )
@@ -3599,7 +3599,7 @@ fun ChatScreen(
     }
 
     // The window owns presentation. Chat contributes the live account action and drawer readiness.
-    val overlaysForSettings = com.sonic.`super`.fast.ai.ui.components.LocalChatOverlays.current
+    val overlaysForSettings = com.sonic.fast.ai.ui.components.LocalChatOverlays.current
     SideEffect {
         navigation.agentStatuses = agentEntries
         navigation.installed = localInstallation
@@ -3609,24 +3609,24 @@ fun ChatScreen(
     }
 
     if (windowVisible && showClaudeLogin) {
-        com.sonic.`super`.fast.ai.ui.claude.ClaudeLoginDialog(viewModel.claudeAccount) { showClaudeLogin = false }
+        com.sonic.fast.ai.ui.claude.ClaudeLoginDialog(viewModel.claudeAccount) { showClaudeLogin = false }
     }
 
     // (the first-launch agent choice, Terminal icon and Gemmy questions are steps of the setup now, see OnboardingHost)
     if (isApplyingAgents) {
-        com.sonic.`super`.fast.ai.ui.agents.AgentsApplyingDialog()
+        com.sonic.fast.ai.ui.agents.AgentsApplyingDialog()
     }
     if (windowVisible && showClaudeUsage) {
-        com.sonic.`super`.fast.ai.ui.claude.ClaudeUsageDialog(viewModel.claudeAccount, viewModel.claudeBackend) { showClaudeUsage = false }
+        com.sonic.fast.ai.ui.claude.ClaudeUsageDialog(viewModel.claudeAccount, viewModel.claudeBackend) { showClaudeUsage = false }
     }
     if (isAgyChat) {
         AgyContextDropdown(showAgyContext, agyContextUsage?.usage, currentModel.contextLimit, agyCompact) { showAgyContext = false }
     } else if (isClaudeChat) {
-        com.sonic.`super`.fast.ai.ui.claude.ClaudeContextDropdown(showClaudeContext, viewModel.claudeBackend) { showClaudeContext = false }
+        com.sonic.fast.ai.ui.claude.ClaudeContextDropdown(showClaudeContext, viewModel.claudeBackend) { showClaudeContext = false }
     }
 
     if (windowVisible && showAccountsDialog) {
-        com.sonic.`super`.fast.ai.ui.agents.AccountsDialog(
+        com.sonic.fast.ai.ui.agents.AccountsDialog(
             currentAgent = currentConv?.agent ?: newChatAgent,
             agy = agyEntry,
             claude = claudeEntry,
@@ -3679,11 +3679,11 @@ fun ChatScreen(
 
     // Project checkpoints: go back to before a message (files, chat, or both), with a preview
     restoreSheetFor?.let { (msg, cp) ->
-        val path = com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.pathOf(currentConv?.workspaceUri)
+        val path = com.sonic.fast.ai.data.checkpoint.ProjectCheckpoints.pathOf(currentConv?.workspaceUri)
         if (path == null) {
             restoreSheetFor = null
         } else {
-            com.sonic.`super`.fast.ai.ui.checkpoint.CheckpointRestoreSheet(
+            com.sonic.fast.ai.ui.checkpoint.CheckpointRestoreSheet(
                 projectPath = path,
                 checkpoint = cp,
                 onDismiss = { restoreSheetFor = null },
@@ -3700,9 +3700,9 @@ fun ChatScreen(
         }
     }
     trackProjectAsk?.let { st ->
-        com.sonic.`super`.fast.ai.ui.checkpoint.TrackProjectDialog(st) { answer ->
+        com.sonic.fast.ai.ui.checkpoint.TrackProjectDialog(st) { answer ->
             trackProjectAsk = null
-            if (answer != null) scope.launch { com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.setDecision(st.path, answer) }
+            if (answer != null) scope.launch { com.sonic.fast.ai.data.checkpoint.ProjectCheckpoints.setDecision(st.path, answer) }
         }
     }
 
@@ -3741,7 +3741,7 @@ fun ChatScreen(
                 Column {
                     Text(
                         text = when {
-                            com.sonic.`super`.fast.ai.ui.dsh.dshChatOnScreenNow() && action.type != MessageActionType.EDIT ->
+                            com.sonic.fast.ai.ui.dsh.dshChatOnScreenNow() && action.type != MessageActionType.EDIT ->
                                 L.chat.screen.theSameQuestionIsSentAgain
                             (isClaudeChat || isOpenCodeChat || isCodexChat) && action.type == MessageActionType.EDIT ->
                                 L.chat.screen.thisChatGoesBackToRight
@@ -3771,9 +3771,9 @@ fun ChatScreen(
                                 }
                                 .padding(horizontal = 6.dp, vertical = 6.dp)
                         ) {
-                            Icon(androidx.compose.material.icons.Icons.Outlined.History, null, tint = com.sonic.`super`.fast.ai.theme.AppColors.info, modifier = Modifier.size(18.dp))
+                            Icon(androidx.compose.material.icons.Icons.Outlined.History, null, tint = com.sonic.fast.ai.theme.AppColors.info, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text(L.chat.screen.putFilesBackTooUseThis, fontSize = 13.5.sp, color = com.sonic.`super`.fast.ai.theme.AppColors.info)
+                            Text(L.chat.screen.putFilesBackTooUseThis, fontSize = 13.5.sp, color = com.sonic.fast.ai.theme.AppColors.info)
                         }
                     }
                 }
@@ -3818,7 +3818,7 @@ fun ChatScreen(
 
     // Confirmation Dialog before stopping active model generation
     if (showStopConfirmDialog) {
-        com.sonic.`super`.fast.ai.ui.components.StopGenerationDialog(
+        com.sonic.fast.ai.ui.components.StopGenerationDialog(
             onDismiss = { showStopConfirmDialog = false },
             onConfirm = {
                 showStopConfirmDialog = false
@@ -3841,7 +3841,7 @@ fun ChatScreen(
                     Icon(
                         imageVector = Icons.Default.Cancel,
                         contentDescription = null,
-                        tint = com.sonic.`super`.fast.ai.theme.AppColors.danger,
+                        tint = com.sonic.fast.ai.theme.AppColors.danger,
                         modifier = Modifier.size(22.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
@@ -3862,7 +3862,7 @@ fun ChatScreen(
                     Spacer(modifier = Modifier.height(6.dp))
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.terminalBg,
+                        color = com.sonic.fast.ai.theme.AppColors.terminalBg,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
@@ -3944,7 +3944,7 @@ fun ChatScreen(
 
     // Local Server Output & Logs Dialog
     if (windowVisible && showLocalServerOutputDialog) {
-        com.sonic.`super`.fast.ai.ui.components.LocalServerOutputDialog(
+        com.sonic.fast.ai.ui.components.LocalServerOutputDialog(
             onDismiss = { showLocalServerOutputDialog = false }
         )
     }
@@ -3966,7 +3966,7 @@ fun ChatScreen(
         )
     }
 
-    com.sonic.`super`.fast.ai.ui.components.ComposerAttachmentMenu(
+    com.sonic.fast.ai.ui.components.ComposerAttachmentMenu(
         onPickImage = { photoPickerLauncher.launch("image/*") },
         onTakePhoto = onTakePhotoClick,
         onPickFile = { filePickerLauncher.launch("*/*") },
@@ -3986,7 +3986,7 @@ fun ChatScreen(
 
     // Files on the agent's machine, attached by path (nothing is copied)
     if (windowVisible && showAttachFromFiles) {
-        com.sonic.`super`.fast.ai.ui.files.FileExplorerDialog(
+        com.sonic.fast.ai.ui.files.FileExplorerDialog(
             stateKey = "chat_attach",
             title = L.chat.screen.attachFiles,
             onPickFiles = { picked ->
@@ -4058,11 +4058,11 @@ fun ChatScreen(
     }
 
     // "Open with" sheet, archive contents and progress for tapped file paths
-    com.sonic.`super`.fast.ai.ui.files.FileLinkOpenerHost(fileLinkOpener)
+    com.sonic.fast.ai.ui.files.FileLinkOpenerHost(fileLinkOpener)
 
     // Built-in vs external browser chooser for tapped http(s) links in chat
     pendingChatLinkUrl?.let { tappedUrl ->
-        com.sonic.`super`.fast.ai.ui.components.ChatLinkOpenSheet(
+        com.sonic.fast.ai.ui.components.ChatLinkOpenSheet(
             url = tappedUrl,
             onChooseBuiltIn = { rememberChoice ->
                 pendingChatLinkUrl = null
@@ -4070,7 +4070,7 @@ fun ChatScreen(
                     scope.launch { viewModel.authPreferences.saveChatLinkOpenMode("IN_APP") }
                     AppToastHelper.showToast(L.chat.linkOpener.savedBuiltIn, ChatToastType.INFO)
                 }
-                com.sonic.`super`.fast.ai.ui.components.openUrlInBuiltInBrowser(context, tappedUrl, currentOnNavigateToBrowser)
+                com.sonic.fast.ai.ui.components.openUrlInBuiltInBrowser(context, tappedUrl, currentOnNavigateToBrowser)
             },
             onChooseExternal = { rememberChoice ->
                 pendingChatLinkUrl = null
@@ -4111,14 +4111,14 @@ fun ChatScreen(
     }
 
     if (canChooseProject && showProjectPickerDialog) {
-        val currentConvPath = currentConv?.workspaceUri?.let { com.sonic.`super`.fast.ai.data.remote.HostFileUri.toPath(it) }?.trimEnd('/') ?: ""
+        val currentConvPath = currentConv?.workspaceUri?.let { com.sonic.fast.ai.data.remote.HostFileUri.toPath(it) }?.trimEnd('/') ?: ""
         val activeProj = if (currentConvPath.isNotBlank()) {
-            usedProjects.find { com.sonic.`super`.fast.ai.data.remote.HostFileUri.sameFolder(it.path, currentConvPath) }
-                ?: ProjectItem(com.sonic.`super`.fast.ai.data.remote.HostFileUri.name(currentConvPath), currentConvPath)
+            usedProjects.find { com.sonic.fast.ai.data.remote.HostFileUri.sameFolder(it.path, currentConvPath) }
+                ?: ProjectItem(com.sonic.fast.ai.data.remote.HostFileUri.name(currentConvPath), currentConvPath)
         } else null
 
-        val cloudSelectedId by com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.selectedProjectId.collectAsState()
-        val cloudError by com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.error.collectAsState()
+        val cloudSelectedId by com.sonic.fast.ai.data.agent.agy.AgyCloud.selectedProjectId.collectAsState()
+        val cloudError by com.sonic.fast.ai.data.agent.agy.AgyCloud.error.collectAsState()
         val chatCloudId = if (isAgyChat) currentConv?.cloudProjectId ?: cloudSelectedId else null
         val cloudPickerSection: (androidx.compose.foundation.lazy.LazyListScope.() -> Unit)? = if (!isAgyChat || !cloudEnabled) null else fun androidx.compose.foundation.lazy.LazyListScope.() {
             cloudProjectsSection(
@@ -4163,7 +4163,7 @@ fun ChatScreen(
     }
 
     if (canChooseProject && showGitCloneDialog) {
-        com.sonic.`super`.fast.ai.ui.components.GitCloneDialog(
+        com.sonic.fast.ai.ui.components.GitCloneDialog(
             onCloned = { clonedProj ->
                 showGitCloneDialog = false
                 IdeDaemonManager.setActiveProject(clonedProj)
@@ -4174,7 +4174,7 @@ fun ChatScreen(
     }
 
     if (canChooseProject && showWorkspaceFolderBrowserDialog) {
-        com.sonic.`super`.fast.ai.ui.files.FileExplorerDialog(
+        com.sonic.fast.ai.ui.files.FileExplorerDialog(
             stateKey = "chat_workspace",
             title = L.chat.screen.chooseTheChatsProjectFolder,
             confirmLabel = L.chat.screen.useThisFolder,
@@ -4265,7 +4265,7 @@ fun ChatScreen(
                 modifier = Modifier
                     .navigationBarsPadding()
                     .windowInsetsPadding(pageImeTarget())
-                    .padding(bottom = com.sonic.`super`.fast.ai.ui.components.LocalBottomSpace.current)
+                    .padding(bottom = com.sonic.fast.ai.ui.components.LocalBottomSpace.current)
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             )
         }
@@ -4278,7 +4278,7 @@ fun ChatScreen(
             .align(Alignment.BottomCenter)
             .navigationBarsPadding()
             .windowInsetsPadding(pageImeTarget())
-            .padding(bottom = com.sonic.`super`.fast.ai.ui.components.LocalBottomSpace.current)
+            .padding(bottom = com.sonic.fast.ai.ui.components.LocalBottomSpace.current)
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .zIndex(99999f)
     ) { data ->
@@ -4297,11 +4297,11 @@ fun ChatScreen(
 
 
     // Connect to PC: a PC in use that cannot be reached after the app opened asks what to do
-    if (pcConnectEnabled) com.sonic.`super`.fast.ai.ui.pc.PcUnreachablePrompt()
+    if (pcConnectEnabled) com.sonic.fast.ai.ui.pc.PcUnreachablePrompt()
 
     // Connect to PC: the side bar's sheet (switch PC, add one, back to this phone)
     if (windowVisible && showPcSheet) {
-        com.sonic.`super`.fast.ai.ui.pc.PcQuickSheet(
+        com.sonic.fast.ai.ui.pc.PcQuickSheet(
             onDismiss = { showPcSheet = false },
             onManage = {
                 showPcSheet = false
@@ -4313,11 +4313,11 @@ fun ChatScreen(
 
     // Floating theme picker: above the sidebar and the chat, touches outside it still reach them
     if (showThemePanel && windowVisible) {
-        com.sonic.`super`.fast.ai.ui.settings.ThemeQuickPanel(
+        com.sonic.fast.ai.ui.settings.ThemeQuickPanel(
             themeMode = themeMode,
             onSetThemeMode = { viewModel.setThemeMode(it) },
             onClose = { showThemePanel = false },
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = com.sonic.`super`.fast.ai.ui.components.LocalBottomSpace.current).zIndex(9999f)
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = com.sonic.fast.ai.ui.components.LocalBottomSpace.current).zIndex(9999f)
         )
     }
             } // Chat, drawer and their popups
@@ -4333,7 +4333,7 @@ private fun AgentControlNotice(vm: ChatViewModel, agent: AgentKind) {
         AgentKind.OPENCODE -> vm.openCodeBackend.notice.collectAsState().value
         AgentKind.LOCAL -> {
             val notice by vm.localBackend.notice.collectAsState()
-            val engine by com.sonic.`super`.fast.ai.data.localllm.LocalLlmEngine.state.collectAsState()
+            val engine by com.sonic.fast.ai.data.localllm.LocalLlmEngine.state.collectAsState()
             val status by vm.localBackend.status.collectAsState()
             notice ?: engine.loading?.let {
                 L.local.chatUi.loadingValueIntoValue2MemoryThe(it, (status?.backend ?: "gpu").uppercase())
@@ -4368,18 +4368,18 @@ fun ChatToastBanner(
     modifier: Modifier = Modifier
 ) {
     val bgColor = when (toast.type) {
-        ChatToastType.SUCCESS -> com.sonic.`super`.fast.ai.theme.AppColors.successContainer
-        ChatToastType.ERROR -> com.sonic.`super`.fast.ai.theme.AppColors.dangerContainer
-        ChatToastType.INFO -> com.sonic.`super`.fast.ai.theme.AppColors.card
+        ChatToastType.SUCCESS -> com.sonic.fast.ai.theme.AppColors.successContainer
+        ChatToastType.ERROR -> com.sonic.fast.ai.theme.AppColors.dangerContainer
+        ChatToastType.INFO -> com.sonic.fast.ai.theme.AppColors.card
     }
     val borderColor = when (toast.type) {
-        ChatToastType.SUCCESS -> com.sonic.`super`.fast.ai.theme.AppColors.success.copy(alpha = 0.7f)
-        ChatToastType.ERROR -> com.sonic.`super`.fast.ai.theme.AppColors.danger.copy(alpha = 0.7f)
+        ChatToastType.SUCCESS -> com.sonic.fast.ai.theme.AppColors.success.copy(alpha = 0.7f)
+        ChatToastType.ERROR -> com.sonic.fast.ai.theme.AppColors.danger.copy(alpha = 0.7f)
         ChatToastType.INFO -> ClaudeTerracotta.copy(alpha = 0.7f)
     }
     val iconColor = when (toast.type) {
-        ChatToastType.SUCCESS -> com.sonic.`super`.fast.ai.theme.AppColors.success
-        ChatToastType.ERROR -> com.sonic.`super`.fast.ai.theme.AppColors.danger
+        ChatToastType.SUCCESS -> com.sonic.fast.ai.theme.AppColors.success
+        ChatToastType.ERROR -> com.sonic.fast.ai.theme.AppColors.danger
         ChatToastType.INFO -> ClaudeTerracotta
     }
     val icon = when (toast.type) {
@@ -4387,7 +4387,7 @@ fun ChatToastBanner(
         ChatToastType.ERROR -> Icons.Outlined.ErrorOutline
         ChatToastType.INFO -> Icons.Outlined.Info
     }
-    val textColor = com.sonic.`super`.fast.ai.theme.AppColors.onBackground
+    val textColor = com.sonic.fast.ai.theme.AppColors.onBackground
 
     Surface(
         modifier = modifier
@@ -4445,7 +4445,7 @@ data class PendingMessageAction(val type: MessageActionType, val message: ChatMe
  * `file://` is cut off, or `c:\x`) becomes `c:/x`, which the bridge on Windows reads (`/c:/x` it takes as relative).
  */
 internal fun resolveChatFileLink(path: String, workspaceUri: String?): String =
-    com.sonic.`super`.fast.ai.ui.components.resolveWorkspaceFileLink(path, workspaceUri)
+    com.sonic.fast.ai.ui.components.resolveWorkspaceFileLink(path, workspaceUri)
 
 /**
  * The chat's item keys → places, for its text selection: built on the first lookup after the feed changed (so only while
@@ -4470,7 +4470,7 @@ private class FeedIndex {
  */
 private fun feedItemPlainText(item: ChatFeedItem, format: (String) -> String): String? = when (item) {
     is ChatFeedItem.User -> item.message.content.takeIf { it.isNotBlank() }
-    is ChatFeedItem.StreamingMessage -> com.sonic.`super`.fast.ai.ui.components.MemoryBlocks.strip(item.message.content).takeIf { it.isNotEmpty() }
+    is ChatFeedItem.StreamingMessage -> com.sonic.fast.ai.ui.components.MemoryBlocks.strip(item.message.content).takeIf { it.isNotEmpty() }
     is ChatFeedItem.AssistantBlock -> item.block.feedPlainText(format)
     else -> null
 }

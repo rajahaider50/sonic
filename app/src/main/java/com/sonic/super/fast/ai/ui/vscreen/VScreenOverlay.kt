@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.vscreen
+package com.sonic.fast.ai.ui.vscreen
 
 import android.os.Build
 import androidx.activity.compose.LocalActivity
@@ -54,9 +54,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
-import com.sonic.`super`.fast.ai.data.vscreen.VScreen
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.data.vscreen.VScreen
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ClaudeTerracotta
 import kotlin.math.roundToInt
 
 // Keep the button's position as the preview opens and closes or the window changes size.

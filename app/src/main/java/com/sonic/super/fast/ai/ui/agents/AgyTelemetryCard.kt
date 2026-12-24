@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.ui.agents
+package com.sonic.fast.ai.ui.agents
 
-import com.sonic.`super`.fast.ai.data.agent.AgentPreferences
-import com.sonic.`super`.fast.ai.data.local.LocalServerManager
-import com.sonic.`super`.fast.ai.data.local.LocalServerStatus
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.agent.AgentPreferences
+import com.sonic.fast.ai.data.local.LocalServerManager
+import com.sonic.fast.ai.data.local.LocalServerStatus
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -63,7 +63,7 @@ fun AgyTelemetryCard() {
 
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(),
+        color = com.sonic.fast.ai.ui.settings.components.settingsCardColor(),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

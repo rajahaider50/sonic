@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.navigation
+package com.sonic.fast.ai.ui.navigation
 
-import com.sonic.`super`.fast.ai.data.preferences.BottomNavigation
-import com.sonic.`super`.fast.ai.data.preferences.NavigationChat
-import com.sonic.`super`.fast.ai.data.preferences.NavigationStyle
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.data.preferences.BottomNavigation
+import com.sonic.fast.ai.data.preferences.NavigationChat
+import com.sonic.fast.ai.data.preferences.NavigationStyle
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.Conversation
 import org.junit.Assert.*
 import org.junit.Test
 

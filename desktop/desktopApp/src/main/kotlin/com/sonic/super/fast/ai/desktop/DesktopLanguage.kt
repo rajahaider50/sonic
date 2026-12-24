@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.desktop
+package com.sonic.fast.ai.desktop
 
-import com.sonic.`super`.fast.ai.i18n.I18n
+import com.sonic.fast.ai.i18n.I18n
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue

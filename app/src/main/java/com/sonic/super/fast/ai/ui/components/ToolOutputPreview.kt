@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
-import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.domain.model.ToolType
 
 /** What a tool card shows of an output: its start, and whether (and how) it was shortened. */
 class ToolOutputPreview(

@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.agent.opencode
+package com.sonic.fast.ai.data.agent.opencode
 
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.ToolType
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals

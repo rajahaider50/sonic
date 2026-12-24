@@ -1,25 +1,25 @@
-package com.sonic.`super`.fast.ai.ui.miniapps
+package com.sonic.fast.ai.ui.miniapps
 
-import com.sonic.`super`.fast.ai.redirectToAlphaPreview
+import com.sonic.fast.ai.redirectToAlphaPreview
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.widget.Toast
-import com.sonic.`super`.fast.ai.SafeComponentActivity
+import com.sonic.fast.ai.SafeComponentActivity
 import androidx.activity.compose.setContent
 import androidx.lifecycle.lifecycleScope
-import com.sonic.`super`.fast.ai.data.miniapps.MiniApp
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppIntents
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppRuntime
-import com.sonic.`super`.fast.ai.data.miniapps.MiniApps
-import com.sonic.`super`.fast.ai.theme.GeminiTheme
+import com.sonic.fast.ai.data.miniapps.MiniApp
+import com.sonic.fast.ai.data.miniapps.MiniAppIntents
+import com.sonic.fast.ai.data.miniapps.MiniAppRuntime
+import com.sonic.fast.ai.data.miniapps.MiniApps
+import com.sonic.fast.ai.theme.GeminiTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * "Mini app" in Android's share sheet: pick which mini app gets what was shared. Files are copied into that app's
@@ -36,8 +36,8 @@ class MiniAppShareActivity : SafeComponentActivity() {
         val stream: Uri? = if (intent.action == Intent.ACTION_SEND_MULTIPLE) intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)?.firstOrNull()
             else intent.getParcelableExtra(Intent.EXTRA_STREAM)
         // Sonic's own private files are never copied into a mini app for another app
-        if (stream != null && !com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.allowed(this, intent, stream)) {
-            com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.toastRefused(this)
+        if (stream != null && !com.sonic.fast.ai.data.files.IncomingUriGuard.allowed(this, intent, stream)) {
+            com.sonic.fast.ai.data.files.IncomingUriGuard.toastRefused(this)
             finish()
             return
         }
@@ -46,9 +46,9 @@ class MiniAppShareActivity : SafeComponentActivity() {
             lifecycleScope.launch {
                 if (isPackage(stream, type)) {
                     val install = Intent(this@MiniAppShareActivity, MiniAppInstallActivity::class.java).setAction(Intent.ACTION_VIEW)
-                        .setDataAndType(stream, com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning.MIME)
+                        .setDataAndType(stream, com.sonic.fast.ai.data.miniapps.MiniAppSigning.MIME)
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-                    if (com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.isSonicPrivate(this@MiniAppShareActivity, stream)) com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.signOwn(this@MiniAppShareActivity, install)
+                    if (com.sonic.fast.ai.data.files.IncomingUriGuard.isSonicPrivate(this@MiniAppShareActivity, stream)) com.sonic.fast.ai.data.files.IncomingUriGuard.signOwn(this@MiniAppShareActivity, install)
                     startActivity(install)
                     finish()
                 } else showTargets(type, text, subject, stream)
@@ -63,7 +63,7 @@ class MiniAppShareActivity : SafeComponentActivity() {
     }.getOrNull() ?: uri.path?.substringAfterLast('/')?.takeIf { it.contains('.') }
 
     private suspend fun isPackage(uri: Uri, type: String): Boolean {
-        if (type == com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning.MIME) return true
+        if (type == com.sonic.fast.ai.data.miniapps.MiniAppSigning.MIME) return true
         val name = withContext(Dispatchers.IO) { displayName(uri) }
         if (name != null) return name.endsWith(".agapp", ignoreCase = true)
         // no name (some chat apps): look inside when the type says "some file"
@@ -77,7 +77,7 @@ class MiniAppShareActivity : SafeComponentActivity() {
                         while (true) { val n = input.read(buf); if (n < 0) break; total += n; if (total > 100L * 1024 * 1024) return@withContext false; out.write(buf, 0, n) }
                     }
                 }
-                com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning.looksLikePackage(tmp)
+                com.sonic.fast.ai.data.miniapps.MiniAppSigning.looksLikePackage(tmp)
             } catch (_: Exception) { false } finally { tmp.delete() }
         }
     }

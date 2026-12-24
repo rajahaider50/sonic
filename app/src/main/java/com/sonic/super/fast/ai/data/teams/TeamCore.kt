@@ -1,22 +1,22 @@
-package com.sonic.`super`.fast.ai.data.teams
+package com.sonic.fast.ai.data.teams
 
 import android.app.Application
 import android.database.sqlite.SQLiteException
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.agent.AgentTeamLinks
-import com.sonic.`super`.fast.ai.data.agent.HiddenChats
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.teams.engine.EngineRunner
-import com.sonic.`super`.fast.ai.data.teams.engine.EngineSession
-import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
-import com.sonic.`super`.fast.ai.data.teams.run.Persona
-import com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds
-import com.sonic.`super`.fast.ai.data.teams.store.TeamFiles
-import com.sonic.`super`.fast.ai.data.teams.chats.ChatRouter as ChatRouterOrder
-import com.sonic.`super`.fast.ai.data.teams.store.TeamsDb
-import com.sonic.`super`.fast.ai.data.teams.store.TeamWorkStore
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.data.agent.AgentTeamLinks
+import com.sonic.fast.ai.data.agent.HiddenChats
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.teams.engine.EngineRunner
+import com.sonic.fast.ai.data.teams.engine.EngineSession
+import com.sonic.fast.ai.data.teams.health.MemberHealth
+import com.sonic.fast.ai.data.teams.run.Persona
+import com.sonic.fast.ai.data.teams.safety.TeamNeeds
+import com.sonic.fast.ai.data.teams.store.TeamFiles
+import com.sonic.fast.ai.data.teams.chats.ChatRouter as ChatRouterOrder
+import com.sonic.fast.ai.data.teams.store.TeamsDb
+import com.sonic.fast.ai.data.teams.store.TeamWorkStore
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.chat.ChatViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -115,17 +115,17 @@ object TeamCore {
             }
             _startupState.value = StartupState.READY
             bump()
-            com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.start()
-            com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.kick()
-            com.sonic.`super`.fast.ai.data.teams.safety.Broker.start()
+            com.sonic.fast.ai.data.teams.mail.Scheduler.start()
+            com.sonic.fast.ai.data.teams.mail.Scheduler.kick()
+            com.sonic.fast.ai.data.teams.safety.Broker.start()
             // routines the user set: the next one's time wakes the clock while Sonic runs in the background
-            runCatching { com.sonic.`super`.fast.ai.data.teams.timers.RoutineAlarm.schedule(app) }
+            runCatching { com.sonic.fast.ai.data.teams.timers.RoutineAlarm.schedule(app) }
             // every minute: quiet hours end → one summary; routines due; the morning summary (docs/teams/06, 04 § Recurring)
             while (true) {
                 delay(60_000)
-                runCatching { com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.tick() }
-                runCatching { com.sonic.`super`.fast.ai.data.teams.timers.Routines.tick(com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.startedAt) }
-                runCatching { com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.morningTick() }
+                runCatching { com.sonic.fast.ai.data.teams.attention.TeamNotifier.tick() }
+                runCatching { com.sonic.fast.ai.data.teams.timers.Routines.tick(com.sonic.fast.ai.data.teams.mail.Scheduler.startedAt) }
+                runCatching { com.sonic.fast.ai.data.teams.attention.TeamNotifier.morningTick() }
             }
         }
     }
@@ -175,9 +175,9 @@ object TeamCore {
         val w = working.size
         val n = TeamNeeds.items.value.size
         if (w == 0 && n == 0) return null
-        return com.sonic.`super`.fast.ai.i18n.L.teams.teamCore.teamsValue(listOfNotNull(
-            w.takeIf { it > 0 }?.let { com.sonic.`super`.fast.ai.i18n.L.teams.teamCore.countWorking(it) },
-            n.takeIf { it > 0 }?.let { com.sonic.`super`.fast.ai.i18n.L.teams.teamCore.countNeedYou(it) }
+        return com.sonic.fast.ai.i18n.L.teams.teamCore.teamsValue(listOfNotNull(
+            w.takeIf { it > 0 }?.let { com.sonic.fast.ai.i18n.L.teams.teamCore.countWorking(it) },
+            n.takeIf { it > 0 }?.let { com.sonic.fast.ai.i18n.L.teams.teamCore.countNeedYou(it) }
         ).joinToString(" · "))
     }
 
@@ -237,7 +237,7 @@ object TeamCore {
     fun setPausedAll(paused: Boolean) {
         saveCompany(files.readCompany().copy(paused = paused))
         if (paused) stopRunning { true }
-        com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.kick()
+        com.sonic.fast.ai.data.teams.mail.Scheduler.kick()
     }
 
     fun setTeamPaused(teamId: String, paused: Boolean) {
@@ -245,7 +245,7 @@ object TeamCore {
         files.writeTeam(t.copy(paused = paused))
         reload()
         if (paused) stopRunning { s -> member(s)?.teams?.contains(teamId) == true }
-        com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.kick()
+        com.sonic.fast.ai.data.teams.mail.Scheduler.kick()
     }
 
     /** A member is paused now: by itself, by a paused team, or everyone. */
@@ -261,7 +261,7 @@ object TeamCore {
     fun askGlobalToolsOnce(agent: AgentKind) {
         if (!engine.sharedTools(agent)) return
         if (files.readCompany().globalTools[agent.name] != null) return
-        com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds.add(id = "setup-" + agent.name, kind = "setup", memberId = null, taskId = null, chatId = null,
+        com.sonic.fast.ai.data.teams.safety.TeamNeeds.add(id = "setup-" + agent.name, kind = "setup", memberId = null, taskId = null, chatId = null,
             itemId = agent.name, tool = "setup",
             text = "Add the Teams tools to ${MemberHealth.agentName(agent)}? Members on it can then see colleagues, write to them and take tasks. " +
                 "It adds one MCP entry to its settings; other chats are refused by the tools themselves.",
@@ -353,7 +353,7 @@ object TeamCore {
             refreshHidden()
         }
         reload()
-        if (agentChanged || modelChanged) com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.kick()
+        if (agentChanged || modelChanged) com.sonic.fast.ai.data.teams.mail.Scheduler.kick()
     }
 
     fun readFile(memberId: String, name: String) = files.readMemberFile(memberId, name)
@@ -441,9 +441,9 @@ object TeamCore {
      * "Continue with a member…": a new DM topic of [memberId] that starts with the end of chat [conv] (its final words,
      * hidden) and opens on screen. Returns at once; the member's answer arrives in the new chat.
      */
-    fun continueWith(memberId: String, conv: com.sonic.`super`.fast.ai.domain.model.Conversation, messages: List<com.sonic.`super`.fast.ai.domain.model.ChatMessage>) {
+    fun continueWith(memberId: String, conv: com.sonic.fast.ai.domain.model.Conversation, messages: List<com.sonic.fast.ai.domain.model.ChatMessage>) {
         val m = screenMember(member(memberId) ?: return, conv.agent)
-        val tail = com.sonic.`super`.fast.ai.data.teams.run.FreshChats.transcriptOf(messages, maxChars = 12_000)
+        val tail = com.sonic.fast.ai.data.teams.run.FreshChats.transcriptOf(messages, maxChars = 12_000)
         val carry = "The user handed you their chat \"${conv.title.take(80)}\" to continue. Its end (\"Member\" = the agent that " +
             "worked there, not you):\n\n$tail\n\nSay in two or three lines what you understood and what you would do next."
         TeamTurns.startOnScreen(conv, m, "Continue my chat \"${conv.title.take(60)}\".", newTopic = true, carryIn = carry)
@@ -578,7 +578,7 @@ object TeamCore {
             roster = _members.value,
             hasTools = !shared || globalAllowed(m.agentKind),
             meToken = if (shared) token else null,
-            stats = _members.value.filter { it.id != m.id }.mapNotNull { o -> com.sonic.`super`.fast.ai.data.teams.growth.Growth.statsLine(m.id, o.id)?.let { o.id to it } }.toMap()
+            stats = _members.value.filter { it.id != m.id }.mapNotNull { o -> com.sonic.fast.ai.data.teams.growth.Growth.statsLine(m.id, o.id)?.let { o.id to it } }.toMap()
         ))
         val choice = if (work) m.workChoice else m.talk
         return EngineRunner.Setup(

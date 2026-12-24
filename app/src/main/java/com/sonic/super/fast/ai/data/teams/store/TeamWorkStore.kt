@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.teams.store
+package com.sonic.fast.ai.data.teams.store
 
-import com.sonic.`super`.fast.ai.data.teams.ChatLine
-import com.sonic.`super`.fast.ai.data.teams.chats.WorkStep
+import com.sonic.fast.ai.data.teams.ChatLine
+import com.sonic.fast.ai.data.teams.chats.WorkStep
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase

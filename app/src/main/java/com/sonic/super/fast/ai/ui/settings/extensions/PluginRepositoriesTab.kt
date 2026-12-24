@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.itemsIndexed
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard
-import com.sonic.`super`.fast.ai.ui.settings.agents.AgentColumn
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.agents.AgentCard
+import com.sonic.fast.ai.ui.settings.agents.AgentColumn
+import com.sonic.fast.ai.ui.settings.components.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
@@ -24,14 +24,14 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.ui.browser.PluginRepo
-import com.sonic.`super`.fast.ai.ui.browser.PluginRepositories
-import com.sonic.`super`.fast.ai.ui.browser.PluginVersions
-import com.sonic.`super`.fast.ai.ui.browser.RepoPlugin
-import com.sonic.`super`.fast.ai.ui.browser.RepoPluginDetails
+import com.sonic.fast.ai.ui.browser.PluginRepo
+import com.sonic.fast.ai.ui.browser.PluginRepositories
+import com.sonic.fast.ai.ui.browser.PluginVersions
+import com.sonic.fast.ai.ui.browser.RepoPlugin
+import com.sonic.fast.ai.ui.browser.RepoPluginDetails
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 
 /**
  * App plugin sources and their lazy listings. [runOperation]'s result is shown as a notice.
@@ -203,7 +203,7 @@ private fun RepoPluginRow(repo: PluginRepo, plugin: RepoPlugin, busy: Boolean, o
 
 /** Real progress of a repository install or update; the bar only moves without a percentage while the size is unknown. */
 @Composable
-internal fun PluginInstallProgress(progress: com.sonic.`super`.fast.ai.ui.browser.RepoInstallProgress, modifier: Modifier = Modifier) {
+internal fun PluginInstallProgress(progress: com.sonic.fast.ai.ui.browser.RepoInstallProgress, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     fun size(bytes: Long) = android.text.format.Formatter.formatShortFileSize(context, bytes)
     val fraction = progress.fraction

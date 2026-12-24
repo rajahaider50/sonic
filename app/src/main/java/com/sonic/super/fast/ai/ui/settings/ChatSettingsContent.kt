@@ -1,27 +1,27 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
-import com.sonic.`super`.fast.ai.data.debug.DeveloperOptions
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences
-import com.sonic.`super`.fast.ai.data.local.LocalServerManager
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppFontScale
-import com.sonic.`super`.fast.ai.ui.agents.AgentStatusEntry
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
-import com.sonic.`super`.fast.ai.ui.settings.agents.AgentDestination
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.home.SettingsHome
-import com.sonic.`super`.fast.ai.ui.settings.terminal.*
+import com.sonic.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.fast.ai.data.debug.DeveloperOptions
+import com.sonic.fast.ai.data.jarvis.JarvisPreferences
+import com.sonic.fast.ai.data.local.LocalServerManager
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppFontScale
+import com.sonic.fast.ai.ui.agents.AgentStatusEntry
+import com.sonic.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.ui.settings.agents.AgentDestination
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.home.SettingsHome
+import com.sonic.fast.ai.ui.settings.terminal.*
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.collect
-import com.sonic.`super`.fast.ai.ui.settings.appearance.*
+import com.sonic.fast.ai.ui.settings.appearance.*
 import androidx.compose.runtime.*
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsAvailability
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsLaunch
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsRoute
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.navigation.SettingsAvailability
+import com.sonic.fast.ai.ui.settings.navigation.SettingsLaunch
+import com.sonic.fast.ai.ui.settings.navigation.SettingsRoute
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -42,8 +42,8 @@ import androidx.compose.ui.unit.dp
 internal fun ChatSettingsContent(
     vm: ChatViewModel,
     floating: Boolean,
-    serverDrafts: MutableMap<Long, com.sonic.`super`.fast.ai.ui.settings.connections.ServerDraft>,
-    teamRules: MutableMap<Long, com.sonic.`super`.fast.ai.ui.teams.TeamRuleDraft>,
+    serverDrafts: MutableMap<Long, com.sonic.fast.ai.ui.settings.connections.ServerDraft>,
+    teamRules: MutableMap<Long, com.sonic.fast.ai.ui.teams.TeamRuleDraft>,
     terminalDrafts: MutableMap<Long, TerminalDraft>,
     windowVisible: Boolean,
     launch: SettingsLaunch?,
@@ -57,7 +57,7 @@ internal fun ChatSettingsContent(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    val pc = com.sonic.`super`.fast.ai.data.pc.PcConnect
+    val pc = com.sonic.fast.ai.data.pc.PcConnect
     val activePc = pc.activeId.homeValue()
     val installed = localInstalled ?: if (LocalSettingsReady.current)
         vm.isLocalToolsInstalled.collectAsState(initial = null).value else null
@@ -76,7 +76,7 @@ internal fun ChatSettingsContent(
     if (windowVisible && LocalSettingsPresented.current) LaunchedEffect(vm) {
         vm.authPreferences.terminalDestination.collect { terminal.destination = it }
     }
-    val jarvisChecks = remember { mutableStateMapOf<com.sonic.`super`.fast.ai.domain.model.AgentKind, Boolean>() }
+    val jarvisChecks = remember { mutableStateMapOf<com.sonic.fast.ai.domain.model.AgentKind, Boolean>() }
     var reaPresetVisit by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Long?>(null) }
     SettingsScreen(launch, access, {
         val servers = vm.mcpServers.homeValue()
@@ -86,7 +86,7 @@ internal fun ChatSettingsContent(
         val route = visit.route
         SideEffect { serverDrafts.keys.removeAll { !nav.contains(it) } }
         SideEffect { terminalDrafts.keys.removeAll { !nav.contains(it) } }
-        val bg = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor()
+        val bg = com.sonic.fast.ai.ui.settings.components.settingsCardColor()
         val border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
         val section = route.section
         val groups = { nav.openPrerequisite(REA_GROUPS) }
@@ -96,23 +96,23 @@ internal fun ChatSettingsContent(
             when (destination) {
                 TERMUX_ONLY -> if (section == BACKUPS && access.allows(UBUNTU_BACKUP)) {
                     UbuntuBackupLink { nav.open(UBUNTU_BACKUP) }
-                } else com.sonic.`super`.fast.ai.ui.settings.chroot.TermuxOnlyNotice(
+                } else com.sonic.fast.ai.ui.settings.chroot.TermuxOnlyNotice(
                     section.title, note = if (section == BACKUPS) L.settings.dialog.theUbuntuChrootHasItsOwn else null
                 ) { nav.open(SERVERS) }
                 MAIN -> SettingsHome(access, nav::open)
                 DATA_RECOVERY -> DataRecovery(access, nav::open)
                 AGENTS, CONNECTIONS, DEVICE_TOOLS, EXTENSIONS, AGENT_TOOLS,
                 CHAT_NAVIGATION, HOME_SCREEN, FLOATING_PILLS ->
-                    com.sonic.`super`.fast.ai.ui.settings.home.SettingsDirectory(section, access, nav::open) {
-                        if (section == CONNECTIONS) com.sonic.`super`.fast.ai.ui.settings.connections.RuntimeSummary(vm.isBridgeOnline.homeValue(), vm.isServerOnline.homeValue())
-                        else com.sonic.`super`.fast.ai.ui.settings.chat.LayoutKey(section, vm.chatHeaderItems.homeValue(), floating,
+                    com.sonic.fast.ai.ui.settings.home.SettingsDirectory(section, access, nav::open) {
+                        if (section == CONNECTIONS) com.sonic.fast.ai.ui.settings.connections.RuntimeSummary(vm.isBridgeOnline.homeValue(), vm.isServerOnline.homeValue())
+                        else com.sonic.fast.ai.ui.settings.chat.LayoutKey(section, vm.chatHeaderItems.homeValue(), floating,
                             vm.isDevModeEnabled.homeValue(), vm.floatingSwitcherHandleIcon.homeValue(),
                             vm.floatingSwitcherItems.homeValue(), vm.floatingSwitcherOrientation.homeValue())
                     }
                 BATTERY -> BatteryPage(nav::open)
-                NOTIFICATIONS -> com.sonic.`super`.fast.ai.ui.settings.notifications.NotificationsPage(nav::open)
+                NOTIFICATIONS -> com.sonic.fast.ai.ui.settings.notifications.NotificationsPage(nav::open)
                 LANGUAGE, LANGUAGE_STORE, LANGUAGE_CREATE -> LanguageScreen(section, nav::open) { nav.open(SettingsRoute.LanguageTexts(it)) }
-                LANGUAGE_TEXTS -> com.sonic.`super`.fast.ai.ui.settings.language.LanguageTextsScreen((route as SettingsRoute.LanguageTexts).id,
+                LANGUAGE_TEXTS -> com.sonic.fast.ai.ui.settings.language.LanguageTextsScreen((route as SettingsRoute.LanguageTexts).id,
                     onGone = { nav.missingEntity(visit.id) }) {
                     nav.open(SettingsRoute.LanguageTexts(it))
                 }
@@ -131,9 +131,9 @@ internal fun ChatSettingsContent(
                     vm.setAppFontScale(scale)
                     AppFontScale.restart(context)
                 }
-                READ_ALOUD -> com.sonic.`super`.fast.ai.ui.settings.speech.ReadAloudSettings()
-                CHAT_JUMP -> com.sonic.`super`.fast.ai.ui.settings.chat.JumpButtonPage { nav.back() }
-                MESSAGE_DETAILS, AGENT_STEPS, CHAT_LINKS, AGENT_PICKER, CHAT_HEADER, CHAT_SIDEBAR -> com.sonic.`super`.fast.ai.ui.settings.chat.ChatNavigationPage(
+                READ_ALOUD -> com.sonic.fast.ai.ui.settings.speech.ReadAloudSettings()
+                CHAT_JUMP -> com.sonic.fast.ai.ui.settings.chat.JumpButtonPage { nav.back() }
+                MESSAGE_DETAILS, AGENT_STEPS, CHAT_LINKS, AGENT_PICKER, CHAT_HEADER, CHAT_SIDEBAR -> com.sonic.fast.ai.ui.settings.chat.ChatNavigationPage(
                     section = section,
                     floating = floating, telemetry = vm.isDevModeEnabled.homeValue(),
                     chatHeaderItems = vm.chatHeaderItems.homeValue(),
@@ -145,8 +145,8 @@ internal fun ChatSettingsContent(
                     showMessageStats = vm.showMessageStats.homeValue(),
                     onToggleShowMessageStats = vm::setShowMessageStats
                 )
-                BOTTOM_NAVIGATION -> com.sonic.`super`.fast.ai.ui.settings.chat.BottomNavigationPage(vm.authPreferences)
-                PILL_HANDLE, PILL_PAGES, PILL_OVERVIEW, PILL_POSITION -> com.sonic.`super`.fast.ai.ui.settings.chat.FloatingPillsSubScreen(
+                BOTTOM_NAVIGATION -> com.sonic.fast.ai.ui.settings.chat.BottomNavigationPage(vm.authPreferences)
+                PILL_HANDLE, PILL_PAGES, PILL_OVERVIEW, PILL_POSITION -> com.sonic.fast.ai.ui.settings.chat.FloatingPillsSubScreen(
                     section = section, open = nav::open,
                     floatingSwitcherOrientation = vm.floatingSwitcherOrientation.homeValue(),
                     floatingSwitcherItems = vm.floatingSwitcherItems.homeValue(),
@@ -158,10 +158,10 @@ internal fun ChatSettingsContent(
                     onSetFloatingSwitcherAutoCollapseSec = vm::setFloatingSwitcherAutoCollapseSec,
                     onResetFloatingSwitcherPosition = vm::resetFloatingSwitcherPosition
                 )
-                APP_RESET -> com.sonic.`super`.fast.ai.ui.settings.connections.ResetPage()
+                APP_RESET -> com.sonic.fast.ai.ui.settings.connections.ResetPage()
                 SERVERS, SERVER_ADDRESSES, SERVER_SSH, SERVER_CONTROL, SERVER_FORWARDS, SERVER_SECURITY, SERVER_PATHS ->
-                    com.sonic.`super`.fast.ai.ui.settings.connections.ServerPage(vm, nav, visit, onInstallLocalTools)
-                UBUNTU_CHROOT, UBUNTU_SESSION, UBUNTU_STORAGE, UBUNTU_NETWORK, UBUNTU_PACKAGES, UBUNTU_BACKUP, UBUNTU_MAINTENANCE -> com.sonic.`super`.fast.ai.ui.settings.chroot.ChrootManageScreen(
+                    com.sonic.fast.ai.ui.settings.connections.ServerPage(vm, nav, visit, onInstallLocalTools)
+                UBUNTU_CHROOT, UBUNTU_SESSION, UBUNTU_STORAGE, UBUNTU_NETWORK, UBUNTU_PACKAGES, UBUNTU_BACKUP, UBUNTU_MAINTENANCE -> com.sonic.fast.ai.ui.settings.chroot.ChrootManageScreen(
                     section = section,
                     open = { page, path -> nav.open(SettingsRoute.Ubuntu(path, page)) },
                     link = nav::open,
@@ -169,10 +169,10 @@ internal fun ChatSettingsContent(
                     onOpenTerminal = onOpenTerminal,
                     onDeleted = { if (nav.visit.id == visit.id) nav.open(SERVERS) }
                 )
-                CONNECT_PC -> com.sonic.`super`.fast.ai.ui.pc.ConnectPcScreen(onTerminal = onOpenTerminal)
+                CONNECT_PC -> com.sonic.fast.ai.ui.pc.ConnectPcScreen(onTerminal = onOpenTerminal)
                 WEBVIEW_EXTENSIONS, PLUGIN_REPOSITORIES, PLUGIN_AUTHORS, SLASH_COMMANDS,
                 MCP, AGY_MCP_CATALOG, SKILLS_PLUGINS, AGY_PLUGINS -> ExtensionDestination(vm, nav, section)
-                PROJECT_CHECKPOINTS -> com.sonic.`super`.fast.ai.ui.checkpoint.ProjectCheckpointsScreen()
+                PROJECT_CHECKPOINTS -> com.sonic.fast.ai.ui.checkpoint.ProjectCheckpointsScreen()
                 TERMINAL, TERMINAL_TEXT, TERMINAL_SESSIONS, TERMINAL_KEYBOARD, TERMINAL_KEYS,
                 TERMINAL_CONNECTION, TERMINAL_GESTURES -> TerminalPage(
                     section, remember(visit.id) { terminalDrafts.getOrPut(visit.id) { TerminalDraft() } },
@@ -183,7 +183,7 @@ internal fun ChatSettingsContent(
                 TERMUX_API -> TermuxApiPage(terminal, nav::open)
                 X11_DESKTOP -> X11DesktopPage(vm.authPreferences, nav::open)
                 BACKUPS -> when {
-                    access.allows(BACKUPS) && com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(context) -> BackupsSubScreen({ nav.open(SERVERS) }) { LocalServerManager.stopServer() }
+                    access.allows(BACKUPS) && com.sonic.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(context) -> BackupsSubScreen({ nav.open(SERVERS) }) { LocalServerManager.stopServer() }
                     access.localInstalled == null && !access.remote && !access.pcActive -> LegacySettingsBody { androidx.compose.material3.Text(L.common.loading) }
                     else -> BackupUnavailable { nav.open(SERVERS) }
                 }
@@ -202,11 +202,11 @@ internal fun ChatSettingsContent(
                 COMMANDS, AGY_RULES, AGY_PROJECTS, AGY_APPROVAL, LOCAL, LOCAL_RUNTIME, LOCAL_MODELS, LOCAL_DEFAULTS,
                 CLAUDE, OPENCODE, CODEX, DSH, CLAUDE_PAGE, OPENCODE_PAGE, CODEX_PAGE, DSH_PAGE ->
                     AgentDestination(vm, visit, nav, agentStatuses)
-                MESSAGE_QUEUE -> com.sonic.`super`.fast.ai.ui.settings.chat.MessageQueueSettings(vm.messageQueue)
+                MESSAGE_QUEUE -> com.sonic.fast.ai.ui.settings.chat.MessageQueueSettings(vm.messageQueue)
                 STEM_RENDERING, STEM_BUNDLE, STEM_INSTRUCTIONS -> StemRenderingScreen(section, nav::open)
                 TEAMS, TEAMS_HISTORY, TEAMS_FRESH, TEAMS_NOTIFICATIONS,
                 TEAMS_BUDGET, TEAMS_KNOWLEDGE, TEAMS_RULE, TEAMS_CARRY ->
-                    com.sonic.`super`.fast.ai.ui.teams.TeamsSettingsContent(vm, visit, nav, onOpenTeams)
+                    com.sonic.fast.ai.ui.teams.TeamsSettingsContent(vm, visit, nav, onOpenTeams)
                 JARVIS, JARVIS_AGENT, JARVIS_PERSONALITY, JARVIS_SETUP,
                 JARVIS_WAKE, JARVIS_LISTEN, JARVIS_VOICE, JARVIS_TASKS,
                 JARVIS_APPROVALS, JARVIS_SCREEN, JARVIS_CHAT, JARVIS_SEND,
@@ -214,11 +214,11 @@ internal fun ChatSettingsContent(
                 JARVIS_ENGINE, JARVIS_DELIVERY, JARVIS_RESULTS, JARVIS_ANNOUNCEMENTS,
                 JARVIS_COMMAND_CENTER, JARVIS_CONVERSATION, JARVIS_OUTSIDE, JARVIS_AVATAR,
                 JARVIS_VISIBILITY, JARVIS_CONTEXT, JARVIS_FRESH ->
-                    com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsScreen(section, agentStatuses, jarvisChecks, nav::open)
+                    com.sonic.fast.ai.ui.jarvis.JarvisSettingsScreen(section, agentStatuses, jarvisChecks, nav::open)
                 HOME_TERMINAL -> LegacyCardColumn { LauncherSettings() }
                 HOME_WIDGETS, HOME_LOOK, HOME_CHATS, HOME_MENU, HOME_SCRIPTS, HOME_SECURITY ->
-                    LegacyCardColumn { com.sonic.`super`.fast.ai.ui.homescreen.HomeScreenSettingsCard(section, nav::open) }
-                FILE_PICKER -> LegacyCardColumn { com.sonic.`super`.fast.ai.ui.files.FilePickerSettingsCard() }
+                    LegacyCardColumn { com.sonic.fast.ai.ui.homescreen.HomeScreenSettingsCard(section, nav::open) }
+                FILE_PICKER -> LegacyCardColumn { com.sonic.fast.ai.ui.files.FilePickerSettingsCard() }
                 UTILITIES -> Unit // Empty compatibility ID, excluded by SettingsAvailability.
                 GITHUB, GITHUB_ACCOUNT, GITHUB_IDENTITY, GITHUB_REPOS -> GitHubScreen(section, nav::open) { project ->
                     if (nav.visit.id != visit.id || nav.searchOpen) return@GitHubScreen
@@ -260,7 +260,7 @@ internal fun ChatSettingsContent(
                 DEV_LOGS -> DeveloperLogScreen()
                 DEV_RUNTIME -> DeveloperRuntimeScreen()
                 TROUBLESHOOT -> TroubleshootScreen(nav::open)
-                DONATE -> com.sonic.`super`.fast.ai.ui.donate.DonatePage()
+                DONATE -> com.sonic.fast.ai.ui.donate.DonatePage()
             }
         }
     }
@@ -278,7 +278,7 @@ private fun SettingsDestination(
     render: @Composable (SettingsSection, Boolean) -> Unit
 ) {
     val section = route.section
-    val needsRuntime = !remote && com.sonic.`super`.fast.ai.BuildConfig.HAS_CHROOT &&
+    val needsRuntime = !remote && com.sonic.fast.ai.BuildConfig.HAS_CHROOT &&
         (section == TERMINAL_LINUX || section.termuxOnly)
     // Application startup initializes the runtime selection. It is already available
     // during the slide, including on a restored visit with a saved scroll offset.

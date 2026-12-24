@@ -1,30 +1,30 @@
 // Unified responsive desktop shell. Header geometry and solid sidebar follow Mangi-11/Eta 0fbbd4b
 // (AgentAppShell.kt, TopBarBackdrop.kt, ConversationPaneChrome.kt; GPL-3.0).
-package com.sonic.`super`.fast.ai.desktop.shell
+package com.sonic.fast.ai.desktop.shell
 
-import com.sonic.`super`.fast.ai.desktop.profile.*
-import com.sonic.`super`.fast.ai.desktop.render.DesktopConversationExporter
-import com.sonic.`super`.fast.ai.desktop.session.DesktopCodexRegistration
-import com.sonic.`super`.fast.ai.desktop.transport.HubState
-import com.sonic.`super`.fast.ai.desktop.transport.Project
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.i18n.L.desktopAttach as T
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.ui.agents.AgentStatusDot
-import com.sonic.`super`.fast.ai.ui.chat.ChatHeaderFrame
-import com.sonic.`super`.fast.ai.ui.components.AgentLogo
-import com.sonic.`super`.fast.ai.ui.components.ChatDropdownMenu
-import com.sonic.`super`.fast.ai.ui.components.ChatHeaderBand
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuDivider
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
-import com.sonic.`super`.fast.ai.ui.components.LocalChatPage
-import com.sonic.`super`.fast.ai.ui.components.capturePage
-import com.sonic.`super`.fast.ai.ui.components.chatAnchor
-import com.sonic.`super`.fast.ai.ui.components.rememberChatAnchor
-import com.sonic.`super`.fast.ai.ui.foundation.LocalUiSelectionHost
+import com.sonic.fast.ai.desktop.profile.*
+import com.sonic.fast.ai.desktop.render.DesktopConversationExporter
+import com.sonic.fast.ai.desktop.session.DesktopCodexRegistration
+import com.sonic.fast.ai.desktop.transport.HubState
+import com.sonic.fast.ai.desktop.transport.Project
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L.desktopAttach as T
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.ui.agents.AgentStatusDot
+import com.sonic.fast.ai.ui.chat.ChatHeaderFrame
+import com.sonic.fast.ai.ui.components.AgentLogo
+import com.sonic.fast.ai.ui.components.ChatDropdownMenu
+import com.sonic.fast.ai.ui.components.ChatHeaderBand
+import com.sonic.fast.ai.ui.components.ChatMenuDivider
+import com.sonic.fast.ai.ui.components.ChatMenuRow
+import com.sonic.fast.ai.ui.components.LocalChatPage
+import com.sonic.fast.ai.ui.components.capturePage
+import com.sonic.fast.ai.ui.components.chatAnchor
+import com.sonic.fast.ai.ui.components.rememberChatAnchor
+import com.sonic.fast.ai.ui.foundation.LocalUiSelectionHost
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures

@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.data.remote
+package com.sonic.fast.ai.data.remote
 
 import android.content.Context
 import android.util.Log
 import android.view.KeyEvent
-import com.sonic.`super`.fast.ai.data.local.LocalTerminalBridge
-import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.fast.ai.data.local.LocalTerminalBridge
+import com.sonic.fast.ai.ui.browser.BrowserSessionManager
 import kotlinx.coroutines.*
 import org.json.JSONArray
 import org.json.JSONObject
@@ -58,7 +58,7 @@ class AndroidLocalBridgeServer private constructor() {
         /** Uploads arrive as base64 in JSON: allow large bodies, but not unbounded ones. */
         private const val MAX_BODY_BYTES = 512L * 1024 * 1024
         /** Differs from the old com.termux build's port so both apps can run together. */
-        val DEFAULT_PORT = com.sonic.`super`.fast.ai.BuildConfig.BROWSER_MCP_PORT
+        val DEFAULT_PORT = com.sonic.fast.ai.BuildConfig.BROWSER_MCP_PORT
         val EXTENSION_HOST_PORT = DEFAULT_PORT + 100
         val instance: AndroidLocalBridgeServer by lazy { AndroidLocalBridgeServer() }
     }
@@ -81,9 +81,9 @@ class AndroidLocalBridgeServer private constructor() {
         LocalServerAuth.key(context) // created now, so the first request does not wait for it
         BrowserSessionManager.instance.init(context)
         LocalTerminalBridge.instance.init(context)
-        com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance.init(context)
-        com.sonic.`super`.fast.ai.data.remote.CustomSlashCommands.init(context)
-        com.sonic.`super`.fast.ai.ui.browser.PluginRepositories.init(context)
+        com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance.init(context)
+        com.sonic.fast.ai.data.remote.CustomSlashCommands.init(context)
+        com.sonic.fast.ai.ui.browser.PluginRepositories.init(context)
 
         serverScope.launch {
             try {
@@ -101,13 +101,13 @@ class AndroidLocalBridgeServer private constructor() {
                     }
                 }
                 serverSocket = socket ?: ServerSocket(0, 50, bindAddr).also { boundPort = it.localPort }
-                com.sonic.`super`.fast.ai.data.security.LocalPorts.add(boundPort)
+                com.sonic.fast.ai.data.security.LocalPorts.add(boundPort)
                 isRunning = true
                 Log.i(TAG, "Bridge MCP / REST Server running on http://127.0.0.1:$boundPort")
                 // a server (Remote mode) reaches this MCP server through an SSH reverse tunnel: point it at the bound port
-                com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.resyncTunnels()
+                com.sonic.fast.ai.data.remote.RemoteServerManager.resyncTunnels()
                 // rish reads the port from a file: rewrite it when it isn't the default one
-                appContext?.let { ctx -> runCatching { com.sonic.`super`.fast.ai.data.adb.DeviceAccess.ensureTerminalCommands(ctx) } }
+                appContext?.let { ctx -> runCatching { com.sonic.fast.ai.data.adb.DeviceAccess.ensureTerminalCommands(ctx) } }
 
                 while (isRunning && !serverSocket!!.isClosed) {
                     val client = serverSocket!!.accept()
@@ -280,11 +280,11 @@ class AndroidLocalBridgeServer private constructor() {
                     path == "/mini_app_developer" -> handleMcpHttp(McpEndpoint.MINI_APP_DEVELOPER, method, body, out)
                     // Teams' member tools: /team (shared entry), /team/s/<token> (a member's own), /team/admin (debug builds)
                     path == "/team" || path.startsWith("/team/") -> {
-                        val (code, text) = com.sonic.`super`.fast.ai.data.teams.mcp.TeamMcp.handleHttp(path, method, body)
+                        val (code, text) = com.sonic.fast.ai.data.teams.mcp.TeamMcp.handleHttp(path, method, body)
                         sendResponse(out, code, "application/json", text)
                     }
                     path == "/network" -> {
-                        val (code, type, text) = com.sonic.`super`.fast.ai.data.netcap.NetcapManager.proxyMcp(ctx, method, body)
+                        val (code, type, text) = com.sonic.fast.ai.data.netcap.NetcapManager.proxyMcp(ctx, method, body)
                         if (code == 202 && text.isEmpty()) sendResponse(out, 202, "application/json", "")
                         else sendResponse(out, code, type, text)
                     }
@@ -304,8 +304,8 @@ class AndroidLocalBridgeServer private constructor() {
                         handleTerminalRest(path.removePrefix("/api/terminal/"), method, body, queryString, out)
                     }
                     // the terminal's rish (Shizuku) and android-su (root): output streamed back, exit code fetched after
-                    path == "/api/device/exec" && method == "POST" -> com.sonic.`super`.fast.ai.data.adb.DeviceAccess.serveExec(headers, req.bytes, input, out)
-                    path == "/api/device/exit" -> com.sonic.`super`.fast.ai.data.adb.DeviceAccess.serveExit(queryString, out)
+                    path == "/api/device/exec" && method == "POST" -> com.sonic.fast.ai.data.adb.DeviceAccess.serveExec(headers, req.bytes, input, out)
+                    path == "/api/device/exit" -> com.sonic.fast.ai.data.adb.DeviceAccess.serveExit(queryString, out)
                     else -> {
                         sendResponse(out, 404, "application/json", "{\"error\": \"Not Found\"}")
                     }
@@ -476,21 +476,21 @@ class AndroidLocalBridgeServer private constructor() {
 
         // Android automation can control the whole phone, so it refuses to connect until the user grants it in Settings → Android Automation
         if (endpoint == McpEndpoint.ANDROID && method != "ping") {
-            com.sonic.`super`.fast.ai.data.automation.AndroidAutomation.notReadyMessage(appContext!!)?.let { return jsonRpcError(id, -32001, it) }
+            com.sonic.fast.ai.data.automation.AndroidAutomation.notReadyMessage(appContext!!)?.let { return jsonRpcError(id, -32001, it) }
         }
 
         when (method) {
             "initialize" -> {
                 val result = JSONObject().apply {
                     put("protocolVersion", "2024-11-05")
-                    if (endpoint == McpEndpoint.ANDROID) put("instructions", com.sonic.`super`.fast.ai.data.automation.AndroidAutomation.instructions(appContext!!))
-                    if (endpoint == McpEndpoint.NOTES) put("instructions", com.sonic.`super`.fast.ai.data.notes.NotesMcp.INSTRUCTIONS)
-                    if (endpoint == McpEndpoint.JARVIS) put("instructions", com.sonic.`super`.fast.ai.data.jarvis.JarvisMcp.INSTRUCTIONS)
-                    if (endpoint == McpEndpoint.THEME) put("instructions", com.sonic.`super`.fast.ai.theme.ThemeMcp.INSTRUCTIONS)
-                    if (endpoint == McpEndpoint.LANGUAGE) put("instructions", com.sonic.`super`.fast.ai.i18n.LanguageMcp.INSTRUCTIONS)
-                    if (endpoint == McpEndpoint.PET) put("instructions", com.sonic.`super`.fast.ai.ui.components.pet.pack.PetMcp.INSTRUCTIONS)
-                    if (endpoint == McpEndpoint.MINI_APP_DEVELOPER) put("instructions", com.sonic.`super`.fast.ai.ui.miniapps.MiniAppDevMcp.INSTRUCTIONS)
-                    if (endpoint == McpEndpoint.BROWSER) put("instructions", com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserMcp.INSTRUCTIONS + (appContext?.let { com.sonic.`super`.fast.ai.data.rea.ReaManager.browserMcpNote(it) } ?: ""))
+                    if (endpoint == McpEndpoint.ANDROID) put("instructions", com.sonic.fast.ai.data.automation.AndroidAutomation.instructions(appContext!!))
+                    if (endpoint == McpEndpoint.NOTES) put("instructions", com.sonic.fast.ai.data.notes.NotesMcp.INSTRUCTIONS)
+                    if (endpoint == McpEndpoint.JARVIS) put("instructions", com.sonic.fast.ai.data.jarvis.JarvisMcp.INSTRUCTIONS)
+                    if (endpoint == McpEndpoint.THEME) put("instructions", com.sonic.fast.ai.theme.ThemeMcp.INSTRUCTIONS)
+                    if (endpoint == McpEndpoint.LANGUAGE) put("instructions", com.sonic.fast.ai.i18n.LanguageMcp.INSTRUCTIONS)
+                    if (endpoint == McpEndpoint.PET) put("instructions", com.sonic.fast.ai.ui.components.pet.pack.PetMcp.INSTRUCTIONS)
+                    if (endpoint == McpEndpoint.MINI_APP_DEVELOPER) put("instructions", com.sonic.fast.ai.ui.miniapps.MiniAppDevMcp.INSTRUCTIONS)
+                    if (endpoint == McpEndpoint.BROWSER) put("instructions", com.sonic.fast.ai.ui.browser.mcp.BrowserMcp.INSTRUCTIONS + (appContext?.let { com.sonic.fast.ai.data.rea.ReaManager.browserMcpNote(it) } ?: ""))
                     if (endpoint == McpEndpoint.EXTENSION_DEVELOPER) put("instructions", "Start with webview_extension_docs. Read developer-mcp.md and the required API references, create a draft, write files, install or update, discover tools with webview_extension_test, and inspect logs to fix failures. No app source or manual ZIP handling is needed.")
                     put("capabilities", JSONObject().apply {
                         put("tools", JSONObject())
@@ -516,7 +516,7 @@ class AndroidLocalBridgeServer private constructor() {
                 val availableTools = getMcpToolsList(endpoint)
                 val toolExists = (0 until availableTools.length()).any {
                     availableTools.getJSONObject(it).getString("name") == toolName
-                } || (endpoint == McpEndpoint.BROWSER && com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserMcp.isHiddenTool(toolName))
+                } || (endpoint == McpEndpoint.BROWSER && com.sonic.fast.ai.ui.browser.mcp.BrowserMcp.isHiddenTool(toolName))
                 if (!toolExists) {
                     res.put("error", JSONObject().apply {
                         put("code", -32601)
@@ -538,15 +538,15 @@ class AndroidLocalBridgeServer private constructor() {
     }
 
     private suspend fun getMcpToolsList(endpoint: McpEndpoint): JSONArray {
-        if (endpoint == McpEndpoint.EXTENSION_DEVELOPER) return com.sonic.`super`.fast.ai.ui.browser.WebViewExtensionDeveloper.tools(appContext!!)
-        if (endpoint == McpEndpoint.ANDROID) return com.sonic.`super`.fast.ai.data.automation.AndroidAutomation.tools(appContext!!)
-        if (endpoint == McpEndpoint.NOTES) return com.sonic.`super`.fast.ai.data.notes.NotesMcp.tools()
-        if (endpoint == McpEndpoint.JARVIS) return com.sonic.`super`.fast.ai.data.jarvis.JarvisMcp.tools()
-        if (endpoint == McpEndpoint.THEME) return com.sonic.`super`.fast.ai.theme.ThemeMcp.tools()
-        if (endpoint == McpEndpoint.LANGUAGE) return com.sonic.`super`.fast.ai.i18n.LanguageMcp.tools()
-        if (endpoint == McpEndpoint.PET) return com.sonic.`super`.fast.ai.ui.components.pet.pack.PetMcp.tools()
-        if (endpoint == McpEndpoint.MINI_APP_DEVELOPER) return com.sonic.`super`.fast.ai.ui.miniapps.MiniAppDevMcp.tools()
-        if (endpoint == McpEndpoint.BROWSER) return com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserMcp.tools()
+        if (endpoint == McpEndpoint.EXTENSION_DEVELOPER) return com.sonic.fast.ai.ui.browser.WebViewExtensionDeveloper.tools(appContext!!)
+        if (endpoint == McpEndpoint.ANDROID) return com.sonic.fast.ai.data.automation.AndroidAutomation.tools(appContext!!)
+        if (endpoint == McpEndpoint.NOTES) return com.sonic.fast.ai.data.notes.NotesMcp.tools()
+        if (endpoint == McpEndpoint.JARVIS) return com.sonic.fast.ai.data.jarvis.JarvisMcp.tools()
+        if (endpoint == McpEndpoint.THEME) return com.sonic.fast.ai.theme.ThemeMcp.tools()
+        if (endpoint == McpEndpoint.LANGUAGE) return com.sonic.fast.ai.i18n.LanguageMcp.tools()
+        if (endpoint == McpEndpoint.PET) return com.sonic.fast.ai.ui.components.pet.pack.PetMcp.tools()
+        if (endpoint == McpEndpoint.MINI_APP_DEVELOPER) return com.sonic.fast.ai.ui.miniapps.MiniAppDevMcp.tools()
+        if (endpoint == McpEndpoint.BROWSER) return com.sonic.fast.ai.ui.browser.mcp.BrowserMcp.tools()
         val tools = JSONArray()
         val terminalEnabled = endpoint == McpEndpoint.TERMINAL
         val flowEnabled = endpoint == McpEndpoint.GOOGLE_FLOW
@@ -640,7 +640,7 @@ class AndroidLocalBridgeServer private constructor() {
         }
 
         if (flowEnabled) {
-            val extensionTools = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance.tools("google-flow")
+            val extensionTools = com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance.tools("google-flow")
             for (i in 0 until extensionTools.length()) {
                 val tool = extensionTools.getJSONObject(i)
                 if (tool.optString("name").startsWith("flow_")) tools.put(tool)
@@ -651,18 +651,18 @@ class AndroidLocalBridgeServer private constructor() {
     }
 
     private suspend fun executeMcpToolCall(toolName: String, args: JSONObject): JSONObject {
-        if (toolName.startsWith("webview_extension_")) return com.sonic.`super`.fast.ai.ui.browser.WebViewExtensionDeveloper.call(appContext!!, toolName, args)
-        if (toolName.startsWith("android_")) return com.sonic.`super`.fast.ai.data.automation.AndroidAutomation.call(appContext!!, toolName, args)
-        if (toolName.startsWith("notes_")) return com.sonic.`super`.fast.ai.data.notes.NotesMcp.call(appContext!!, toolName, args)
-        if (toolName.startsWith("jarvis_")) return com.sonic.`super`.fast.ai.data.jarvis.JarvisMcp.call(appContext!!, toolName, args)
-        if (toolName.startsWith("theme_")) return com.sonic.`super`.fast.ai.theme.ThemeMcp.call(toolName, args)
-        if (toolName.startsWith("language_")) return com.sonic.`super`.fast.ai.i18n.LanguageMcp.call(appContext!!, toolName, args)
-        if (toolName.startsWith("pet_")) return com.sonic.`super`.fast.ai.ui.components.pet.pack.PetMcp.call(appContext!!, toolName, args)
-        if (toolName.startsWith("miniapp_")) return com.sonic.`super`.fast.ai.ui.miniapps.MiniAppDevMcp.call(appContext!!, toolName, args)
-        if (toolName.startsWith("browser_")) return com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserMcp.call(appContext!!, toolName, args)
+        if (toolName.startsWith("webview_extension_")) return com.sonic.fast.ai.ui.browser.WebViewExtensionDeveloper.call(appContext!!, toolName, args)
+        if (toolName.startsWith("android_")) return com.sonic.fast.ai.data.automation.AndroidAutomation.call(appContext!!, toolName, args)
+        if (toolName.startsWith("notes_")) return com.sonic.fast.ai.data.notes.NotesMcp.call(appContext!!, toolName, args)
+        if (toolName.startsWith("jarvis_")) return com.sonic.fast.ai.data.jarvis.JarvisMcp.call(appContext!!, toolName, args)
+        if (toolName.startsWith("theme_")) return com.sonic.fast.ai.theme.ThemeMcp.call(toolName, args)
+        if (toolName.startsWith("language_")) return com.sonic.fast.ai.i18n.LanguageMcp.call(appContext!!, toolName, args)
+        if (toolName.startsWith("pet_")) return com.sonic.fast.ai.ui.components.pet.pack.PetMcp.call(appContext!!, toolName, args)
+        if (toolName.startsWith("miniapp_")) return com.sonic.fast.ai.ui.miniapps.MiniAppDevMcp.call(appContext!!, toolName, args)
+        if (toolName.startsWith("browser_")) return com.sonic.fast.ai.ui.browser.mcp.BrowserMcp.call(appContext!!, toolName, args)
 
         if (toolName.startsWith("flow_")) {
-            return com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance.callTool("google-flow", toolName, args)
+            return com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance.callTool("google-flow", toolName, args)
         }
 
         val tBridge = LocalTerminalBridge.instance
@@ -814,7 +814,7 @@ class AndroidLocalBridgeServer private constructor() {
                 val tab = withContext(Dispatchers.Main) {
                     val found = bManager.tabs.firstOrNull { it.id == bodyJson.optString("tab_id") } ?: throw IllegalArgumentException("Tab not found")
                     // the plugin host asks for a tab's DevTools socket: plugins hold debugging on (WebDebug)
-                    com.sonic.`super`.fast.ai.ui.browser.WebDebug.hold("plugins")
+                    com.sonic.fast.ai.ui.browser.WebDebug.hold("plugins")
                     if (found.webView == null) bManager.ensureWebViewAttached(appContext!!, found, false)
                     found
                 }
@@ -833,7 +833,7 @@ class AndroidLocalBridgeServer private constructor() {
             "automation" -> {
                 val tab = withContext(Dispatchers.Main) {
                     val found = bManager.tabs.firstOrNull { it.id == bodyJson.optString("tab_id") } ?: throw IllegalArgumentException("Tab not found")
-                    com.sonic.`super`.fast.ai.ui.browser.BrowserAutomationController.update(found, bodyJson.optString("owner"),
+                    com.sonic.fast.ai.ui.browser.BrowserAutomationController.update(found, bodyJson.optString("owner"),
                         if (bodyJson.has("busy")) bodyJson.optBoolean("busy") else null,
                         if (bodyJson.has("locked")) bodyJson.optBoolean("locked") else null)
                     found
@@ -1021,7 +1021,7 @@ class AndroidLocalBridgeServer private constructor() {
                 }
             }
             "extensions" -> {
-                val extMgr = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance
+                val extMgr = com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance
                 val list = extMgr.loadExtensions()
                 val arr = JSONArray()
                 for (ext in list) {
@@ -1034,26 +1034,26 @@ class AndroidLocalBridgeServer private constructor() {
                 sendResponse(out, 200, "application/json", res.toString())
             }
             "extensions/refresh" -> {
-                val manager = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance
+                val manager = com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance
                 manager.refreshExtensions()
                 sendResponse(out, 200, "application/json", "{\"success\":true}")
             }
             "extensions/rename" -> {
-                val extension = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance.renameFolder(
+                val extension = com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance.renameFolder(
                     bodyJson.getString("id"), bodyJson.getString("folder_name")
                 )
                 sendResponse(out, 200, "application/json", extension.toJsonObject().toString())
             }
             "extensions/install" -> {
                 // The IDE bridge checks the ZIP is in the terminal home or shared storage, unpacks and installs it
-                val extension = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance.installDraft(
+                val extension = com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance.installDraft(
                     null, bodyJson.getString("zip_path"), bodyJson.getString("folder_name"),
                     bodyJson.optString("update_id").takeIf { it.isNotBlank() }
                 )
                 sendResponse(out, 200, "application/json", extension.toJsonObject().toString())
             }
             "extensions/toggle" -> {
-                val extMgr = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance
+                val extMgr = com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance
                 val id = bodyJson.optString("id", "")
                 val enabled = bodyJson.optBoolean("enabled", true)
                 if (id.isNotBlank()) {
@@ -1064,7 +1064,7 @@ class AndroidLocalBridgeServer private constructor() {
                 }
             }
             "extensions/reload" -> {
-                val extMgr = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance
+                val extMgr = com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance
                 val id = bodyJson.optString("id", "")
                 extMgr.reload(id)
                 sendResponse(out, 200, "application/json", "{\"success\": true}")

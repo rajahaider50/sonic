@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.data.teams.chats
+package com.sonic.fast.ai.data.teams.chats
 
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisText
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.TeamSession
-import com.sonic.`super`.fast.ai.data.teams.mcp.TeamHistory
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.data.jarvis.JarvisText
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.TeamSession
+import com.sonic.fast.ai.data.teams.mcp.TeamHistory
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.ToolCall
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update

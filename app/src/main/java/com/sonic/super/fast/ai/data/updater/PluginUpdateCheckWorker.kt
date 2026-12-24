@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.updater
+package com.sonic.fast.ai.data.updater
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -15,14 +15,14 @@ import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
-import com.sonic.`super`.fast.ai.R
-import com.sonic.`super`.fast.ai.ui.browser.BrowserExtension
-import com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager
-import com.sonic.`super`.fast.ai.ui.browser.PluginRepositories
-import com.sonic.`super`.fast.ai.ui.browser.PluginVersions
-import com.sonic.`super`.fast.ai.ui.browser.RepoPlugin
+import com.sonic.fast.ai.R
+import com.sonic.fast.ai.ui.browser.BrowserExtension
+import com.sonic.fast.ai.ui.browser.BrowserExtensionManager
+import com.sonic.fast.ai.ui.browser.PluginRepositories
+import com.sonic.fast.ai.ui.browser.PluginVersions
+import com.sonic.fast.ai.ui.browser.RepoPlugin
 import java.util.concurrent.TimeUnit
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 private const val WORK_NAME = "plugin_update_check"
 private const val CHANNEL_ID = "plugin_updates"

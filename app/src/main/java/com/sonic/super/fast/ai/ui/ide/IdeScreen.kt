@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.ui.ide
+package com.sonic.fast.ai.ui.ide
 
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
-import com.sonic.`super`.fast.ai.ui.components.ToolMenuLayer
-import com.sonic.`super`.fast.ai.ui.components.ToolMore
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.ChatMenuRow
+import com.sonic.fast.ai.ui.components.ToolMenuLayer
+import com.sonic.fast.ai.ui.components.ToolMore
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -54,25 +54,25 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.daemon.DaemonStatus
-import com.sonic.`super`.fast.ai.data.daemon.FileNode
-import com.sonic.`super`.fast.ai.data.daemon.GitApiClient
-import com.sonic.`super`.fast.ai.data.daemon.IdeApiClient
-import com.sonic.`super`.fast.ai.data.daemon.OpenTab
-import com.sonic.`super`.fast.ai.data.daemon.ProjectItem
-import com.sonic.`super`.fast.ai.data.daemon.ProjectSearchHit
-import com.sonic.`super`.fast.ai.data.remote.HostFileUri
-import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.ui.components.LocalTerminalContent
-import com.sonic.`super`.fast.ai.data.local.LocalPtySession
+import com.sonic.fast.ai.data.daemon.DaemonStatus
+import com.sonic.fast.ai.data.daemon.FileNode
+import com.sonic.fast.ai.data.daemon.GitApiClient
+import com.sonic.fast.ai.data.daemon.IdeApiClient
+import com.sonic.fast.ai.data.daemon.OpenTab
+import com.sonic.fast.ai.data.daemon.ProjectItem
+import com.sonic.fast.ai.data.daemon.ProjectSearchHit
+import com.sonic.fast.ai.data.remote.HostFileUri
+import com.sonic.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.ui.components.LocalTerminalContent
+import com.sonic.fast.ai.data.local.LocalPtySession
 import androidx.compose.ui.zIndex
 import java.io.File
 import java.util.UUID
 
-import com.sonic.`super`.fast.ai.data.daemon.mergeProjects
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.data.daemon.mergeProjects
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.ui.chat.ChatViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -80,31 +80,31 @@ import kotlinx.coroutines.launch
 
 import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
-import com.sonic.`super`.fast.ai.data.daemon.FileSaveResult
-import com.sonic.`super`.fast.ai.data.daemon.FileReadOutcome
-import com.sonic.`super`.fast.ai.data.files.FileExplorerApi
-import com.sonic.`super`.fast.ai.data.files.FileKinds
-import com.sonic.`super`.fast.ai.data.files.IdeFileLauncher
+import com.sonic.fast.ai.data.daemon.FileSaveResult
+import com.sonic.fast.ai.data.daemon.FileReadOutcome
+import com.sonic.fast.ai.data.files.FileExplorerApi
+import com.sonic.fast.ai.data.files.FileKinds
+import com.sonic.fast.ai.data.files.IdeFileLauncher
 
 import kotlinx.coroutines.delay
 
-import com.sonic.`super`.fast.ai.data.daemon.TabDiskUpdateResult
+import com.sonic.fast.ai.data.daemon.TabDiskUpdateResult
 import androidx.compose.ui.draw.clip
-import com.sonic.`super`.fast.ai.theme.GeminiBlue
-import com.sonic.`super`.fast.ai.data.ide.RunConfigManager
-import com.sonic.`super`.fast.ai.data.ide.RunConfiguration
-import com.sonic.`super`.fast.ai.data.local.LocalTerminalManager
-import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.theme.GeminiBlue
+import com.sonic.fast.ai.data.ide.RunConfigManager
+import com.sonic.fast.ai.data.ide.RunConfiguration
+import com.sonic.fast.ai.data.local.LocalTerminalManager
+import com.sonic.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.mergedIntoRow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import com.sonic.`super`.fast.ai.ui.components.HideFromTalkBackWhile
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
-import com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn
+import com.sonic.fast.ai.ui.components.HideFromTalkBackWhile
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.components.rememberTalkBackOn
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -157,10 +157,10 @@ fun IdeScreen(
     var runConfigurations by remember { mutableStateOf<List<RunConfiguration>>(emptyList()) }
     // The IDE's run goes through RunManager (so the Run panel shows it too); closing the runner here still stops it
     var ideRunId by remember { mutableStateOf<String?>(null) }
-    val allRuns by com.sonic.`super`.fast.ai.data.run.RunManager.runs.collectAsState()
+    val allRuns by com.sonic.fast.ai.data.run.RunManager.runs.collectAsState()
     val runnerSession: LocalPtySession? = allRuns.find { it.id == ideRunId }?.session
     fun closeIdeRun() {
-        ideRunId?.let { com.sonic.`super`.fast.ai.data.run.RunManager.remove(it) }
+        ideRunId?.let { com.sonic.fast.ai.data.run.RunManager.remove(it) }
         ideRunId = null
     }
     var runnerHeightFraction by remember { mutableFloatStateOf(0.5f) }
@@ -181,11 +181,11 @@ fun IdeScreen(
     }
 
     // Ready-made commands for the project's kind (Flutter, React Native, Gradle, npm…), as in the Run panel's Suggested
-    var suggestedRuns by remember { mutableStateOf<List<Pair<String, com.sonic.`super`.fast.ai.data.run.RunTemplate>>>(emptyList()) }
+    var suggestedRuns by remember { mutableStateOf<List<Pair<String, com.sonic.fast.ai.data.run.RunTemplate>>>(emptyList()) }
     LaunchedEffect(activeProject?.path) {
         val path = activeProject?.path
         suggestedRuns = if (path.isNullOrBlank()) emptyList() else
-            com.sonic.`super`.fast.ai.data.run.RunTemplates.detect(context, path).flatMap { g -> g.templates.map { g.kind to it } }
+            com.sonic.fast.ai.data.run.RunTemplates.detect(context, path).flatMap { g -> g.templates.map { g.kind to it } }
     }
 
     fun executeRun(profile: RunConfiguration) {
@@ -201,7 +201,7 @@ fun IdeScreen(
         val resolvedCwd = RunConfigManager.resolveWorkingDir(profile.cwd, activeTabPath, projectPath)
 
         closeIdeRun()
-        ideRunId = com.sonic.`super`.fast.ai.data.run.RunManager.start(
+        ideRunId = com.sonic.fast.ai.data.run.RunManager.start(
             context, profile.name, resolvedCmd, resolvedCwd.orEmpty(), origin = "ide"
         ).id
     }
@@ -210,11 +210,11 @@ fun IdeScreen(
     val keyboardController = LocalSoftwareKeyboardController.current
     val composeView = LocalView.current
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
-    val focusCoordinator = com.sonic.`super`.fast.ai.ui.components.LocalAppFocusCoordinator.current
+    val focusCoordinator = com.sonic.fast.ai.ui.components.LocalAppFocusCoordinator.current
 
     DisposableEffect(focusCoordinator, showFindBar, currentEditorView) {
         focusCoordinator.registerScreen(
-            mode = com.sonic.`super`.fast.ai.AppViewMode.IDE,
+            mode = com.sonic.fast.ai.AppViewMode.IDE,
             onRequestFocus = {
                 if (showFindBar) {
                     try { findFocusRequester.requestFocus() } catch (_: Exception) {}
@@ -234,7 +234,7 @@ fun IdeScreen(
             }
         )
         onDispose {
-            focusCoordinator.unregisterScreen(com.sonic.`super`.fast.ai.AppViewMode.IDE)
+            focusCoordinator.unregisterScreen(com.sonic.fast.ai.AppViewMode.IDE)
         }
     }
 
@@ -335,7 +335,7 @@ fun IdeScreen(
     val isSvgFile = activeExt == "svg"
     var showSvgSource by remember(activeTabPath) { mutableStateOf(false) }
     // a Markdown tab opens as source; the top bar's eye button switches it to the rendered preview and back
-    val isMarkdownFile = activeTab != null && FileKinds.of(activeTab.name) == com.sonic.`super`.fast.ai.data.files.FileKind.MARKDOWN
+    val isMarkdownFile = activeTab != null && FileKinds.of(activeTab.name) == com.sonic.fast.ai.data.files.FileKind.MARKDOWN
     var showMarkdownPreview by remember(activeTabPath) { mutableStateOf(false) }
     val isMarkdownPreview = isMarkdownFile && showMarkdownPreview
     // an HTML tab opens as source too; the same eye button shows it as a web page
@@ -714,7 +714,7 @@ fun IdeScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(if (isCustomMode) GeminiBlue.copy(alpha = 0.18f) else com.sonic.`super`.fast.ai.theme.AppColors.success.copy(alpha = 0.14f))
+                                    .background(if (isCustomMode) GeminiBlue.copy(alpha = 0.18f) else com.sonic.fast.ai.theme.AppColors.success.copy(alpha = 0.14f))
                             ) {
                                 IconButton(
                                     onClick = {
@@ -750,7 +750,7 @@ fun IdeScreen(
                                         Icon(
                                             imageVector = Icons.Default.PlayArrow,
                                             contentDescription = if (isCustomMode) L.ide.screen.runProfileSelectedprofilename(selectedProfileName) else L.ide.screen.runActiveFile,
-                                            tint = if (isCustomMode) GeminiBlue else com.sonic.`super`.fast.ai.theme.AppColors.success,
+                                            tint = if (isCustomMode) GeminiBlue else com.sonic.fast.ai.theme.AppColors.success,
                                             modifier = Modifier.size(20.dp)
                                         )
                                         if (isCustomMode) {
@@ -780,7 +780,7 @@ fun IdeScreen(
                                     Icon(
                                         imageVector = Icons.Default.ArrowDropDown,
                                         contentDescription = L.ide.screen.runConfigurations,
-                                        tint = if (isCustomMode) GeminiBlue else com.sonic.`super`.fast.ai.theme.AppColors.success,
+                                        tint = if (isCustomMode) GeminiBlue else com.sonic.fast.ai.theme.AppColors.success,
                                         modifier = Modifier.size(18.dp)
                                     )
                                 }
@@ -815,7 +815,7 @@ fun IdeScreen(
                                         Icon(
                                             imageVector = Icons.Default.PlayArrow,
                                             contentDescription = null,
-                                            tint = if (isAutoMode) com.sonic.`super`.fast.ai.theme.AppColors.success else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            tint = if (isAutoMode) com.sonic.fast.ai.theme.AppColors.success else MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     },
@@ -824,7 +824,7 @@ fun IdeScreen(
                                             Icon(
                                                 Icons.Default.Check,
                                                 contentDescription = L.common.selected,
-                                                tint = com.sonic.`super`.fast.ai.theme.AppColors.success,
+                                                tint = com.sonic.fast.ai.theme.AppColors.success,
                                                 modifier = Modifier.size(16.dp)
                                             )
                                         }
@@ -970,7 +970,7 @@ fun IdeScreen(
                                     },
                                     onClick = {
                                         showRunMenu = false
-                                        com.sonic.`super`.fast.ai.data.run.RunPanel.show(folder = activeProject?.path)
+                                        com.sonic.fast.ai.data.run.RunPanel.show(folder = activeProject?.path)
                                     }
                                 )
 
@@ -1016,9 +1016,9 @@ fun IdeScreen(
                 )
             },
             containerColor = when {
-                com.sonic.`super`.fast.ai.ui.components.LocalBottomBar.current == null -> MaterialTheme.colorScheme.background
-                runnerSession != null -> com.sonic.`super`.fast.ai.theme.ThemeTerminal.bg
-                else -> com.sonic.`super`.fast.ai.theme.AppColors.editorBg
+                com.sonic.fast.ai.ui.components.LocalBottomBar.current == null -> MaterialTheme.colorScheme.background
+                runnerSession != null -> com.sonic.fast.ai.theme.ThemeTerminal.bg
+                else -> com.sonic.fast.ai.theme.AppColors.editorBg
             },
             // Navigation bars too, so the editor, viewers and run terminal never sit under 3-button navigation
             contentWindowInsets = WindowInsets.statusBars.union(WindowInsets.navigationBars)
@@ -1035,7 +1035,7 @@ fun IdeScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(com.sonic.`super`.fast.ai.theme.AppColors.editorBg)
+                    .background(com.sonic.fast.ai.theme.AppColors.editorBg)
             ) {
                 // Where the open file is (tap to copy its full path; "Open folder" when it is outside the project)
                 if (activeTab != null) {
@@ -1053,14 +1053,14 @@ fun IdeScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(if (talkBackOn) 48.dp else 38.dp) // 48dp tabs while TalkBack is on
-                            .background(com.sonic.`super`.fast.ai.theme.AppColors.editorPanel)
+                            .background(com.sonic.fast.ai.theme.AppColors.editorPanel)
                     ) {
                         items(openTabs) { tab ->
                             val isSelected = tab.path == activeTabPath
                             Row(
                                 modifier = Modifier
                                     .height(if (talkBackOn) 48.dp else 38.dp)
-                                    .background(if (isSelected) com.sonic.`super`.fast.ai.theme.AppColors.editorBg else com.sonic.`super`.fast.ai.theme.AppColors.editorLine)
+                                    .background(if (isSelected) com.sonic.fast.ai.theme.AppColors.editorBg else com.sonic.fast.ai.theme.AppColors.editorLine)
                                     .clickable { IdeDaemonManager.setActiveTabPath(tab.path) }
                                     .padding(horizontal = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically
@@ -1077,7 +1077,7 @@ fun IdeScreen(
                                     Icon(
                                         imageVector = Icons.Default.Lock,
                                         contentDescription = L.ide.screen.readOnly,
-                                        tint = com.sonic.`super`.fast.ai.theme.AppColors.warning.copy(alpha = 0.85f),
+                                        tint = com.sonic.fast.ai.theme.AppColors.warning.copy(alpha = 0.85f),
                                         modifier = Modifier.size(12.dp)
                                     )
                                     Spacer(modifier = Modifier.width(5.dp))
@@ -1085,7 +1085,7 @@ fun IdeScreen(
                                 Text(
                                     text = if (tab.isModified) "${tab.name} *" else tab.name,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = if (isSelected) (if (tab.isDiff) ClaudeTerracotta else if (tab.isReadOnly) com.sonic.`super`.fast.ai.theme.AppColors.warning else Color.White) else (if (tab.isReadOnly) com.sonic.`super`.fast.ai.theme.AppColors.editorMuted else Color.LightGray),
+                                    color = if (isSelected) (if (tab.isDiff) ClaudeTerracotta else if (tab.isReadOnly) com.sonic.fast.ai.theme.AppColors.warning else Color.White) else (if (tab.isReadOnly) com.sonic.fast.ai.theme.AppColors.editorMuted else Color.LightGray),
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
@@ -1135,7 +1135,7 @@ fun IdeScreen(
                         } catch (_: Exception) {}
                     }
                     Surface(
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.editorPanel,
+                        color = com.sonic.fast.ai.theme.AppColors.editorPanel,
                         shadowElevation = 4.dp,
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -1151,7 +1151,7 @@ fun IdeScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(34.dp)
-                                    .background(com.sonic.`super`.fast.ai.theme.AppColors.editorLine, shape = RoundedCornerShape(4.dp))
+                                    .background(com.sonic.fast.ai.theme.AppColors.editorLine, shape = RoundedCornerShape(4.dp))
                                     .clickable(
                                         interactionSource = remember { MutableInteractionSource() },
                                         indication = null
@@ -1185,7 +1185,7 @@ fun IdeScreen(
                                             fontFamily = FontFamily.Monospace
                                         ),
                                         singleLine = true,
-                                        cursorBrush = SolidColor(com.sonic.`super`.fast.ai.theme.AppColors.info),
+                                        cursorBrush = SolidColor(com.sonic.fast.ai.theme.AppColors.info),
                                         modifier = Modifier
                                             .weight(1f)
                                             .focusRequester(findFocusRequester),
@@ -1193,7 +1193,7 @@ fun IdeScreen(
                                             if (findQuery.isEmpty()) {
                                                 Text(
                                                     text = L.ide.screen.findInFile2,
-                                                    color = com.sonic.`super`.fast.ai.theme.AppColors.editorMuted,
+                                                    color = com.sonic.fast.ai.theme.AppColors.editorMuted,
                                                     fontSize = 13.sp,
                                                     fontFamily = FontFamily.Monospace
                                                 )
@@ -1231,7 +1231,7 @@ fun IdeScreen(
                                 }
                                 Text(
                                     text = matchText,
-                                    color = if (searchMatchCount > 0) Color.LightGray else com.sonic.`super`.fast.ai.theme.AppColors.danger,
+                                    color = if (searchMatchCount > 0) Color.LightGray else com.sonic.fast.ai.theme.AppColors.danger,
                                     fontSize = 11.5.sp,
                                     fontFamily = FontFamily.Monospace,
                                     modifier = Modifier.padding(horizontal = 4.dp)
@@ -1277,7 +1277,7 @@ fun IdeScreen(
                             ) {
                                 Text(
                                     text = L.ide.screen.aa,
-                                    color = if (isCaseSensitive) com.sonic.`super`.fast.ai.theme.AppColors.info else Color.Gray,
+                                    color = if (isCaseSensitive) com.sonic.fast.ai.theme.AppColors.info else Color.Gray,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp
                                 )
@@ -1309,7 +1309,7 @@ fun IdeScreen(
                 // Auto-Reload Info Banner
                 if (autoUpdateNotification != null) {
                     Surface(
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.editorInfoBg,
+                        color = com.sonic.fast.ai.theme.AppColors.editorInfoBg,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
@@ -1321,14 +1321,14 @@ fun IdeScreen(
                             Icon(
                                 imageVector = Icons.Default.Sync,
                                 contentDescription = null,
-                                tint = com.sonic.`super`.fast.ai.theme.AppColors.info,
+                                tint = com.sonic.fast.ai.theme.AppColors.info,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = autoUpdateNotification!!,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = com.sonic.`super`.fast.ai.theme.AppColors.editorInfoText,
+                                color = com.sonic.fast.ai.theme.AppColors.editorInfoText,
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -1338,7 +1338,7 @@ fun IdeScreen(
                 // Read-Only Warning Banner
                 if (activeTab != null && activeTab.isReadOnly && !activeTab.isDiff) {
                     Surface(
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.editorBorder,
+                        color = com.sonic.fast.ai.theme.AppColors.editorBorder,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
@@ -1350,7 +1350,7 @@ fun IdeScreen(
                             Icon(
                                 imageVector = Icons.Default.Lock,
                                 contentDescription = null,
-                                tint = com.sonic.`super`.fast.ai.theme.AppColors.warning,
+                                tint = com.sonic.fast.ai.theme.AppColors.warning,
                                 modifier = Modifier.size(13.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -1358,7 +1358,7 @@ fun IdeScreen(
                                 text = L.ide.screen.historicalRevisionReadOnly,
                                 style = MaterialTheme.typography.labelSmall,
                                 fontSize = 11.5.sp,
-                                color = com.sonic.`super`.fast.ai.theme.AppColors.editorText,
+                                color = com.sonic.fast.ai.theme.AppColors.editorText,
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -1368,7 +1368,7 @@ fun IdeScreen(
                 // Disk Conflict Warning Banner
                 if (activeTab != null && activeTab.diskConflict) {
                     Surface(
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.editorLine,
+                        color = com.sonic.fast.ai.theme.AppColors.editorLine,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
@@ -1380,21 +1380,21 @@ fun IdeScreen(
                             Icon(
                                 imageVector = Icons.Default.Warning,
                                 contentDescription = null,
-                                tint = com.sonic.`super`.fast.ai.theme.AppColors.warning,
+                                tint = com.sonic.fast.ai.theme.AppColors.warning,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = L.ide.screen.fileModifiedOnDiskExternally,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = com.sonic.`super`.fast.ai.theme.AppColors.warning,
+                                color = com.sonic.fast.ai.theme.AppColors.warning,
                                 modifier = Modifier.weight(1f)
                             )
                             TextButton(
                                 onClick = { conflictDialogTab = activeTab },
                                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
                             ) {
-                                Text(L.ide.screen.resolve, color = com.sonic.`super`.fast.ai.theme.AppColors.warning, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                Text(L.ide.screen.resolve, color = com.sonic.fast.ai.theme.AppColors.warning, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -1478,7 +1478,7 @@ fun IdeScreen(
                         )
                     } else if (isMarkdownPreview) {
                         // the same renderer as the Markdown viewer, fed the tab's current text (unsaved edits included)
-                        val mdBlocks = remember(activeTab.content) { com.sonic.`super`.fast.ai.ui.components.parseMarkdownBlocks(activeTab.content) }
+                        val mdBlocks = remember(activeTab.content) { com.sonic.fast.ai.ui.components.parseMarkdownBlocks(activeTab.content) }
                         androidx.compose.foundation.lazy.LazyColumn(
                             modifier = Modifier
                                 .fillMaxSize()
@@ -1486,7 +1486,7 @@ fun IdeScreen(
                                 .padding(horizontal = 16.dp, vertical = 8.dp)
                         ) {
                             items(mdBlocks) { block ->
-                                com.sonic.`super`.fast.ai.ui.components.MarkdownBlockView(
+                                com.sonic.fast.ai.ui.components.MarkdownBlockView(
                                     block = block,
                                     modifier = Modifier.padding(vertical = 4.dp)
                                 )
@@ -1503,7 +1503,7 @@ fun IdeScreen(
                         )
                     } else {
                         // the editor follows the app theme's IDE colors (re-applied when the theme changes)
-                        val editorThemeColors = com.sonic.`super`.fast.ai.ui.ide.EditorThemeColors.fromAppTheme()
+                        val editorThemeColors = com.sonic.fast.ai.ui.ide.EditorThemeColors.fromAppTheme()
                         key(activeTab.path) {
                             AndroidView<CodeEditorView>(
                                 factory = { ctx ->
@@ -1706,7 +1706,7 @@ fun IdeScreen(
                                 IdeDaemonManager.closeTab(target.path)
                             }
                         ) {
-                            Text(L.ide.screen.dontSave, color = com.sonic.`super`.fast.ai.theme.AppColors.danger)
+                            Text(L.ide.screen.dontSave, color = com.sonic.fast.ai.theme.AppColors.danger)
                         }
                     }
                 )
@@ -1717,7 +1717,7 @@ fun IdeScreen(
                 val conflictingTarget = conflictDialogTab!!
                 AlertDialog(
                     onDismissRequest = { conflictDialogTab = null },
-                    icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = com.sonic.`super`.fast.ai.theme.AppColors.warning) },
+                    icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = com.sonic.fast.ai.theme.AppColors.warning) },
                     title = { Text(L.ide.screen.fileConflictDetected, fontWeight = FontWeight.Bold) },
                     text = {
                         Column {
@@ -1763,7 +1763,7 @@ fun IdeScreen(
                                 Toast.makeText(context, L.ide.screen.revertedToDiskVersion, Toast.LENGTH_SHORT).show()
                             }
                         ) {
-                            Text(L.ide.screen.revertToDisk, color = com.sonic.`super`.fast.ai.theme.AppColors.danger)
+                            Text(L.ide.screen.revertToDisk, color = com.sonic.fast.ai.theme.AppColors.danger)
                         }
                     }
                 )
@@ -1824,7 +1824,7 @@ fun IdeScreen(
                         if (!parent.isNullOrBlank() && parent != "/") parent else p
                     } else "~"
                 }
-                com.sonic.`super`.fast.ai.ui.files.FileExplorerDialog(
+                com.sonic.fast.ai.ui.files.FileExplorerDialog(
                     stateKey = "ide_projects",
                     initialPath = initialBrowsePath,
                     title = L.ide.screen.openAProjectOrFile,
@@ -1858,7 +1858,7 @@ fun IdeScreen(
                 val initialSavePath = remember(activeProject?.path) {
                     activeProject?.path?.takeIf { it.isNotBlank() } ?: "~"
                 }
-                com.sonic.`super`.fast.ai.ui.files.FileExplorerDialog(
+                com.sonic.fast.ai.ui.files.FileExplorerDialog(
                     stateKey = "ide_save_as",
                     initialPath = initialSavePath,
                     title = L.ide.screen.saveNameAs(tabToSave.name),
@@ -1908,7 +1908,7 @@ fun IdeScreen(
                         Icon(
                             imageVector = Icons.Default.WarningAmber,
                             contentDescription = null,
-                            tint = com.sonic.`super`.fast.ai.theme.AppColors.warning,
+                            tint = com.sonic.fast.ai.theme.AppColors.warning,
                             modifier = Modifier.size(32.dp)
                         )
                     },
@@ -1935,7 +1935,7 @@ fun IdeScreen(
                                 binaryWarningDialog = null
                                 openInIde(tabInfo.path, tabInfo.name, tabInfo.size, force = true)
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = com.sonic.`super`.fast.ai.theme.AppColors.warning)
+                            colors = ButtonDefaults.buttonColors(containerColor = com.sonic.fast.ai.theme.AppColors.warning)
                         ) {
                             Text(L.ide.screen.openAnyway, color = Color.Black, fontWeight = FontWeight.Bold)
                         }
@@ -1955,7 +1955,7 @@ fun IdeScreen(
                         Icon(
                             imageVector = Icons.Default.WarningAmber,
                             contentDescription = null,
-                            tint = com.sonic.`super`.fast.ai.theme.AppColors.warning,
+                            tint = com.sonic.fast.ai.theme.AppColors.warning,
                             modifier = Modifier.size(32.dp)
                         )
                     },
@@ -1967,7 +1967,7 @@ fun IdeScreen(
                     dismissButton = {
                         TextButton(onClick = {
                             tooLargeDialog = null
-                            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.ide.screen.preparingFileShare, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
+                            com.sonic.fast.ai.ui.components.AppToastHelper.showToast(L.ide.screen.preparingFileShare, com.sonic.fast.ai.ui.components.ChatToastType.INFO)
                             coroutineScope.launch(kotlinx.coroutines.Dispatchers.IO) {
                                 FileShareHelper.shareFile(context = context, filePath = info.path, fileName = info.name)
                             }
@@ -1994,7 +1994,7 @@ fun IdeScreen(
 
             // In-IDE Full Working Isolated Terminal Overlay (Bottom Sheet / Maximize)
             runnerSession?.let { session ->
-                com.sonic.`super`.fast.ai.ui.components.TerminalBottomEdge(com.sonic.`super`.fast.ai.AppViewMode.IDE)
+                com.sonic.fast.ai.ui.components.TerminalBottomEdge(com.sonic.fast.ai.AppViewMode.IDE)
                 BoxWithConstraints(
                     modifier = Modifier
                         .fillMaxSize()
@@ -2011,15 +2011,15 @@ fun IdeScreen(
                             .fillMaxWidth()
                             .height(panelHeightDp),
                         shape = if (isRunnerMaximized) RoundedCornerShape(0.dp) else RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp),
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
-                        border = if (isRunnerMaximized) null else BorderStroke(1.dp, com.sonic.`super`.fast.ai.theme.AppColors.editorText.copy(alpha = 0.2f)),
+                        color = com.sonic.fast.ai.theme.AppColors.editorBg,
+                        border = if (isRunnerMaximized) null else BorderStroke(1.dp, com.sonic.fast.ai.theme.AppColors.editorText.copy(alpha = 0.2f)),
                         shadowElevation = 0.dp,
                         tonalElevation = 0.dp
                     ) {
                         LocalTerminalContent(
                             customSession = session,
                             showFloatingPill = false,
-                            backgroundColor = com.sonic.`super`.fast.ai.theme.ThemeTerminal.bg,
+                            backgroundColor = com.sonic.fast.ai.theme.ThemeTerminal.bg,
                             isMaximized = isRunnerMaximized,
                             // TalkBack: out of reach while the sidebar is drawn over it
                             coveredForA11y = sidebarOpen,
@@ -2092,7 +2092,7 @@ private fun AddRunProfileDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = {
-            Icon(Icons.Default.Tune, contentDescription = null, tint = com.sonic.`super`.fast.ai.theme.AppColors.success, modifier = Modifier.size(28.dp))
+            Icon(Icons.Default.Tune, contentDescription = null, tint = com.sonic.fast.ai.theme.AppColors.success, modifier = Modifier.size(28.dp))
         },
         title = {
             Text(L.ide.screen.addRunConfiguration2, fontWeight = FontWeight.Bold, fontSize = 17.sp)
@@ -2189,7 +2189,7 @@ private fun AddRunProfileDialog(
                     )
                     onSaveProfile(config)
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = com.sonic.`super`.fast.ai.theme.AppColors.success)
+                colors = ButtonDefaults.buttonColors(containerColor = com.sonic.fast.ai.theme.AppColors.success)
             ) {
                 Text(L.ide.screen.saveProfile, fontWeight = FontWeight.Bold)
             }

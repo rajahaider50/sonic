@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.vscreen
+package com.sonic.fast.ai.data.vscreen
 
 import android.content.Context
 import android.content.Intent
@@ -21,8 +21,8 @@ import android.os.Process
 import android.util.DisplayMetrics
 import android.util.Log
 import androidx.annotation.RequiresApi
-import com.sonic.`super`.fast.ai.data.adb.DeviceAccess
-import com.sonic.`super`.fast.ai.data.adb.ShizukuShell
+import com.sonic.fast.ai.data.adb.DeviceAccess
+import com.sonic.fast.ai.data.adb.ShizukuShell
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope

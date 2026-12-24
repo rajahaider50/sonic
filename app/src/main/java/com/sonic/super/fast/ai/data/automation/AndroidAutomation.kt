@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.automation
+package com.sonic.fast.ai.data.automation
 
 import android.accessibilityservice.AccessibilityService
 import android.app.KeyguardManager
@@ -21,9 +21,9 @@ import android.view.KeyEvent
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
-import com.sonic.`super`.fast.ai.data.adb.DeviceAccess
-import com.sonic.`super`.fast.ai.data.vscreen.VScreen
-import com.sonic.`super`.fast.ai.data.vscreen.VScreenNotice
+import com.sonic.fast.ai.data.adb.DeviceAccess
+import com.sonic.fast.ai.data.vscreen.VScreen
+import com.sonic.fast.ai.data.vscreen.VScreenNotice
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
@@ -110,17 +110,17 @@ object AndroidAutomation {
         DeviceAccess.notReadyMessage(method)?.let { return Result.failure(IllegalStateException(it)) }
         val name = component(context).flattenToString()
         val read = DeviceAccess.shell("settings get secure enabled_accessibility_services", mode = method)
-        if (read.exitCode != 0) return Result.failure(IllegalStateException(read.output.trim().ifBlank { com.sonic.`super`.fast.ai.i18n.L.settings.setup.readFailed }))
+        if (read.exitCode != 0) return Result.failure(IllegalStateException(read.output.trim().ifBlank { com.sonic.fast.ai.i18n.L.settings.setup.readFailed }))
         val services = read.output.trim().split(':').filter { it.isNotBlank() && it != "null" }.toMutableList()
         if (services.none { it.equals(name, true) }) services += name
-        if (method != DeviceAccess.mode.value) return Result.failure(IllegalStateException(com.sonic.`super`.fast.ai.i18n.L.settings.setup.methodChanged))
+        if (method != DeviceAccess.mode.value) return Result.failure(IllegalStateException(com.sonic.fast.ai.i18n.L.settings.setup.methodChanged))
         DeviceAccess.shell("settings put secure enabled_accessibility_services ${services.joinToString(":")}", mode = method)
         DeviceAccess.shell("settings put secure accessibility_enabled 1", mode = method)
         repeat(20) {
             if (isServiceRunning()) return Result.success(Unit)
             delay(250)
         }
-        return if (isServiceEnabledInSettings(context)) Result.success(Unit) else Result.failure(IllegalStateException(com.sonic.`super`.fast.ai.i18n.L.settings.setup.denied))
+        return if (isServiceEnabledInSettings(context)) Result.success(Unit) else Result.failure(IllegalStateException(com.sonic.fast.ai.i18n.L.settings.setup.denied))
     }
 
     // ---------------- tool list ----------------
@@ -274,7 +274,7 @@ object AndroidAutomation {
         notReadyMessage(context)?.let { return error(it) }
         val svc = AutomationAccessibilityService.instance ?: return error(notReadyMessage(context) ?: "Accessibility service not running")
         // Sonic's Private Space on screen (on its own or beside another app): tools may not read, picture or work the screen
-        if (name !in allowedWhilePrivateSpace && com.sonic.`super`.fast.ai.data.privatespace.PrivateSpace.pageOpen) {
+        if (name !in allowedWhilePrivateSpace && com.sonic.fast.ai.data.privatespace.PrivateSpace.pageOpen) {
             return error("Sonic's Private Space is open on screen (maybe beside another app). While it is visible, phone-control tools can't read, capture or control the screen or run shell commands. Ask the user to leave the Private Space page first.")
         }
         val virtualOn = VScreen.isEnabled(context)

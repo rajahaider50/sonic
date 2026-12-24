@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.data.miniapps
+package com.sonic.fast.ai.data.miniapps
 
 import android.content.Context
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * The mini app permission system (a small Android): an app can only ask for what its manifest declares, the user
@@ -25,7 +25,7 @@ object MiniAppPermissions {
         BuildConfig.BRIDGE_PORT + AuthPreferences.CHROOT_PORT_OFFSET, BuildConfig.HUB_PORT + AuthPreferences.CHROOT_PORT_OFFSET,
         // REA's DevTools bridge
         9222,
-    ) + com.sonic.`super`.fast.ai.data.security.LocalPorts.all() // the ports Sonic's servers really got (moved, random)
+    ) + com.sonic.fast.ai.data.security.LocalPorts.all() // the ports Sonic's servers really got (moved, random)
 
     private fun prefs(context: Context) = context.getSharedPreferences("mini_app_permissions", Context.MODE_PRIVATE)
     private fun stored(context: Context, app: MiniApp): JSONObject =

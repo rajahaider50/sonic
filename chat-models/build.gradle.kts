@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.sonic.super.fast.ai.chatmodels"
+    namespace = "com.sonic.fast.ai.chatmodels"
     compileSdk = 37
     compileSdkMinor = 2
     defaultConfig {

@@ -1,11 +1,11 @@
 // Sonic's agent controls use the anchor, press and selection patterns of
 // Mangi-11/Eta 0fbbd4b, AgentChatInputBar.kt, 2026-12-15, GPL-3.0.
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.navigation.LocalWindowNavigation
-import com.sonic.`super`.fast.ai.ui.settings.settingsSection
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.navigation.LocalWindowNavigation
+import com.sonic.fast.ai.ui.settings.settingsSection
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.material.icons.automirrored.filled.ArrowBack

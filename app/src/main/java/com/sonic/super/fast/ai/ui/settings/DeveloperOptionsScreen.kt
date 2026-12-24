@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.debug.DeveloperOptions
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionColumn
-import com.sonic.`super`.fast.ai.i18n.LanguageManager
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.debug.DeveloperOptions
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.connections.ConnectionColumn
+import com.sonic.fast.ai.i18n.LanguageManager
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
@@ -114,7 +114,7 @@ internal fun DeveloperOptionsScreen(
                         DeveloperOptions.setEnabled(context, on)
                         if (!on) {
                             if (LanguageManager.pseudo) LanguageManager.showPseudo(false)
-                            com.sonic.`super`.fast.ai.data.debug.PerfMeter.switchTo(false)
+                            com.sonic.fast.ai.data.debug.PerfMeter.switchTo(false)
                             onTurnedOff()
                         }
                     }
@@ -139,8 +139,8 @@ internal fun DeveloperOptionsScreen(
                 SettingsSection.DEVELOPER, L.settings.developer.perfMeter, hint = L.settings.developer.perfMeterHint,
                 keywords = "cpu process manager memory ram performance task overlay"
             ) {
-                DevSwitchRow(L.settings.developer.perfMeter, L.settings.developer.perfMeterHint, com.sonic.`super`.fast.ai.data.debug.PerfMeter.enabled) { on ->
-                    com.sonic.`super`.fast.ai.data.debug.PerfMeter.switchTo(on)
+                DevSwitchRow(L.settings.developer.perfMeter, L.settings.developer.perfMeterHint, com.sonic.fast.ai.data.debug.PerfMeter.enabled) { on ->
+                    com.sonic.fast.ai.data.debug.PerfMeter.switchTo(on)
                 }
             }
             SettingsRule()
@@ -157,7 +157,7 @@ internal fun DeveloperOptionsScreen(
                 }
             }
         }
-        com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks(
+        com.sonic.fast.ai.ui.settings.home.DirectoryLinks(
             SettingsSection.DIAGNOSTICS to Icons.Outlined.Speed,
             SettingsSection.DEV_LOGS to Icons.AutoMirrored.Outlined.Subject,
             SettingsSection.DEV_RUNTIME to Icons.Outlined.Memory, open = onNavigate
@@ -181,10 +181,10 @@ internal fun DeveloperOptionsScreen(
             ) {
                 DevActionRow(L.settings.developer.resetNotices, L.settings.developer.resetNoticesHint, L.settings.developer.showAgain) {
                     scope.launch {
-                        val prefs = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences(context.applicationContext)
+                        val prefs = com.sonic.fast.ai.data.preferences.AuthPreferences(context.applicationContext)
                         prefs.setHasCompletedSecurityReview(false)
                         prefs.setHasSeenTerminalLauncherOnboarding(false)
-                        com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup.showMenuTipAgain()
+                        com.sonic.fast.ai.ui.onboarding.FirstSetup.showMenuTipAgain()
                         Toast.makeText(context, L.settings.developer.resetNoticesDone, Toast.LENGTH_SHORT).show()
                     }
                 }
@@ -205,12 +205,12 @@ internal fun DeveloperOptionsScreen(
 /** The setup again, its answers filled in from how the app is now (so finishing it unchanged keeps everything). */
 private suspend fun replaySetup(context: Context) {
     val app = context.applicationContext
-    val prefs = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences(app)
-    val agents = com.sonic.`super`.fast.ai.data.agent.AgentPreferences.enabledSync(app)
+    val prefs = com.sonic.fast.ai.data.preferences.AuthPreferences(app)
+    val agents = com.sonic.fast.ai.data.agent.AgentPreferences.enabledSync(app)
     val gemmy = prefs.isGemmyEnabled.first()
     val savedStyle = prefs.terminalLauncherStyle.first()
-    val launcher = com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager
-    com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup.replay(agents, gemmy, launcher.isLauncherEnabled(app), launcher.getLauncherStyle(app, savedStyle))
+    val launcher = com.sonic.fast.ai.data.preferences.TerminalLauncherManager
+    com.sonic.fast.ai.ui.onboarding.FirstSetup.replay(agents, gemmy, launcher.isLauncherEnabled(app), launcher.getLauncherStyle(app, savedStyle))
 }
 
 /** Closes the app and opens it again (as the network inspector's restart does). */

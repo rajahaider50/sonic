@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.domain.model
+package com.sonic.fast.ai.domain.model
 
 /** Which coding agent owns a conversation. Fixed when the conversation is created. */
 enum class AgentKind {

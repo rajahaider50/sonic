@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.settings.search
+package com.sonic.fast.ai.ui.settings.search
 
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsAvailability
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.settings.navigation.SettingsAvailability
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.test.*

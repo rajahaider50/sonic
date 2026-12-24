@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context

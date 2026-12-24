@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.data.teams.safety
+package com.sonic.fast.ai.data.teams.safety
 
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.agent.HiddenChats
-import com.sonic.`super`.fast.ai.data.attention.AttentionHub
-import com.sonic.`super`.fast.ai.data.teams.Access
-import com.sonic.`super`.fast.ai.data.teams.Place
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine
+import com.sonic.fast.ai.data.agent.HiddenChats
+import com.sonic.fast.ai.data.attention.AttentionHub
+import com.sonic.fast.ai.data.teams.Access
+import com.sonic.fast.ai.data.teams.Place
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.tasks.TaskEngine
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -73,7 +73,7 @@ object Broker {
             .filter { (it.chatId + "\u0000" + it.itemId) !in live }.forEach { TeamNeeds.drop(it.id) }
     }
 
-    private fun whyOf(row: com.sonic.`super`.fast.ai.data.teams.TeamSession): String = when (row.place) {
+    private fun whyOf(row: com.sonic.fast.ai.data.teams.TeamSession): String = when (row.place) {
         Place.TASK -> row.taskId?.let { c.db.task(it) }?.let { "for task #${it.num} \"${it.title}\", asked by ${TaskEngine.nameOf(it.requester)}" } ?: "for a task"
         Place.CHAT, Place.SIDE -> row.chatId?.let { c.db.chat(it) }?.let { "in ${it.title}" } ?: "in a chat"
         else -> "in its chat"

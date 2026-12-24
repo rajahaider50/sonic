@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.teams.mcp
+package com.sonic.fast.ai.data.teams.mcp
 
-import com.sonic.`super`.fast.ai.data.teams.Member
-import com.sonic.`super`.fast.ai.data.teams.Place
-import com.sonic.`super`.fast.ai.data.teams.TaskStatus
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.TeamTask
-import com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine
+import com.sonic.fast.ai.data.teams.Member
+import com.sonic.fast.ai.data.teams.Place
+import com.sonic.fast.ai.data.teams.TaskStatus
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.TeamTask
+import com.sonic.fast.ai.data.teams.tasks.TaskEngine
 import org.json.JSONObject
 
 /** `team_task` (docs/teams/04-tasks.md): every task action a member has, checked against who it is and where it calls from. */

@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.claude
+package com.sonic.fast.ai.ui.claude
 
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.components.*
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -53,24 +53,24 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAccountManager
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeConfigManager
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudePreferences
-import com.sonic.`super`.fast.ai.theme.QuotaAmber
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
-import com.sonic.`super`.fast.ai.theme.QuotaRed
-import com.sonic.`super`.fast.ai.ui.components.ClaudeAccent
+import com.sonic.fast.ai.data.agent.claude.ClaudeAccountManager
+import com.sonic.fast.ai.data.agent.claude.ClaudeStatus
+import com.sonic.fast.ai.data.agent.claude.ClaudeChatBackend
+import com.sonic.fast.ai.data.agent.claude.ClaudeConfigManager
+import com.sonic.fast.ai.data.agent.claude.ClaudePreferences
+import com.sonic.fast.ai.theme.QuotaAmber
+import com.sonic.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.theme.QuotaRed
+import com.sonic.fast.ai.ui.components.ClaudeAccent
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.label
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.label
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.Role
 
@@ -108,10 +108,10 @@ fun ClaudeSettingsScreen(
     onDefaults: () -> Unit = {}
 ) {
     val context = LocalContext.current
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
         deps.config.messages.collect { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
     }
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
         deps.account.messages.collect { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
     }
     // the plugin catalog is a lazy list of its own (thousands of entries); every other page scrolls as a whole
@@ -123,10 +123,10 @@ fun ClaudeSettingsScreen(
         Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        if (page == ClaudeSettingsPage.ACCOUNT) com.sonic.`super`.fast.ai.ui.settings.agents.AgentTarget(L.common.claudeCode)
+        if (page == ClaudeSettingsPage.ACCOUNT) com.sonic.fast.ai.ui.settings.agents.AgentTarget(L.common.claudeCode)
         if (page == ClaudeSettingsPage.PERMISSIONS) {
-            com.sonic.`super`.fast.ai.ui.settings.SettingsRowGroup(listOf(
-                com.sonic.`super`.fast.ai.ui.settings.SettingsRowItem(Icons.Outlined.Tune, com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[0],
+            com.sonic.fast.ai.ui.settings.SettingsRowGroup(listOf(
+                com.sonic.fast.ai.ui.settings.SettingsRowItem(Icons.Outlined.Tune, com.sonic.fast.ai.ui.settings.home.homeAccents()[0],
                     ClaudeSettingsPage.DEFAULTS.title, onClick = onDefaults)
             ))
         }
@@ -137,7 +137,7 @@ fun ClaudeSettingsScreen(
             ClaudeSettingsPage.PERMISSIONS -> PermissionsPage(deps)
             ClaudeSettingsPage.MCP -> ClaudeMcpPage(deps, onOpenRea, onOpenReaGroups)
             ClaudeSettingsPage.PLUGINS -> Unit
-            ClaudeSettingsPage.SKILLS -> com.sonic.`super`.fast.ai.ui.settings.AgentSkillsPanel(com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE)
+            ClaudeSettingsPage.SKILLS -> com.sonic.fast.ai.ui.settings.AgentSkillsPanel(com.sonic.fast.ai.domain.model.AgentKind.CLAUDE)
             ClaudeSettingsPage.MEMORY -> MemoryPage(deps)
             ClaudeSettingsPage.ADVANCED -> AdvancedPage(deps)
         }
@@ -172,7 +172,7 @@ private fun AccountPage(deps: ClaudeSettingsDeps) {
     val providers by deps.backend.providers.collectAsState()
     var showLogin by remember { mutableStateOf(false) }
 
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
         deps.account.refreshStatus()
         deps.account.refreshUsage(force = true)
     }
@@ -207,7 +207,7 @@ private fun AccountPage(deps: ClaudeSettingsDeps) {
             }
             if (running) CircularProgressIndicator(Modifier.size(20.dp).align(Alignment.CenterVertically), strokeWidth = 2.dp)
         }
-        job?.let { j -> com.sonic.`super`.fast.ai.ui.settings.agents.AgentJob(j.kind, j.running, j.exit_code, j.log) }
+        job?.let { j -> com.sonic.fast.ai.ui.settings.agents.AgentJob(j.kind, j.running, j.exit_code, j.log) }
     }
 
     ClaudeCard(Modifier.searchableSetting(
@@ -231,8 +231,8 @@ private fun AccountPage(deps: ClaudeSettingsDeps) {
                 var confirmSignOut by remember { mutableStateOf(false) }
                 OutlinedButton(onClick = { confirmSignOut = true }, enabled = !busy) { Text(L.common.signOut, color = QuotaRed) }
                 if (confirmSignOut) {
-                    com.sonic.`super`.fast.ai.ui.agents.ConfirmSignOutDialog(
-                        com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE.label(), auth.email,
+                    com.sonic.fast.ai.ui.agents.ConfirmSignOutDialog(
+                        com.sonic.fast.ai.domain.model.AgentKind.CLAUDE.label(), auth.email,
                         onConfirm = { deps.account.logout() }, onDismiss = { confirmSignOut = false }
                     )
                 }
@@ -281,7 +281,7 @@ private fun AccountPage(deps: ClaudeSettingsDeps) {
                 Spacer(Modifier.height(8.dp))
                 rl.seven_day?.let { UsageBar(L.claude.settings.weeklyLimitAllModels, (it.utilization ?: 0.0) / 100.0, formatReset(it.resets_at)) }
                 // a model's own weekly share (Fable on Max), on top of the all-models limit
-                com.sonic.`super`.fast.ai.data.agent.claude.ClaudeQuotaGroups.scopedLimits(rl).forEach {
+                com.sonic.fast.ai.data.agent.claude.ClaudeQuotaGroups.scopedLimits(rl).forEach {
                     Spacer(Modifier.height(8.dp))
                     UsageBar(L.settings.agents.weekly(it.name), it.used, formatReset(it.resetsAt))
                 }
@@ -291,7 +291,7 @@ private fun AccountPage(deps: ClaudeSettingsDeps) {
 
     if (status?.installed == true) {
         val jobRunning = job?.running == true
-        com.sonic.`super`.fast.ai.ui.agents.AgentUninstallCard(
+        com.sonic.fast.ai.ui.agents.AgentUninstallCard(
             agentName = L.common.claudeCode,
             jobRunning = jobRunning,
             uninstalling = jobRunning && job?.kind == "uninstall",
@@ -318,7 +318,7 @@ private fun DefaultsPage(deps: ClaudeSettingsDeps) {
     val models by deps.backend.modelInfos.collectAsState()
     val styles by deps.backend.outputStyles.collectAsState()
     val voiceLang by deps.prefs.voiceLanguage.collectAsState()
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
         deps.config.loadSettings()
         if (models.isEmpty()) deps.backend.refreshInfo(force = false)
     }
@@ -339,7 +339,7 @@ private fun DefaultsPage(deps: ClaudeSettingsDeps) {
         return
     }
     Hint(L.claude.settings.theseApplyToNewClaudeChats)
-    com.sonic.`super`.fast.ai.ui.settings.components.SettingsGroupLabel(L.settings.agents.reasoning)
+    com.sonic.fast.ai.ui.settings.components.SettingsGroupLabel(L.settings.agents.reasoning)
 
     ClaudeCard(Modifier.searchableSetting(
         SettingsSection.CLAUDE_PAGE, L.claude.settings.defaultModel, keywords = "opus sonnet haiku new chats", page = "DEFAULTS"
@@ -381,7 +381,7 @@ private fun DefaultsPage(deps: ClaudeSettingsDeps) {
         }
     }
 
-    com.sonic.`super`.fast.ai.ui.settings.components.SettingsGroupLabel(L.settings.agents.newChats)
+    com.sonic.fast.ai.ui.settings.components.SettingsGroupLabel(L.settings.agents.newChats)
     ClaudeCard(Modifier.searchableSetting(
         SettingsSection.CLAUDE_PAGE, L.claude.settings.defaultPermissionMode, keywords = "auto accept edits plan approval", page = "DEFAULTS"
     )) {
@@ -428,7 +428,7 @@ private fun DefaultsPage(deps: ClaudeSettingsDeps) {
         Hint(L.claude.settings.languageCodeForVoiceInputIn)
         Spacer(Modifier.height(6.dp))
         var lang by androidx.compose.runtime.saveable.rememberSaveable(voiceLang) { mutableStateOf(voiceLang) }
-        com.sonic.`super`.fast.ai.ui.settings.agents.AgentEditGuard(lang != voiceLang) { lang = voiceLang }
+        com.sonic.fast.ai.ui.settings.agents.AgentEditGuard(lang != voiceLang) { lang = voiceLang }
         Row(verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(lang, { lang = it.trim() }, singleLine = true, modifier = Modifier.weight(1f))
             Spacer(Modifier.width(8.dp))
@@ -443,11 +443,11 @@ private fun DefaultsPage(deps: ClaudeSettingsDeps) {
 @Composable
 private fun PermissionsPage(deps: ClaudeSettingsDeps) {
     val settings by deps.config.settings.collectAsState()
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { deps.config.loadSettings() }
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { deps.config.loadSettings() }
     var newRule by remember { mutableStateOf("") }
     var behavior by remember { mutableStateOf("allow") }
     var removing by remember { mutableStateOf<Pair<String, String>?>(null) }
-    com.sonic.`super`.fast.ai.ui.settings.agents.AgentEditGuard(newRule.isNotBlank()) { newRule = "" }
+    com.sonic.fast.ai.ui.settings.agents.AgentEditGuard(newRule.isNotBlank()) { newRule = "" }
     removing?.let { (decision, rule) ->
         AlertDialog(onDismissRequest = { removing = null },
             title = { Text(L.settings.dialog.deleteRule) },
@@ -467,7 +467,7 @@ private fun PermissionsPage(deps: ClaudeSettingsDeps) {
 
     // Claude Code's command sandbox: the safe way to have fewer prompts (Bypass is never used by this app)
     val sandbox by deps.config.sandbox.collectAsState()
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { deps.config.loadSandbox() }
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { deps.config.loadSandbox() }
     ClaudeCard {
         Row(
             verticalAlignment = Alignment.CenterVertically,

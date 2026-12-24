@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.ui.main
+package com.sonic.fast.ai.ui.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sonic.`super`.fast.ai.data.DataRepository
-import com.sonic.`super`.fast.ai.ui.main.MainScreenUiState.Success
+import com.sonic.fast.ai.data.DataRepository
+import com.sonic.fast.ai.ui.main.MainScreenUiState.Success
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch

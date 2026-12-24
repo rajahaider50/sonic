@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.theme.SharedThemeState
-import com.sonic.`super`.fast.ai.theme.ThemeColors
+import com.sonic.fast.ai.theme.SharedThemeState
+import com.sonic.fast.ai.theme.ThemeColors
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontStyle

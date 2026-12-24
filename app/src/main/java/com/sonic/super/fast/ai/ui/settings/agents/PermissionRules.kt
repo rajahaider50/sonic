@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.settings.agents
+package com.sonic.fast.ai.ui.settings.agents
 
-import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.data.remote.AgyHubClient
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable

@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.desktop.theme
+package com.sonic.fast.ai.desktop.theme
 
-import com.sonic.`super`.fast.ai.desktop.profile.DesktopAppearancePrefs
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.theme.FontOption
-import com.sonic.`super`.fast.ai.theme.ThemeFonts
-import com.sonic.`super`.fast.ai.theme.hasValidFontHeader
-import com.sonic.`super`.fast.ai.theme.hasValidFontSize
-import com.sonic.`super`.fast.ai.ui.components.AgentLogoPainter
+import com.sonic.fast.ai.desktop.profile.DesktopAppearancePrefs
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.theme.FontOption
+import com.sonic.fast.ai.theme.ThemeFonts
+import com.sonic.fast.ai.theme.hasValidFontHeader
+import com.sonic.fast.ai.theme.hasValidFontSize
+import com.sonic.fast.ai.ui.components.AgentLogoPainter
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember

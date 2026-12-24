@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
 import android.app.ActivityManager
 import android.app.usage.StorageStatsManager
@@ -10,7 +10,7 @@ import android.os.Bundle
 import android.os.Process
 import android.os.storage.StorageManager
 import android.text.format.Formatter
-import com.sonic.`super`.fast.ai.SafeComponentActivity
+import com.sonic.fast.ai.SafeComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
@@ -69,16 +69,16 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.ui.settings.components.settingsCardColor
 import androidx.compose.material.icons.outlined.*
-import com.sonic.`super`.fast.ai.theme.GeminiTheme
-import com.sonic.`super`.fast.ai.theme.isSystemInDarkThemeRobust
+import com.sonic.fast.ai.theme.GeminiTheme
+import com.sonic.fast.ai.theme.isSystemInDarkThemeRobust
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 class ManageSpaceActivity : SafeComponentActivity() {
 

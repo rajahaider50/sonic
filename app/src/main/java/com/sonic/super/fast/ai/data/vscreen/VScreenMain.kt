@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.vscreen
+package com.sonic.fast.ai.data.vscreen
 
 import android.os.Bundle
 import android.os.Handler

@@ -1,20 +1,20 @@
-package com.sonic.`super`.fast.ai.ui.settings.agents
+package com.sonic.fast.ai.ui.settings.agents
 
-import com.sonic.`super`.fast.ai.data.context.GlobalContext
-import com.sonic.`super`.fast.ai.data.agent.local.LocalState
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.agents.AgentStatusEntry
-import com.sonic.`super`.fast.ai.ui.claude.ClaudeSettingsPage as Claude
-import com.sonic.`super`.fast.ai.ui.codex.CodexSettingsPage as Codex
-import com.sonic.`super`.fast.ai.ui.components.AgentLogo
-import com.sonic.`super`.fast.ai.ui.dsh.DshSettingsPage as Dsh
-import com.sonic.`super`.fast.ai.ui.opencode.OpenCodeSettingsPage as OpenCode
-import com.sonic.`super`.fast.ai.ui.settings.*
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.home.homeAccents
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsRoute
+import com.sonic.fast.ai.data.context.GlobalContext
+import com.sonic.fast.ai.data.agent.local.LocalState
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.agents.AgentStatusEntry
+import com.sonic.fast.ai.ui.claude.ClaudeSettingsPage as Claude
+import com.sonic.fast.ai.ui.codex.CodexSettingsPage as Codex
+import com.sonic.fast.ai.ui.components.AgentLogo
+import com.sonic.fast.ai.ui.dsh.DshSettingsPage as Dsh
+import com.sonic.fast.ai.ui.opencode.OpenCodeSettingsPage as OpenCode
+import com.sonic.fast.ai.ui.settings.*
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.home.homeAccents
+import com.sonic.fast.ai.ui.settings.navigation.SettingsRoute
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -166,7 +166,7 @@ internal fun agentLocation(): String = when (GlobalContext.runPlace) {
     GlobalContext.RunPlace.SONIC -> L.common.thisPhone
     GlobalContext.RunPlace.CHROOT -> L.common.ubuntuChroot
     GlobalContext.RunPlace.SERVER -> L.common.server
-    GlobalContext.RunPlace.PC -> com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.pcOverride?.pcName?.takeIf { it.isNotBlank() } ?: L.settings.agents.computer
+    GlobalContext.RunPlace.PC -> com.sonic.fast.ai.data.preferences.AuthPreferences.pcOverride?.pcName?.takeIf { it.isNotBlank() } ?: L.settings.agents.computer
 }
 
 @Composable

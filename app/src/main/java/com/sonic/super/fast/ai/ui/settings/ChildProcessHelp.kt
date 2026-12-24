@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.data.adb.AdbConnectManager
-import com.sonic.`super`.fast.ai.data.power.BatteryAccess
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard
-import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
+import com.sonic.fast.ai.data.adb.AdbConnectManager
+import com.sonic.fast.ai.data.power.BatteryAccess
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.connections.ConnectionCard
+import com.sonic.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchDependency
 import android.os.Build
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth

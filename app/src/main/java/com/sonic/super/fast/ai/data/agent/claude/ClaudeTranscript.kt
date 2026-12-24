@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.data.agent.claude
+package com.sonic.fast.ai.data.agent.claude
 
-import com.sonic.`super`.fast.ai.data.media.InlineMediaStore
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.ChoiceOption
-import com.sonic.`super`.fast.ai.domain.model.ChoiceQuestion
-import com.sonic.`super`.fast.ai.domain.model.ChoiceQuestionnaire
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.domain.model.TokenUsage
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
-import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.fast.ai.data.media.InlineMediaStore
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.ChoiceOption
+import com.sonic.fast.ai.domain.model.ChoiceQuestion
+import com.sonic.fast.ai.domain.model.ChoiceQuestionnaire
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.TokenUsage
+import com.sonic.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.domain.model.ToolType
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -26,7 +26,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.put
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Builds the chat feed of one Claude conversation from stream-json events (live) and transcript entries (history),
@@ -593,7 +593,7 @@ class ClaudeTranscript {
 
         val uuid = e.uuid ?: "u_${turns.size}"
         // files sent by path are listed in an <attached-files> block: show them as attachments, not text
-        val (promptText, savedFiles) = com.sonic.`super`.fast.ai.data.files.AttachedFiles.extract(joined, uuid)
+        val (promptText, savedFiles) = com.sonic.fast.ai.data.files.AttachedFiles.extract(joined, uuid)
         val displayText = commandDisplay(promptText) ?: stripContextTags(promptText)
         val attachments = blocks.mapIndexedNotNull { i, b -> b.toAttachment(uuid, i) } + savedFiles
         if (displayText.isBlank() && attachments.isEmpty()) return
@@ -860,11 +860,11 @@ class ClaudeTranscript {
         val raw = (file?.get("content") as? JsonPrimitive)?.contentOrNull
         val start = (file?.get("startLine") as? JsonPrimitive)?.intOrNull
         val (first, body) = if (raw != null && start != null) start to raw.trimEnd('\n')
-            else com.sonic.`super`.fast.ai.domain.chat.NumberedLines.strip(tool.output) ?: return
+            else com.sonic.fast.ai.domain.chat.NumberedLines.strip(tool.output) ?: return
         tool.firstLine = first
         tool.output = body
         val partial = tool.input?.let { it["offset"] != null || it["limit"] != null } == true
-        if (partial) tool.lineRange = com.sonic.`super`.fast.ai.domain.chat.NumberedLines.range(first, body.count { it == '\n' } + 1)
+        if (partial) tool.lineRange = com.sonic.fast.ai.domain.chat.NumberedLines.range(first, body.count { it == '\n' } + 1)
     }
 
     private fun addNotice(text: String) {
@@ -1011,7 +1011,7 @@ class ClaudeTranscript {
             requestIds = turn.requestIds.toList(),
             permissionMode = turn.permissionMode,
             apiCalls = turn.callUsage.values.takeIf { it.size > 1 }?.map { (u, req) ->
-                com.sonic.`super`.fast.ai.domain.model.ApiCallUsage(u.input_tokens, u.output_tokens, u.cache_read_input_tokens, u.cache_creation_input_tokens, req)
+                com.sonic.fast.ai.domain.model.ApiCallUsage(u.input_tokens, u.output_tokens, u.cache_read_input_tokens, u.cache_creation_input_tokens, req)
             }.orEmpty()
         )
         return ChatMessage(

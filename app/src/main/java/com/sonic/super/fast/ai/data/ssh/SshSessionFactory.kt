@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.data.ssh
+package com.sonic.fast.ai.data.ssh
 
 import android.content.Context
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import com.jcraft.jsch.HostKey
 import com.jcraft.jsch.HostKeyRepository
 import com.jcraft.jsch.JSch

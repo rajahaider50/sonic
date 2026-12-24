@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.files
+package com.sonic.fast.ai.data.files
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 enum class SortBy(private val labelText: () -> String) { NAME({ L.files.explorerPrefs.name }), DATE({ L.files.explorerPrefs.dateModified }), SIZE({ L.files.explorerPrefs.size }), TYPE({ L.files.explorerPrefs.type });
     val label: String get() = labelText()

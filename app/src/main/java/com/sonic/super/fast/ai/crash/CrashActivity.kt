@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.crash
+package com.sonic.fast.ai.crash
 
-import com.sonic.`super`.fast.ai.SafeComponentActivity
-import com.sonic.`super`.fast.ai.R
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow
-import com.sonic.`super`.fast.ai.ui.settings.components.SettingsGap
-import com.sonic.`super`.fast.ai.ui.settings.components.SettingsRule
+import com.sonic.fast.ai.SafeComponentActivity
+import com.sonic.fast.ai.R
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.components.SettingsCardRow
+import com.sonic.fast.ai.ui.settings.components.SettingsGap
+import com.sonic.fast.ai.ui.settings.components.SettingsRule
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -60,7 +60,7 @@ class CrashActivity : SafeComponentActivity() {
         val errorLine = report.substringAfter("\n\n", report).lineSequence().firstOrNull { it.isNotBlank() }.orEmpty()
         val summary = ForegroundServiceCrash.summary(errorLine) ?: errorLine
         setContent {
-            com.sonic.`super`.fast.ai.i18n.ProvideAppLanguageDirection {
+            com.sonic.fast.ai.i18n.ProvideAppLanguageDirection {
                 val dark = isSystemInDarkTheme()
                 // The crash process skips normal startup. Keep the palette independent of saved themes and fonts.
                 val scheme = if (dark) darkColorScheme(
@@ -126,7 +126,7 @@ class CrashActivity : SafeComponentActivity() {
     }
 
     private fun copy(text: String): Boolean =
-        com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(this, "Sonic crash report", text)
+        com.sonic.fast.ai.data.clipboard.SafeClipboard.copy(this, "Sonic crash report", text)
 
     private fun share(text: String) {
         runCatching {

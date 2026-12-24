@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.vscreen
+package com.sonic.fast.ai.ui.vscreen
 
-import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.fast.ai.ui.components.AppModalBottomSheet
 import android.content.Context
 import android.content.Intent
 import android.view.KeyEvent
@@ -63,11 +63,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.sonic.`super`.fast.ai.data.automation.AndroidAutomation
-import com.sonic.`super`.fast.ai.data.vscreen.VScreen
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.data.automation.AndroidAutomation
+import com.sonic.fast.ai.data.vscreen.VScreen
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.ui.components.AppToastHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

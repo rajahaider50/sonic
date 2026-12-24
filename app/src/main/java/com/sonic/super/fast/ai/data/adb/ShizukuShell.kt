@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.adb
+package com.sonic.fast.ai.data.adb
 
 import android.content.ComponentName
 import android.content.Context
@@ -10,7 +10,7 @@ import android.os.IBinder
 import android.os.Parcel
 import android.os.ParcelFileDescriptor
 import android.util.Log
-import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.fast.ai.BuildConfig
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -266,7 +266,7 @@ object ShizukuShell {
     @Volatile private var vscreenService: IBinder? = null
     private var vscreenConnection: ServiceConnection? = null
 
-    private fun vscreenArgs() = userServiceArgs(com.sonic.`super`.fast.ai.data.vscreen.VScreenService::class.java.name, "vscreen")
+    private fun vscreenArgs() = userServiceArgs(com.sonic.fast.ai.data.vscreen.VScreenService::class.java.name, "vscreen")
 
     /** Starts the virtual screen helper ([com.sonic.`super`.fast.ai.data.vscreen.VScreenService]) through Shizuku. */
     suspend fun bindVScreenHelper(): IBinder = vscreenLock.withLock {

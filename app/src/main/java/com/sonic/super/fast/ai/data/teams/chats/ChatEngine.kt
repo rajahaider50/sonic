@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.data.teams.chats
+package com.sonic.fast.ai.data.teams.chats
 
-import com.sonic.`super`.fast.ai.data.teams.ChatKind
-import com.sonic.`super`.fast.ai.data.teams.ChatLine
-import com.sonic.`super`.fast.ai.data.teams.Letter
-import com.sonic.`super`.fast.ai.data.teams.Member
-import com.sonic.`super`.fast.ai.data.teams.TeamChat
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
-import com.sonic.`super`.fast.ai.data.teams.mail.Scheduler
+import com.sonic.fast.ai.data.teams.ChatKind
+import com.sonic.fast.ai.data.teams.ChatLine
+import com.sonic.fast.ai.data.teams.Letter
+import com.sonic.fast.ai.data.teams.Member
+import com.sonic.fast.ai.data.teams.TeamChat
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.health.MemberHealth
+import com.sonic.fast.ai.data.teams.mail.Scheduler
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -60,7 +60,7 @@ object ChatEngine {
             val to = mt.teams.firstOrNull() ?: mt.members.firstOrNull() ?: chat.hostId ?: chat.memberIds.firstOrNull() ?: return
             c.db.addLine(ChatLine(chatId = chatId, speaker = "user", text = text))
             val brief = body.replace(Regex("(?<![\\w@])@[\\p{L}\\p{N}_-]+\\s*"), "").trim().ifBlank { body }
-            com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine.create(com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine.NewTask(requester = "user", requesterSession = null,
+            com.sonic.fast.ai.data.teams.tasks.TaskEngine.create(com.sonic.fast.ai.data.teams.tasks.TaskEngine.NewTask(requester = "user", requesterSession = null,
                 to = to, title = "", brief = brief, cardChat = chatId, userWords = text))
                 .onFailure { note(chatId, "Could not make the task: ${it.message}", null) }
             c.bump()
@@ -86,7 +86,7 @@ object ChatEngine {
         val replied = replyTo?.let { r -> c.db.line(r) }?.takeIf { it.chatId == chat.id }
         val replySpeaker = replied?.speaker
         // a reply that starts like a correction is feedback for that member (docs/teams/05-growth.md)
-        if (replied != null && c.member(replied.speaker) != null) com.sonic.`super`.fast.ai.data.teams.growth.Growth.onChatReply(chat, replied, text)
+        if (replied != null && c.member(replied.speaker) != null) com.sonic.fast.ai.data.teams.growth.Growth.onChatReply(chat, replied, text)
         val pick = ChatRouter.pick(chat, text, replySpeaker, c.members.value, c.teams.value) { id -> unavailable(id) }
         pick.notes.forEach { note(chat.id, it, seq) }
         val round = Round(chat.id, seq, pick.everyone, pick.responders.toSet())
@@ -163,7 +163,7 @@ object ChatEngine {
                 c.workStore.write(line.copy(seq = seq), MemberWork.steps(work.replies, archive = true))
             }.onFailure { android.util.Log.w("TeamChat", "Could not save reply details", it) }
             c.db.putChat(chat.copy(updatedAt = System.currentTimeMillis()))
-            com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.onLine(chat, m, text, level, seq)
+            com.sonic.fast.ai.data.teams.attention.TeamNotifier.onLine(chat, m, text, level, seq)
             if (round != null) {
                 round.lines++
                 if (chat.kind != ChatKind.SIDE && round.hops < MAX_HOPS) {

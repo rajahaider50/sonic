@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.data.teams.run
+package com.sonic.fast.ai.data.teams.run
 
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisText
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.data.jarvis.JarvisText
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.MessageRole
 
 /**
  * What a member "said" in a turn (docs/teams/02-runtime.md § What crosses between members): the words after its last

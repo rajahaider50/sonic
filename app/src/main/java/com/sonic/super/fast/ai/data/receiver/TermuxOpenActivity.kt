@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.receiver
+package com.sonic.fast.ai.data.receiver
 
-import com.sonic.`super`.fast.ai.SafeActivity
+import com.sonic.fast.ai.SafeActivity
 import android.os.Bundle
 
 open class TermuxOpenActivity : SafeActivity() {

@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.ui.drawer
+package com.sonic.fast.ai.ui.drawer
 
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ChatType
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*

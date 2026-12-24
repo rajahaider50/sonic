@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.domain.chat
+package com.sonic.fast.ai.domain.chat
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

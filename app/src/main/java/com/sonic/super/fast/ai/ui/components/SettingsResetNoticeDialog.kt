@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -6,8 +6,8 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontWeight
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Shown once after the settings file was found damaged and rebuilt

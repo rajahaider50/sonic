@@ -1,21 +1,21 @@
-package com.sonic.`super`.fast.ai.data.teams.chats
+package com.sonic.fast.ai.data.teams.chats
 
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.remote.PromptExpansion
-import com.sonic.`super`.fast.ai.data.teams.ChatKind
-import com.sonic.`super`.fast.ai.data.teams.ChatLine
-import com.sonic.`super`.fast.ai.data.teams.Letter
-import com.sonic.`super`.fast.ai.data.teams.Member
-import com.sonic.`super`.fast.ai.data.teams.Place
-import com.sonic.`super`.fast.ai.data.teams.TeamChat
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.TeamSession
-import com.sonic.`super`.fast.ai.data.teams.TeamTurns
-import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
-import com.sonic.`super`.fast.ai.data.teams.run.FreshChats
-import com.sonic.`super`.fast.ai.data.teams.run.TurnNotes
-import com.sonic.`super`.fast.ai.data.teams.run.TurnRunner
-import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.fast.ai.data.remote.PromptExpansion
+import com.sonic.fast.ai.data.teams.ChatKind
+import com.sonic.fast.ai.data.teams.ChatLine
+import com.sonic.fast.ai.data.teams.Letter
+import com.sonic.fast.ai.data.teams.Member
+import com.sonic.fast.ai.data.teams.Place
+import com.sonic.fast.ai.data.teams.TeamChat
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.TeamSession
+import com.sonic.fast.ai.data.teams.TeamTurns
+import com.sonic.fast.ai.data.teams.health.MemberHealth
+import com.sonic.fast.ai.data.teams.run.FreshChats
+import com.sonic.fast.ai.data.teams.run.TurnNotes
+import com.sonic.fast.ai.data.teams.run.TurnRunner
+import com.sonic.fast.ai.domain.model.ToolType
 import java.util.UUID
 
 /**
@@ -114,7 +114,7 @@ object ChatTurns {
                 appendLine()
             }
             TurnNotes.sinceLastHere(c.db.lifeSince(m.id, r0.lastLifeSeq, 50, exceptSession = r0.id))?.let { appendLine(it); appendLine() }
-            com.sonic.`super`.fast.ai.data.teams.growth.Growth.feedbackFor(m)?.let { appendLine(it); appendLine() }
+            com.sonic.fast.ai.data.teams.growth.Growth.feedbackFor(m)?.let { appendLine(it); appendLine() }
             letters.filter { it.kind == "answer" || it.kind == "report" || it.kind == "question" }.forEach { appendLine(it.text); appendLine() }
             if (letters.any { it.kind == "report" }) appendLine("The work you handed out came back (above). Tell the chat the outcome in a few lines.")
             appendLine(letters.filter { it.kind == "message" }.joinToString(" ") { it.text }.ifBlank { "Continue in this chat." })
@@ -133,7 +133,7 @@ object ChatTurns {
         }
         val msgs = runCatching { session.messages() }.getOrDefault(emptyList())
         c.afterTurn(m.id, out.status == "done" && out.text.isNotBlank(), out.error)
-        c.countTurn(m.id, userWork = com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.userWork(letters))
+        c.countTurn(m.id, userWork = com.sonic.fast.ai.data.teams.mail.Scheduler.userWork(letters))
         val lastSeen = shown.lastOrNull()?.seq ?: r0.lastLineSeq
         val text = out.text.trim().removePrefix("[${m.name}]").trim()
         c.db.addLife(m.id, "chat \"${chat.title.take(40)}\"",
@@ -176,7 +176,7 @@ object ChatTurns {
     }
 
     /** "What Raj did: ran 3 commands (1 failed), edited 2 files" from the turn's tool calls (code, not the model). */
-    private fun digestOf(msgs: List<com.sonic.`super`.fast.ai.domain.model.ChatMessage>): String? {
+    private fun digestOf(msgs: List<com.sonic.fast.ai.domain.model.ChatMessage>): String? {
         val calls = msgs.flatMap { it.toolCalls }
         if (calls.isEmpty()) return null
         val cmds = calls.filter { it.toolType == ToolType.BASH }

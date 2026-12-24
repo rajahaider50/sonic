@@ -1,4 +1,4 @@
-import com.sonic.`super`.fast.ai.build.GenerateStringsTask
+import com.sonic.fast.ai.build.GenerateStringsTask
 
 plugins {
     kotlin("jvm")

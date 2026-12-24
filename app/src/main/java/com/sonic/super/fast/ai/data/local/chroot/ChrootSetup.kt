@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.local.chroot
+package com.sonic.fast.ai.data.local.chroot
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import android.content.Context
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream

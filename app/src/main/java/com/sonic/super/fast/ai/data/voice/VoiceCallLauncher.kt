@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.voice
+package com.sonic.fast.ai.data.voice
 
 import android.Manifest
 import android.app.Activity
@@ -16,9 +16,9 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
-import com.sonic.`super`.fast.ai.MainActivity
-import com.sonic.`super`.fast.ai.R
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder
+import com.sonic.fast.ai.MainActivity
+import com.sonic.fast.ai.R
+import com.sonic.fast.ai.ui.chat.ChatViewModelHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -28,7 +28,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * One-tap voice calls from outside the app: the Voice call Quick Settings tile and the "Voice call" launcher shortcut.
@@ -93,7 +93,7 @@ object VoiceCallLauncher {
             return
         }
         // the floating call window (when on) opens as the panel, so the call is seen connecting
-        com.sonic.`super`.fast.ai.ui.voice.AgyVoiceBubble.openPanelForNextCall()
+        com.sonic.fast.ai.ui.voice.AgyVoiceBubble.openPanelForNextCall()
         // the call service starts in here, while the invisible screen is in front: that lets it use the microphone
         AgyVoiceCall.start(app, L.voice.callLauncher.voiceCall) { vm.prepareVoiceCallInLastCallChat() }
         reportFailure(app)
@@ -104,7 +104,7 @@ object VoiceCallLauncher {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         if (startCall) {
             intent.putExtra(EXTRA_START_CALL, true)
-            com.sonic.`super`.fast.ai.data.security.AppIntentKey.sign(activity, intent, com.sonic.`super`.fast.ai.data.security.AppIntentKey.VOICE_CALL)
+            com.sonic.fast.ai.data.security.AppIntentKey.sign(activity, intent, com.sonic.fast.ai.data.security.AppIntentKey.VOICE_CALL)
         }
         runCatching { activity.startActivity(intent) }.onFailure { Log.w(TAG, "open app: ${it.message}") }
     }
@@ -125,7 +125,7 @@ object VoiceCallLauncher {
         ShortcutInfoCompat.Builder(context, SHORTCUT_ID)
             .setShortLabel(L.voice.callLauncher.voiceCall)
             .setLongLabel(L.voice.callLauncher.antigravityVoiceCall)
-            .setIcon(com.sonic.`super`.fast.ai.data.homescreen.ShortcutIcons.icon(context, SHORTCUT_ID) ?: IconCompat.createWithResource(context, R.drawable.ic_shortcut_voice_call))
+            .setIcon(com.sonic.fast.ai.data.homescreen.ShortcutIcons.icon(context, SHORTCUT_ID) ?: IconCompat.createWithResource(context, R.drawable.ic_shortcut_voice_call))
             .setIntent(Intent(context, VoiceCallLaunchActivity::class.java).setAction(ACTION_CALL))
             .build()
 
@@ -148,9 +148,9 @@ object VoiceCallLauncher {
 
     /** "Add to home screen": the icon dialog first, then [pinShortcut]; [onFail] when the launcher can't add it. */
     fun askPin(context: Context, onFail: (Context) -> Unit) {
-        com.sonic.`super`.fast.ai.data.homescreen.ShortcutIconPicker.ask(
+        com.sonic.fast.ai.data.homescreen.ShortcutIconPicker.ask(
             context,
-            com.sonic.`super`.fast.ai.data.homescreen.ShortcutIconPicker.Request(
+            com.sonic.fast.ai.data.homescreen.ShortcutIconPicker.Request(
                 SHORTCUT_ID, L.voice.callLauncher.voiceCall, { IconCompat.createWithResource(it, R.drawable.ic_shortcut_voice_call) }
             ) { c -> if (!pinShortcut(c)) onFail(c) }
         )

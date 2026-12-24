@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.theme
+package com.sonic.fast.ai.theme
 
 import android.app.Activity
 import android.content.Context

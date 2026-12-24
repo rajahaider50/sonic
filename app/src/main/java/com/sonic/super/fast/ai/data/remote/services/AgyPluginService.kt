@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.remote.services
+package com.sonic.fast.ai.data.remote.services
 
 import android.content.Context
 import android.util.Base64
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.dto.*
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.dto.*
 import exa.language_server_pb.DeletePluginRequest
 import exa.language_server_pb.DownloadBuildWithGooglePluginRequest
 import exa.language_server_pb.GetAllPluginsRequest
@@ -20,7 +20,7 @@ import okio.ByteString
 import okio.ByteString.Companion.decodeBase64
 import org.json.JSONArray
 import org.json.JSONObject
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Service for Google Plugins, Cascade Marketplace, Skills, and MCP auto-configuration.
@@ -113,8 +113,8 @@ class AgyPluginService(
         }
 
         // 3. Android / Termux standard sandboxes
-        list.add("file:///data/data/${com.sonic.`super`.fast.ai.BuildConfig.APPLICATION_ID}/files/home/.gemini/config/mcp_config.json")
-        list.add("file:///data/user/0/${com.sonic.`super`.fast.ai.BuildConfig.APPLICATION_ID}/files/home/.gemini/config/mcp_config.json")
+        list.add("file:///data/data/${com.sonic.fast.ai.BuildConfig.APPLICATION_ID}/files/home/.gemini/config/mcp_config.json")
+        list.add("file:///data/user/0/${com.sonic.fast.ai.BuildConfig.APPLICATION_ID}/files/home/.gemini/config/mcp_config.json")
 
         // 4. Java user.home
         val userHome = System.getProperty("user.home")
@@ -142,7 +142,7 @@ class AgyPluginService(
 
             // 1. Try reading via IdeApiClient (works on local Termux / daemon)
             try {
-                val ideConfig = com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.getMcpConfig()
+                val ideConfig = com.sonic.fast.ai.data.daemon.IdeApiClient.getMcpConfig()
                 if (!ideConfig.isNullOrBlank() && ideConfig.trim().startsWith("{")) {
                     currentJsonStr = ideConfig
                 }
@@ -197,7 +197,7 @@ class AgyPluginService(
                     val isAndroidTermux = preload.exists() ||
                                           System.getenv("PREFIX") != null ||
                                           (System.getProperty("java.vendor")?.contains("Android", ignoreCase = true) == true)
-                    if (isAndroidTermux && !AuthPreferences.currentRemoteMode && !com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.isActiveNow()) {
+                    if (isAndroidTermux && !AuthPreferences.currentRemoteMode && !com.sonic.fast.ai.data.local.chroot.ChrootManager.isActiveNow()) {
                         if (preload.exists()) envMap.putIfAbsent("LD_PRELOAD", preload.path)
                         envMap.putIfAbsent("PATH", "$files/home/.local/bin:$files/usr/bin:/system/bin")
                     }
@@ -223,7 +223,7 @@ class AgyPluginService(
 
             // Try IdeApiClient save
             try {
-                saveSucceeded = com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.saveMcpConfig(updatedJsonStr)
+                saveSucceeded = com.sonic.fast.ai.data.daemon.IdeApiClient.saveMcpConfig(updatedJsonStr)
             } catch (e: Exception) {
                 Log.w(TAG, "IdeApiClient.saveMcpConfig error: ${e.message}")
             }

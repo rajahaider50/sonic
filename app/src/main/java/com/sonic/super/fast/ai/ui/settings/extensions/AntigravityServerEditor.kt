@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.data.remote.McpDeviceId
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.remote.McpDeviceId
+import com.sonic.fast.ai.i18n.L
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -26,9 +26,9 @@ private enum class McpEditMode {
 
 @Composable
 internal fun AddEditMcpServerDialog(
-    initialSpec: com.sonic.`super`.fast.ai.domain.model.McpServerSpec?,
+    initialSpec: com.sonic.fast.ai.domain.model.McpServerSpec?,
     onDismiss: () -> Unit,
-    onSave: (com.sonic.`super`.fast.ai.domain.model.McpServerSpec, String?) -> Unit
+    onSave: (com.sonic.fast.ai.domain.model.McpServerSpec, String?) -> Unit
 ) {
     val deviceId = currentMcpDeviceId()
     val refreshDeviceId = McpDeviceId.needsUpdate(initialSpec?.serverUrl, initialSpec?.headers.orEmpty(), deviceId)
@@ -206,7 +206,7 @@ internal fun AddEditMcpServerDialog(
     LaunchedEffect(initialSpec) {
         if (initialSpec != null && initialSpec.serverName.isNotBlank()) {
             try {
-                val configRaw = com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.getMcpConfig()
+                val configRaw = com.sonic.fast.ai.data.daemon.IdeApiClient.getMcpConfig()
                 if (!configRaw.isNullOrBlank()) {
                     val cfgJson = org.json.JSONObject(configRaw)
                     val sObj = cfgJson.optJSONObject("mcpServers")?.optJSONObject(initialSpec.serverName)
@@ -464,7 +464,7 @@ internal fun AddEditMcpServerDialog(
                                 if (McpDeviceId.isAppEndpoint(sUrl)) hObj.put(McpDeviceId.HEADER, deviceId)
                                 if (hObj.length() > 0) sObj.put("headers", hObj) else sObj.remove("headers")
                             }
-                            val spec = com.sonic.`super`.fast.ai.domain.model.McpServerSpec(
+                            val spec = com.sonic.fast.ai.domain.model.McpServerSpec(
                                 serverName = cleanName,
                                 command = sCmd,
                                 serverUrl = sUrl,
@@ -497,7 +497,7 @@ internal fun AddEditMcpServerDialog(
                             }
                         }
 
-                        val spec = com.sonic.`super`.fast.ai.domain.model.McpServerSpec(
+                        val spec = com.sonic.fast.ai.domain.model.McpServerSpec(
                             serverName = cleanName,
                             command = cleanCmd,
                             args = argsList,
@@ -529,7 +529,7 @@ internal fun AddEditMcpServerDialog(
                             }
                         }
 
-                        val spec = com.sonic.`super`.fast.ai.domain.model.McpServerSpec(
+                        val spec = com.sonic.fast.ai.domain.model.McpServerSpec(
                             serverName = cleanName,
                             serverUrl = cleanUrl,
                             headers = if (refreshDeviceId) McpDeviceId.editedHeaders(cleanUrl, headersMap, deviceId) else headersMap,

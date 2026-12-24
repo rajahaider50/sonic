@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.privatespace
+package com.sonic.fast.ai.ui.privatespace
 
-import com.sonic.`super`.fast.ai.ui.components.ToolHeader
+import com.sonic.fast.ai.ui.components.ToolHeader
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.Activity
 import android.content.Context
@@ -22,7 +22,7 @@ import androidx.compose.ui.platform.PlatformTextInputMethodRequest
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
-import com.sonic.`super`.fast.ai.data.privatespace.PrivateSpace
+import com.sonic.fast.ai.data.privatespace.PrivateSpace
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -62,12 +62,12 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.privatespace.PasswordTools
-import com.sonic.`super`.fast.ai.data.privatespace.SpaceField
-import com.sonic.`super`.fast.ai.data.privatespace.SpaceFieldKind
-import com.sonic.`super`.fast.ai.data.privatespace.SpaceItemType
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.privatespace.PasswordTools
+import com.sonic.fast.ai.data.privatespace.SpaceField
+import com.sonic.fast.ai.data.privatespace.SpaceFieldKind
+import com.sonic.fast.ai.data.privatespace.SpaceItemType
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.i18n.L
 
 internal fun Context.findActivity(): Activity? {
     var c: Context? = this

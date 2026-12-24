@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.agent
+package com.sonic.fast.ai.data.agent
 
-import com.sonic.`super`.fast.ai.domain.chat.BridgeEventCursor
+import com.sonic.fast.ai.domain.chat.BridgeEventCursor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.settings.appearance
+package com.sonic.fast.ai.ui.settings.appearance
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.PetPreview
-import com.sonic.`super`.fast.ai.ui.components.PetPreviewController
-import com.sonic.`super`.fast.ai.ui.components.rememberPetPreviewController
-import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
-import com.sonic.`super`.fast.ai.ui.components.pet.PetLook
-import com.sonic.`super`.fast.ai.ui.components.pet.pack.PackLook
-import com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks
-import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady
-import com.sonic.`super`.fast.ai.ui.settings.homeValue
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.PetPreview
+import com.sonic.fast.ai.ui.components.PetPreviewController
+import com.sonic.fast.ai.ui.components.rememberPetPreviewController
+import com.sonic.fast.ai.ui.components.pet.PetKind
+import com.sonic.fast.ai.ui.components.pet.PetLook
+import com.sonic.fast.ai.ui.components.pet.pack.PackLook
+import com.sonic.fast.ai.ui.components.pet.pack.PetPacks
+import com.sonic.fast.ai.ui.settings.LocalSettingsReady
+import com.sonic.fast.ai.ui.settings.homeValue
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -25,7 +25,7 @@ internal fun SettingsPetSample(
     kind: PetKind, look: PetLook, modifier: Modifier = Modifier, zoom: Float,
     interactive: Boolean = true, haptics: Boolean = true,
     packId: String?, packLook: PackLook, workAnim: Int, live: Boolean,
-    settings: com.sonic.`super`.fast.ai.ui.components.pet.PetSettings? = null,
+    settings: com.sonic.fast.ai.ui.components.pet.PetSettings? = null,
     attempt: Int = 0, onReady: (suspend (PetPreviewController) -> Unit)? = null
 ) {
     var placed by remember { mutableStateOf(false) }

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.padding
@@ -24,8 +24,8 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.i18n.LocalLanguageVersion
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.LocalLanguageVersion
 
 // The "working" row of the Claude Code VS Code extension: a pulsing star glyph and a playful verb that is "decoded"
 // in with a running cursor. Same glyphs, verbs and timings as the extension.

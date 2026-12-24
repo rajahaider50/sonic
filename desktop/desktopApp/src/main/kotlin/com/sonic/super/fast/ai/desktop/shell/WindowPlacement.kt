@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.desktop.shell
+package com.sonic.fast.ai.desktop.shell
 
-import com.sonic.`super`.fast.ai.AppViewMode
-import com.sonic.`super`.fast.ai.desktop.profile.*
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.navigation.NavigationStack
-import com.sonic.`super`.fast.ai.ui.navigation.RouteCodec
-import com.sonic.`super`.fast.ai.ui.navigation.SavedVisitRecord
+import com.sonic.fast.ai.AppViewMode
+import com.sonic.fast.ai.desktop.profile.*
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.navigation.NavigationStack
+import com.sonic.fast.ai.ui.navigation.RouteCodec
+import com.sonic.fast.ai.ui.navigation.SavedVisitRecord
 import java.awt.GraphicsEnvironment
 import java.awt.Rectangle
 import java.awt.Toolkit

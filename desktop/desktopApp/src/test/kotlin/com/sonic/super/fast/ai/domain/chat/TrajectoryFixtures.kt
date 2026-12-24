@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.domain.chat
+package com.sonic.fast.ai.domain.chat
 
-import com.sonic.`super`.fast.ai.data.media.DesktopInlineMediaCache
+import com.sonic.fast.ai.data.media.DesktopInlineMediaCache
 
 /** Same uninitialized disk state as Android local tests before Application.onCreate. */
 internal fun TrajectoryEngine(toolPreviews: Boolean = false) = TrajectoryEngine(

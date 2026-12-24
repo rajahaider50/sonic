@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.miniapps
+package com.sonic.fast.ai.data.miniapps
 
 import android.content.Context
-import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.fast.ai.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl
@@ -11,7 +11,7 @@ import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * "Get apps": a catalog of signed mini app packages hosted on GitHub (sonic-mini-apps.json, written by

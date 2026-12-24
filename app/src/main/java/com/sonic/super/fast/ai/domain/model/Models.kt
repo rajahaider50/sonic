@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.domain.model
+package com.sonic.fast.ai.domain.model
 
 import kotlinx.serialization.Serializable
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 enum class ThinkingLevel(private val labelText: () -> String, val tokens: Int, private val descriptionText: () -> String) {
     OFF({ L.model.models.off }, 0, { L.model.models.n0TokensDirectResponseNoReasoning }),

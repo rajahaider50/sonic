@@ -1,17 +1,17 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.AppViewMode
-import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
-import com.sonic.`super`.fast.ai.data.files.ExplorerPrefs
-import com.sonic.`super`.fast.ai.data.local.LocalTerminalManager
-import com.sonic.`super`.fast.ai.data.notes.NotesRepository
-import com.sonic.`super`.fast.ai.data.run.RunManager
-import com.sonic.`super`.fast.ai.data.run.RunStatus
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.theme.LocalChatScheme
-import com.sonic.`super`.fast.ai.theme.ModernUi
-import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.fast.ai.AppViewMode
+import com.sonic.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.fast.ai.data.files.ExplorerPrefs
+import com.sonic.fast.ai.data.local.LocalTerminalManager
+import com.sonic.fast.ai.data.notes.NotesRepository
+import com.sonic.fast.ai.data.run.RunManager
+import com.sonic.fast.ai.data.run.RunStatus
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.theme.LocalChatScheme
+import com.sonic.fast.ai.theme.ModernUi
+import com.sonic.fast.ai.ui.browser.BrowserSessionManager
 import android.app.Activity
 import android.graphics.Bitmap
 import android.os.Build
@@ -140,7 +140,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** Icon of the overview pill (the second floating pill that only opens the page overview). */
 val PageOverviewPillIcon: ImageVector get() = Icons.Outlined.AutoAwesomeMosaic
@@ -937,18 +937,18 @@ private fun pageStatus(
     "private" -> {
         // read before the page was ever opened: whether a space exists comes from its file
         val ctx = androidx.compose.ui.platform.LocalContext.current
-        remember { com.sonic.`super`.fast.ai.data.privatespace.PrivateSpace.init(ctx) }
-        val status by com.sonic.`super`.fast.ai.data.privatespace.PrivateSpace.status.collectAsState()
+        remember { com.sonic.fast.ai.data.privatespace.PrivateSpace.init(ctx) }
+        val status by com.sonic.fast.ai.data.privatespace.PrivateSpace.status.collectAsState()
         PageStatus(
             when (status) {
-                com.sonic.`super`.fast.ai.data.privatespace.SpaceStatus.UNLOCKED -> L.privateSpace.overview.open
-                com.sonic.`super`.fast.ai.data.privatespace.SpaceStatus.LOCKED -> L.privateSpace.overview.locked
-                com.sonic.`super`.fast.ai.data.privatespace.SpaceStatus.NOT_SET_UP -> L.privateSpace.overview.notSetUp
+                com.sonic.fast.ai.data.privatespace.SpaceStatus.UNLOCKED -> L.privateSpace.overview.open
+                com.sonic.fast.ai.data.privatespace.SpaceStatus.LOCKED -> L.privateSpace.overview.locked
+                com.sonic.fast.ai.data.privatespace.SpaceStatus.NOT_SET_UP -> L.privateSpace.overview.notSetUp
             }
         )
     }
     "network" -> {
-        val st by com.sonic.`super`.fast.ai.data.netcap.NetcapManager.state.collectAsState()
+        val st by com.sonic.fast.ai.data.netcap.NetcapManager.state.collectAsState()
         PageStatus(
             if (st.capturing) L.netcap.ui.overviewCapturing(st.flows) else L.netcap.screen.notCapturing,
             live = st.capturing

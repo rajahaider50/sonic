@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.voice
+package com.sonic.fast.ai.data.voice
 
 import android.annotation.SuppressLint
 import android.app.PendingIntent
@@ -8,7 +8,7 @@ import android.content.Intent
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * The "Voice call" Quick Settings tile: one tap calls Antigravity in the last chat that had a call (the app stays in

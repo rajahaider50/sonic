@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.audio
+package com.sonic.fast.ai.data.audio
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.StateFlow

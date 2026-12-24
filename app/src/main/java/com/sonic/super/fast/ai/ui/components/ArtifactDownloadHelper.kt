@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import android.content.ContentValues
 import android.content.Context
@@ -14,8 +14,8 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.core.content.FileProvider
-import com.sonic.`super`.fast.ai.data.remote.HubMediaResolver
-import com.sonic.`super`.fast.ai.domain.model.ArtifactSnapshot
+import com.sonic.fast.ai.data.remote.HubMediaResolver
+import com.sonic.fast.ai.domain.model.ArtifactSnapshot
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -23,7 +23,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 object ArtifactDownloadHelper {
 
@@ -187,9 +187,9 @@ object ArtifactDownloadHelper {
         // 4. Remote HTTP URL
         if (source.startsWith("http://") || source.startsWith("https://")) {
             return try {
-                val fixedSource = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.rebaseBridgeUrl(source)
-                val client = if (com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.isBridgeUrl(fixedSource))
-                    com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.client else OkHttpClient()
+                val fixedSource = com.sonic.fast.ai.data.preferences.AuthPreferences.rebaseBridgeUrl(source)
+                val client = if (com.sonic.fast.ai.data.preferences.AuthPreferences.isBridgeUrl(fixedSource))
+                    com.sonic.fast.ai.data.remote.AgyBridgeService.instance.client else OkHttpClient()
                 val req = Request.Builder().url(fixedSource).get().build()
                 client.newCall(req).execute().use { resp ->
                     if (resp.isSuccessful) resp.body?.bytes() else null

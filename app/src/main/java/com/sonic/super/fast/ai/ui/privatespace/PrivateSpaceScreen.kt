@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.ui.privatespace
+package com.sonic.fast.ai.ui.privatespace
 
-import com.sonic.`super`.fast.ai.ui.components.pageImePadding
-import com.sonic.`super`.fast.ai.theme.pageWallpaper
-import com.sonic.`super`.fast.ai.theme.chatPartBackground
+import com.sonic.fast.ai.ui.components.pageImePadding
+import com.sonic.fast.ai.theme.pageWallpaper
+import com.sonic.fast.ai.theme.chatPartBackground
 import android.os.Build
 import android.view.View
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
-import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -44,16 +44,16 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.sonic.`super`.fast.ai.data.privatespace.PasswordTools
-import com.sonic.`super`.fast.ai.data.privatespace.PinResult
-import com.sonic.`super`.fast.ai.data.privatespace.PrivateSpace
-import com.sonic.`super`.fast.ai.data.privatespace.QuickNotice
-import com.sonic.`super`.fast.ai.data.privatespace.QuickUnlockState
-import com.sonic.`super`.fast.ai.data.privatespace.SpaceHardwareKeys
-import com.sonic.`super`.fast.ai.data.privatespace.SpaceStatus
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.data.privatespace.PasswordTools
+import com.sonic.fast.ai.data.privatespace.PinResult
+import com.sonic.fast.ai.data.privatespace.PrivateSpace
+import com.sonic.fast.ai.data.privatespace.QuickNotice
+import com.sonic.fast.ai.data.privatespace.QuickUnlockState
+import com.sonic.fast.ai.data.privatespace.SpaceHardwareKeys
+import com.sonic.fast.ai.data.privatespace.SpaceStatus
+import com.sonic.fast.ai.theme.ClaudeTerracotta
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * The Private Space page (a page of the floating switcher, like Notes). Composed only while it is the page on screen:

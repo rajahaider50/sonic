@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.theme
+package com.sonic.fast.ai.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable

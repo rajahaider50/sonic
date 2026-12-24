@@ -1,20 +1,20 @@
-package com.sonic.`super`.fast.ai.ui.onboarding
+package com.sonic.fast.ai.ui.onboarding
 
-import com.sonic.`super`.fast.ai.ui.components.chatGlass
-import com.sonic.`super`.fast.ai.data.local.BootstrapSource
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.local.LocalInstallerState
-import com.sonic.`super`.fast.ai.data.local.TermuxBootstrap
-import com.sonic.`super`.fast.ai.data.local.TermuxPackages
-import com.sonic.`super`.fast.ai.ui.settings.InstallationLog
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.chatGlass
+import com.sonic.fast.ai.data.local.BootstrapSource
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.local.LocalInstallerState
+import com.sonic.fast.ai.data.local.TermuxBootstrap
+import com.sonic.fast.ai.data.local.TermuxPackages
+import com.sonic.fast.ai.ui.settings.InstallationLog
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.ui.components.AppToastHelper
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
-import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -213,7 +213,7 @@ internal fun LinuxSetupStep(
     LaunchedEffect(locked) { onInstallingChange(locked) }
 
     // the screen stays on while installing
-    com.sonic.`super`.fast.ai.ui.components.KeepScreenOn(installing)
+    com.sonic.fast.ai.ui.components.KeepScreenOn(installing)
     // Back hides the terminal dialog first. The running installation stays on screen.
     BackHandler(enabled = locked) {
         AppToastHelper.showToast(if (installing) L.onboarding.linuxSetup.installingWait else L.onboarding.linuxSetup.finishTools)
@@ -240,7 +240,7 @@ internal fun LinuxSetupStep(
     }
 
     if (showChrootSetup) {
-        com.sonic.`super`.fast.ai.ui.settings.chroot.ChrootSetupDialog(
+        com.sonic.fast.ai.ui.settings.chroot.ChrootSetupDialog(
             onDismiss = { showChrootSetup = false },
             onDone = {
                 showChrootSetup = false

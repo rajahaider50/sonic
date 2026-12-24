@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.sonic.super.fast.ai.uiprobe"
+    namespace = "com.sonic.fast.ai.uiprobe"
     compileSdk = 37
     compileSdkMinor = 2
     defaultConfig {

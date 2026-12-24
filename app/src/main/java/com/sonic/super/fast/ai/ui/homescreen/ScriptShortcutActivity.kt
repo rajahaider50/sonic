@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.ui.homescreen
+package com.sonic.fast.ai.ui.homescreen
 
-import com.sonic.`super`.fast.ai.redirectToAlphaPreview
+import com.sonic.fast.ai.redirectToAlphaPreview
 import android.content.Intent
 import android.content.pm.ShortcutManager
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
-import com.sonic.`super`.fast.ai.SafeComponentActivity
+import com.sonic.fast.ai.SafeComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.clickable
@@ -50,14 +50,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.lifecycle.lifecycleScope
-import com.sonic.`super`.fast.ai.data.homescreen.HomeLaunchers
-import com.sonic.`super`.fast.ai.data.homescreen.HomeScripts
-import com.sonic.`super`.fast.ai.data.homescreen.HomeShortcuts
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.theme.GeminiTheme
-import com.sonic.`super`.fast.ai.theme.isSystemInDarkThemeRobust
+import com.sonic.fast.ai.data.homescreen.HomeLaunchers
+import com.sonic.fast.ai.data.homescreen.HomeScripts
+import com.sonic.fast.ai.data.homescreen.HomeShortcuts
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.theme.GeminiTheme
+import com.sonic.fast.ai.theme.isSystemInDarkThemeRobust
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * "Sonic script" in the launcher's list of widgets and shortcuts, like Termux:Widget's shortcut: pick a script of

@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.preferences.NavigationChat
-import com.sonic.`super`.fast.ai.data.preferences.navigationImageFile
-import com.sonic.`super`.fast.ai.data.preferences.saveChatWithPicture
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.NavigationChat
+import com.sonic.fast.ai.data.preferences.navigationImageFile
+import com.sonic.fast.ai.data.preferences.saveChatWithPicture
+import com.sonic.fast.ai.i18n.L
 import android.net.Uri
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.browser
+package com.sonic.fast.ai.ui.browser
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -33,10 +33,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.sonic.`super`.fast.ai.data.media.YouTubeMediaSessionManager
-import com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserAgentIndicator
-import com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserAgentLock
-import com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserCdp
+import com.sonic.fast.ai.data.media.YouTubeMediaSessionManager
+import com.sonic.fast.ai.ui.browser.mcp.BrowserAgentIndicator
+import com.sonic.fast.ai.ui.browser.mcp.BrowserAgentLock
+import com.sonic.fast.ai.ui.browser.mcp.BrowserCdp
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -52,7 +52,7 @@ import java.net.URLEncoder
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedDeque
 import kotlin.coroutines.resume
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import kotlinx.coroutines.launch
 
 /**
@@ -1274,11 +1274,11 @@ class BrowserSessionManager private constructor() {
     fun init(context: Context) {
         appContext = context.applicationContext
         // no longer on for good: only while plugins, browser_mcp or REA use DevTools (WebDebug); debug builds keep it on
-        if (com.sonic.`super`.fast.ai.BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true)
+        if (com.sonic.fast.ai.BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true)
         loadSettingsIfNeeded(context)
         loadShortcutsIfNeeded(context)
         // the Automation endpoint listens again if the user left it on (off the main thread; once)
-        com.sonic.`super`.fast.ai.ui.browser.mcp.CdpEndpoint.restore(context)
+        com.sonic.fast.ai.ui.browser.mcp.CdpEndpoint.restore(context)
     }
 
     /** Safe one-time init for entry points (like floating chat) that may open a browser tab before MainActivity ran. */
@@ -1551,12 +1551,12 @@ class BrowserSessionManager private constructor() {
     /** Whether a DevTools session (the extension host's or the browser MCP's) may be attached to [tab]. */
     private fun hasDevTools(tab: BrowserTabSession) =
         BrowserExtensionManager.instance.isHostRunning() || BrowserCdp.isAttached(tab.id) ||
-            com.sonic.`super`.fast.ai.data.rea.ReaWebBridge.hasDevTools(tab.id)
+            com.sonic.fast.ai.data.rea.ReaWebBridge.hasDevTools(tab.id)
 
     /** Detaches every DevTools session from [tab] (Google sign-in must load without one), then runs [then] on the main thread. */
     private fun releaseDevTools(tab: BrowserTabSession, then: () -> Unit) {
         // REA's and the Automation endpoint's connections to this tab (closing a socket does not block)
-        com.sonic.`super`.fast.ai.data.rea.ReaWebBridge.releaseTab(tab.id)
+        com.sonic.fast.ai.data.rea.ReaWebBridge.releaseTab(tab.id)
         BrowserCdp.releaseThen(tab.id) {
             if (BrowserExtensionManager.instance.isHostRunning()) BrowserExtensionManager.instance.releaseTab(tab, then) else then()
         }
@@ -1968,7 +1968,7 @@ class BrowserSessionManager private constructor() {
                             else -> L.browser.sessionManager.sslHandshakeSecurityFailure
                         }
                         confirmScope.launch {
-                            val ok = com.sonic.`super`.fast.ai.data.security.UserConfirm.ask(
+                            val ok = com.sonic.fast.ai.data.security.UserConfirm.ask(
                                 context, L.browser.sessionManager.certificateProblemOnHost(host),
                                 L.browser.sessionManager.problemNNonYourOwnNetwork(problem), L.browser.sessionManager.continueToThisSite
                             )
@@ -2023,7 +2023,7 @@ class BrowserSessionManager private constructor() {
                         YouTubeMediaSessionManager.onBrowserWebViewClosed(view)
                         cancelUserFileChooserFor(view)
                         if (tab.webView === view) tab.webView = null
-                        com.sonic.`super`.fast.ai.ui.components.ChatWebViewCache.destroyView(view, rendererAlive = false)
+                        com.sonic.fast.ai.ui.components.ChatWebViewCache.destroyView(view, rendererAlive = false)
                     }
                     return true
                 }
@@ -2095,7 +2095,7 @@ class BrowserSessionManager private constructor() {
                     // redirect right after one), and after the user agrees: a page or an iframe can't launch apps alone
                     if (!request.isForMainFrame || !(request.hasGesture() || request.isRedirect)) return true
                     confirmScope.launch {
-                        val ok = com.sonic.`super`.fast.ai.data.security.UserConfirm.ask(
+                        val ok = com.sonic.fast.ai.data.security.UserConfirm.ask(
                             context, L.browser.sessionManager.openInAnotherApp,
                             L.browser.sessionManager.thePageWantsToOpenThis(uri.toString().take(300)), L.common.open
                         )
@@ -2907,7 +2907,7 @@ class BrowserSessionManager private constructor() {
     private fun resolveUploadFiles(paths: List<String>): List<File> {
         require(paths.size in 1..20) { "Pass 1–20 file paths" }
         val context = appContext ?: error("Browser is not initialized")
-        val home = com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context).canonicalFile
+        val home = com.sonic.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context).canonicalFile
         val roots = listOf(home, File("/sdcard").canonicalFile, File("/storage/emulated/0").canonicalFile)
         return paths.map { path ->
             val raw = when {

@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.ide
+package com.sonic.fast.ai.ui.ide
 
-import com.sonic.`super`.fast.ai.data.daemon.FileNode
-import com.sonic.`super`.fast.ai.data.daemon.IdeApiClient
-import com.sonic.`super`.fast.ai.data.daemon.TreeLevelResult
+import com.sonic.fast.ai.data.daemon.FileNode
+import com.sonic.fast.ai.data.daemon.IdeApiClient
+import com.sonic.fast.ai.data.daemon.TreeLevelResult
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** One row of the sidebar's tree: a file or folder, a folder still loading, or a note under a folder. */
 sealed class TreeRow(val key: String, val depth: Int) {

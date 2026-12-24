@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
@@ -20,10 +20,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.remote.AgyActiveInstance
-import com.sonic.`super`.fast.ai.data.remote.BridgeConnectionState
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.remote.AgyActiveInstance
+import com.sonic.fast.ai.data.remote.BridgeConnectionState
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.i18n.L
 
 @Composable
 fun ConnectionStatusBadge(
@@ -36,12 +36,12 @@ fun ConnectionStatusBadge(
     var showDialog by remember { mutableStateOf(false) }
 
     val (dotColor, labelText) = when (state) {
-        BridgeConnectionState.CONNECTED_READY -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.success, L.components.connectionStatusBadge.bridgeReady)
-        BridgeConnectionState.STREAMING -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.success, L.components.connectionStatusBadge.generating)
-        BridgeConnectionState.SPAWNING_INSTANCE -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.warning, L.components.connectionStatusBadge.warmingInstance)
-        BridgeConnectionState.CONNECTING -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.info, L.components.connectionStatusBadge.connecting)
-        BridgeConnectionState.RECONNECTING -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.info, L.components.connectionStatusBadge.reconnecting)
-        BridgeConnectionState.OFFLINE_ERROR -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.danger, L.components.connectionStatusBadge.bridgeOffline)
+        BridgeConnectionState.CONNECTED_READY -> Pair(com.sonic.fast.ai.theme.AppColors.success, L.components.connectionStatusBadge.bridgeReady)
+        BridgeConnectionState.STREAMING -> Pair(com.sonic.fast.ai.theme.AppColors.success, L.components.connectionStatusBadge.generating)
+        BridgeConnectionState.SPAWNING_INSTANCE -> Pair(com.sonic.fast.ai.theme.AppColors.warning, L.components.connectionStatusBadge.warmingInstance)
+        BridgeConnectionState.CONNECTING -> Pair(com.sonic.fast.ai.theme.AppColors.info, L.components.connectionStatusBadge.connecting)
+        BridgeConnectionState.RECONNECTING -> Pair(com.sonic.fast.ai.theme.AppColors.info, L.components.connectionStatusBadge.reconnecting)
+        BridgeConnectionState.OFFLINE_ERROR -> Pair(com.sonic.fast.ai.theme.AppColors.danger, L.components.connectionStatusBadge.bridgeOffline)
     }
 
     Box(

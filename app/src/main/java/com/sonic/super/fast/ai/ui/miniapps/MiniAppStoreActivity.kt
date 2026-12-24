@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.miniapps
+package com.sonic.fast.ai.ui.miniapps
 
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.text.format.Formatter
-import com.sonic.`super`.fast.ai.SafeComponentActivity
+import com.sonic.fast.ai.SafeComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
@@ -70,16 +70,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import coil.compose.AsyncImage
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppStore
-import com.sonic.`super`.fast.ai.data.miniapps.MiniApps
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.theme.GeminiTheme
-import com.sonic.`super`.fast.ai.theme.isSystemInDarkThemeRobust
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.miniapps.MiniAppStore
+import com.sonic.fast.ai.data.miniapps.MiniApps
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.theme.GeminiTheme
+import com.sonic.fast.ai.theme.isSystemInDarkThemeRobust
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * "Get apps": the mini apps published in Sonic's mini app repository (a GitHub repo with signed packages and a

@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.jarvis
+package com.sonic.fast.ai.data.jarvis
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.chain
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.chain
 
 /**
  * What Jarvis knows about using Sonic ("how do I add an MCP server", "where is the theme"), so it can guide the user by
@@ -12,8 +12,8 @@ object JarvisAppGuide {
     class Entry(val topic: String, val keywords: List<String>, val text: String)
 
     private fun settingsPages(): String = runCatching {
-        com.sonic.`super`.fast.ai.ui.settings.navigation.jarvisSettingsPages()
-            .filter { it != com.sonic.`super`.fast.ai.ui.settings.SettingsSection.MAIN }
+        com.sonic.fast.ai.ui.settings.navigation.jarvisSettingsPages()
+            .filter { it != com.sonic.fast.ai.ui.settings.SettingsSection.MAIN }
             .joinToString("\n") { page ->
                 val path = page.chain().map { it.title }.reduce { a, b -> L.settings.home.path(a, b) }
                 L.settings.targets.pageLine(path, page.name.lowercase(), page.subtitle)

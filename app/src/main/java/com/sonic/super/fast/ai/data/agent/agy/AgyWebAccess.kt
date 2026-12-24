@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.data.agent.agy
+package com.sonic.fast.ai.data.agent.agy
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.AgyBridgeService
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.AgyBridgeService
+import com.sonic.fast.ai.i18n.L
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

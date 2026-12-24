@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.vscreen
+package com.sonic.fast.ai.ui.vscreen
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -9,7 +9,7 @@ import android.graphics.Paint
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
-import com.sonic.`super`.fast.ai.data.vscreen.VScreen
+import com.sonic.fast.ai.data.vscreen.VScreen
 
 /**
  * The live picture of the virtual screen: draws its newest frame (a hardware bitmap, no pixel copy) fitted into the

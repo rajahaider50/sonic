@@ -1,9 +1,9 @@
 // Work heading adapted from Mangi-11/Eta 0fbbd4b, ChatMessageItem.kt, GPL-3.0, 2026-12-15.
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.theme.LocalChatType
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.theme.LocalChatType
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll

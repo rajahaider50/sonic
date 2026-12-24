@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.teams
+package com.sonic.fast.ai.ui.teams
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size

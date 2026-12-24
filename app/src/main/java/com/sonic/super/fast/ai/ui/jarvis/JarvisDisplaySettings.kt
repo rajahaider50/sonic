@@ -1,20 +1,20 @@
-package com.sonic.`super`.fast.ai.ui.jarvis
+package com.sonic.fast.ai.ui.jarvis
 
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences as P
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.data.jarvis.JarvisPreferences as P
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisAvatar
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
-import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.jarvis.JarvisAvatar
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.fast.ai.ui.settings.search.searchDependency
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.border

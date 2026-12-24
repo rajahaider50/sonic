@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.main
+package com.sonic.fast.ai.ui.main
 
-import com.sonic.`super`.fast.ai.data.DataRepository
+import com.sonic.fast.ai.data.DataRepository
 import junit.framework.TestCase.assertEquals
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first

@@ -1,18 +1,18 @@
 // Model picker geometry and selection offset adapted from Mangi-11/Eta 0fbbd4b,
 // AgentModelPicker.kt, 2026-12-16, GPL-3.0.
-package com.sonic.`super`.fast.ai.ui.models
+package com.sonic.fast.ai.ui.models
 
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.ui.components.AgentLogo
-import com.sonic.`super`.fast.ai.ui.components.ChatDropdownMenu
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuKind
-import com.sonic.`super`.fast.ai.ui.components.LocalComposerChoices
-import com.sonic.`super`.fast.ai.ui.components.LocalMenuEntry
-import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.`super`.fast.ai.ui.components.accent
-import com.sonic.`super`.fast.ai.ui.components.label
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.ui.components.AgentLogo
+import com.sonic.fast.ai.ui.components.ChatDropdownMenu
+import com.sonic.fast.ai.ui.components.ChatMenuKind
+import com.sonic.fast.ai.ui.components.LocalComposerChoices
+import com.sonic.fast.ai.ui.components.LocalMenuEntry
+import com.sonic.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.fast.ai.ui.components.accent
+import com.sonic.fast.ai.ui.components.label
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope

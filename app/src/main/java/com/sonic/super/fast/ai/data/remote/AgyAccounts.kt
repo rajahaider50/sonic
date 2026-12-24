@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.remote
+package com.sonic.fast.ai.data.remote
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -12,7 +12,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Antigravity account switcher (Settings > Antigravity > Account & CLI). The bridge does the work: it keeps copies of
@@ -120,7 +120,7 @@ object AgyAccounts {
         perform(
             "switch",
             JSONObject().put("email", email).put("saveCurrent", saveCurrent).put("force", force)
-                .put("restartHub", com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.enabled.value),
+                .put("restartHub", com.sonic.fast.ai.data.agent.agy.AgyCloud.enabled.value),
             accountChanged = true, onDone
         )
 

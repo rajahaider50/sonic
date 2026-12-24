@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai
+package com.sonic.fast.ai
 
 import android.app.Activity
 import android.content.Intent

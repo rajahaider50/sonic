@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.agent.opencode
+package com.sonic.fast.ai.data.agent.opencode
 
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * How OpenCode's providers sign in (`GET /integration`): API key, OAuth (device code, or a browser that comes back to

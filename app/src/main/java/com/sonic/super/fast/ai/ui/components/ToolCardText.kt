@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.ChatAttachment
 
 /**
  * Text helpers of the tool cards: what a card shows under its pictures, a read page's text, the pictures a shell

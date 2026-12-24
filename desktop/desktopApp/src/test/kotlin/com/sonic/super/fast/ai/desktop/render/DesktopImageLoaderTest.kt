@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.desktop.render
+package com.sonic.fast.ai.desktop.render
 
 import kotlinx.coroutines.test.runTest
 import mockwebserver3.MockResponse

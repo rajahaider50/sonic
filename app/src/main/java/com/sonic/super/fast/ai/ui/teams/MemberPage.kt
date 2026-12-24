@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.teams
+package com.sonic.fast.ai.ui.teams
 
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,18 +51,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.data.teams.Member
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.TeamSession
-import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.data.teams.Member
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.TeamSession
+import com.sonic.fast.ai.data.teams.health.MemberHealth
+import com.sonic.fast.ai.ui.chat.ChatViewModel
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 
 /** A member's page: face and state, Message, and the tabs Chats · Activity · Growth. */
 @Composable
@@ -74,10 +74,10 @@ fun MemberPage(
     val version by TeamCore.version.collectAsState()
     val m = members.firstOrNull { it.id == memberId }
     if (m == null) {
-        val active = com.sonic.`super`.fast.ai.ui.navigation.LocalBranchActive.current
+        val active = com.sonic.fast.ai.ui.navigation.LocalBranchActive.current
         LaunchedEffect(active) {
             if (active) {
-                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.teams.screen.targetUnavailable)
+                com.sonic.fast.ai.ui.components.AppToastHelper.showToast(L.teams.screen.targetUnavailable)
                 onBack()
             }
         }
@@ -101,8 +101,8 @@ fun MemberPage(
                         DropdownMenuItem(text = { Text(L.teams.member.edit) }, onClick = { menu = false; onEdit() })
                         DropdownMenuItem(text = { Text(L.teams.member.praise) }, onClick = {
                             menu = false
-                            com.sonic.`super`.fast.ai.data.teams.growth.Growth.praise(m.id)
-                            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.teams.member.nameGetsYourPraiseInThe(m.name), com.sonic.`super`.fast.ai.ui.components.ChatToastType.SUCCESS)
+                            com.sonic.fast.ai.data.teams.growth.Growth.praise(m.id)
+                            com.sonic.fast.ai.ui.components.AppToastHelper.showToast(L.teams.member.nameGetsYourPraiseInThe(m.name), com.sonic.fast.ai.ui.components.ChatToastType.SUCCESS)
                         })
                         DropdownMenuItem(text = { Text(L.teams.member.resetGrowth) }, onClick = { menu = false; confirmReset = true })
                         DropdownMenuItem(text = { Text(if (m.paused) L.teams.member.resume else L.teams.member.pause) }, onClick = {
@@ -161,7 +161,7 @@ fun MemberPage(
         onDismissRequest = { confirmReset = false },
         title = { Text(L.teams.member.resetNameSGrowth(m.name)) },
         text = { Text(L.teams.member.lessonsAndNotesAboutPeopleAre) },
-        confirmButton = { Button(onClick = { confirmReset = false; com.sonic.`super`.fast.ai.data.teams.growth.Growth.resetGrowth(m.id) }) { Text(L.teams.member.reset) } },
+        confirmButton = { Button(onClick = { confirmReset = false; com.sonic.fast.ai.data.teams.growth.Growth.resetGrowth(m.id) }) { Text(L.teams.member.reset) } },
         dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(L.teams.member.cancel) } }
     )
     if (confirmDelete) AlertDialog(
@@ -218,7 +218,7 @@ private fun MemberActivity(m: Member, version: Long) {
  */
 @Composable
 private fun MemberGrowth(m: Member, version: Long, visible: Boolean) {
-    val g = com.sonic.`super`.fast.ai.data.teams.growth.Growth
+    val g = com.sonic.fast.ai.data.teams.growth.Growth
     val self = remember(m.id, version) { TeamCore.readFile(m.id, "SELF.md") }
     val people = remember(m.id, version) { TeamCore.readFile(m.id, "PEOPLE.md") }
     val memory = remember(m.id, version) { TeamCore.readFile(m.id, "MEMORY.md") }
@@ -254,7 +254,7 @@ private fun MemberGrowth(m: Member, version: Long, visible: Boolean) {
                     modifier = Modifier.padding(start = 8.dp, top = 12.dp))
                 else TextButton(onClick = {
                     g.undo(row.id).onFailure {
-                        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.teams.member.couldntUndoError(it.message ?: ""), com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR)
+                        com.sonic.fast.ai.ui.components.AppToastHelper.showToast(L.teams.member.couldntUndoError(it.message ?: ""), com.sonic.fast.ai.ui.components.ChatToastType.ERROR)
                     }
                 }) { Text(L.teams.member.undo) }
             }

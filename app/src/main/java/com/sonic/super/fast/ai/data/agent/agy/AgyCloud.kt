@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.data.agent.agy
+package com.sonic.fast.ai.data.agent.agy
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.sonic.`super`.fast.ai.data.remote.services.AgyLanguageService
-import com.sonic.`super`.fast.ai.data.remote.services.executeSafely
+import com.sonic.fast.ai.data.remote.services.AgyLanguageService
+import com.sonic.fast.ai.data.remote.services.executeSafely
 import exa.language_server_pb.BackendType
 import exa.language_server_pb.CreateProjectRequest
 import exa.language_server_pb.DeleteProjectRequest
@@ -30,7 +30,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import okio.ByteString.Companion.toByteString
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Antigravity cloud agents (what Antigravity calls Remote Agents): chats that run in a Google-managed VM with the

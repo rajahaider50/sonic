@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.teams
+package com.sonic.fast.ai.ui.teams
 
 import android.os.Bundle
 import androidx.compose.runtime.*

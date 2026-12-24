@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.ui.settings.chroot
+package com.sonic.fast.ai.ui.settings.chroot
 
-import com.sonic.`super`.fast.ai.data.updater.AppUpdateManager
+import com.sonic.fast.ai.data.updater.AppUpdateManager
 import androidx.compose.material3.MaterialTheme
-import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.fast.ai.theme.AppColors
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.Locale
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 internal sealed class ChrootBuildStep {
     object Idle : ChrootBuildStep()
@@ -139,7 +139,7 @@ fun ChrootBuildScreen(onClose: () -> Unit) {
                 ChrootNote(L.settings.chrootBuild.settingUpTheChrootAfterwardsNeeds)
             }
 
-            if (step !is ChrootBuildStep.Idle) com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard {
+            if (step !is ChrootBuildStep.Idle) com.sonic.fast.ai.ui.settings.connections.ConnectionCard {
             when (val s = step) {
                 ChrootBuildStep.Idle -> Unit
                 ChrootBuildStep.Looking -> Row(verticalAlignment = Alignment.CenterVertically) {
@@ -171,7 +171,7 @@ fun ChrootBuildScreen(onClose: () -> Unit) {
 
         // actions
         HorizontalDivider(color = AppColors.border.copy(alpha = 0.5f))
-        Column(Modifier.fillMaxWidth().padding(16.dp)) { com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard {
+        Column(Modifier.fillMaxWidth().padding(16.dp)) { com.sonic.fast.ai.ui.settings.connections.ConnectionCard {
             val s = step
             Button(
                 onClick = { if (s is ChrootBuildStep.Downloaded) install(s.file) else start() },

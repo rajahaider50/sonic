@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.data.agent
+package com.sonic.fast.ai.data.agent
 
-import com.sonic.`super`.fast.ai.data.agent.opencode.bool
-import com.sonic.`super`.fast.ai.data.agent.opencode.long
-import com.sonic.`super`.fast.ai.data.agent.opencode.obj
-import com.sonic.`super`.fast.ai.data.agent.opencode.str
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.data.agent.opencode.bool
+import com.sonic.fast.ai.data.agent.opencode.long
+import com.sonic.fast.ai.data.agent.opencode.obj
+import com.sonic.fast.ai.data.agent.opencode.str
+import com.sonic.fast.ai.domain.model.AgentKind
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose

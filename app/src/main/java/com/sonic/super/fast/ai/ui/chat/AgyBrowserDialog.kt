@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.data.agent.agy.AgyWebAccess
-import com.sonic.`super`.fast.ai.data.agent.agy.AgyWebLink
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
-import com.sonic.`super`.fast.ai.ui.components.AgyAccent
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
-import com.sonic.`super`.fast.ai.ui.components.ChatToastType
+import com.sonic.fast.ai.data.agent.agy.AgyWebAccess
+import com.sonic.fast.ai.data.agent.agy.AgyWebLink
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.fast.ai.ui.components.AgyAccent
+import com.sonic.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.ChatToastType
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement

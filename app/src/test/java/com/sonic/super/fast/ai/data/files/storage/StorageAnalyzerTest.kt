@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.files.storage
+package com.sonic.fast.ai.data.files.storage
 
 import kotlinx.coroutines.*
 import org.junit.Assert.*

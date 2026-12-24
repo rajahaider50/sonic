@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.voice
+package com.sonic.fast.ai.data.voice
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -14,8 +14,8 @@ import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
-import com.sonic.`super`.fast.ai.MainActivity
-import com.sonic.`super`.fast.ai.R
+import com.sonic.fast.ai.MainActivity
+import com.sonic.fast.ai.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -24,7 +24,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Keeps an Antigravity voice call going while the screen is off or another app is in front (Android only lets a
@@ -33,7 +33,7 @@ import com.sonic.`super`.fast.ai.i18n.L
 class AgyVoiceCallService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var job: Job? = null
-    private val wakeLock = com.sonic.`super`.fast.ai.data.power.CpuLock("Sonic:agy-voice-call")
+    private val wakeLock = com.sonic.fast.ai.data.power.CpuLock("Sonic:agy-voice-call")
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -73,7 +73,7 @@ class AgyVoiceCallService : Service() {
         }
         // the Voice call tile shows the call; the floating call window (Settings → Antigravity → Voice calls) follows it
         VoiceCallTileService.refresh(this)
-        com.sonic.`super`.fast.ai.ui.voice.AgyVoiceBubble.attach(this)
+        com.sonic.fast.ai.ui.voice.AgyVoiceBubble.attach(this)
         return START_NOT_STICKY
     }
 

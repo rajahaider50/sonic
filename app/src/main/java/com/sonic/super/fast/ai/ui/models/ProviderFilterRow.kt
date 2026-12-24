@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.models
+package com.sonic.fast.ai.ui.models
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -32,7 +32,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** One chip of [ProviderFilterRow]: [key] is what the picker saves, [hasCurrent] marks the chip holding the chat's model. */
 data class ProviderChip(val key: String, val label: String, val count: Int, val hasCurrent: Boolean = false)

@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.data.agent.agy
+package com.sonic.fast.ai.data.agent.agy
 
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.AgyAccounts
-import com.sonic.`super`.fast.ai.data.remote.services.AgyAuthService
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.AgyAccounts
+import com.sonic.fast.ai.data.remote.services.AgyAuthService
 import android.content.Context
 import android.net.LocalSocket
 import android.net.LocalSocketAddress

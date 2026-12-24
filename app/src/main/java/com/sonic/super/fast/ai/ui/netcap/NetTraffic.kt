@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.netcap
+package com.sonic.fast.ai.ui.netcap
 
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.AppModalBottomSheet
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,15 +33,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.netcap.NetApps
-import com.sonic.`super`.fast.ai.data.netcap.NetGroup
-import com.sonic.`super`.fast.ai.data.netcap.NetRow
-import com.sonic.`super`.fast.ai.data.netcap.NetStore
-import com.sonic.`super`.fast.ai.data.netcap.NetcapApi
-import com.sonic.`super`.fast.ai.data.netcap.objects
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.data.netcap.NetApps
+import com.sonic.fast.ai.data.netcap.NetGroup
+import com.sonic.fast.ai.data.netcap.NetRow
+import com.sonic.fast.ai.data.netcap.NetStore
+import com.sonic.fast.ai.data.netcap.NetcapApi
+import com.sonic.fast.ai.data.netcap.objects
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.ui.components.AppToastHelper
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -251,7 +251,7 @@ private fun FlowList() {
         when {
             loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             TrafficUi.filter().isNotEmpty() -> EmptyState(Icons.Outlined.SearchOff, L.netcap.ui.noMatch, L.netcap.ui.noMatchHint)
-            !com.sonic.`super`.fast.ai.data.netcap.NetcapManager.state.collectAsState().value.capturing -> EmptyState(Icons.Outlined.Wifi, L.netcap.ui.emptyTitle, L.netcap.ui.emptyHint)
+            !com.sonic.fast.ai.data.netcap.NetcapManager.state.collectAsState().value.capturing -> EmptyState(Icons.Outlined.Wifi, L.netcap.ui.emptyTitle, L.netcap.ui.emptyHint)
             else -> EmptyState(Icons.Outlined.HourglassEmpty, L.netcap.ui.waiting, if (connected) null else L.netcap.ui.connecting)
         }
         return

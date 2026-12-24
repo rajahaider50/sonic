@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.miniapps
+package com.sonic.fast.ai.data.miniapps
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
@@ -28,7 +28,7 @@ import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Signed mini app packages (.agapp), like signed APKs. Format v1 (the PC tool `agapp.mjs` writes the same):

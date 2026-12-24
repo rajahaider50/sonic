@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.miniapps
+package com.sonic.fast.ai.data.miniapps
 
 import android.content.Context
 import android.util.Base64
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
-import com.sonic.`super`.fast.ai.data.http.HttpReason
+import com.sonic.fast.ai.data.http.HttpReason
 import okhttp3.Cache
 import okhttp3.Call
 import okhttp3.Callback

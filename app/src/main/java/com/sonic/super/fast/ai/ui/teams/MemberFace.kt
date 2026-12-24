@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.teams
+package com.sonic.fast.ai.ui.teams
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,11 +17,11 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.teams.Member
-import com.sonic.`super`.fast.ai.data.teams.MemberLook
-import com.sonic.`super`.fast.ai.ui.components.PetPreview
-import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
-import com.sonic.`super`.fast.ai.ui.components.pet.PetLook
+import com.sonic.fast.ai.data.teams.Member
+import com.sonic.fast.ai.data.teams.MemberLook
+import com.sonic.fast.ai.ui.components.PetPreview
+import com.sonic.fast.ai.ui.components.pet.PetKind
+import com.sonic.fast.ai.ui.components.pet.PetLook
 
 /** A member's state as its face's ring shows it (docs/teams/02-runtime.md § Member states). */
 enum class FaceState { READY, WORKING, CANT_WORK, PAUSED }

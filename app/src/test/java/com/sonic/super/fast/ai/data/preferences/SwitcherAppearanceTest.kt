@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.preferences
+package com.sonic.fast.ai.data.preferences
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

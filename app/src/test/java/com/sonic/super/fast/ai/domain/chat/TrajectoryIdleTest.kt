@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.domain.chat
+package com.sonic.fast.ai.domain.chat
 
 import exa.language_server_pb.*
 import org.junit.Assert.*

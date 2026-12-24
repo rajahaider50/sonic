@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.donate
+package com.sonic.fast.ai.ui.donate
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing

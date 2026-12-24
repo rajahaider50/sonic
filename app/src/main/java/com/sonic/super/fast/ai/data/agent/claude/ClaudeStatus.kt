@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.agent.claude
+package com.sonic.fast.ai.data.agent.claude
 
 import androidx.compose.ui.graphics.Color
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Claude Code health as the UI shows it (status dot, accounts, empty chat). Colors follow AGY's [SystemStatus]

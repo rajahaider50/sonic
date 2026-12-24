@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.domain.chat
+package com.sonic.fast.ai.domain.chat
 
 /**
  * A file read as agents return it, with a number before each line ("   12→text", "12\ttext", "12: text"): the text

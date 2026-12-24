@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.theme
+package com.sonic.fast.ai.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
@@ -38,7 +38,7 @@ val Typography =
 
 /** Apply one family to the app UI while preserving the existing weights and metrics. */
 internal fun appTypography(f: FontFamily): Typography {
-    val base = com.sonic.`super`.fast.ai.theme.Typography
+    val base = com.sonic.fast.ai.theme.Typography
     if (f == FontFamily.Default) return base
     return base.copy(
         displayLarge = base.displayLarge.copy(fontFamily = f),

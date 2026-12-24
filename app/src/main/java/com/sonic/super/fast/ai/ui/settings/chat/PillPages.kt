@@ -1,24 +1,24 @@
-package com.sonic.`super`.fast.ai.ui.settings.chat
+package com.sonic.fast.ai.ui.settings.chat
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.preferences.PillMode
-import com.sonic.`super`.fast.ai.ui.components.PageOverviewPillIcon
-import com.sonic.`super`.fast.ai.ui.components.navigationPillGlass
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.PillMode
+import com.sonic.fast.ai.ui.components.PageOverviewPillIcon
+import com.sonic.fast.ai.ui.components.navigationPillGlass
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import com.sonic.`super`.fast.ai.data.preferences.SwitcherAppearance
-import com.sonic.`super`.fast.ai.data.preferences.EdgeExpansion
-import com.sonic.`super`.fast.ai.ui.components.EdgeGrip
-import com.sonic.`super`.fast.ai.ui.components.EdgeDock
-import com.sonic.`super`.fast.ai.ui.components.FloatingSwitcherItemButton
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.floatingSwitcherHandleIcon
-import com.sonic.`super`.fast.ai.ui.settings.*
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchTarget
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.preferences.SwitcherAppearance
+import com.sonic.fast.ai.data.preferences.EdgeExpansion
+import com.sonic.fast.ai.ui.components.EdgeGrip
+import com.sonic.fast.ai.ui.components.EdgeDock
+import com.sonic.fast.ai.ui.components.FloatingSwitcherItemButton
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.floatingSwitcherHandleIcon
+import com.sonic.fast.ai.ui.settings.*
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchTarget
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
@@ -61,8 +61,8 @@ internal fun FloatingPillsSubScreen(
     val mode = rememberPageOverviewMode()
     val isEdgeHandle = rememberFloatingSwitcherStyle().equals("RIGHT_EDGE", ignoreCase = true)
 
-    val netcapOn by com.sonic.`super`.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(section == PILL_PAGES && !netcapOn,
+    val netcapOn by com.sonic.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
+    com.sonic.fast.ai.ui.settings.search.searchDependency(section == PILL_PAGES && !netcapOn,
         "settings.dialog.customizeIconsOrder", L.settings.dialog.customizeIconsOrder) { it == "netcap.ui.switcherLabel" }
     val visible = floatingSwitcherItems.filter { it != "network" || netcapOn }
     var resetCount by remember { mutableIntStateOf(0) }
@@ -113,7 +113,7 @@ internal fun FloatingPillsSubScreen(
                     }
                 }
                 if (!mode.hasPanel) {
-                    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(true, "settings.personal.pillAction",
+                    com.sonic.fast.ai.ui.settings.search.searchDependency(true, "settings.personal.pillAction",
                         L.settings.personal.pillAction) {
                         it == "settings.personal.pageIcons" ||
                             it == "settings.dialog.layoutOrientation" || it == "settings.dialog.autoCollapseTimeout" ||
@@ -142,7 +142,7 @@ internal fun FloatingPillsSubScreen(
                     }
                 }
                 if (!mode.separateOverview) {
-                    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(true, "settings.personal.pillAction",
+                    com.sonic.fast.ai.ui.settings.search.searchDependency(true, "settings.personal.pillAction",
                         L.settings.personal.pillAction) { it == "settings.personal.trialPill" }
                     Box(Modifier.searchTarget(SettingsSection.PILL_POSITION, L.settings.personal.pillAction)) {
                         DirectoryLinks(PILL_OVERVIEW to Icons.Outlined.TouchApp, open = open)
@@ -157,7 +157,7 @@ internal fun FloatingPillsSubScreen(
                     keywords = "switcher reorder hide pages items")) {
                     SettingsGroupLabel(L.settings.dialog.customizeIconsOrder)
                     // Network only while the Network Interceptor is on (Settings → Network Interceptor)
-                    val allAvailable = com.sonic.`super`.fast.ai.data.preferences.BottomNavigation.pages
+                    val allAvailable = com.sonic.fast.ai.data.preferences.BottomNavigation.pages
                         .filter { it != "network" || netcapOn }
                     fun save(updated: List<String>) {
                         val next = updated.toMutableList()
@@ -226,7 +226,7 @@ private fun SymbolPicker(id: String, change: (String) -> Unit) {
         L.settings.alpha.dashboard, L.settings.alpha.widgets, L.settings.alpha.layers,
         L.settings.alpha.hub, L.settings.alpha.drag, L.settings.alpha.arrow)
     FlowRow(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.Center) {
-        com.sonic.`super`.fast.ai.ui.components.FloatingSwitcherHandleIcons.forEachIndexed { i, (key, icon) ->
+        com.sonic.fast.ai.ui.components.FloatingSwitcherHandleIcons.forEachIndexed { i, (key, icon) ->
             val selected = id == key
             Box(Modifier.size(54.dp).settingsFocusRing().selectable(selected, role = Role.RadioButton) { change(key) },
                 contentAlignment = Alignment.Center) {

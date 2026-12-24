@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.home.homeAccents
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionColumn
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.home.homeAccents
+import com.sonic.fast.ai.ui.settings.connections.ConnectionCard
+import com.sonic.fast.ai.ui.settings.connections.ConnectionColumn
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,8 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.data.remote.core.SonicLiveDiagnostics
-import com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager
+import com.sonic.fast.ai.data.remote.core.SonicLiveDiagnostics
+import com.sonic.fast.ai.data.remote.inspector.NetworkInspectorManager
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -60,7 +60,7 @@ internal fun DiagnosticsSubScreen(
                     onClick = {
                         val toEnable = targetState
                         pendingInspectorRestart = null
-                        com.sonic.`super`.fast.ai.data.preferences.AuthPreferences(context).saveNetworkInspectorEnabledSync(toEnable)
+                        com.sonic.fast.ai.data.preferences.AuthPreferences(context).saveNetworkInspectorEnabledSync(toEnable)
                         val pm = context.packageManager
                         val intent = pm.getLaunchIntentForPackage(context.packageName)
                         if (intent != null) {

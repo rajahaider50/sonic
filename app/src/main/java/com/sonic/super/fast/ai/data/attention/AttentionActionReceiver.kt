@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.attention
+package com.sonic.fast.ai.data.attention
 
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.AgentKind
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -35,9 +35,9 @@ class AttentionActionReceiver : BroadcastReceiver() {
         if (intent.action == ACTION_TEAM_REPLY) {
             val teamChat = intent.getStringExtra(EXTRA_CHAT) ?: return
             val text = RemoteInput.getResultsFromIntent(intent)?.getCharSequence(KEY_REPLY)?.toString()?.trim()
-            if (!text.isNullOrEmpty() && com.sonic.`super`.fast.ai.data.teams.TeamCore.attached) {
-                com.sonic.`super`.fast.ai.data.teams.chats.ChatEngine.postUser(teamChat, text)
-                com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.clear(teamChat)
+            if (!text.isNullOrEmpty() && com.sonic.fast.ai.data.teams.TeamCore.attached) {
+                com.sonic.fast.ai.data.teams.chats.ChatEngine.postUser(teamChat, text)
+                com.sonic.fast.ai.data.teams.attention.TeamNotifier.clear(teamChat)
             }
             return
         }

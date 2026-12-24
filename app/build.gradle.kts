@@ -1,6 +1,6 @@
-import com.sonic.`super`.fast.ai.build.ReleaseConfig
-import com.sonic.`super`.fast.ai.build.StrictJson
-import com.sonic.`super`.fast.ai.guide.GuideWriter
+import com.sonic.fast.ai.build.ReleaseConfig
+import com.sonic.fast.ai.build.StrictJson
+import com.sonic.fast.ai.guide.GuideWriter
 import com.android.build.api.variant.ResValue
 import java.security.MessageDigest
 
@@ -76,7 +76,7 @@ val apkSuffix = when {
 }
 
 android {
-    namespace = "com.sonic.super.fast.ai"
+    namespace = "com.sonic.fast.ai"
     compileSdk = 37
     compileSdkMinor = 2
     ndkVersion = libs.versions.androidNdk.get()
@@ -806,8 +806,8 @@ abstract class GenerateSettingsIndexTask : DefaultTask() {
 
         val list = rows.values.toList()
         val out = StringBuilder()
-        out.append("package com.sonic.super.fast.ai.ui.settings.search\n\n")
-        out.append("import com.sonic.super.fast.ai.i18n.L\nimport com.sonic.super.fast.ai.ui.settings.SettingsSection\n\n")
+        out.append("package com.sonic.fast.ai.ui.settings.search\n\n")
+        out.append("import com.sonic.fast.ai.i18n.L\nimport com.sonic.fast.ai.ui.settings.SettingsSection\n\n")
         out.append("/** Written by the generateSettingsIndex build task from the searchableSetting(…) / SearchableSetting(…) calls. Don't edit. */\n")
         out.append("internal object GeneratedSettingsIndex {\n")
         out.append("    const val COUNT = ${list.size}\n\n")

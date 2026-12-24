@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.domain.power
+package com.sonic.fast.ai.domain.power
 
 import org.junit.Assert.*
 import org.junit.Test

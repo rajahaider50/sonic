@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.ui.settings.search
+package com.sonic.fast.ai.ui.settings.search
 
-import com.sonic.`super`.fast.ai.i18n.LanguageManager
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsAvailability
+import com.sonic.fast.ai.i18n.LanguageManager
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.navigation.SettingsAvailability
 import android.content.Context
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -59,7 +59,7 @@ private data class IndexInputs(
     val servers: List<String>,
     val chroot: Boolean,
     val termux: Boolean,
-    val packs: List<com.sonic.`super`.fast.ai.ui.components.pet.pack.PackInfo>
+    val packs: List<com.sonic.fast.ai.ui.components.pet.pack.PackInfo>
 )
 
 internal data class IndexLoad(val index: SettingsSearchIndex? = null, val failed: Boolean = false)
@@ -82,8 +82,8 @@ internal fun rememberSettingsIndex(
     val version = LanguageManager.version
     val languages = LanguageManager.languages
     val servers = if (access.allows(SettingsSection.MCP)) names() else emptyList()
-    val packs by com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks.packs.collectAsState()
-    val path by com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.activePath.collectAsState()
+    val packs by com.sonic.fast.ai.ui.components.pet.pack.PetPacks.packs.collectAsState()
+    val path by com.sonic.fast.ai.data.local.chroot.ChrootManager.activePath.collectAsState()
     // Keep one published index for this open search. Input changes restart only the
     // producer so typing can still use the last successful index during a refresh.
     return produceState(IndexLoad(), language, version, languages, access, servers, path, packs, retry) {
@@ -91,9 +91,9 @@ internal fun rememberSettingsIndex(
         try {
             val input = withContext(Dispatchers.IO) {
                 val installed = languages.ifEmpty { LanguageManager.refreshList() }
-                val chroot = !access.remote && com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.isActiveNow()
+                val chroot = !access.remote && com.sonic.fast.ai.data.local.chroot.ChrootManager.isActiveNow()
                 IndexInputs(language, version, installed, access, servers, chroot,
-                    com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(app), packs)
+                    com.sonic.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(app), packs)
             }
             val index = cache?.takeIf { it.first == input }?.second ?: withContext(Dispatchers.Default) {
                 val data = SettingsSearchData.dynamic(servers, input.languages, input.packs)

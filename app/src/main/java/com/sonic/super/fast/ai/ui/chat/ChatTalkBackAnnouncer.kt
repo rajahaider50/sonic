@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember

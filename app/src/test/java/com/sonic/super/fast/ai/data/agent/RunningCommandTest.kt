@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.agent
+package com.sonic.fast.ai.data.agent
 
-import com.sonic.`super`.fast.ai.data.agent.agy.AgyCommands
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexProcesses
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexTranscript
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshCommands
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeTranscript
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.data.agent.agy.AgyCommands
+import com.sonic.fast.ai.data.agent.codex.CodexProcesses
+import com.sonic.fast.ai.data.agent.codex.CodexTranscript
+import com.sonic.fast.ai.data.agent.dsh.DshCommands
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeTranscript
+import com.sonic.fast.ai.domain.model.AgentKind
 import exa.language_server_pb.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf

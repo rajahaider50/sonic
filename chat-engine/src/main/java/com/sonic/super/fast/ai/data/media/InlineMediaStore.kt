@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.media
+package com.sonic.fast.ai.data.media
 
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.ChatAttachment
 import android.content.Context
 import android.util.Base64
 import android.util.Log

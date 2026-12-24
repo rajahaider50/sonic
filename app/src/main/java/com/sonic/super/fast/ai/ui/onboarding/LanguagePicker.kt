@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.ui.onboarding
+package com.sonic.fast.ai.ui.onboarding
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.i18n.LanguageManager
-import com.sonic.`super`.fast.ai.i18n.LanguageRepo
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
-import com.sonic.`super`.fast.ai.ui.components.ChatToastType
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.LanguageManager
+import com.sonic.fast.ai.i18n.LanguageRepo
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.ChatToastType
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -52,7 +52,7 @@ internal suspend fun useLanguagePack(pack: LanguageRepo.Pack): Boolean {
     if (LanguageRepo.stateOf(pack.id) != LanguageRepo.State.INSTALLED) {
         val failed = LanguageRepo.install(pack).exceptionOrNull()
         if (failed != null) {
-            AppToastHelper.showToast(com.sonic.`super`.fast.ai.ui.settings.repoErrorText(failed), ChatToastType.ERROR)
+            AppToastHelper.showToast(com.sonic.fast.ai.ui.settings.repoErrorText(failed), ChatToastType.ERROR)
             return false
         }
     }
@@ -155,7 +155,7 @@ internal fun LanguagePickerContent(onDone: () -> Unit) {
                 }
                 packs.isEmpty() && LanguageRepo.error != null && LanguageRepo.packs.isEmpty() -> item {
                     Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 8.dp)) {
-                        Text(com.sonic.`super`.fast.ai.ui.settings.repoErrorText(LanguageRepo.error), fontSize = 13.sp, lineHeight = 18.sp, color = AppColors.textSecondary)
+                        Text(com.sonic.fast.ai.ui.settings.repoErrorText(LanguageRepo.error), fontSize = 13.sp, lineHeight = 18.sp, color = AppColors.textSecondary)
                         Spacer(Modifier.height(8.dp))
                         SetupTextButton(L.common.retry, { scope.launch { LanguageRepo.refresh() } }, Modifier)
                     }
@@ -174,7 +174,7 @@ internal fun LanguagePickerContent(onDone: () -> Unit) {
                         title = LanguageManager.labelOf(pack.nativeName.ifBlank { pack.name }, pack.name, pack.variant),
                         subtitle = listOfNotNull(
                             L.onboarding.languagePicker.percentTranslated(pack.percent),
-                            com.sonic.`super`.fast.ai.ui.settings.byLine(pack.authors)
+                            com.sonic.fast.ai.ui.settings.byLine(pack.authors)
                         ).joinToString(" · "),
                         selected = false,
                         busy = busy == pack.localId || pack.id in LanguageRepo.downloading,

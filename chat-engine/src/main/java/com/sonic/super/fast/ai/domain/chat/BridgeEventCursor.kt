@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.domain.chat
+package com.sonic.fast.ai.domain.chat
 
 /** First unapplied Codex or DeepSeek bridge event. Only a brand-new subscriber
  * skips replay (-1). An attached subscriber to an empty buffer needs event 0. */

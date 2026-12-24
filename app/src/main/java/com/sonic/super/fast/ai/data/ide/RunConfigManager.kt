@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.ide
+package com.sonic.fast.ai.data.ide
 
 import android.util.Log
 import kotlinx.serialization.Serializable
@@ -115,12 +115,12 @@ object RunConfigManager {
 
     // ---- Run panel: the files may live on the server (server mode / a PC), read through the bridge there ----
 
-    private val filesAreRemote: Boolean get() = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
+    private val filesAreRemote: Boolean get() = com.sonic.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
 
     /** A text file's content, or null when it doesn't exist (or can't be read). */
     suspend fun readText(path: String): String? = withContext(Dispatchers.IO) {
         if (filesAreRemote) {
-            com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.readFile(path)
+            com.sonic.fast.ai.data.daemon.IdeApiClient.readFile(path)
         } else {
             runCatching { File(path).takeIf { it.isFile }?.readText() }.getOrNull()
         }
@@ -129,9 +129,9 @@ object RunConfigManager {
     suspend fun writeText(path: String, text: String): Boolean = withContext(Dispatchers.IO) {
         if (filesAreRemote) {
             val parent = path.substringBeforeLast('/', "")
-            if (parent.isNotEmpty()) com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.createFileOrDir(parent, isDir = true)
-            com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.saveFileDetailed(path, text, force = true) is
-                com.sonic.`super`.fast.ai.data.daemon.FileSaveResult.Success
+            if (parent.isNotEmpty()) com.sonic.fast.ai.data.daemon.IdeApiClient.createFileOrDir(parent, isDir = true)
+            com.sonic.fast.ai.data.daemon.IdeApiClient.saveFileDetailed(path, text, force = true) is
+                com.sonic.fast.ai.data.daemon.FileSaveResult.Success
         } else {
             runCatching { File(path).apply { parentFile?.mkdirs() }.writeText(text) }.isSuccess
         }
@@ -147,7 +147,7 @@ object RunConfigManager {
         writeText("$projectPath/$PROJECT_FILE", encodeConfigurations(configs))
 
     private fun globalFile(context: android.content.Context) =
-        File(com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context), GLOBAL_FILE)
+        File(com.sonic.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context), GLOBAL_FILE)
 
     suspend fun loadGlobal(context: android.content.Context): List<RunConfiguration> = withContext(Dispatchers.IO) {
         val file = globalFile(context)

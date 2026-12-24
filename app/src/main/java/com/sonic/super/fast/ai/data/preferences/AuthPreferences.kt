@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.data.preferences
+package com.sonic.fast.ai.data.preferences
 
-import com.sonic.`super`.fast.ai.data.remote.core.BridgeProtocol
+import com.sonic.fast.ai.data.remote.core.BridgeProtocol
 import android.content.Context
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
-import com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider
+import com.sonic.fast.ai.data.agent.agy.AgyProvider
 import androidx.datastore.preferences.core.Preferences
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -275,16 +275,16 @@ class AuthPreferences(private val context: Context) {
             get() = buildFramedHeader(currentSecurityToken)
 
         // com.sonic.`super`.fast.ai uses other ports than the old com.termux build (see build.gradle.kts) so both can run together
-        val DEFAULT_HUB_URL = "http://127.0.0.1:${com.sonic.`super`.fast.ai.BuildConfig.HUB_PORT}"
-        val DEFAULT_BRIDGE_HTTP_URL = "http://127.0.0.1:${com.sonic.`super`.fast.ai.BuildConfig.BRIDGE_PORT}"
+        val DEFAULT_HUB_URL = "http://127.0.0.1:${com.sonic.fast.ai.BuildConfig.HUB_PORT}"
+        val DEFAULT_BRIDGE_HTTP_URL = "http://127.0.0.1:${com.sonic.fast.ai.BuildConfig.BRIDGE_PORT}"
 
         /**
          * The rooted Ubuntu chroot listens on ports of its own (Termux's + this): its bridge can outlive the app, so a
          * chroot bridge still running never blocks the Termux one after a switch (and both could run at once).
          */
         const val CHROOT_PORT_OFFSET = 100
-        val DEFAULT_CHROOT_HUB_URL = "http://127.0.0.1:${com.sonic.`super`.fast.ai.BuildConfig.HUB_PORT + CHROOT_PORT_OFFSET}"
-        val DEFAULT_CHROOT_BRIDGE_HTTP_URL = "http://127.0.0.1:${com.sonic.`super`.fast.ai.BuildConfig.BRIDGE_PORT + CHROOT_PORT_OFFSET}"
+        val DEFAULT_CHROOT_HUB_URL = "http://127.0.0.1:${com.sonic.fast.ai.BuildConfig.HUB_PORT + CHROOT_PORT_OFFSET}"
+        val DEFAULT_CHROOT_BRIDGE_HTTP_URL = "http://127.0.0.1:${com.sonic.fast.ai.BuildConfig.BRIDGE_PORT + CHROOT_PORT_OFFSET}"
 
         /** This phone's default addresses for the Termux environment or the Ubuntu chroot. */
         fun defaultLocalHubUrl(chroot: Boolean) = if (chroot) DEFAULT_CHROOT_HUB_URL else DEFAULT_HUB_URL
@@ -476,8 +476,8 @@ class AuthPreferences(private val context: Context) {
             MIRRORED_INTS.forEach { k -> (saved[k.name] as? Int)?.let { prefs[k] = it } }
             MIRRORED_FLOATS.forEach { k -> (saved[k.name] as? Float)?.let { prefs[k] = it } }
             val toolsInstalled = runCatching {
-                com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(ctx) ||
-                    com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.activeInstall(ctx) != null
+                com.sonic.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(ctx) ||
+                    com.sonic.fast.ai.data.local.chroot.ChrootManager.activeInstall(ctx) != null
             }.getOrDefault(false)
             if (toolsInstalled) {
                 prefs[IS_LOCAL_TOOLS_INSTALLED] = true
@@ -500,8 +500,8 @@ class AuthPreferences(private val context: Context) {
         if (!savedBridgeHttp.isNullOrBlank()) currentBridgeHttpUrl = migrateBridgeUrl(savedBridgeHttp)
         val inspectorOn = syncPrefs.getBoolean("is_network_inspector_enabled", false)
         val inspectorFloating = syncPrefs.getBoolean("is_floating_network_inspector_enabled", false)
-        com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled = inspectorOn
-        com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager.isFloatingBubbleEnabled = inspectorFloating
+        com.sonic.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled = inspectorOn
+        com.sonic.fast.ai.data.remote.inspector.NetworkInspectorManager.isFloatingBubbleEnabled = inspectorFloating
 
         currentRemoteMode = syncPrefs.getBoolean("remote_mode", false)
         currentRemoteTunnel = syncPrefs.getBoolean("remote_tunnel", false)
@@ -517,7 +517,7 @@ class AuthPreferences(private val context: Context) {
         currentEdgeHeaderName = syncPrefs.getString("edge_header_name", null)?.takeIf { it.isNotBlank() } ?: DEFAULT_EDGE_HEADER_NAME
         currentEdgeHeaderValue = syncPrefs.getString("edge_header_value", "") ?: ""
         // the PC in use (Connect to PC), unless one is set already: its address and token may have been refreshed since
-        val pc = runCatching { com.sonic.`super`.fast.ai.data.pc.PcConnect.loadOverride(syncPrefs) }.getOrNull()
+        val pc = runCatching { com.sonic.fast.ai.data.pc.PcConnect.loadOverride(syncPrefs) }.getOrNull()
         if (pc == null || pcOverride?.pcId != pc.pcId) pcOverride = pc
     }
 
@@ -921,7 +921,7 @@ class AuthPreferences(private val context: Context) {
 
     /** The copy the activity reads when it starts (see AppFontScale); written at once, before the restart. */
     fun saveAppFontScaleSync(scale: Float) {
-        syncPrefs.edit().putFloat(com.sonic.`super`.fast.ai.theme.AppFontScale.KEY, scale).commit()
+        syncPrefs.edit().putFloat(com.sonic.fast.ai.theme.AppFontScale.KEY, scale).commit()
     }
 
     suspend fun saveAppFontScale(scale: Float) {
@@ -1661,7 +1661,7 @@ class AuthPreferences(private val context: Context) {
     fun getNetworkInspectorEnabledSync(): Boolean = syncPrefs.getBoolean("is_network_inspector_enabled", false)
 
     fun saveNetworkInspectorEnabledSync(enabled: Boolean) {
-        com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled = enabled
+        com.sonic.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled = enabled
         syncPrefs.edit().putBoolean("is_network_inspector_enabled", enabled).commit()
     }
 
@@ -1684,7 +1684,7 @@ class AuthPreferences(private val context: Context) {
     fun getFloatingNetworkInspectorEnabledSync(): Boolean = syncPrefs.getBoolean("is_floating_network_inspector_enabled", false)
 
     fun saveFloatingNetworkInspectorEnabledSync(enabled: Boolean) {
-        com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager.isFloatingBubbleEnabled = enabled
+        com.sonic.fast.ai.data.remote.inspector.NetworkInspectorManager.isFloatingBubbleEnabled = enabled
         syncPrefs.edit().putBoolean("is_floating_network_inspector_enabled", enabled).commit()
     }
 

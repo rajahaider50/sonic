@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.i18n
+package com.sonic.fast.ai.i18n
 
 /**
  * The lookups behind [L] (generated from assets/i18n/en.json by the shared GenerateStringsTask).

@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.ui.settings.chat
+package com.sonic.fast.ai.ui.settings.chat
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.NavigationIcon
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.NavigationIcon
+import com.sonic.fast.ai.ui.settings.components.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*

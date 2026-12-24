@@ -1,17 +1,17 @@
-package com.sonic.`super`.fast.ai.ui.settings.appearance
+package com.sonic.fast.ai.ui.settings.appearance
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.PetSession
-import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
-import com.sonic.`super`.fast.ai.ui.components.pet.PetSettings
-import com.sonic.`super`.fast.ai.ui.components.pet.pack.PackInfo
-import com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks
-import com.sonic.`super`.fast.ai.ui.components.pet.pack.PetStore
-import com.sonic.`super`.fast.ai.ui.settings.*
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.PetSession
+import com.sonic.fast.ai.ui.components.pet.PetKind
+import com.sonic.fast.ai.ui.components.pet.PetSettings
+import com.sonic.fast.ai.ui.components.pet.pack.PackInfo
+import com.sonic.fast.ai.ui.components.pet.pack.PetPacks
+import com.sonic.fast.ai.ui.components.pet.pack.PetStore
+import com.sonic.fast.ai.ui.settings.*
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -106,7 +106,7 @@ internal fun PetStoreScreen(edit: (String) -> Unit) {
     var sourceFilter by rememberSaveable { mutableStateOf("") }
     val pager = rememberPagerState { 3 }
     var detailKey by rememberSaveable { mutableStateOf<String?>(null) }
-    val searchRow = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+    val searchRow = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
     var manage by rememberSaveable { mutableStateOf(searchRow in setOf("pets.store.shareTitle", "pets.store.openGithub", "pets.store.addSource")) }
     var removingSource by rememberSaveable { mutableStateOf<String?>(null) }
     var adding by rememberSaveable { mutableStateOf(false) }
@@ -307,7 +307,7 @@ private fun StoreStatus(
         Spacer(Modifier.height(6.dp))
         sources.forEach { s ->
             catalogs[s.key]?.error?.let { err ->
-                Text(L.pets.store.sourceError(s.name, err), fontSize = 12.sp, lineHeight = 16.sp, color = com.sonic.`super`.fast.ai.theme.AppColors.warning)
+                Text(L.pets.store.sourceError(s.name, err), fontSize = 12.sp, lineHeight = 16.sp, color = com.sonic.fast.ai.theme.AppColors.warning)
             }
         }
         if (empty && !refreshing) {
@@ -367,7 +367,7 @@ private fun StorePicture(e: PetStore.Entry, modifier: Modifier) {
                 modifier = Modifier.fillMaxSize().padding(8.dp)
             )
         } else {
-            Icon(com.sonic.`super`.fast.ai.ui.settings.home.SettingsHomeIcons.Paw, e.name, Modifier.size(24.dp))
+            Icon(com.sonic.fast.ai.ui.settings.home.SettingsHomeIcons.Paw, e.name, Modifier.size(24.dp))
         }
     }
 }

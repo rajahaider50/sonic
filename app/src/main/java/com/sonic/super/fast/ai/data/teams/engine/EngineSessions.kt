@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.data.teams.engine
+package com.sonic.fast.ai.data.teams.engine
 
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend
-import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.data.agent.claude.ClaudeChatBackend
+import com.sonic.fast.ai.data.agent.codex.CodexChatBackend
+import com.sonic.fast.ai.data.agent.dsh.DshChatBackend
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeChatBackend
+import com.sonic.fast.ai.data.remote.AgyHubClient
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.ui.chat.ChatViewModel
 
 /**
  * One member session on its agent (docs/teams/02-runtime.md § Sessions): a native chat driven without a screen, the
@@ -135,7 +135,7 @@ class AgySession(private val vm: ChatViewModel, private val hub: AgyHubClient, i
     }
     override suspend fun messages(): List<ChatMessage> {
         val steps = hub.getCascadeTrajectorySteps(nativeId).getOrNull().orEmpty()
-        return com.sonic.`super`.fast.ai.domain.chat.TrajectoryEngine().ingestStepsDirect(steps, nativeId)
+        return com.sonic.fast.ai.domain.chat.TrajectoryEngine().ingestStepsDirect(steps, nativeId)
     }
     override suspend fun send(text: String) {
         hub.sendUserPrompt(nativeId, text, modelEnum).getOrThrow()

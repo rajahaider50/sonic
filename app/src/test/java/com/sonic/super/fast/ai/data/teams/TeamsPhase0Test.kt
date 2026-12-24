@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.data.teams
+package com.sonic.fast.ai.data.teams
 
-import com.sonic.`super`.fast.ai.data.teams.mcp.TeamTools
-import com.sonic.`super`.fast.ai.data.teams.run.FinalText
-import com.sonic.`super`.fast.ai.data.teams.run.Persona
-import com.sonic.`super`.fast.ai.data.teams.store.TeamFiles
+import com.sonic.fast.ai.data.teams.mcp.TeamTools
+import com.sonic.fast.ai.data.teams.run.FinalText
+import com.sonic.fast.ai.data.teams.run.Persona
+import com.sonic.fast.ai.data.teams.store.TeamFiles
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

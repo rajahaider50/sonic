@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.data.service
+package com.sonic.fast.ai.data.service
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.ui.components.pet.PetFloating
-import com.sonic.`super`.fast.ai.ui.components.pet.PetSettings
-import com.sonic.`super`.fast.ai.ui.components.pet.outsidePetSettings
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.ui.components.pet.PetFloating
+import com.sonic.fast.ai.ui.components.pet.PetSettings
+import com.sonic.fast.ai.ui.components.pet.outsidePetSettings
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent

@@ -1,19 +1,19 @@
-package com.sonic.`super`.fast.ai.data.rea
+package com.sonic.fast.ai.data.rea
 
 import android.content.Context
 import kotlinx.coroutines.ensureActive
 import android.system.Os
 import android.system.OsConstants
 import android.util.Log
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.local.StorageSpace
-import com.sonic.`super`.fast.ai.data.local.UbuntuSetup
-import com.sonic.`super`.fast.ai.data.local.TermuxRelocation
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstall
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootSetup
-import com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager
-import com.sonic.`super`.fast.ai.ui.browser.PluginRepositories
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.local.StorageSpace
+import com.sonic.fast.ai.data.local.UbuntuSetup
+import com.sonic.fast.ai.data.local.TermuxRelocation
+import com.sonic.fast.ai.data.local.chroot.ChrootInstall
+import com.sonic.fast.ai.data.local.chroot.ChrootSetup
+import com.sonic.fast.ai.ui.browser.BrowserExtensionManager
+import com.sonic.fast.ai.ui.browser.PluginRepositories
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -33,7 +33,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.TimeUnit
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Settings → REA: sets up REA (Reverse Engineer Anything, github.com/morluto/rea), an MCP server that lets agents
@@ -246,7 +246,7 @@ object ReaManager {
     @Volatile private var job: Job? = null
     @Volatile private var runInstall: ChrootInstall? = null
     @Volatile private var stopJob: Job? = null
-    private val wakeLock = com.sonic.`super`.fast.ai.data.power.CpuLock("Sonic:rea-setup")
+    private val wakeLock = com.sonic.fast.ai.data.power.CpuLock("Sonic:rea-setup")
 
     private val http by lazy {
         OkHttpClient.Builder().connectTimeout(20, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build()
@@ -563,7 +563,7 @@ object ReaManager {
             .onSuccess { remote ->
                 val local = _state.value.filesVersion
                 // only a newer version is an update (a repository behind the downloaded files is no downgrade offer)
-                val newer = remote.isNotBlank() && (local == null || (com.sonic.`super`.fast.ai.ui.browser.PluginVersions.compare(remote, local) ?: 0) > 0)
+                val newer = remote.isNotBlank() && (local == null || (com.sonic.fast.ai.ui.browser.PluginVersions.compare(remote, local) ?: 0) > 0)
                 _state.update {
                     if (it.source != requested || it.busy) it
                     else it.copy(filesUpdate = remote.takeIf { newer },
@@ -1048,7 +1048,7 @@ object ReaManager {
     }
 
     /** The setup terminal (null until the first install of this app run): a real shell, see [ReaSetupTerminal]. */
-    val terminal: StateFlow<com.sonic.`super`.fast.ai.data.local.LocalPtySession?> get() = ReaSetupTerminal.session
+    val terminal: StateFlow<com.sonic.fast.ai.data.local.LocalPtySession?> get() = ReaSetupTerminal.session
 
     /** The REA page shows the setup terminal: it opens when an install starts; the page's Terminal button reopens it. */
     private val _terminalShown = MutableStateFlow(false)

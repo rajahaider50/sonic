@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.settings.chroot
+package com.sonic.fast.ai.ui.settings.chroot
 
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootConfig
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootDnsMode
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstall
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootNsMode
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootPackageBundle
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootScripts
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.data.local.chroot.ChrootConfig
+import com.sonic.fast.ai.data.local.chroot.ChrootDnsMode
+import com.sonic.fast.ai.data.local.chroot.ChrootInstall
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.local.chroot.ChrootNsMode
+import com.sonic.fast.ai.data.local.chroot.ChrootPackageBundle
+import com.sonic.fast.ai.data.local.chroot.ChrootScripts
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -47,16 +47,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.`super`.fast.ai.ui.settings.connections.*
-import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.connections.*
+import com.sonic.fast.ai.ui.settings.LocalSettingsPresented
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.MaterialTheme
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 
 @Composable
 internal fun ChrootConfigSection(section: SettingsSection, install: ChrootInstall, conf: ChrootConfig, enabled: Boolean, onSave: (ChrootConfig) -> Unit) {
@@ -70,10 +70,10 @@ internal fun ChrootConfigSection(section: SettingsSection, install: ChrootInstal
     var ns by rememberSaveable(conf) { mutableStateOf(conf.nsMode) }
     var binds by rememberSaveable(conf, stateSaver = FolderSaver) { mutableStateOf(conf.binds) }
     val inApp = ChrootManager.isInAppStorage(context, install.path)
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!sdcard, "settings.chrootSettingsScreens.phoneStorageAtSdcard", L.settings.chrootSettingsScreens.phoneStorageAtSdcard) {
+    com.sonic.fast.ai.ui.settings.search.searchDependency(!sdcard, "settings.chrootSettingsScreens.phoneStorageAtSdcard", L.settings.chrootSettingsScreens.phoneStorageAtSdcard) {
         it == "settings.chrootSettingsScreens.readOnlySdcard" || it == "settings.chrootSettingsScreens.usbDrivesAndSdCardsStorage"
     }
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(dnsAuto, "settings.chrootSettingsScreens.automaticDns", L.settings.chrootSettingsScreens.automaticDns) {
+    com.sonic.fast.ai.ui.settings.search.searchDependency(dnsAuto, "settings.chrootSettingsScreens.automaticDns", L.settings.chrootSettingsScreens.automaticDns) {
         it == "settings.chrootSettingsScreens.dnsServers"
     }
     val dnsList = dns.split(',', ' ').map { it.trim() }.filter { it.isNotEmpty() }

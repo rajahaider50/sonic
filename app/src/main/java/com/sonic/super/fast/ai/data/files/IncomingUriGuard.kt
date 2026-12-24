@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.files
+package com.sonic.fast.ai.data.files
 
 import android.content.ComponentName
 import android.content.Context
@@ -6,8 +6,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.widget.Toast
-import com.sonic.`super`.fast.ai.data.security.AppIntentKey
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.security.AppIntentKey
+import com.sonic.fast.ai.i18n.L
 import java.io.File
 
 /**

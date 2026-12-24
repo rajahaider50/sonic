@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.local
+package com.sonic.fast.ai.data.local
 
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay

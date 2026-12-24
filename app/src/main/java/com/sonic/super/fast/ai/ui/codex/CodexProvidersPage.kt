@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.codex
+package com.sonic.fast.ai.ui.codex
 
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
@@ -23,7 +23,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.sonic.`super`.fast.ai.ui.settings.components.settingsScroll
+import com.sonic.fast.ai.ui.settings.components.settingsScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -79,29 +79,29 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.text.KeyboardOptions
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexConfigProvider
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexProvider
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexProviderModel
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexProviderTestResult
-import com.sonic.`super`.fast.ai.data.agent.codex.effortLabel
-import com.sonic.`super`.fast.ai.data.agent.codex.sizeLabel
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.agents.ProviderPart
-import com.sonic.`super`.fast.ai.ui.settings.agents.ProviderParts
-import com.sonic.`super`.fast.ai.ui.settings.agents.rememberEditorClose
-import com.sonic.`super`.fast.ai.theme.QuotaAmber
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
-import com.sonic.`super`.fast.ai.theme.QuotaRed
-import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
-import com.sonic.`super`.fast.ai.ui.components.CodexAccent
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.data.agent.codex.CodexChatBackend
+import com.sonic.fast.ai.data.agent.codex.CodexConfigProvider
+import com.sonic.fast.ai.data.agent.codex.CodexProvider
+import com.sonic.fast.ai.data.agent.codex.CodexProviderModel
+import com.sonic.fast.ai.data.agent.codex.CodexProviderTestResult
+import com.sonic.fast.ai.data.agent.codex.effortLabel
+import com.sonic.fast.ai.data.agent.codex.sizeLabel
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.agents.ProviderPart
+import com.sonic.fast.ai.ui.settings.agents.ProviderParts
+import com.sonic.fast.ai.ui.settings.agents.rememberEditorClose
+import com.sonic.fast.ai.theme.QuotaAmber
+import com.sonic.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.theme.QuotaRed
+import com.sonic.fast.ai.ui.claude.ClaudeCard
+import com.sonic.fast.ai.ui.components.CodexAccent
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
 
 /** Reasoning efforts Codex knows, least first. */
 private val EFFORTS = listOf("none", "minimal", "low", "medium", "high", "xhigh", "max")
@@ -155,7 +155,7 @@ fun CodexProvidersPage(backend: CodexChatBackend) {
         backend.refreshProviders()
         loading = false
     }
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
 
     Column(
@@ -174,7 +174,7 @@ fun CodexProvidersPage(backend: CodexChatBackend) {
         }
 
         loadError?.let { ClaudeCard { Text(it, color = MaterialTheme.colorScheme.error) } }
-        com.sonic.`super`.fast.ai.ui.agents.AgentTimeoutCard(
+        com.sonic.fast.ai.ui.agents.AgentTimeoutCard(
             seconds = defaultIdleTimeoutSec,
             presets = listOf(0, 90, 180, 600, 900, 1800),
             zeroLabel = L.agents.timeout.default5Min,
@@ -767,7 +767,7 @@ private fun ModelEditDialog(model: CodexProviderModel, provider: CodexProvider, 
                 OutlinedTextField(name, { name = it }, label = { Text(L.codex.providers.displayNameOptional) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(
                     ctx, { ctx = it }, label = { Text(L.codex.providers.contextWindowTokens) }, singleLine = true, isError = ctxValue == null,
-                    placeholder = { Text(if (provider.default_context > 0) "default: ${com.sonic.`super`.fast.ai.data.agent.codex.codexTokenLabel(provider.default_context)}" else L.codex.providers.contextPlaceholder) },
+                    placeholder = { Text(if (provider.default_context > 0) "default: ${com.sonic.fast.ai.data.agent.codex.codexTokenLabel(provider.default_context)}" else L.codex.providers.contextPlaceholder) },
                     modifier = Modifier.fillMaxWidth(),
                     supportingText = { Text(L.codex.providers.contextWindowNote) }
                 )

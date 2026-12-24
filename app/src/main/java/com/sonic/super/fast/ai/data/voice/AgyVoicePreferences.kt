@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.voice
+package com.sonic.fast.ai.data.voice
 
 import android.content.Context
 import android.content.SharedPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** One of Antigravity's voice-mode voices (the same list the Antigravity desktop app offers), with its orb colours. */
 data class AgyVoice(

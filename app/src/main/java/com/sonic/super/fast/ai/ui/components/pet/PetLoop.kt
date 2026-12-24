@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components.pet
+package com.sonic.fast.ai.ui.components.pet
 
 /**
  * The single frame loop: fixed 1/60 s sub-steps, then one state write that redraws/re-places the pet.
@@ -6,13 +6,13 @@ package com.sonic.`super`.fast.ai.ui.components.pet
  */
 internal suspend fun runPetLoop(sim: PetSim) {
     // pet_play / Try it reach every pet on screen through here
-    val remote: (com.sonic.`super`.fast.ai.ui.components.pet.pack.PackRemote.Command) -> Unit = { c -> sim.remote(c.what, c.ms) }
-    com.sonic.`super`.fast.ai.ui.components.pet.pack.PackRemote.listen(remote)
+    val remote: (com.sonic.fast.ai.ui.components.pet.pack.PackRemote.Command) -> Unit = { c -> sim.remote(c.what, c.ms) }
+    com.sonic.fast.ai.ui.components.pet.pack.PackRemote.listen(remote)
     sim.art?.attach(sim)
     try {
         petLoop(sim)
     } finally {
-        com.sonic.`super`.fast.ai.ui.components.pet.pack.PackRemote.unlisten(remote)
+        com.sonic.fast.ai.ui.components.pet.pack.PackRemote.unlisten(remote)
         sim.art?.detach(sim)
     }
 }

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.border
@@ -23,8 +23,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
 import android.widget.Toast
 import kotlinx.coroutines.delay
 
@@ -154,7 +154,7 @@ fun ContextSummarizeAlertBanner(
 
     Column(
         modifier.fillMaxWidth()
-            .then(if (com.sonic.`super`.fast.ai.theme.LocalChatType.current == null) Modifier.padding(horizontal = 16.dp, vertical = 6.dp) else Modifier)
+            .then(if (com.sonic.fast.ai.theme.LocalChatType.current == null) Modifier.padding(horizontal = 16.dp, vertical = 6.dp) else Modifier)
             .messagePanel().padding(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

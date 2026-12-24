@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.app
+package com.sonic.fast.ai.app
 
-import com.sonic.`super`.fast.ai.data.receiver.TermuxOpenActivity as CoreOpenActivity
+import com.sonic.fast.ai.data.receiver.TermuxOpenActivity as CoreOpenActivity
 
 /**
  * Direct com.sonic.`super`.fast.ai.app.TermuxOpenActivity and TermuxUrlOpenActivity implementations.

@@ -1,18 +1,18 @@
-package com.sonic.`super`.fast.ai.desktop.shell
+package com.sonic.fast.ai.desktop.shell
 
-import com.sonic.`super`.fast.ai.desktop.profile.*
-import com.sonic.`super`.fast.ai.desktop.session.DesktopCodexRegistration
-import com.sonic.`super`.fast.ai.desktop.transport.*
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.i18n.L.desktopAttach as T
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.theme.ChatMono
-import com.sonic.`super`.fast.ai.ui.agents.AgentStatusDot
-import com.sonic.`super`.fast.ai.ui.components.AgentLogo
-import com.sonic.`super`.fast.ai.ui.components.WaveDivider
-import com.sonic.`super`.fast.ai.ui.components.uiSurfacePanel
-import com.sonic.`super`.fast.ai.ui.foundation.LocalUiSelectionHost
+import com.sonic.fast.ai.desktop.profile.*
+import com.sonic.fast.ai.desktop.session.DesktopCodexRegistration
+import com.sonic.fast.ai.desktop.transport.*
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L.desktopAttach as T
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.theme.ChatMono
+import com.sonic.fast.ai.ui.agents.AgentStatusDot
+import com.sonic.fast.ai.ui.components.AgentLogo
+import com.sonic.fast.ai.ui.components.WaveDivider
+import com.sonic.fast.ai.ui.components.uiSurfacePanel
+import com.sonic.fast.ai.ui.foundation.LocalUiSelectionHost
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*

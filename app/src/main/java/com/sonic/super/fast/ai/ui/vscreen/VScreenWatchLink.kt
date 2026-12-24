@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.vscreen
+package com.sonic.fast.ai.ui.vscreen
 
 import android.content.Intent
 import androidx.compose.foundation.background
@@ -16,8 +16,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.vscreen.VScreen
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.vscreen.VScreen
+import com.sonic.fast.ai.i18n.L
 
 /** On an android_* tool card while the virtual screen runs: "Watch" opens its live preview. */
 @Composable

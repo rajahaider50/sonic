@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.bubble
+package com.sonic.fast.ai.ui.bubble
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -23,10 +23,10 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.theme.ClaudeTerracotta
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 enum class BubbleTab {
     CHAT,

@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.navigation
+package com.sonic.fast.ai.ui.navigation
 
-import com.sonic.`super`.fast.ai.data.preferences.BottomNavigation
-import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.data.preferences.BottomNavigation
+import com.sonic.fast.ai.domain.model.Conversation
 
 /** One return point for the main window. Selecting another shortcut must never replace it. */
 internal class BottomChatTabs {

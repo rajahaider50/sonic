@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.data.debug.Troubleshoot
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.connections.*
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.debug.Troubleshoot
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.connections.*
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.saveable.rememberSaveable
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.theme.ClaudeTerracotta
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.horizontalScroll
@@ -149,7 +149,7 @@ internal fun DeveloperLogScreen() {
         SettingsCardRow {
             OutlinedTextField(filter, { filter = it }, label = { Text(L.settings.developer.logs.filter) }, singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(16.dp).searchableSetting(SettingsSection.DEV_LOGS, L.settings.developer.logs.filter))
-            com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_LOGS, L.settings.systemPages.severity) {
+            com.sonic.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_LOGS, L.settings.systemPages.severity) {
                 SettingsChoice(L.settings.systemPages.severity, minLevel, LEVELS.map { it to it.toString() }) { minLevel = it }
             }
             SettingsRule()

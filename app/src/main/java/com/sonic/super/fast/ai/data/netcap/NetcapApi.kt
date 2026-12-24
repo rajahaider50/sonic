@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.netcap
+package com.sonic.fast.ai.data.netcap
 
 import androidx.compose.runtime.Immutable
 import kotlinx.coroutines.Dispatchers

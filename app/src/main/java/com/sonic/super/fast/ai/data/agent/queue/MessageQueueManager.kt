@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.agent.queue
+package com.sonic.fast.ai.data.agent.queue
 
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.ChatAttachment
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.sync.Mutex

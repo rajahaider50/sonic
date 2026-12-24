@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.memory
+package com.sonic.fast.ai.data.memory
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

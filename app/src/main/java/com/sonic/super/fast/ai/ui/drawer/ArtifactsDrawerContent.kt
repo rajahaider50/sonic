@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.drawer
+package com.sonic.fast.ai.ui.drawer
 
 import android.content.Context
 import androidx.compose.animation.*
@@ -30,18 +30,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.sonic.`super`.fast.ai.domain.model.ArtifactSnapshot
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.theme.GeminiBlue
-import com.sonic.`super`.fast.ai.ui.components.ArtifactDownloadHelper
-import com.sonic.`super`.fast.ai.ui.components.FullScreenImageDialog
-import com.sonic.`super`.fast.ai.ui.components.LocalFileLinkHandler
-import com.sonic.`super`.fast.ai.ui.components.LocalSnackbarHostState
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
-import com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn
+import com.sonic.fast.ai.domain.model.ArtifactSnapshot
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.theme.GeminiBlue
+import com.sonic.fast.ai.ui.components.ArtifactDownloadHelper
+import com.sonic.fast.ai.ui.components.FullScreenImageDialog
+import com.sonic.fast.ai.ui.components.LocalFileLinkHandler
+import com.sonic.fast.ai.ui.components.LocalSnackbarHostState
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.components.rememberTalkBackOn
 import kotlinx.coroutines.launch
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -293,7 +293,7 @@ private fun ArtifactCardItem(
                     val (icon, bgTint, iconTint) = when {
                         isPlan -> Triple(Icons.Outlined.AutoAwesome, ClaudeTerracotta.copy(alpha = 0.16f), ClaudeTerracotta)
                         isWalkthrough -> Triple(Icons.Outlined.Description, GeminiBlue.copy(alpha = 0.16f), GeminiBlue)
-                        else -> Triple(Icons.AutoMirrored.Outlined.InsertDriveFile, com.sonic.`super`.fast.ai.theme.AppColors.accentTeal.copy(alpha = 0.16f), com.sonic.`super`.fast.ai.theme.AppColors.accentTeal)
+                        else -> Triple(Icons.AutoMirrored.Outlined.InsertDriveFile, com.sonic.fast.ai.theme.AppColors.accentTeal.copy(alpha = 0.16f), com.sonic.fast.ai.theme.AppColors.accentTeal)
                     }
                     Box(
                         modifier = Modifier

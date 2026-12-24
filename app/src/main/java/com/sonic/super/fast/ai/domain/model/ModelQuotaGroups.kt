@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.domain.model
+package com.sonic.fast.ai.domain.model
 
 import android.content.Context
 import android.content.SharedPreferences

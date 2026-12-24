@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.memory
+package com.sonic.fast.ai.data.memory
 
-import com.sonic.`super`.fast.ai.data.memory.MemoryBridgeClient.Turn
+import com.sonic.fast.ai.data.memory.MemoryBridgeClient.Turn
 import java.io.Closeable
 import java.io.File
 import java.io.RandomAccessFile

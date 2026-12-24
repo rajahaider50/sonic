@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.clipboard
+package com.sonic.fast.ai.data.clipboard
 
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context

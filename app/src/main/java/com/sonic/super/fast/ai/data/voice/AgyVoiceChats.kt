@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.voice
+package com.sonic.fast.ai.data.voice
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -49,7 +49,7 @@ object AgyVoiceChats {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val json = Json { ignoreUnknownKeys = true }
     private val client: OkHttpClient by lazy {
-        OkHttpClient.Builder().proxySelector(com.sonic.`super`.fast.ai.data.remote.core.LocalDirectProxySelector).connectTimeout(6, TimeUnit.SECONDS).callTimeout(12, TimeUnit.SECONDS).build()
+        OkHttpClient.Builder().proxySelector(com.sonic.fast.ai.data.remote.core.LocalDirectProxySelector).connectTimeout(6, TimeUnit.SECONDS).callTimeout(12, TimeUnit.SECONDS).build()
     }
 
     private val _chats = MutableStateFlow<Map<String, List<VoiceChatRecord>>>(emptyMap())

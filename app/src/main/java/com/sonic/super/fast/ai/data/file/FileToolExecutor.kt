@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.file
+package com.sonic.fast.ai.data.file
 
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.ssh.SshSessionManager
+import com.sonic.fast.ai.data.ssh.SshSessionManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject

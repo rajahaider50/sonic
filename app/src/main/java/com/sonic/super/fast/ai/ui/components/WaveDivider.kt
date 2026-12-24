@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -43,7 +43,7 @@ fun WaveDivider(
 ) {
     val color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
     Row(
-        modifier = modifier.fillMaxWidth().padding(horizontal = if (com.sonic.`super`.fast.ai.theme.LocalChatType.current != null) 20.dp else 16.dp, vertical = 10.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = if (com.sonic.fast.ai.theme.LocalChatType.current != null) 20.dp else 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {

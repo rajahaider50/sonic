@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.ui.miniapps
+package com.sonic.fast.ai.ui.miniapps
 
-import com.sonic.`super`.fast.ai.redirectToAlphaPreview
+import com.sonic.fast.ai.redirectToAlphaPreview
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import com.sonic.`super`.fast.ai.SafeComponentActivity
+import com.sonic.fast.ai.SafeComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.sonic.`super`.fast.ai.theme.GeminiTheme
+import com.sonic.fast.ai.theme.GeminiTheme
 
 /**
  * Sonic's mini app installer, the way Android's package installer is for .apk files: tapping an .agapp in
@@ -46,8 +46,8 @@ class MiniAppInstallActivity : SafeComponentActivity() {
         }
         if (uri == null || (uri.scheme != "content" && uri.scheme != "file")) return null
         // another app can't point the installer at Sonic's own private files (file:// or Sonic's own providers)
-        if (!com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.allowed(this, i, uri)) {
-            com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.toastRefused(this)
+        if (!com.sonic.fast.ai.data.files.IncomingUriGuard.allowed(this, i, uri)) {
+            com.sonic.fast.ai.data.files.IncomingUriGuard.toastRefused(this)
             return null
         }
         return InstallSource.FromUri(uri)

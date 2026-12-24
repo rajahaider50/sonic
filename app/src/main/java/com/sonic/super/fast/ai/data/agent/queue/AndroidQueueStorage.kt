@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.agent.queue
+package com.sonic.fast.ai.data.agent.queue
 
 import android.content.Context
 import kotlinx.serialization.encodeToString

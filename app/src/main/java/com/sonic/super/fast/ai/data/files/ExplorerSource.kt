@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.files
+package com.sonic.fast.ai.data.files
 
 import android.content.Context
 import android.os.Environment
@@ -12,7 +12,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 import kotlin.coroutines.coroutineContext
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Where the Files screen reads and changes files. [BRIDGE]: the bridge's machine (this phone in local mode, the server
@@ -91,7 +91,7 @@ object PhoneSource : ExplorerSource {
 
     private fun noAccess(f: File): String {
         val ctx = appContext
-        val allowed = ctx != null && com.sonic.`super`.fast.ai.data.local.TermuxStorageSetupManager.hasStoragePermission(ctx)
+        val allowed = ctx != null && com.sonic.fast.ai.data.local.TermuxStorageSetupManager.hasStoragePermission(ctx)
         return if (!allowed && f.absolutePath.startsWith("/storage")) L.files.explorerSource.allowSonicToAccessThisPhones
         else L.files.explorerSource.cannotOpenAbsolutepath(f.absolutePath)
     }
@@ -119,7 +119,7 @@ object PhoneSource : ExplorerSource {
             val root = f.absolutePath.substringBefore("/Android/")
             if (root != home && root.startsWith("/storage/")) add(L.files.explorerSource.sdCardName(root.substringAfterLast('/')), File(root), "removable")
         }
-        appContext?.let { add(L.files.explorerSource.sonicHome, com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(it), "home") }
+        appContext?.let { add(L.files.explorerSource.sonicHome, com.sonic.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(it), "home") }
         home to out
     }
 

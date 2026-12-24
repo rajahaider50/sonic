@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.agent
+package com.sonic.fast.ai.data.agent
 
-import com.sonic.`super`.fast.ai.data.agent.queue.MessageQueueManager
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.data.agent.queue.MessageQueueManager
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.domain.model.ToolCall
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

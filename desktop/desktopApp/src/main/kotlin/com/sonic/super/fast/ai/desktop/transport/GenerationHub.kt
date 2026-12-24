@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.desktop.transport
+package com.sonic.fast.ai.desktop.transport
 
-import com.sonic.`super`.fast.ai.data.remote.core.BridgeProtocol
-import com.sonic.`super`.fast.ai.data.remote.core.TransportPolicy
-import com.sonic.`super`.fast.ai.data.remote.core.hubws.HubBindings
-import com.sonic.`super`.fast.ai.data.remote.core.hubws.HubWebSocket
-import com.sonic.`super`.fast.ai.data.remote.core.hubws.WebSocketGrpcClient
-import com.sonic.`super`.fast.ai.desktop.transport.TransportDiagnostics.Operation
+import com.sonic.fast.ai.data.remote.core.BridgeProtocol
+import com.sonic.fast.ai.data.remote.core.TransportPolicy
+import com.sonic.fast.ai.data.remote.core.hubws.HubBindings
+import com.sonic.fast.ai.data.remote.core.hubws.HubWebSocket
+import com.sonic.fast.ai.data.remote.core.hubws.WebSocketGrpcClient
+import com.sonic.fast.ai.desktop.transport.TransportDiagnostics.Operation
 import com.squareup.wire.GrpcClient
 import com.squareup.wire.GrpcException
 import com.squareup.wire.GrpcStatus

@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.ui.settings.connections.*
+import com.sonic.fast.ai.ui.settings.connections.*
 import androidx.lifecycle.viewModelScope
-import com.sonic.`super`.fast.ai.ui.components.SettingsClones
-import com.sonic.`super`.fast.ai.ui.components.CloneEditor
-import com.sonic.`super`.fast.ai.ui.components.CloneEditorDialog
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.components.SettingsClones
+import com.sonic.fast.ai.ui.components.CloneEditor
+import com.sonic.fast.ai.ui.components.CloneEditorDialog
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -44,12 +44,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.sonic.`super`.fast.ai.data.daemon.ProjectItem
-import com.sonic.`super`.fast.ai.data.github.GitHubManager
-import com.sonic.`super`.fast.ai.data.github.GitHubManager.Login
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.daemon.ProjectItem
+import com.sonic.fast.ai.data.github.GitHubManager
+import com.sonic.fast.ai.data.github.GitHubManager.Login
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 
 /**
  * Settings → GitHub: installs the GitHub CLI, signs in with it, makes git use that login, and lists the account's
@@ -93,11 +93,11 @@ internal fun GitHubScreen(section: SettingsSection, open: (SettingsSection) -> U
     } else ConnectionColumn {
         summary()
         if (state.ghInstalled != null && !state.refreshing) {
-            if (!state.signedIn && section != GITHUB) com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(true)
+            if (!state.signedIn && section != GITHUB) com.sonic.fast.ai.ui.settings.search.missingSearchItem(true)
             else if (section == GITHUB) {
-                val row = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+                val row = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
                 val installer = row == "settings.gitHub.installGithubCli" || row == "settings.gitHub.installGh"
-                com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(state.signedIn || installer == state.ghInstalled)
+                com.sonic.fast.ai.ui.settings.search.missingSearchItem(state.signedIn || installer == state.ghInstalled)
             }
         }
         when {
@@ -248,7 +248,7 @@ private fun SignInCard(state: GitHubManager.State, cardBg: Color, cardBorder: Bo
                     }
                     Hint(L.settings.gitHub.n1TapTheButtonBelowThe)
                     Button(onClick = {
-                        com.sonic.`super`.fast.ai.data.security.SecretClipboard.copy(context, L.settings.gitHub.yourOneTimeCode, login.code)
+                        com.sonic.fast.ai.data.security.SecretClipboard.copy(context, L.settings.gitHub.yourOneTimeCode, login.code)
                         openUrl(context, login.url)
                     }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Outlined.OpenInBrowser, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.gitHub.copyCodeOpenGithub, modifier = Modifier.searchableSetting(SettingsSection.GITHUB, L.settings.gitHub.copyCodeOpenGithub))
@@ -264,7 +264,7 @@ private fun SignInCard(state: GitHubManager.State, cardBg: Color, cardBorder: Bo
 @Composable
 private fun TokenLogin() {
     val context = LocalContext.current
-    val target = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+    val target = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
     var open by remember { mutableStateOf(target in setOf("settings.gitHub.token", "settings.gitHub.signInWithToken")) }
     var token by remember { mutableStateOf("") }
     TextButton(onClick = { open = !open }, contentPadding = PaddingValues(0.dp)) {
@@ -372,7 +372,7 @@ private fun GitSetupCard(state: GitHubManager.State, cardBg: Color) {
         Column(Modifier.searchableSetting(SettingsSection.GITHUB_IDENTITY, L.settings.gitHub.git, hint = L.settings.gitHub.withoutThisGitAsksForA, keywords = "credential helper https login")
             .fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(L.settings.gitHub.git, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
-            com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!state.gitInstalled, "settings.gitHub.git", L.settings.gitHub.git) { true }
+            com.sonic.fast.ai.ui.settings.search.searchDependency(!state.gitInstalled, "settings.gitHub.git", L.settings.gitHub.git) { true }
             if (!state.gitInstalled) {
                 Text(when {
                     GitHubManager.remote -> L.settings.connections.serverGit

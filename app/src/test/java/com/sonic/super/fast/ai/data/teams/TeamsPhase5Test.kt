@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.teams
+package com.sonic.fast.ai.data.teams
 
-import com.sonic.`super`.fast.ai.data.teams.growth.GrowthText
+import com.sonic.fast.ai.data.teams.growth.GrowthText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

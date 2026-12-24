@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.data.remote.services
+package com.sonic.fast.ai.data.remote.services
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.domain.model.McpServerSpec
-import com.sonic.`super`.fast.ai.domain.model.McpServerState
-import com.sonic.`super`.fast.ai.domain.model.McpToolInfo
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.domain.model.McpServerSpec
+import com.sonic.fast.ai.domain.model.McpServerState
+import com.sonic.fast.ai.domain.model.McpToolInfo
 import exa.language_server_pb.GetMcpServerStatesRequest
 import exa.language_server_pb.RefreshMcpServersRequest
 import exa.language_server_pb.ToggleMcpServerRequest

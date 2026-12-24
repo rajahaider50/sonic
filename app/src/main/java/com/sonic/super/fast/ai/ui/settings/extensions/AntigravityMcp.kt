@@ -1,18 +1,18 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import com.sonic.`super`.fast.ai.data.remote.McpDeviceId
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.domain.model.McpServerState
-import com.sonic.`super`.fast.ai.domain.model.McpServerSpec
-import com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager
-import com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard
-import com.sonic.`super`.fast.ai.ui.settings.agents.AgentColumn
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.search.searchTarget
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.remote.McpDeviceId
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.domain.model.McpServerState
+import com.sonic.fast.ai.domain.model.McpServerSpec
+import com.sonic.fast.ai.ui.browser.BrowserExtensionManager
+import com.sonic.fast.ai.ui.settings.agents.AgentCard
+import com.sonic.fast.ai.ui.settings.agents.AgentColumn
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.search.searchTarget
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -58,10 +58,10 @@ internal fun AntigravityMcp(
 ) {
     var showDialog by remember { mutableStateOf(false) }
     var choosePlugin by rememberSaveable { mutableStateOf(false) }
-    val wantedServer = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.id
-    com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(!isLoading && wantedServer?.startsWith("mcp:") == true &&
+    val wantedServer = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.id
+    com.sonic.fast.ai.ui.settings.search.missingSearchItem(!isLoading && wantedServer?.startsWith("mcp:") == true &&
         mcpServers.none { "mcp:${it.name}" == wantedServer })
-    var showReaDialog by com.sonic.`super`.fast.ai.ui.settings.rememberReaEditor()
+    var showReaDialog by com.sonic.fast.ai.ui.settings.rememberReaEditor()
     var serverToEdit by remember { mutableStateOf<McpServerSpec?>(null) }
     var serverToDelete by remember { mutableStateOf<String?>(null) }
     val serverList = remember { BringIntoViewRequester() }
@@ -76,7 +76,7 @@ internal fun AntigravityMcp(
             if (isLoading || isRefreshing) LinearProgressIndicator(Modifier.fillMaxWidth())
             McpNotice(errorMessage, statusMessage, onClearStatus)
             val deviceHeaders = mapOf(McpDeviceId.HEADER to deviceId)
-            val bridge = com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer
+            val bridge = com.sonic.fast.ai.data.remote.AndroidLocalBridgeServer
             val local = "http://127.0.0.1:${bridge.DEFAULT_PORT}"
             fun localSpec(name: String, path: String) =
                 McpServerSpec(serverName = name, serverUrl = "$local$path", headers = deviceHeaders)
@@ -85,8 +85,8 @@ internal fun AntigravityMcp(
                 it.name == spec.serverName || (bridge.isDeveloperMcpName(spec.serverName) && bridge.isDeveloperMcpName(it.name))
             }
             // the Network Interceptor preset only while it is on (Settings → Network Interceptor)
-            val netcapOn by com.sonic.`super`.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
-            com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!netcapOn, "settings.dialog.quickPresetsTemplates", L.settings.dialog.quickPresetsTemplates) { it == "netcap.preset.title" }
+            val netcapOn by com.sonic.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
+            com.sonic.fast.ai.ui.settings.search.searchDependency(!netcapOn, "settings.dialog.quickPresetsTemplates", L.settings.dialog.quickPresetsTemplates) { it == "netcap.preset.title" }
             val presets = listOfNotNull(
                 McpPreset(Modifier.searchableSetting(SettingsSection.MCP, L.common.customPluginMcp,
                     hint = L.common.pickAnInstalledPlugin), L.common.customPluginMcp, L.common.pickAnInstalledPlugin,
@@ -124,7 +124,7 @@ internal fun AntigravityMcp(
                 McpPreset(Modifier.searchableSetting(SettingsSection.MCP, L.settings.extensions.rea),
                     L.settings.extensions.rea, L.settings.dialog.reverseEngineeringApkNative, Icons.Outlined.BugReport, null,
                     onClick = { showReaDialog = true },
-                    added = mcpServers.any { it.spec?.serverUrl.isNullOrBlank() && com.sonic.`super`.fast.ai.data.rea.ReaManager.isReaCommand(it.spec?.command) })
+                    added = mcpServers.any { it.spec?.serverUrl.isNullOrBlank() && com.sonic.fast.ai.data.rea.ReaManager.isReaCommand(it.spec?.command) })
             ).filterNotNull()
             McpPresets(presets, mcpServers.size, serverList, L.settings.dialog.quickPresetsTemplates,
                 Modifier.searchableSetting(SettingsSection.MCP, L.settings.dialog.quickPresetsTemplates,
@@ -203,7 +203,7 @@ internal fun AntigravityMcp(
     // REA preset (the same in every agent's MCP settings): a stdio server running the rea-mcp launcher
     if (showReaDialog && !isLoading) {
         val reaServers = mcpServers.mapNotNull { srv ->
-            srv.spec?.takeIf { it.serverUrl.isBlank() && com.sonic.`super`.fast.ai.data.rea.ReaManager.isReaCommand(it.command) }?.let { srv.name to it }
+            srv.spec?.takeIf { it.serverUrl.isBlank() && com.sonic.fast.ai.data.rea.ReaManager.isReaCommand(it.command) }?.let { srv.name to it }
         }.toMap()
         ReaServerDialog(
             agent = L.common.antigravity,
@@ -213,7 +213,7 @@ internal fun AntigravityMcp(
             onDismiss = { showReaDialog = false },
             onSave = { name, env ->
                 val base = reaServers[name] ?: McpServerSpec(serverName = name)
-                onSaveServer(base.copy(serverName = name, command = com.sonic.`super`.fast.ai.data.rea.ReaManager.LAUNCHER, args = emptyList(), env = env), null)
+                onSaveServer(base.copy(serverName = name, command = com.sonic.fast.ai.data.rea.ReaManager.LAUNCHER, args = emptyList(), env = env), null)
                 showReaDialog = false
             },
             onOpenRea = onOpenRea,

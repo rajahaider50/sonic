@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.ui.opencode
+package com.sonic.fast.ai.ui.opencode
 
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
-import com.sonic.`super`.fast.ai.ui.components.ChatToastType
-import com.sonic.`super`.fast.ai.ui.components.OpenCodeAccent
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeChatBackend
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.fast.ai.ui.chat.ChatViewModelHolder
+import com.sonic.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.ChatToastType
+import com.sonic.fast.ai.ui.components.OpenCodeAccent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager

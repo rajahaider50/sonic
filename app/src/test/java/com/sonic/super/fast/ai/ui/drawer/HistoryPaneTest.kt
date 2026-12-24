@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.ui.drawer
+package com.sonic.fast.ai.ui.drawer
 
-import com.sonic.`super`.fast.ai.data.teams.ChatKind
-import com.sonic.`super`.fast.ai.data.teams.TeamChat
-import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.data.teams.ChatKind
+import com.sonic.fast.ai.data.teams.TeamChat
+import com.sonic.fast.ai.domain.model.Conversation
 import org.junit.Assert.*
 import org.junit.Test
 

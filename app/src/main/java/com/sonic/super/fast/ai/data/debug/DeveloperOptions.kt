@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.debug
+package com.sonic.fast.ai.data.debug
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.updater.BetaUpdates
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.updater.BetaUpdates
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.runtime.getValue

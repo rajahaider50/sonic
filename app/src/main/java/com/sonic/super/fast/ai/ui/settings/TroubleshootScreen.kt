@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -72,12 +72,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.debug.Troubleshoot
-import com.sonic.`super`.fast.ai.data.debug.Troubleshoot.Level
-import com.sonic.`super`.fast.ai.data.local.LocalServerManager
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.fast.ai.data.debug.Troubleshoot
+import com.sonic.fast.ai.data.debug.Troubleshoot.Level
+import com.sonic.fast.ai.data.local.LocalServerManager
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.theme.AppColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.isActive
@@ -106,7 +106,7 @@ internal fun TroubleshootScreen(onNavigate: (SettingsSection) -> Unit) {
     var waiting by remember { mutableStateOf(false) }
     var lastRun by remember { mutableIntStateOf(-1) }
     val foreground = setupForeground()
-    val unrestricted = com.sonic.`super`.fast.ai.ui.components.rememberBatteryExemption()
+    val unrestricted = com.sonic.fast.ai.ui.components.rememberBatteryExemption()
     LaunchedEffect(unrestricted) {
         if (unrestricted && result?.findings?.any { it.action == Troubleshoot.Action.OPEN_BATTERY } == true) {
             runKey++
@@ -162,7 +162,7 @@ internal fun TroubleshootScreen(onNavigate: (SettingsSection) -> Unit) {
         )
     }
 
-    com.sonic.`super`.fast.ai.ui.settings.search.SearchList(
+    com.sonic.fast.ai.ui.settings.search.SearchList(
         keyFor = { if (it.row == "settings.troubleshoot.logs") "logs-title" else "header" },
         complete = !running,
         modifier = Modifier.fillMaxSize(),
@@ -187,7 +187,7 @@ internal fun TroubleshootScreen(onNavigate: (SettingsSection) -> Unit) {
                         Troubleshoot.Action.OPEN_SERVERS -> onNavigate(SettingsSection.SERVERS)
                         Troubleshoot.Action.OPEN_AGY_CLI -> onNavigate(SettingsSection.AGY_CLI)
                         Troubleshoot.Action.OPEN_BATTERY -> {
-                            com.sonic.`super`.fast.ai.data.power.BatteryAccess.open(context)
+                            com.sonic.fast.ai.data.power.BatteryAccess.open(context)
                         }
                         Troubleshoot.Action.OPEN_AGENTS -> onNavigate(SettingsSection.AGENTS)
                         null -> Unit
@@ -246,7 +246,7 @@ private fun kindIcon(kind: Troubleshoot.Kind): ImageVector = when (kind) {
 
 @Composable
 private fun TsCard(content: @Composable () -> Unit) {
-    com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow { content() }
+    com.sonic.fast.ai.ui.settings.components.SettingsCardRow { content() }
 }
 
 @Composable

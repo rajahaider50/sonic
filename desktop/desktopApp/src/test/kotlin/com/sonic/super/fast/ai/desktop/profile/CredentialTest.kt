@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.desktop.profile
+package com.sonic.fast.ai.desktop.profile
 
-import com.sonic.`super`.fast.ai.desktop.profile.Access.Problem
+import com.sonic.fast.ai.desktop.profile.Access.Problem
 import com.sun.jna.NativeLibrary
 import java.nio.file.Files
 import kotlinx.coroutines.runBlocking

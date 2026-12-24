@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -39,10 +39,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.jarvis.Cyan
-import com.sonic.`super`.fast.ai.ui.jarvis.JarvisBotIcon
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.jarvis.Cyan
+import com.sonic.fast.ai.ui.jarvis.JarvisBotIcon
 
 /** Only a fresh chat shows the picker. Agent menus take no space in this column. */
 @Composable
@@ -77,7 +77,7 @@ fun AgentPicker(
     onOpenTeams: (() -> Unit)? = null
 ) {
     val visibleAgents = AgentKind.entries.filter { it in agents }
-    if (com.sonic.`super`.fast.ai.theme.ModernUi.compact) {
+    if (com.sonic.fast.ai.theme.ModernUi.compact) {
         CompactAgentPicker(selected, visibleAgents, statusColors, statusLabels, teamsSelected, onSelect, onNewJarvisChat, onOpenTeams, modifier)
         return
     }
@@ -114,7 +114,7 @@ fun AgentPicker(
             }
         }
         if (onOpenTeams != null) {
-            val teamsAccent = com.sonic.`super`.fast.ai.ui.teams.TeamsAccent
+            val teamsAccent = com.sonic.fast.ai.ui.teams.TeamsAccent
             val teamsBg = teamsAccent.copy(alpha = if (teamsSelected) 0.22f else 0.14f)
                 .compositeOver(MaterialTheme.colorScheme.surface)
             val description = L.common.teams
@@ -126,7 +126,7 @@ fun AgentPicker(
                     .clickable(role = Role.Button, onClick = onOpenTeams)
                     .semantics { contentDescription = description }
             ) {
-                com.sonic.`super`.fast.ai.ui.teams.TeamsEmblemIcon(26.dp, teamsAccent)
+                com.sonic.fast.ai.ui.teams.TeamsEmblemIcon(26.dp, teamsAccent)
             }
         }
     }

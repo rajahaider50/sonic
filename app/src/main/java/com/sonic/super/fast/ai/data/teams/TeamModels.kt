@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.teams
+package com.sonic.fast.ai.data.teams
 
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.AgentKind
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 

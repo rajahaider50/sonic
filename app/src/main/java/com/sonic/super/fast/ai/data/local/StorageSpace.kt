@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.local
+package com.sonic.fast.ai.data.local
 
 import android.os.Environment
 import android.os.StatFs
 import android.system.ErrnoException
 import android.system.OsConstants
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Free storage before a big install (a full phone gets "free up X" instead of a half-done install), and a plain

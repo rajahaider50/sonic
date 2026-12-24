@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.ui.drawer
+package com.sonic.fast.ai.ui.drawer
 
-import com.sonic.`super`.fast.ai.data.attention.AttentionHub
-import com.sonic.`super`.fast.ai.data.preferences.PinnedChats
-import com.sonic.`super`.fast.ai.data.preferences.NavigationChat
-import com.sonic.`super`.fast.ai.ui.components.LocalChatPinActions
-import com.sonic.`super`.fast.ai.data.teams.ChatKind
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.components.rememberBouncyLazyScroll
+import com.sonic.fast.ai.data.attention.AttentionHub
+import com.sonic.fast.ai.data.preferences.PinnedChats
+import com.sonic.fast.ai.data.preferences.NavigationChat
+import com.sonic.fast.ai.ui.components.LocalChatPinActions
+import com.sonic.fast.ai.data.teams.ChatKind
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.components.rememberBouncyLazyScroll
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.luminance
@@ -14,25 +14,25 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.contentDescription
 import top.yukonga.miuix.kmp.squircle.squircleSurface
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.theme.ModernUi
-import com.sonic.`super`.fast.ai.ui.components.ChatAnchor
-import com.sonic.`super`.fast.ai.ui.components.rememberChatAnchor
-import com.sonic.`super`.fast.ai.ui.components.chatAnchor
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.theme.ModernUi
+import com.sonic.fast.ai.ui.components.ChatAnchor
+import com.sonic.fast.ai.ui.components.rememberChatAnchor
+import com.sonic.fast.ai.ui.components.chatAnchor
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.More
 import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import com.sonic.`super`.fast.ai.ui.components.ChatContextMenu
-import com.sonic.`super`.fast.ai.ui.components.ChatDropdownMenu
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuDivider
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
+import com.sonic.fast.ai.ui.components.ChatContextMenu
+import com.sonic.fast.ai.ui.components.ChatDropdownMenu
+import com.sonic.fast.ai.ui.components.ChatMenuDivider
+import com.sonic.fast.ai.ui.components.ChatMenuRow
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
-import com.sonic.`super`.fast.ai.ui.components.AgentLogo
-import com.sonic.`super`.fast.ai.ui.components.label
-import com.sonic.`super`.fast.ai.ui.teams.MemberFace
-import com.sonic.`super`.fast.ai.ui.teams.StackedMemberFaces
-import com.sonic.`super`.fast.ai.ui.teams.TeamsEmblemIcon
+import com.sonic.fast.ai.ui.components.AgentLogo
+import com.sonic.fast.ai.ui.components.label
+import com.sonic.fast.ai.ui.teams.MemberFace
+import com.sonic.fast.ai.ui.teams.StackedMemberFaces
+import com.sonic.fast.ai.ui.teams.TeamsEmblemIcon
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import androidx.compose.foundation.BorderStroke
@@ -66,8 +66,8 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.outlined.Cloud
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
-import com.sonic.`super`.fast.ai.ui.components.ChatToastType
+import com.sonic.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.ChatToastType
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -79,44 +79,44 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import com.sonic.`super`.fast.ai.ui.components.chatMenuWindowSize
+import com.sonic.fast.ai.ui.components.chatMenuWindowSize
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
-import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.data.remote.AgyHubClient
+import com.sonic.fast.ai.domain.model.Conversation
 import androidx.compose.foundation.border
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Description
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.theme.GeminiBlue
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.theme.GeminiBlue
 import androidx.compose.material.icons.outlined.Share
-import com.sonic.`super`.fast.ai.ui.components.ConversationExportHelper
-import com.sonic.`super`.fast.ai.ui.components.ConversationShareHelper
-import com.sonic.`super`.fast.ai.ui.components.DrawerEngineWarmingUpView
-import com.sonic.`super`.fast.ai.ui.components.SidebarChatListSkeleton
+import com.sonic.fast.ai.ui.components.ConversationExportHelper
+import com.sonic.fast.ai.ui.components.ConversationShareHelper
+import com.sonic.fast.ai.ui.components.DrawerEngineWarmingUpView
+import com.sonic.fast.ai.ui.components.SidebarChatListSkeleton
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.mergedIntoRow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
 
 @Composable
 internal fun ChatHistoryDrawer(
     pane: HistoryPaneState = rememberHistoryPaneState(),
     conversations: List<Conversation>,
     currentConversationId: String?,
-    activeInstances: List<com.sonic.`super`.fast.ai.data.remote.AgyActiveInstance> = emptyList(),
+    activeInstances: List<com.sonic.fast.ai.data.remote.AgyActiveInstance> = emptyList(),
     isLoading: Boolean = false,
     hasReceivedInitialSync: Boolean = false,
-    systemConnectionState: com.sonic.`super`.fast.ai.data.remote.SystemConnectionState = com.sonic.`super`.fast.ai.data.remote.SystemConnectionState.Offline,
+    systemConnectionState: com.sonic.fast.ai.data.remote.SystemConnectionState = com.sonic.fast.ai.data.remote.SystemConnectionState.Offline,
     errorMessage: String? = null,
     isStreaming: Boolean = false,
     authInfo: AgyHubClient.AgyAuthInfo = AgyHubClient.AgyAuthInfo(),
@@ -143,7 +143,7 @@ internal fun ChatHistoryDrawer(
     onCancelLogin: () -> Unit = {},
     isOpen: Boolean = true,
     waitingForUser: Boolean = false,
-    loadHistoryMessages: (suspend (Conversation) -> List<com.sonic.`super`.fast.ai.domain.model.ChatMessage>)? = null,
+    loadHistoryMessages: (suspend (Conversation) -> List<com.sonic.fast.ai.domain.model.ChatMessage>)? = null,
     /** One profile button for all enabled agents. */
     onOpenAccounts: (() -> Unit)? = null,
     /** Antigravity runs: its hub start-up and first sync drive the list's loading states. */
@@ -153,11 +153,11 @@ internal fun ChatHistoryDrawer(
     jarvisEnabled: Boolean = false,
     jarvisConversations: List<Conversation> = emptyList(),
     /** Starts a Jarvis text chat (the command center) with that agent, or Jarvis' own agent for null. */
-    onNewJarvisChat: ((com.sonic.`super`.fast.ai.domain.model.AgentKind?) -> Unit)? = null,
-    enabledAgents: Set<com.sonic.`super`.fast.ai.domain.model.AgentKind> = emptySet(),
+    onNewJarvisChat: ((com.sonic.fast.ai.domain.model.AgentKind?) -> Unit)? = null,
+    enabledAgents: Set<com.sonic.fast.ai.domain.model.AgentKind> = emptySet(),
     /** Teams is ready and has members or chats: adds the Teams menu choice and shows Group/Team chats in the list. */
     teamsEnabled: Boolean = false,
-    teamChats: List<com.sonic.`super`.fast.ai.data.teams.TeamChat> = emptyList(),
+    teamChats: List<com.sonic.fast.ai.data.teams.TeamChat> = emptyList(),
     selectedTeamChatId: String? = null,
     teamChatSpeaking: Map<String, String> = emptyMap(),
     teamChatUnread: Map<String, Int> = emptyMap(),
@@ -202,7 +202,7 @@ internal fun ChatHistoryDrawer(
         isInitialGracePeriod = false
     }
     var instanceToTerminate by remember {
-        mutableStateOf<Pair<com.sonic.`super`.fast.ai.data.remote.AgyActiveInstance, String>?>(
+        mutableStateOf<Pair<com.sonic.fast.ai.data.remote.AgyActiveInstance, String>?>(
             null
         )
     }
@@ -212,10 +212,10 @@ internal fun ChatHistoryDrawer(
     var conversationToDelete by remember { mutableStateOf<Conversation?>(null) }
     val context = LocalContext.current
     // the Ubuntu chroot in use: the Exit dialog asks whether it stops too (preset from its exit setting)
-    val chrootInUse = remember(showExitConfirmDialog) { com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.isActiveNow() }
+    val chrootInUse = remember(showExitConfirmDialog) { com.sonic.fast.ai.data.local.chroot.ChrootManager.isActiveNow() }
     var stopChrootOnExit by remember(showExitConfirmDialog) {
-        mutableStateOf(com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.isActiveNow() &&
-            com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.exitBehavior(context) != com.sonic.`super`.fast.ai.data.local.chroot.ChrootExitBehavior.KEEP_RUNNING)
+        mutableStateOf(com.sonic.fast.ai.data.local.chroot.ChrootManager.isActiveNow() &&
+            com.sonic.fast.ai.data.local.chroot.ChrootManager.exitBehavior(context) != com.sonic.fast.ai.data.local.chroot.ChrootExitBehavior.KEEP_RUNNING)
     }
     // pinned chats (app level, by conversation id) sit at the top of the list
     remember { PinnedChats.init(context) }
@@ -226,7 +226,7 @@ internal fun ChatHistoryDrawer(
     val jarvisFilter = filter.source == HistorySource.Jarvis
     val teamsFilter = filter.source == HistorySource.Teams
     val teamVersion = if (teamsEnabled && (teamsFilter || searchQuery.isNotBlank())) {
-        com.sonic.`super`.fast.ai.data.teams.TeamCore.version.collectAsState().value
+        com.sonic.fast.ai.data.teams.TeamCore.version.collectAsState().value
     } else 0L
     val options = HistoryOptions(filter, searchQuery, grouped, archived, state.parents, state.groups,
         teamsEnabled, teamVersion)
@@ -255,7 +255,7 @@ internal fun ChatHistoryDrawer(
     }
     val rowMarker = ModernUi.marker
     val teamsHasUnread = remember(HistoryRef(teamChatUnread)) { teamChatUnread.values.any { it > 0 } }
-    var teamChatToDelete by remember { mutableStateOf<com.sonic.`super`.fast.ai.data.teams.TeamChat?>(null) }
+    var teamChatToDelete by remember { mutableStateOf<com.sonic.fast.ai.data.teams.TeamChat?>(null) }
     val currentTeam = remember(HistoryRef(teamChats), teamsEnabled, selectedTeamChatId) {
         if (teamsEnabled && selectedTeamChatId != null) teamChats.firstOrNull { it.id == selectedTeamChatId } else null
     }
@@ -472,23 +472,23 @@ internal fun ChatHistoryDrawer(
                     onClick = {
                         showExitConfirmDialog = false
                         if (chrootInUse) {
-                            val saved = com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.exitBehavior(context)
-                            com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.exitOverride = when {
-                                !stopChrootOnExit -> com.sonic.`super`.fast.ai.data.local.chroot.ChrootExitBehavior.KEEP_RUNNING
-                                saved != com.sonic.`super`.fast.ai.data.local.chroot.ChrootExitBehavior.KEEP_RUNNING -> saved
-                                else -> com.sonic.`super`.fast.ai.data.local.chroot.ChrootExitBehavior.STOP_ALL
+                            val saved = com.sonic.fast.ai.data.local.chroot.ChrootManager.exitBehavior(context)
+                            com.sonic.fast.ai.data.local.chroot.ChrootManager.exitOverride = when {
+                                !stopChrootOnExit -> com.sonic.fast.ai.data.local.chroot.ChrootExitBehavior.KEEP_RUNNING
+                                saved != com.sonic.fast.ai.data.local.chroot.ChrootExitBehavior.KEEP_RUNNING -> saved
+                                else -> com.sonic.fast.ai.data.local.chroot.ChrootExitBehavior.STOP_ALL
                             }
                         }
                         try {
-                            com.sonic.`super`.fast.ai.data.service.SonicService.stop(context)
+                            com.sonic.fast.ai.data.service.SonicService.stop(context)
                         } catch (e: Exception) {
                             Log.e("ChatHistoryDrawer", "Error stopping service", e)
                             try {
-                                com.sonic.`super`.fast.ai.data.local.LocalServerManager.forceKillAll()
+                                com.sonic.fast.ai.data.local.LocalServerManager.forceKillAll()
                             } catch (_: Exception) {
                             }
                             try {
-                                com.sonic.`super`.fast.ai.data.local.LocalTerminalManager.closeAll()
+                                com.sonic.fast.ai.data.local.LocalTerminalManager.closeAll()
                             } catch (_: Exception) {
                             }
                             (context as? android.app.Activity)?.finishAffinity()
@@ -568,18 +568,18 @@ internal fun ChatHistoryDrawer(
     val noChats = count == 0 && ready
     val showStatusRow = noChats && isOpen
     val waitingForHub = agyEnabled && conversations.isEmpty() && noChats
-    val warming = waitingForHub && (systemConnectionState.status == com.sonic.`super`.fast.ai.data.remote.SystemStatus.STARTING ||
-        systemConnectionState.status == com.sonic.`super`.fast.ai.data.remote.SystemStatus.ACQUIRING_CSRF ||
-        (systemConnectionState.status == com.sonic.`super`.fast.ai.data.remote.SystemStatus.OFFLINE && isInitialGracePeriod))
+    val warming = waitingForHub && (systemConnectionState.status == com.sonic.fast.ai.data.remote.SystemStatus.STARTING ||
+        systemConnectionState.status == com.sonic.fast.ai.data.remote.SystemStatus.ACQUIRING_CSRF ||
+        (systemConnectionState.status == com.sonic.fast.ai.data.remote.SystemStatus.OFFLINE && isInitialGracePeriod))
     val loading = waitingForHub && (!hasReceivedInitialSync || isLoading) && errorMessage.isNullOrBlank()
     val bounce = rememberBouncyLazyScroll(state.list, edgeFeedback = true)
     val accounts: (() -> Unit)? = onOpenAccounts ?: if (agyEnabled) ({
         when {
             isAuthBusy -> showSigningInProgressDialog = true
-            systemConnectionState.status == com.sonic.`super`.fast.ai.data.remote.SystemStatus.READY -> showProfileDialog = true
-            systemConnectionState.status == com.sonic.`super`.fast.ai.data.remote.SystemStatus.UNAUTHENTICATED -> onLogin()
-            systemConnectionState.status == com.sonic.`super`.fast.ai.data.remote.SystemStatus.OFFLINE ||
-                systemConnectionState.status == com.sonic.`super`.fast.ai.data.remote.SystemStatus.ERROR -> onRetry()
+            systemConnectionState.status == com.sonic.fast.ai.data.remote.SystemStatus.READY -> showProfileDialog = true
+            systemConnectionState.status == com.sonic.fast.ai.data.remote.SystemStatus.UNAUTHENTICATED -> onLogin()
+            systemConnectionState.status == com.sonic.fast.ai.data.remote.SystemStatus.OFFLINE ||
+                systemConnectionState.status == com.sonic.fast.ai.data.remote.SystemStatus.ERROR -> onRetry()
             else -> onCheckAuth()
         }
     }) else null
@@ -773,10 +773,10 @@ private fun HistorySection(
 
 private object AndroidHistoryTeamLookup : HistoryTeamLookup {
     override fun isMemberChat(chatId: String): Boolean =
-        com.sonic.`super`.fast.ai.data.teams.TeamCore.memberOfListedChat(chatId) != null
+        com.sonic.fast.ai.data.teams.TeamCore.memberOfListedChat(chatId) != null
 
     override fun memberName(memberId: String): String? =
-        com.sonic.`super`.fast.ai.data.teams.TeamCore.member(memberId)?.name
+        com.sonic.fast.ai.data.teams.TeamCore.member(memberId)?.name
 }
 
 private fun DateSection.label(): String = when (this) {
@@ -889,7 +889,7 @@ private fun ChatHistoryItemRow(
     isSelected: Boolean,
     marker: ModernUi.Marker,
     isJarvis: Boolean,
-    activeInst: com.sonic.`super`.fast.ai.data.remote.AgyActiveInstance?,
+    activeInst: com.sonic.fast.ai.data.remote.AgyActiveInstance?,
     project: String?,
     showProject: Boolean,
     running: Boolean,
@@ -899,7 +899,7 @@ private fun ChatHistoryItemRow(
     onSelectConversation: (String) -> Unit,
     onForkConversation: (String) -> Unit,
     onRequestDelete: (Conversation) -> Unit,
-    onTerminateInstance: (com.sonic.`super`.fast.ai.data.remote.AgyActiveInstance, String) -> Unit,
+    onTerminateInstance: (com.sonic.fast.ai.data.remote.AgyActiveInstance, String) -> Unit,
     isPinned: Boolean,
     onTogglePin: (() -> Unit)?,
     claudeActions: ClaudeDrawerActions?
@@ -907,17 +907,17 @@ private fun ChatHistoryItemRow(
     val conv = row.chat
     val nested = row.depth > 0
     val dot = when {
-        waiting -> com.sonic.`super`.fast.ai.theme.AppColors.warning
+        waiting -> com.sonic.fast.ai.theme.AppColors.warning
         failed -> MaterialTheme.colorScheme.error
         running -> MaterialTheme.colorScheme.primary
-        activeInst != null -> com.sonic.`super`.fast.ai.theme.AppColors.success
-        background -> com.sonic.`super`.fast.ai.theme.AppColors.warning
+        activeInst != null -> com.sonic.fast.ai.theme.AppColors.success
+        background -> com.sonic.fast.ai.theme.AppColors.warning
         else -> null
     }
     var showActions by remember(conv.id) { mutableStateOf(false) }
     var showRename by remember(conv.id) { mutableStateOf(false) }
     val menuAnchor = rememberChatAnchor(conv.id)
-    val member = if (nested || isJarvis) null else com.sonic.`super`.fast.ai.data.teams.TeamCore.memberOfListedChat(conv.id)
+    val member = if (nested || isJarvis) null else com.sonic.fast.ai.data.teams.TeamCore.memberOfListedChat(conv.id)
     val agentLabel = conv.agent.label()
     val title = conv.subagentRole?.takeIf { nested && it.isNotBlank() }
         ?: conv.title.ifBlank { L.drawer.chatHistoryDrawer.noTitle }
@@ -925,7 +925,7 @@ private fun ChatHistoryItemRow(
     val time = formatRelativeTime(conv.updatedAt)
     val details = marker != ModernUi.Marker.HIDDEN
     val subtitle = if (details) listOfNotNull(
-        project?.takeIf { showProject && !nested }?.let { com.sonic.`super`.fast.ai.data.remote.HostFileUri.name(it) }?.takeIf { it.isNotBlank() },
+        project?.takeIf { showProject && !nested }?.let { com.sonic.fast.ai.data.remote.HostFileUri.name(it) }?.takeIf { it.isNotBlank() },
         time.takeIf { it.isNotBlank() }
     ).joinToString(" · ") else null
     val status = when {
@@ -970,8 +970,8 @@ private fun ChatHistoryItemRow(
                 when {
                     member != null -> TeamMarker(marker, L.common.teams) { size -> MemberFace(member, size) }
                     isJarvis -> SessionMarker(marker, L.common.jarvis) { size, mono ->
-                        com.sonic.`super`.fast.ai.ui.jarvis.JarvisBotIcon(
-                            size, if (mono) MaterialTheme.colorScheme.onSurfaceVariant else com.sonic.`super`.fast.ai.ui.jarvis.Cyan, jarvisTint(mono)
+                        com.sonic.fast.ai.ui.jarvis.JarvisBotIcon(
+                            size, if (mono) MaterialTheme.colorScheme.onSurfaceVariant else com.sonic.fast.ai.ui.jarvis.Cyan, jarvisTint(mono)
                         )
                     }
                     conv.isCloud -> SessionMarker(marker, L.drawer.chatHistoryDrawer.cloudChat) { size, mono ->
@@ -993,7 +993,7 @@ private fun ChatHistoryItemRow(
                         .a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Spacer(Modifier.size(6.dp).background(dot ?: com.sonic.`super`.fast.ai.theme.AppColors.success, CircleShape))
+                    Spacer(Modifier.size(6.dp).background(dot ?: com.sonic.fast.ai.theme.AppColors.success, CircleShape))
                 }
             } else if (dot != null) StatusDot(dot)
         }
@@ -1016,7 +1016,7 @@ private fun ChatHistoryItemRow(
 
 /** A chat has a menu (sidebar long press, chat header ⋮) unless it is a read-only chat of another agent than Claude Code. */
 internal fun conversationHasActions(conv: Conversation): Boolean =
-    !conv.readOnly || conv.agent == com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE
+    !conv.readOnly || conv.agent == com.sonic.fast.ai.domain.model.AgentKind.CLAUDE
 
 /** Renames [conv] (every agent goes through [claudeActions]; AGY renames go to the daemon annotations). */
 @Composable
@@ -1055,12 +1055,12 @@ internal fun chatActionGroups(
     onRename: () -> Unit,
     onClose: () -> Unit
 ): List<List<ChatAction>> {
-    val copyText = com.sonic.`super`.fast.ai.ui.components.rememberChatCopy()
+    val copyText = com.sonic.fast.ai.ui.components.rememberChatCopy()
     val context = LocalContext.current
-    val snackbarHostState = com.sonic.`super`.fast.ai.ui.components.LocalSnackbarHostState.current
-    val isClaudeConv = conv.agent == com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE
+    val snackbarHostState = com.sonic.fast.ai.ui.components.LocalSnackbarHostState.current
+    val isClaudeConv = conv.agent == com.sonic.fast.ai.domain.model.AgentKind.CLAUDE
     // Claude Code and OpenCode chats: renamed, exported and shared through claudeActions (routed by agent)
-    val isAgentConv = conv.agent != com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY
+    val isAgentConv = conv.agent != com.sonic.fast.ai.domain.model.AgentKind.AGY
     val chatPins = LocalChatPinActions.current
     fun action(icon: ImageVector, label: String, danger: Boolean = false, run: () -> Unit) =
         ChatAction(icon, label, danger) {
@@ -1134,7 +1134,7 @@ internal fun chatActionGroups(
         })
         // an icon on the home screen that opens this chat (Settings → Home screen has widgets too)
         if (!conv.readOnly && conv.parentConversationId == null) add(action(Icons.Outlined.AppShortcut, L.common.addToHomeScreen) {
-            com.sonic.`super`.fast.ai.data.homescreen.HomeShortcuts.pinChat(context, conv.id, conv.agent, conv.title)
+            com.sonic.fast.ai.data.homescreen.HomeShortcuts.pinChat(context, conv.id, conv.agent, conv.title)
         })
     }
     val more = buildList {
@@ -1201,7 +1201,7 @@ internal fun DeleteChatDialog(targetConv: Conversation, onDismiss: () -> Unit, o
                 onClick = {
                     val id = targetConv.id
                     onDismiss()
-                    com.sonic.`super`.fast.ai.data.preferences.PinnedChats.setPinned(id, false)
+                    com.sonic.fast.ai.data.preferences.PinnedChats.setPinned(id, false)
                     onDelete(id)
                 },
                 colors = ButtonDefaults.buttonColors(
@@ -1267,7 +1267,7 @@ internal fun ChatHeaderActionsMenu(
     onDeleteConversation: (String) -> Unit
 ) {
     val scope = rememberCoroutineScope()
-    val pinnedIds by com.sonic.`super`.fast.ai.data.preferences.PinnedChats.ids.collectAsState()
+    val pinnedIds by com.sonic.fast.ai.data.preferences.PinnedChats.ids.collectAsState()
     var renameTarget by remember { mutableStateOf<Conversation?>(null) }
     var deleteTarget by remember { mutableStateOf<Conversation?>(null) }
     renameTarget?.let { target ->
@@ -1276,7 +1276,7 @@ internal fun ChatHeaderActionsMenu(
     deleteTarget?.let { target ->
         DeleteChatDialog(target, onDismiss = { deleteTarget = null }, onDelete = onDeleteConversation)
     }
-    val reserved = com.sonic.`super`.fast.ai.ui.components.embeddedTabClearance()
+    val reserved = com.sonic.fast.ai.ui.components.embeddedTabClearance()
     val windowHeight = chatMenuWindowSize().height - with(LocalDensity.current) { reserved.roundToPx() }
     val halfWindow = with(LocalDensity.current) { windowHeight.toDp() / 2 }
     ChatDropdownMenu(
@@ -1309,7 +1309,7 @@ internal fun ChatHeaderActionsMenu(
                     scope = scope,
                     isPinned = isPinned,
                     onTogglePin = if (topLevel) {
-                        { com.sonic.`super`.fast.ai.data.preferences.PinnedChats.setPinned(conv.id, !isPinned) }
+                        { com.sonic.fast.ai.data.preferences.PinnedChats.setPinned(conv.id, !isPinned) }
                     } else null,
                     claudeActions = claudeActions,
                     onForkConversation = onForkConversation,
@@ -1334,7 +1334,7 @@ internal fun ChatHeaderActionsMenu(
                 if (title.isNotBlank()) ChatMenuDivider()
                 ChatMenuGroups(groups)
                 // Teams: hand this chat to a member
-                com.sonic.`super`.fast.ai.ui.teams.TeamChatMenuItems(conv = conv, onClose = onDismiss)
+                com.sonic.fast.ai.ui.teams.TeamChatMenuItems(conv = conv, onClose = onDismiss)
             }
         }
     }
@@ -1342,7 +1342,7 @@ internal fun ChatHeaderActionsMenu(
 
 /** Claude-specific chat actions for the sidebar (Claude chats are loaded and renamed through the bridge). */
 class ClaudeDrawerActions(
-    val loadMessages: suspend (String) -> List<com.sonic.`super`.fast.ai.domain.model.ChatMessage>,
+    val loadMessages: suspend (String) -> List<com.sonic.fast.ai.domain.model.ChatMessage>,
     val rename: (String, String) -> Unit,
     /** Stops the chat's process (when idle) so its next message starts one with the current provider settings; the callback gets a message. */
     val restart: (String, (String) -> Unit) -> Unit,
@@ -1357,10 +1357,10 @@ class ClaudeDrawerActions(
  */
 @Composable
 private fun JarvisNewChatRow(
-    @Suppress("UNUSED_PARAMETER") agents: List<com.sonic.`super`.fast.ai.domain.model.AgentKind>,
-    onNew: (com.sonic.`super`.fast.ai.domain.model.AgentKind?) -> Unit
+    @Suppress("UNUSED_PARAMETER") agents: List<com.sonic.fast.ai.domain.model.AgentKind>,
+    onNew: (com.sonic.fast.ai.domain.model.AgentKind?) -> Unit
 ) {
-    val accent = com.sonic.`super`.fast.ai.ui.jarvis.Cyan
+    val accent = com.sonic.fast.ai.ui.jarvis.Cyan
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1372,7 +1372,7 @@ private fun JarvisNewChatRow(
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        com.sonic.`super`.fast.ai.ui.jarvis.JarvisBotIcon(26.dp, accent, animated = false)
+        com.sonic.fast.ai.ui.jarvis.JarvisBotIcon(26.dp, accent, animated = false)
         Spacer(modifier = Modifier.width(10.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(L.drawer.chatHistoryDrawer.newJarvisChat, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
@@ -1395,7 +1395,7 @@ private fun TeamsDrawerQuickActions(
     onNewMemberChat: (() -> Unit)?,
     onOpenTeamsHub: (() -> Unit)?
 ) {
-    val accent = com.sonic.`super`.fast.ai.ui.teams.TeamsAccent
+    val accent = com.sonic.fast.ai.ui.teams.TeamsAccent
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         if (onNewGroupChat != null) {
             Row(
@@ -1408,7 +1408,7 @@ private fun TeamsDrawerQuickActions(
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                com.sonic.`super`.fast.ai.ui.teams.TeamsEmblemIcon(26.dp, accent)
+                com.sonic.fast.ai.ui.teams.TeamsEmblemIcon(26.dp, accent)
                 Spacer(modifier = Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -1476,7 +1476,7 @@ private fun TeamsDrawerQuickActions(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
                         ) {
-                            com.sonic.`super`.fast.ai.ui.teams.TeamsEmblemIcon(14.dp, accent)
+                            com.sonic.fast.ai.ui.teams.TeamsEmblemIcon(14.dp, accent)
                             Spacer(modifier = Modifier.width(5.dp))
                             Text(
                                 text = L.teams.drawer.openTeams,
@@ -1500,7 +1500,7 @@ private fun TeamsDrawerQuickActions(
 private fun TeamChatDrawerRow(
     state: HistoryListState,
     rowKey: String,
-    chat: com.sonic.`super`.fast.ai.data.teams.TeamChat,
+    chat: com.sonic.fast.ai.data.teams.TeamChat,
     marker: ModernUi.Marker,
     isSelected: Boolean,
     isSpeaking: Boolean,
@@ -1513,8 +1513,8 @@ private fun TeamChatDrawerRow(
     onRequestDelete: (() -> Unit)?
 ) {
     val kindLabel = when (chat.kind) {
-        com.sonic.`super`.fast.ai.data.teams.ChatKind.TEAM -> L.teams.drawer.teamLabel
-        com.sonic.`super`.fast.ai.data.teams.ChatKind.GROUP -> L.teams.drawer.groupLabel
+        com.sonic.fast.ai.data.teams.ChatKind.TEAM -> L.teams.drawer.teamLabel
+        com.sonic.fast.ai.data.teams.ChatKind.GROUP -> L.teams.drawer.groupLabel
         else -> L.teams.drawer.sideChats
     }
     val muted = chat.mutedUntil > System.currentTimeMillis()
@@ -1540,13 +1540,13 @@ private fun TeamChatDrawerRow(
                 if (details) {
                     TeamMarker(marker, kindLabel) { size ->
                         val faces = remember(chat.memberIds) {
-                            chat.memberIds.asSequence().mapNotNull { com.sonic.`super`.fast.ai.data.teams.TeamCore.member(it) }.take(3).toList()
+                            chat.memberIds.asSequence().mapNotNull { com.sonic.fast.ai.data.teams.TeamCore.member(it) }.take(3).toList()
                         }
                         StackedMemberFaces(faces = faces, size = size)
                     }
                 }
                 if (isSpeaking) StatusDot(MaterialTheme.colorScheme.primary)
-                if (unread > 0) StatusDot(com.sonic.`super`.fast.ai.ui.teams.TeamsAccent)
+                if (unread > 0) StatusDot(com.sonic.fast.ai.ui.teams.TeamsAccent)
                 IconButton(onClick = { expanded = !expanded }, modifier = Modifier.size(40.dp)) {
                     Icon(if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
                         L.teams.teamChat.memberChats, modifier = Modifier.size(18.dp))
@@ -1594,6 +1594,6 @@ private fun TeamChatDrawerRow(
                 }
             }
         }
-        if (expanded) com.sonic.`super`.fast.ai.ui.teams.DrawerMemberChats(chat.id)
+        if (expanded) com.sonic.fast.ai.ui.teams.DrawerMemberChats(chat.id)
     }
 }

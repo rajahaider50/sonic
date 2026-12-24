@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.privatespace
+package com.sonic.fast.ai.data.privatespace
 
 import org.json.JSONArray
 import org.json.JSONObject

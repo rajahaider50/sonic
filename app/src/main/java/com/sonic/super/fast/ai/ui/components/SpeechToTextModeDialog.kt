@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -22,9 +22,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.theme.GeminiBlue
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.theme.GeminiBlue
+import com.sonic.fast.ai.i18n.L
 
 @Composable
 fun SpeechToTextModeDialog(

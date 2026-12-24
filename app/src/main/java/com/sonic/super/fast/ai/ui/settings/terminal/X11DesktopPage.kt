@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.settings.terminal
+package com.sonic.fast.ai.ui.settings.terminal
 
-import com.sonic.`super`.fast.ai.data.x11.X11DesktopManager as X11
-import com.sonic.`super`.fast.ai.data.x11.X11DesktopManager.Task
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.*
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard
-import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
+import com.sonic.fast.ai.data.x11.X11DesktopManager as X11
+import com.sonic.fast.ai.data.x11.X11DesktopManager.Task
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.*
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.connections.ConnectionCard
+import com.sonic.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchDependency
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -20,11 +20,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.data.adb.AdbConnectManager
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionColumn
-import com.sonic.`super`.fast.ai.ui.settings.chroot.ChrootRadioRow
+import com.sonic.fast.ai.data.adb.AdbConnectManager
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.ui.settings.connections.ConnectionColumn
+import com.sonic.fast.ai.ui.settings.chroot.ChrootRadioRow
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.semantics.*
 import kotlinx.coroutines.delay

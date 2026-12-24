@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.AiModel
-import com.sonic.`super`.fast.ai.domain.model.QuotaWindowUi
-import com.sonic.`super`.fast.ai.domain.model.ThinkingPreference
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.models.ModelPickerDropdown
-import com.sonic.`super`.fast.ai.ui.models.ModelPickerPanel
-import com.sonic.`super`.fast.ai.ui.models.ModelResults
-import com.sonic.`super`.fast.ai.ui.models.ModelUsage
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.AiModel
+import com.sonic.fast.ai.domain.model.QuotaWindowUi
+import com.sonic.fast.ai.domain.model.ThinkingPreference
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.models.ModelPickerDropdown
+import com.sonic.fast.ai.ui.models.ModelPickerPanel
+import com.sonic.fast.ai.ui.models.ModelResults
+import com.sonic.fast.ai.ui.models.ModelUsage
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.items

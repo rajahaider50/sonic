@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.data.teams
+package com.sonic.fast.ai.data.teams
 
-import com.sonic.`super`.fast.ai.data.teams.run.FreshChats
-import com.sonic.`super`.fast.ai.data.teams.run.TurnNotes
-import com.sonic.`super`.fast.ai.data.teams.store.TeamsDb
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.data.teams.run.FreshChats
+import com.sonic.fast.ai.data.teams.run.TurnNotes
+import com.sonic.fast.ai.data.teams.store.TeamsDb
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.MessageRole
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

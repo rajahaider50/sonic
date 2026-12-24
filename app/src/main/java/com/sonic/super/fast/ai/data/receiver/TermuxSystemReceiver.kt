@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.data.receiver
+package com.sonic.fast.ai.data.receiver
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
-import com.sonic.`super`.fast.ai.data.local.TermuxStorageSetupManager
+import com.sonic.fast.ai.data.local.TermuxStorageSetupManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 open class TermuxSystemReceiver : BroadcastReceiver() {
 
@@ -28,7 +28,7 @@ open class TermuxSystemReceiver : BroadcastReceiver() {
                     val pending = goAsync()
                     CoroutineScope(Dispatchers.Main.immediate).launch {
                         try {
-                            val result = com.sonic.`super`.fast.ai.theme.ThemeTerminal.reloadStyle(context)
+                            val result = com.sonic.fast.ai.theme.ThemeTerminal.reloadStyle(context)
                             Toast.makeText(
                                 context,
                                 if (result.fontInvalid) L.receiver.termuxSystemReceiver.invalidFontFallback

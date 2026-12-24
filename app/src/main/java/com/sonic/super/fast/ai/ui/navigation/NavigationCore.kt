@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.navigation
+package com.sonic.fast.ai.ui.navigation
 
-import com.sonic.`super`.fast.ai.AppViewMode
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.AppViewMode
+import com.sonic.fast.ai.domain.model.AgentKind
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf

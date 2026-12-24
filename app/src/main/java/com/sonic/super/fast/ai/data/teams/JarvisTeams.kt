@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.data.teams
+package com.sonic.fast.ai.data.teams
 
-import com.sonic.`super`.fast.ai.data.teams.chats.ChatEngine
-import com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds
-import com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine
+import com.sonic.fast.ai.data.teams.chats.ChatEngine
+import com.sonic.fast.ai.data.teams.safety.TeamNeeds
+import com.sonic.fast.ai.data.teams.tasks.TaskEngine
 import kotlinx.coroutines.launch
 
 /**
@@ -19,7 +19,7 @@ object JarvisTeams {
         return buildString {
             appendLine("Members:")
             members.forEach { m ->
-                appendLine("- ${m.name}${if (m.role.isNotBlank()) " · ${m.role}" else ""} · ${com.sonic.`super`.fast.ai.data.teams.health.MemberHealth.agentName(m.agentKind)} · ${c.stateLine(m.id)}")
+                appendLine("- ${m.name}${if (m.role.isNotBlank()) " · ${m.role}" else ""} · ${com.sonic.fast.ai.data.teams.health.MemberHealth.agentName(m.agentKind)} · ${c.stateLine(m.id)}")
             }
             c.teams.value.takeIf { it.isNotEmpty() }?.let { ts ->
                 appendLine("Teams:")

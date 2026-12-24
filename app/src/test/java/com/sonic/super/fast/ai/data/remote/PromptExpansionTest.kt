@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.remote
+package com.sonic.fast.ai.data.remote
 
-import com.sonic.`super`.fast.ai.ui.browser.BrowserExtension
-import com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager
+import com.sonic.fast.ai.ui.browser.BrowserExtension
+import com.sonic.fast.ai.ui.browser.BrowserExtensionManager
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -19,7 +19,7 @@ class PromptExpansionTest {
         val dir = temporary.newFolder(id)
         File(dir, "skills").mkdirs()
         File(dir, "skills/upload.md").writeText("# Upload")
-        val skill = com.sonic.`super`.fast.ai.ui.browser.ExtensionSkill("upload", "Upload", "", File(dir, "skills/upload.md").absolutePath, null)
+        val skill = com.sonic.fast.ai.ui.browser.ExtensionSkill("upload", "Upload", "", File(dir, "skills/upload.md").absolutePath, null)
         BrowserExtensionManager.instance.extensions.add(BrowserExtension(id, id, "1", "", toolCount = tools, skillCount = 1, dirPath = dir.absolutePath, skills = listOf(skill)))
         return dir
     }

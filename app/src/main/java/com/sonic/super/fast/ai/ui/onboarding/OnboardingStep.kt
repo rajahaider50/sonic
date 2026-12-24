@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.onboarding
+package com.sonic.fast.ai.ui.onboarding
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

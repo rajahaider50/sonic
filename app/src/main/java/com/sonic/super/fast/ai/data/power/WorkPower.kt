@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.power
+package com.sonic.fast.ai.data.power
 
-import com.sonic.`super`.fast.ai.domain.power.PowerOptions
-import com.sonic.`super`.fast.ai.domain.power.WorkPowerPolicy
+import com.sonic.fast.ai.domain.power.PowerOptions
+import com.sonic.fast.ai.domain.power.WorkPowerPolicy
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent

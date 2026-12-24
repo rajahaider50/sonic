@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.ui.claude
+package com.sonic.fast.ai.ui.claude
 
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.components.*
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -67,16 +67,16 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeMcpAddRequest
-import com.sonic.`super`.fast.ai.data.remote.McpDeviceId
+import com.sonic.fast.ai.data.agent.claude.ClaudeMcpAddRequest
+import com.sonic.fast.ai.data.remote.McpDeviceId
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.label
-import com.sonic.`super`.fast.ai.ui.settings.McpDeviceIdWarning
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.currentMcpDeviceId
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.label
+import com.sonic.fast.ai.ui.settings.McpDeviceIdWarning
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.currentMcpDeviceId
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.runtime.rememberCoroutineScope
@@ -93,22 +93,22 @@ internal fun ClaudeMcpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOp
     val loading by session.mcpLoading.collectAsState()
     val ops by session.mcpOps.collectAsState()
     val addError by session.mcpAddError.collectAsState()
-    val cwd = com.sonic.`super`.fast.ai.ui.settings.toolProject()
+    val cwd = com.sonic.fast.ai.ui.settings.toolProject()
     val scope = rememberCoroutineScope()
     var addDraft by remember { mutableStateOf<ClaudeMcpAddRequest?>(null) }
     var editDraft by remember { mutableStateOf<ClaudeMcpAddRequest?>(null) }
     var editError by remember { mutableStateOf<String?>(null) }
     var savingEdit by remember { mutableStateOf(false) }
-    var toDelete by remember { mutableStateOf<com.sonic.`super`.fast.ai.data.agent.claude.ClaudeMcpServer?>(null) }
+    var toDelete by remember { mutableStateOf<com.sonic.fast.ai.data.agent.claude.ClaudeMcpServer?>(null) }
     var expandedTools by remember { mutableStateOf(setOf<String>()) }
     var expandedErrors by remember { mutableStateOf(setOf<String>()) }
     var requestedServers by remember { mutableStateOf(false) }
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(session) { session.loadMcp(cwd); requestedServers = true }
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(session) { session.loadMcp(cwd); requestedServers = true }
 
     ClaudeCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                com.sonic.`super`.fast.ai.ui.settings.ToolTarget(com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE, cwd)
+                com.sonic.fast.ai.ui.settings.ToolTarget(com.sonic.fast.ai.domain.model.AgentKind.CLAUDE, cwd)
                 if (cwd == null) ToolHint(L.claude.settings.openAProjectToAlsoSee)
             }
             if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
@@ -119,13 +119,13 @@ internal fun ClaudeMcpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOp
     // quick presets, like the Antigravity MCP screen
     val serverList = remember { BringIntoViewRequester() }
     val deviceId = currentMcpDeviceId()
-    val bridge = com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer
+    val bridge = com.sonic.fast.ai.data.remote.AndroidLocalBridgeServer
     val deviceHeaders = mapOf(McpDeviceId.HEADER to deviceId)
     fun local(name: String, path: String) =
         ClaudeMcpAddRequest(name = name, transport = "http", url = "http://127.0.0.1:${bridge.DEFAULT_PORT}$path", headers = deviceHeaders)
     // the Network Interceptor preset only while it is on (Settings → Network Interceptor)
-    val netcapOn by com.sonic.`super`.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!netcapOn, "common.quickPresets", L.common.quickPresets) { it == "netcap.preset.title" }
+    val netcapOn by com.sonic.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
+    com.sonic.fast.ai.ui.settings.search.searchDependency(!netcapOn, "common.quickPresets", L.common.quickPresets) { it == "netcap.preset.title" }
     val presets = listOfNotNull(
         ClaudeMcpPreset(Modifier.searchableSetting(SettingsSection.CLAUDE_PAGE, L.common.pluginDeveloper, page = "MCP"),
             L.common.pluginDeveloper, L.claude.settings.buildTestSonicPlugins, Icons.Outlined.DeveloperMode, local(bridge.DEVELOPER_MCP_NAME, "/extension_developer")),
@@ -154,29 +154,29 @@ internal fun ClaudeMcpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOp
             ClaudeMcpAddRequest(name = "stitch", transport = "http", url = "https://stitch.googleapis.com/mcp", headers = mapOf("X-Goog-Api-Key" to "")))
     )
     var chooseWebViewExtension by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    var showReaDialog by com.sonic.`super`.fast.ai.ui.settings.rememberReaEditor()
+    var showReaDialog by com.sonic.fast.ai.ui.settings.rememberReaEditor()
     // REA servers: stdio servers running the rea-mcp launcher (name → env)
     val reaServers = servers.mapNotNull { srv ->
         val config = srv.config ?: return@mapNotNull null
         val command = (config["command"] as? JsonPrimitive)?.content
-        if (!com.sonic.`super`.fast.ai.data.rea.ReaManager.isReaCommand(command)) return@mapNotNull null
+        if (!com.sonic.fast.ai.data.rea.ReaManager.isReaCommand(command)) return@mapNotNull null
         srv.name to (config["env"] as? JsonObject)?.mapValues { (it.value as? JsonPrimitive)?.content.orEmpty() }.orEmpty()
     }.toMap()
-    if (showReaDialog && requestedServers && !loading && listError == null) com.sonic.`super`.fast.ai.ui.settings.ReaServerDialog(
+    if (showReaDialog && requestedServers && !loading && listError == null) com.sonic.fast.ai.ui.settings.ReaServerDialog(
         agent = L.common.claudeCode,
         existing = reaServers,
         takenNames = servers.map { it.name }.toSet(),
         canReplace = false,
         onDismiss = { showReaDialog = false },
         onSave = { name, env ->
-            session.addMcp(ClaudeMcpAddRequest(name = name, transport = "stdio", command = com.sonic.`super`.fast.ai.data.rea.ReaManager.LAUNCHER, env = env), cwd)
+            session.addMcp(ClaudeMcpAddRequest(name = name, transport = "stdio", command = com.sonic.fast.ai.data.rea.ReaManager.LAUNCHER, env = env), cwd)
             showReaDialog = false
         },
         onOpenRea = onOpenRea,
         onOpenGroups = onOpenReaGroups
     )
-    val extensionManager = remember { com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance }
-    if (chooseWebViewExtension) com.sonic.`super`.fast.ai.ui.settings.WebViewExtensionMcpPicker(onDismiss = { chooseWebViewExtension = false }) { extension ->
+    val extensionManager = remember { com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance }
+    if (chooseWebViewExtension) com.sonic.fast.ai.ui.settings.WebViewExtensionMcpPicker(onDismiss = { chooseWebViewExtension = false }) { extension ->
         addDraft = ClaudeMcpAddRequest(
             name = extensionManager.mcpServerName(extension.id), transport = "http",
             url = extensionManager.mcpUrl(extension.id), headers = deviceHeaders
@@ -193,7 +193,7 @@ internal fun ClaudeMcpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOp
         ClaudeMcpPreset(Modifier.searchableSetting(SettingsSection.CLAUDE_PAGE, L.claude.settings.customServer, page = "MCP"),
             L.claude.settings.customServer, L.claude.settings.anyStdioHttpOrSseServer, Icons.Outlined.Add, null)
     ClaudeCard {
-        com.sonic.`super`.fast.ai.ui.settings.McpPresets(tiles, servers.size, serverList, L.common.quickPresets,
+        com.sonic.fast.ai.ui.settings.McpPresets(tiles, servers.size, serverList, L.common.quickPresets,
             Modifier.searchableSetting(SettingsSection.CLAUDE_PAGE, L.common.quickPresets,
                 keywords = "add mcp server browser terminal custom local remote headers", page = "MCP")) { p ->
             val req = p.request
@@ -202,7 +202,7 @@ internal fun ClaudeMcpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOp
             val added = if (isRea) reaServers.isNotEmpty()
                 else req != null && servers.any { it.name == req.name || (bridge.isDeveloperMcpName(req.name) && bridge.isDeveloperMcpName(it.name)) }
             val busy = req != null && req.name in ops
-            com.sonic.`super`.fast.ai.ui.settings.McpPresetCell(
+            com.sonic.fast.ai.ui.settings.McpPresetCell(
                 tag = p.tag,
                 name = p.name,
                 subtitle = if (busy) L.claude.settings.adding else p.subtitle,
@@ -368,7 +368,7 @@ internal fun ClaudeMcpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOp
         }
     }
 
-    com.sonic.`super`.fast.ai.ui.settings.McpSetupLinks()
+    com.sonic.fast.ai.ui.settings.McpSetupLinks()
 
     addDraft?.let { draft ->
         AddMcpDialog(
@@ -416,7 +416,7 @@ internal fun ClaudeMcpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOp
     }
 }
 
-private fun transportColor(transport: String) = if (transport == "stdio") com.sonic.`super`.fast.ai.theme.AppColors.accentAlt else com.sonic.`super`.fast.ai.theme.AppColors.info
+private fun transportColor(transport: String) = if (transport == "stdio") com.sonic.fast.ai.theme.AppColors.accentAlt else com.sonic.fast.ai.theme.AppColors.info
 
 @Composable
 private fun TransportBadge(transport: String) = Badge(if (transport == "stdio") L.claude.settings.stdio else transport.uppercase(), transportColor(transport))
@@ -456,7 +456,7 @@ private fun AddMcpDialog(
     val pairs = if (transport == "stdio") env else headers
     val fields = listOf(name, transport, scope, command, url, env, headers)
     val original = remember { fields }
-    val dismiss = com.sonic.`super`.fast.ai.ui.settings.toolDismiss(fields != original, saving, onDismiss)
+    val dismiss = com.sonic.fast.ai.ui.settings.toolDismiss(fields != original, saving, onDismiss)
     AlertDialog(
         onDismissRequest = dismiss,
         title = {

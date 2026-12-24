@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -19,20 +19,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.`super`.fast.ai.data.remote.dto.AvailableCascadePluginDto
-import com.sonic.`super`.fast.ai.domain.model.McpServerSpec
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
-import com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard
-import com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow
-import com.sonic.`super`.fast.ai.ui.settings.components.SettingsForm
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.remote.dto.AvailableCascadePluginDto
+import com.sonic.fast.ai.domain.model.McpServerSpec
+import com.sonic.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.ui.settings.agents.AgentCard
+import com.sonic.fast.ai.ui.settings.components.SettingsCardRow
+import com.sonic.fast.ai.ui.settings.components.SettingsForm
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.runtime.saveable.rememberSaveable
-import com.sonic.`super`.fast.ai.ui.components.MarkdownContent
+import com.sonic.fast.ai.ui.components.MarkdownContent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.URL
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** AGY-only installation paths. The standard MCP page owns presets and configured servers. */
 @Composable
@@ -73,7 +73,7 @@ internal fun CascadeMcpCatalog(vm: ChatViewModel) {
                     Spacer(Modifier.width(16.dp))
                     Text(L.settings.dialog.addServer, Modifier.weight(1f))
                 }
-                com.sonic.`super`.fast.ai.ui.settings.components.SettingsRule(56.dp)
+                com.sonic.fast.ai.ui.settings.components.SettingsRule(56.dp)
                 TextButton(
                     onClick = { choosePlugin = true }, enabled = canAdd,
                     modifier = Modifier.fillMaxWidth().searchableSetting(SettingsSection.AGY_MCP_CATALOG,

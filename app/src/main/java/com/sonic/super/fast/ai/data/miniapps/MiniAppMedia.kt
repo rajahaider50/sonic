@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.miniapps
+package com.sonic.fast.ai.data.miniapps
 
 import android.content.Context
 import android.graphics.Bitmap

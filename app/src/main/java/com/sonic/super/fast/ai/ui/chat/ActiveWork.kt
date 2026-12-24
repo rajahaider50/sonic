@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.data.attention.AttentionHub
-import com.sonic.`super`.fast.ai.data.audio.ChatReadAloud
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisTasks
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.attention.AttentionHub
+import com.sonic.fast.ai.data.audio.ChatReadAloud
+import com.sonic.fast.ai.data.jarvis.JarvisTasks
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.safety.TeamNeeds
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.i18n.L
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged

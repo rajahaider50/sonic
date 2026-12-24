@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.data.jarvis
+package com.sonic.fast.ai.data.jarvis
 
-import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeBridgeClient
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeBridgeClient
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend
-import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.data.agent.ChatSessionStore
+import com.sonic.fast.ai.data.agent.claude.ClaudeBridgeClient
+import com.sonic.fast.ai.data.agent.claude.ClaudeChatBackend
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeBridgeClient
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeChatBackend
+import com.sonic.fast.ai.data.remote.AgyHubClient
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.ToolCall
 import kotlinx.coroutines.delay
 import java.util.concurrent.ConcurrentHashMap
 
@@ -22,8 +22,8 @@ import java.util.concurrent.ConcurrentHashMap
 object JarvisDriver {
     private val claude = ConcurrentHashMap<String, ClaudeChatBackend>()
     private val openCode = ConcurrentHashMap<String, OpenCodeChatBackend>()
-    private val codex = ConcurrentHashMap<String, com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend>()
-    private val dsh = ConcurrentHashMap<String, com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend>()
+    private val codex = ConcurrentHashMap<String, com.sonic.fast.ai.data.agent.codex.CodexChatBackend>()
+    private val dsh = ConcurrentHashMap<String, com.sonic.fast.ai.data.agent.dsh.DshChatBackend>()
     private val hub by lazy { AgyHubClient() }
     private val vm get() = JarvisController.vm
 
@@ -73,10 +73,10 @@ object JarvisDriver {
     fun openCodeOf(id: String): OpenCodeChatBackend? = openCode[id]
 
     /** The chat's own Codex backend. */
-    fun codexOf(id: String): com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend? = codex[id]
+    fun codexOf(id: String): com.sonic.fast.ai.data.agent.codex.CodexChatBackend? = codex[id]
 
     /** The chat's own DeepSeek Harness backend. */
-    fun dshOf(id: String): com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend? = dsh[id]
+    fun dshOf(id: String): com.sonic.fast.ai.data.agent.dsh.DshChatBackend? = dsh[id]
 
     /** A live backend is kept on this chat. */
     fun isAttached(id: String): Boolean = claude.containsKey(id) || openCode.containsKey(id) || codex.containsKey(id) || dsh.containsKey(id)
@@ -95,14 +95,14 @@ object JarvisDriver {
         rememberChoices = false
     ).also { it.start() }
 
-    private fun newCodex() = com.sonic.`super`.fast.ai.data.agent.codex.androidCodexBackend(
+    private fun newCodex() = com.sonic.fast.ai.data.agent.codex.androidCodexBackend(
         JarvisController.app, JarvisController.scopeForDrivers, ChatSessionStore(), vm.codexPrefs,
-        com.sonic.`super`.fast.ai.data.agent.codex.androidCodexBridgeClient(), rememberChoices = false
+        com.sonic.fast.ai.data.agent.codex.androidCodexBridgeClient(), rememberChoices = false
     ).also { it.start() }
 
-    private fun newDsh() = com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend(
+    private fun newDsh() = com.sonic.fast.ai.data.agent.dsh.DshChatBackend(
         JarvisController.app, JarvisController.scopeForDrivers, ChatSessionStore(), vm.dshPrefs,
-        com.sonic.`super`.fast.ai.data.agent.dsh.DshBridgeClient(), rememberChoices = false
+        com.sonic.fast.ai.data.agent.dsh.DshBridgeClient(), rememberChoices = false
     ).also { it.start() }
 
     /**

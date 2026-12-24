@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.data.local
+package com.sonic.fast.ai.data.local
 
 import android.content.Context
 import android.system.Os
 import android.util.Log
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import com.jcraft.jsch.ChannelExec
 import com.jcraft.jsch.Session
 import com.termux.terminal.TerminalSession
@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.firstOrNull
 import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** PATH for SSH sessions; also finds the tools of Sonic or Termux when the host is an Android phone. */
 val UNIVERSAL_SSH_PATH =
@@ -160,7 +160,7 @@ class LocalPtySession(
             LocalEnvironmentManager.ensureGlibcEnvironment(context)
             LocalEnvironmentManager.ensureClaudeWrapper(context)
             LocalEnvironmentManager.ensureOpenCodeWrapper(context)
-            com.sonic.`super`.fast.ai.data.adb.DeviceAccess.ensureTerminalCommands(context)
+            com.sonic.fast.ai.data.adb.DeviceAccess.ensureTerminalCommands(context)
             LocalEnvironmentManager.ensureTermuxApiDispatcher(context)
             TermuxRelocation.ensurePackageHooks(context)
         }
@@ -171,7 +171,7 @@ class LocalPtySession(
             TAG,
             "[$id] Initializing session: name=$name, isSsh=$isSsh, winIdx=$tmuxWindowIndex, paneId=$initialPaneId, dir=$workingDirectory"
         )
-        val isChroot = !forceTermux && !isSsh && (rawShellArgs != null || com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.isActive(context))
+        val isChroot = !forceTermux && !isSsh && (rawShellArgs != null || com.sonic.fast.ai.data.local.chroot.ChrootManager.isActive(context))
         if (isSsh || preparedForChroot != isChroot) prepareRuntime(context, termux = !isSsh && !isChroot)
         if (isSsh) {
             val safeCwd = context.filesDir.absolutePath
@@ -204,7 +204,7 @@ class LocalPtySession(
                 // a folder inside the chroot (from the bridge: /home/<user>/…); the Termux home is the default, not a chroot path
                 val chrootCwd = workingDirectory.takeIf { it.startsWith("/") && !it.startsWith(termuxHome) && !it.startsWith(context.filesDir.absolutePath) }
                 val cwd = context.filesDir.absolutePath
-                val shellArgs = rawShellArgs ?: com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.terminalArgs(
+                val shellArgs = rawShellArgs ?: com.sonic.fast.ai.data.local.chroot.ChrootManager.terminalArgs(
                     context, chrootCwd, initialCommand, execShellAfterCommand
                 )
                 val envList = arrayOf(
@@ -876,7 +876,7 @@ class LocalPtySession(
                 )
                 return@withContext
             }
-            val session = com.sonic.`super`.fast.ai.data.ssh.SshSessionFactory.open(sshHost, sshPort, sshUser, sshPass, connectTimeoutMs = 10000, keepAliveMs = 20000)
+            val session = com.sonic.fast.ai.data.ssh.SshSessionFactory.open(sshHost, sshPort, sshUser, sshPass, connectTimeoutMs = 10000, keepAliveMs = 20000)
             jschSession = session
             Log.d(TAG, "[$id] SSH transport connected successfully")
 
@@ -950,7 +950,7 @@ class LocalPtySession(
         } catch (e: Exception) {
             Log.e(TAG, "[$id] SSH session error", e)
             notifySessionClosed(
-                L.local.terminalManager.sshNotConnectedToSshuserSshhost(sshUser, sshHost, sshPort, com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.friendly(e))
+                L.local.terminalManager.sshNotConnectedToSshuserSshhost(sshUser, sshHost, sshPort, com.sonic.fast.ai.data.remote.RemoteServerManager.friendly(e))
             )
         } finally {
             Log.d(TAG, "[$id] SSH loop terminated")
@@ -1020,7 +1020,7 @@ class LocalPtySession(
         if (text.isEmpty()) return
         try {
             // too big for the clipboard: SafeClipboard shows the error and nothing is copied
-            if (!com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(context, "Terminal Text", text)) return
+            if (!com.sonic.fast.ai.data.clipboard.SafeClipboard.copy(context, "Terminal Text", text)) return
             android.os.Handler(android.os.Looper.getMainLooper()).post {
                 android.widget.Toast.makeText(context, L.local.terminalManager.copiedText, android.widget.Toast.LENGTH_SHORT).show()
             }
@@ -1271,7 +1271,7 @@ object LocalTerminalManager {
 
         // the server starts with the agent flags: right after the first install the user has not chosen the agents
         // yet (it would start Antigravity only); the agent choice starts it then
-        if (!com.sonic.`super`.fast.ai.data.agent.AgentPreferences.hasChosenSync(context)) {
+        if (!com.sonic.fast.ai.data.agent.AgentPreferences.hasChosenSync(context)) {
             Log.d(TAG, "[AutoLaunch] Agents not chosen yet, deferring the server start until the choice is made")
             return
         }
@@ -1415,7 +1415,7 @@ object LocalTerminalManager {
     ): List<TmuxWindowInfo> = withContext(Dispatchers.IO) {
         try {
             Log.d(TAG, "[Probe] Connecting SSH to $user@$host:$port for window probe...")
-            val session = com.sonic.`super`.fast.ai.data.ssh.SshSessionFactory.open(host, port, user, pass, connectTimeoutMs = 4000)
+            val session = com.sonic.fast.ai.data.ssh.SshSessionFactory.open(host, port, user, pass, connectTimeoutMs = 4000)
 
             try {
                 val probeCmd = UNIVERSAL_SSH_PATH +
@@ -1474,10 +1474,10 @@ object LocalTerminalManager {
         workingDir: String?
     ): TmuxWindowInfo? = withContext(Dispatchers.IO) {
         try {
-            val session = com.sonic.`super`.fast.ai.data.ssh.SshSessionFactory.open(user = user, host = host, port = port, pass = pass, connectTimeoutMs = 4000)
+            val session = com.sonic.fast.ai.data.ssh.SshSessionFactory.open(user = user, host = host, port = port, pass = pass, connectTimeoutMs = 4000)
             try {
                 // single-quoted: a folder name (from a cloned repo or an archive) like $(…) must never run on the server
-                val q = com.sonic.`super`.fast.ai.data.remote.RemoteServerManager::q
+                val q = com.sonic.fast.ai.data.remote.RemoteServerManager::q
                 val dirArg = when {
                     workingDir.isNullOrBlank() -> ""
                     workingDir == "~" -> "-c \"\$HOME\" "
@@ -1699,7 +1699,7 @@ object LocalTerminalManager {
             managerScope.launch(Dispatchers.IO) {
                 try {
                     Log.d(TAG, "[Manager] Connecting SSH to kill remote target (pane=$paneId, winIdx=$winIdx)...")
-                    val session = com.sonic.`super`.fast.ai.data.ssh.SshSessionFactory.open(user = user, host = host, port = port, pass = pass, connectTimeoutMs = 4000)
+                    val session = com.sonic.fast.ai.data.ssh.SshSessionFactory.open(user = user, host = host, port = port, pass = pass, connectTimeoutMs = 4000)
                     try {
                         val channel = session.openChannel("exec") as ChannelExec
                         val targetCmd = if (!paneId.isNullOrBlank()) "tmux kill-pane -t $paneId 2>/dev/null; " else ""
@@ -1737,7 +1737,7 @@ object LocalTerminalManager {
             val windowIndices = serverSessions.mapNotNull { it.tmuxWindowIndex }
             managerScope.launch(Dispatchers.IO) {
                 try {
-                    val session = com.sonic.`super`.fast.ai.data.ssh.SshSessionFactory.open(user = user, host = host, port = port, pass = pass, connectTimeoutMs = 4000)
+                    val session = com.sonic.fast.ai.data.ssh.SshSessionFactory.open(user = user, host = host, port = port, pass = pass, connectTimeoutMs = 4000)
                     try {
                         val channel = session.openChannel("exec") as ChannelExec
                         val clientKills =

@@ -1,10 +1,10 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentChatInputBar.kt, 2026-12-16, GPL-3.0.
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.domain.model.ModelQuota
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.fast.ai.domain.model.ModelQuota
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.theme.ChatType
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -213,7 +213,7 @@ private fun ComposerModelLabel(name: String, quota: ModelQuota?, familyColor: Co
                 Text(
                     if (quota.pillIsWeekly) "7d $pct" else pct,
                     fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold,
-                    color = lerp(com.sonic.`super`.fast.ai.ui.models.quotaLeftColor(left), AppColors.onBackground, .22f),
+                    color = lerp(com.sonic.fast.ai.ui.models.quotaLeftColor(left), AppColors.onBackground, .22f),
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.clearAndSetSemantics {
                         contentDescription = if (quota.pillIsWeekly) L.components.a11y.quotaLeftWeekly(pct)

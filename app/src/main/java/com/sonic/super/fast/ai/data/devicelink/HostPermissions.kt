@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.devicelink
+package com.sonic.fast.ai.data.devicelink
 
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.*

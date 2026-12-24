@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.data.remote
+package com.sonic.fast.ai.data.remote
 
 import android.content.Context
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.adb.AdbConnectManager
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.adb.AdbConnectManager
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import com.jcraft.jsch.Session
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,7 +14,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import java.net.InetSocketAddress
 import java.net.Socket
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Lets the `adb` that runs on the server reach THIS phone's adb daemon, through the SSH connection the app already

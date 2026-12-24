@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.browser
+package com.sonic.fast.ai.ui.browser
 
 import android.app.Application
 import android.content.Context
@@ -7,7 +7,7 @@ import android.os.SystemClock
 import android.util.Log
 import android.webkit.WebView
 import android.widget.Toast
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import java.io.File
 import java.io.IOException
 import java.io.RandomAccessFile

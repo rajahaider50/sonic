@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.onboarding
+package com.sonic.fast.ai.ui.onboarding
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -72,11 +72,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.`super`.fast.ai.R
-import com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.R
+import com.sonic.fast.ai.data.preferences.TerminalLauncherManager
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.i18n.L
 
 @Composable
 fun TerminalLauncherOnboardingDialog(
@@ -143,7 +143,7 @@ fun TerminalLauncherOnboardingDialog(
                                         .clip(RoundedCornerShape(14.dp)),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    com.sonic.`super`.fast.ai.ui.components.AppIconImage(
+                                    com.sonic.fast.ai.ui.components.AppIconImage(
                                         contentDescription = "Sonic",
                                         modifier = Modifier.matchParentSize()
                                     )
@@ -199,7 +199,7 @@ fun TerminalLauncherOnboardingDialog(
                                             modifier = Modifier.size(38.dp)
                                         )
                                     } else {
-                                        com.sonic.`super`.fast.ai.ui.components.AppIconImage(
+                                        com.sonic.fast.ai.ui.components.AppIconImage(
                                             contentDescription = "AntiTerm",
                                             modifier = Modifier.matchParentSize()
                                         )
@@ -312,7 +312,7 @@ fun TerminalLauncherOnboardingDialog(
                                         .clip(RoundedCornerShape(10.dp)),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    com.sonic.`super`.fast.ai.ui.components.AppIconImage(
+                                    com.sonic.fast.ai.ui.components.AppIconImage(
                                         contentDescription = "AntiTerm",
                                         modifier = Modifier.matchParentSize()
                                     )

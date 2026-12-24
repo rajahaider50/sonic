@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.remote
+package com.sonic.fast.ai.data.remote
 
 import android.content.Context
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.local.LocalServerManager
-import com.sonic.`super`.fast.ai.data.local.LocalServerStatus
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.ssh.SshSessionFactory
+import com.sonic.fast.ai.data.local.LocalServerManager
+import com.sonic.fast.ai.data.local.LocalServerStatus
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.ssh.SshSessionFactory
 import com.jcraft.jsch.ChannelExec
 import com.jcraft.jsch.ChannelSftp
 import com.jcraft.jsch.Session
@@ -27,7 +27,7 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.ByteArrayOutputStream
 import java.security.MessageDigest
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Remote mode: the IDE bridge and the agents run on a server (VPS) and the app manages them over SSH.
@@ -80,7 +80,7 @@ object RemoteServerManager {
     private suspend fun target(context: Context): Target? {
         // Connect to PC: the paired PC at the address that answers now, logged in with this phone's key
         AuthPreferences.pcOverride?.let { pc ->
-            val host = com.sonic.`super`.fast.ai.data.pc.PcConnect.prepareConnect() ?: pc.host
+            val host = com.sonic.fast.ai.data.pc.PcConnect.prepareConnect() ?: pc.host
             return Target(host, pc.sshPort, pc.user, "")
         }
         val prefs = AuthPreferences(context)
@@ -149,7 +149,7 @@ object RemoteServerManager {
         val s = SshSessionFactory.open(t.host, t.port, t.user, t.pass, connectTimeoutMs = 12_000, keepAliveMs = 20_000)
         control = s
         // a paired PC: its bridge token may have changed since (read over this login)
-        if (AuthPreferences.pcOverride != null) com.sonic.`super`.fast.ai.data.pc.PcConnect.afterConnect(s)
+        if (AuthPreferences.pcOverride != null) com.sonic.fast.ai.data.pc.PcConnect.afterConnect(s)
         _ssh.value = SshState(true, L.remote.serverManager.connectedToValue(AuthPreferences.pcOverride?.pcName ?: "${t.user}@${t.host}"))
         AdbTunnel.onNewSession()
         syncTunnels(s)
@@ -212,8 +212,8 @@ object RemoteServerManager {
         val wanted = linkedMapOf<Int, Pair<Int, String>>()
         if (AuthPreferences.currentRemoteTunnel) {
             val p = appContext?.let { plan(it) }
-            val bp = p?.bridgePort ?: com.sonic.`super`.fast.ai.BuildConfig.BRIDGE_PORT
-            val hp = p?.hubPort ?: com.sonic.`super`.fast.ai.BuildConfig.HUB_PORT
+            val bp = p?.bridgePort ?: com.sonic.fast.ai.BuildConfig.BRIDGE_PORT
+            val hp = p?.hubPort ?: com.sonic.fast.ai.BuildConfig.HUB_PORT
             wanted[bp] = bp to "bridge"
             wanted[hp] = hp to "hub"
         }
@@ -266,7 +266,7 @@ object RemoteServerManager {
         }
 
         // local: the app talks to the browser-plugin host that runs on the server
-        val hostPort = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance.hostPort()
+        val hostPort = com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance.hostPort()
         try { s.delPortForwardingL("127.0.0.1", hostPort) } catch (_: Exception) {}
         try {
             s.setPortForwardingL("127.0.0.1", hostPort, "127.0.0.1", hostPort)
@@ -367,17 +367,17 @@ object RemoteServerManager {
         if (AuthPreferences.currentRemoteTunnel) {
             // SSH tunnel: the port in each 127.0.0.1 address is the server port, and nothing listens beyond loopback
             return Plan(
-                bu?.port?.takeIf { it > 0 } ?: com.sonic.`super`.fast.ai.BuildConfig.BRIDGE_PORT,
-                hu?.port?.takeIf { it > 0 } ?: com.sonic.`super`.fast.ai.BuildConfig.HUB_PORT,
+                bu?.port?.takeIf { it > 0 } ?: com.sonic.fast.ai.BuildConfig.BRIDGE_PORT,
+                hu?.port?.takeIf { it > 0 } ?: com.sonic.fast.ai.BuildConfig.HUB_PORT,
                 "127.0.0.1"
             )
         }
-        val bridgeDirect = isDirect(bu, com.sonic.`super`.fast.ai.BuildConfig.BRIDGE_PORT)
-        val hubDirect = isDirect(hu, com.sonic.`super`.fast.ai.BuildConfig.HUB_PORT)
+        val bridgeDirect = isDirect(bu, com.sonic.fast.ai.BuildConfig.BRIDGE_PORT)
+        val hubDirect = isDirect(hu, com.sonic.fast.ai.BuildConfig.HUB_PORT)
         val bridgePort = bp.toIntOrNull()
-            ?: if (bridgeDirect) bu!!.port else com.sonic.`super`.fast.ai.BuildConfig.BRIDGE_PORT
+            ?: if (bridgeDirect) bu!!.port else com.sonic.fast.ai.BuildConfig.BRIDGE_PORT
         val hubPort = hp.toIntOrNull()
-            ?: if (hubDirect) hu!!.port else com.sonic.`super`.fast.ai.BuildConfig.HUB_PORT
+            ?: if (hubDirect) hu!!.port else com.sonic.fast.ai.BuildConfig.HUB_PORT
         return Plan(bridgePort, hubPort, bind.ifBlank { if (bridgeDirect) "0.0.0.0" else "127.0.0.1" })
     }
 
@@ -471,9 +471,9 @@ object RemoteServerManager {
         val installDir = bin.substringBeforeLast('/')
         val p = plan(context)
         val tz = java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis()) / 1000
-        val enabledAgents = com.sonic.`super`.fast.ai.data.agent.AgentPreferences.enabledSync(context)
-        val claudeEnabled = com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE in enabledAgents
-        val agyEnabled = com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY in enabledAgents
+        val enabledAgents = com.sonic.fast.ai.data.agent.AgentPreferences.enabledSync(context)
+        val claudeEnabled = com.sonic.fast.ai.domain.model.AgentKind.CLAUDE in enabledAgents
+        val agyEnabled = com.sonic.fast.ai.domain.model.AgentKind.AGY in enabledAgents
         val core = buildString {
             // no --token: other users on the server would see it with `ps`. The bridge reads it from the 0600 file
             // startInternal writes first (~/.sonic_bridge/csrf_token.txt)
@@ -484,9 +484,9 @@ object RemoteServerManager {
             append(" --tz-offset ").append(tz)
             if (agyEnabled && agyPath != null) append(" --bin ").append(q(agyPath))
             if (claudeEnabled && claudePath != null) append(" --claude-bin ").append(q(claudePath))
-            if (com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE in enabledAgents && openCodePath != null) append(" --opencode-bin ").append(q(openCodePath))
-            if (com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX in enabledAgents && codexPath != null) append(" --codex-bin ").append(q(codexPath))
-            append(com.sonic.`super`.fast.ai.data.agent.AgentPreferences.bridgeFlags(context))
+            if (com.sonic.fast.ai.domain.model.AgentKind.OPENCODE in enabledAgents && openCodePath != null) append(" --opencode-bin ").append(q(openCodePath))
+            if (com.sonic.fast.ai.domain.model.AgentKind.CODEX in enabledAgents && codexPath != null) append(" --codex-bin ").append(q(codexPath))
+            append(com.sonic.fast.ai.data.agent.AgentPreferences.bridgeFlags(context))
         }
         val log = "$installDir/bridge.log"
         val pathExport = "export PATH=\"\$HOME/.local/bin:\$HOME/.gemini/bin:\$HOME/.antigravity/bin:/usr/local/bin:\$PATH\"; "
@@ -611,7 +611,7 @@ object RemoteServerManager {
                 // check everything first, so a Restart with a missing binary does not stop a working bridge
                 val home = serverHome(s)
                 val bin = ensureBridgeBinary(context, s, home)
-                val enabledAgents = com.sonic.`super`.fast.ai.data.agent.AgentPreferences.enabledSync(context)
+                val enabledAgents = com.sonic.fast.ai.data.agent.AgentPreferences.enabledSync(context)
                 val agyPath = agentPathOrNull(s, expandHome(effectiveAgyBin(prefs), home))
                 val claudePath = agentPathOrNull(s, expandHome(effectiveClaudeBin(prefs), home))
                 val openCodePath = agentPathOrNull(s, expandHome(effectiveOpenCodeBin(prefs), home))
@@ -877,7 +877,7 @@ object RemoteServerManager {
             throw IllegalStateException(L.remote.serverManager.browserPluginsDontRunOnA)
         }
         appContext = context.applicationContext
-        val hostPort = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance.hostPort()
+        val hostPort = com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance.hostPort()
         val mcpPort = AndroidLocalBridgeServer.DEFAULT_PORT
         val s = session()
 

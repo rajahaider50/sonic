@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.desktop.profile
+package com.sonic.fast.ai.desktop.profile
 
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.AgentKind
 import java.security.MessageDigest
 import java.util.UUID
 import kotlinx.serialization.Serializable

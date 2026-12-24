@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import android.content.Context
 import android.content.Intent
@@ -38,7 +38,7 @@ import coil.compose.AsyncImage
 import coil.decode.SvgDecoder
 import coil.request.ImageRequest
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Fullscreen modal image viewer with smooth pinch-to-zoom, panning, double-tap zoom reset,
@@ -59,7 +59,7 @@ fun FullScreenImageDialog(
 
     val finalUri = chatImageSource(imageUrl).orEmpty()
     val coilData = finalUri.takeIf { it.isNotBlank() }
-    val memKey = remember(finalUri) { if (finalUri.startsWith("data:")) "" else com.sonic.`super`.fast.ai.data.remote.HubMediaResolver.normalizeKey(finalUri) }
+    val memKey = remember(finalUri) { if (finalUri.startsWith("data:")) "" else com.sonic.fast.ai.data.remote.HubMediaResolver.normalizeKey(finalUri) }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -72,7 +72,7 @@ fun FullScreenImageDialog(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(com.sonic.`super`.fast.ai.theme.AppColors.terminalBg.copy(alpha = 0.96f))
+                .background(com.sonic.fast.ai.theme.AppColors.terminalBg.copy(alpha = 0.96f))
         ) {
             // Main Zoomable & Pannable Image Area
             Box(
@@ -144,12 +144,12 @@ fun FullScreenImageDialog(
                         .a11yMinTouchTarget(LocalTalkBackOn.current)
                         .size(38.dp)
                         .clip(CircleShape)
-                        .background(com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(Color.White.copy(alpha = 0.15f)))
+                        .background(com.sonic.fast.ai.theme.AppColors.onTerminal(Color.White.copy(alpha = 0.15f)))
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = L.common.close,
-                        tint = com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(Color.White)
+                        tint = com.sonic.fast.ai.theme.AppColors.onTerminal(Color.White)
                     )
                 }
 
@@ -157,7 +157,7 @@ fun FullScreenImageDialog(
 
                 Text(
                     text = title.ifBlank { L.components.fullScreenImage.imageViewer },
-                    color = com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(Color.White),
+                    color = com.sonic.fast.ai.theme.AppColors.onTerminal(Color.White),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
@@ -175,12 +175,12 @@ fun FullScreenImageDialog(
                             .a11yMinTouchTarget(LocalTalkBackOn.current)
                             .size(38.dp)
                             .clip(CircleShape)
-                            .background(com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(Color.White.copy(alpha = 0.12f)))
+                            .background(com.sonic.fast.ai.theme.AppColors.onTerminal(Color.White.copy(alpha = 0.12f)))
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = L.components.fullScreenImage.resetZoom,
-                            tint = com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(Color.White),
+                            tint = com.sonic.fast.ai.theme.AppColors.onTerminal(Color.White),
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -201,12 +201,12 @@ fun FullScreenImageDialog(
                         .a11yMinTouchTarget(LocalTalkBackOn.current)
                         .size(38.dp)
                         .clip(CircleShape)
-                        .background(com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(Color.White.copy(alpha = 0.15f)))
+                        .background(com.sonic.fast.ai.theme.AppColors.onTerminal(Color.White.copy(alpha = 0.15f)))
                 ) {
                     Icon(
                         imageVector = Icons.Default.Download,
                         contentDescription = L.common.download,
-                        tint = com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(Color.White),
+                        tint = com.sonic.fast.ai.theme.AppColors.onTerminal(Color.White),
                         modifier = Modifier.size(18.dp)
                     )
                 }

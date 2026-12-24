@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.miniapps
+package com.sonic.fast.ai.ui.miniapps
 
 import android.content.Intent
 import android.net.Uri
@@ -52,9 +52,9 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
 import coil.compose.AsyncImage
-import com.sonic.`super`.fast.ai.data.miniapps.MiniAppNet
+import com.sonic.fast.ai.data.miniapps.MiniAppNet
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** One thing to show in the native viewer: a local file (already permission-checked) or an https URL. */
 class MediaItem(val file: File?, val url: String?, val video: Boolean, val title: String)

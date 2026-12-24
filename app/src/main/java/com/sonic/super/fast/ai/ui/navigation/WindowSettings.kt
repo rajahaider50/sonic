@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.ui.navigation
+package com.sonic.fast.ai.ui.navigation
 
-import com.sonic.`super`.fast.ai.data.power.WorkPower
-import com.sonic.`super`.fast.ai.AppViewMode
-import com.sonic.`super`.fast.ai.theme.EtaSurface
-import com.sonic.`super`.fast.ai.theme.LocalBaseScheme
-import com.sonic.`super`.fast.ai.ui.chat.*
-import com.sonic.`super`.fast.ai.ui.components.NetworkInspectorDialog
-import com.sonic.`super`.fast.ai.ui.components.hiddenWhileOffscreen
-import com.sonic.`super`.fast.ai.ui.settings.*
-import com.sonic.`super`.fast.ai.ui.settings.terminal.LocalUpdateView
-import com.sonic.`super`.fast.ai.ui.settings.terminal.TermuxUpdateHost
-import com.sonic.`super`.fast.ai.ui.settings.terminal.UpdateView
+import com.sonic.fast.ai.data.power.WorkPower
+import com.sonic.fast.ai.AppViewMode
+import com.sonic.fast.ai.theme.EtaSurface
+import com.sonic.fast.ai.theme.LocalBaseScheme
+import com.sonic.fast.ai.ui.chat.*
+import com.sonic.fast.ai.ui.components.NetworkInspectorDialog
+import com.sonic.fast.ai.ui.components.hiddenWhileOffscreen
+import com.sonic.fast.ai.ui.settings.*
+import com.sonic.fast.ai.ui.settings.terminal.LocalUpdateView
+import com.sonic.fast.ai.ui.settings.terminal.TermuxUpdateHost
+import com.sonic.fast.ai.ui.settings.terminal.UpdateView
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
@@ -53,7 +53,7 @@ internal fun WindowSettingsLayer(vm: ChatViewModel, covered: Boolean) {
     // Keep the foreground and closest suspended visit. Deeper sessions retain saveable
     // state and their in-memory editor drafts without running their whole composition.
     val saved = rememberSaveableStateHolder()
-    val runtime = androidx.lifecycle.viewmodel.compose.viewModel<com.sonic.`super`.fast.ai.ui.settings.connections.RuntimeEditors>()
+    val runtime = androidx.lifecycle.viewmodel.compose.viewModel<com.sonic.fast.ai.ui.settings.connections.RuntimeEditors>()
     val terminalDrafts = runtime.terminals
     SideEffect {
         runtime.sessions.keys.retainAll(sessions.map { it.id }.toSet() + nav.history.nextVisitId)
@@ -104,7 +104,7 @@ internal fun WindowSettingsLayer(vm: ChatViewModel, covered: Boolean) {
                 ChatSettingsOverlay(visible = session != null, slide = slide, pane = pane) {
                     CompositionLocalProvider(
                         LocalSettingsReady provides (active && LocalSettingsReady.current),
-                        com.sonic.`super`.fast.ai.ui.components.LocalCoveredForTalkBack provides !active,
+                        com.sonic.fast.ai.ui.components.LocalCoveredForTalkBack provides !active,
                         LocalSettingsPresented provides active
                     ) {
                         EtaSurface(LocalBaseScheme.current) {
@@ -173,5 +173,5 @@ private fun WindowPower(vm: ChatViewModel) {
         }
     }
     val reasons by vm.screenAwakeReasons.collectAsState()
-    com.sonic.`super`.fast.ai.ui.components.KeepScreenOn(reasons.isNotEmpty())
+    com.sonic.fast.ai.ui.components.KeepScreenOn(reasons.isNotEmpty())
 }

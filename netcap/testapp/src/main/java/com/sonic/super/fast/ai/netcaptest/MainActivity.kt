@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.netcaptest
+package com.sonic.fast.ai.netcaptest
 
 import android.app.Activity
 import android.content.Intent

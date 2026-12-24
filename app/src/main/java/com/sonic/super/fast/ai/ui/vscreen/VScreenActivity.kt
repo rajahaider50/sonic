@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.ui.vscreen
+package com.sonic.fast.ai.ui.vscreen
 
 import android.os.Bundle
-import com.sonic.`super`.fast.ai.SafeComponentActivity
+import com.sonic.fast.ai.SafeComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.vscreen.VScreen
-import com.sonic.`super`.fast.ai.theme.GeminiTheme
-import com.sonic.`super`.fast.ai.theme.isSystemInDarkThemeRobust
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.vscreen.VScreen
+import com.sonic.fast.ai.theme.GeminiTheme
+import com.sonic.fast.ai.theme.isSystemInDarkThemeRobust
 
 /**
  * The virtual screen's live preview in a window of its own (docs/vscreen/04-preview-ui.md): opened from Settings →

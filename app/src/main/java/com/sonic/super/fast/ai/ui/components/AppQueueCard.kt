@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.data.agent.queue.*
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.fast.ai.data.agent.queue.*
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures

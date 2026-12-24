@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.changelog
+package com.sonic.fast.ai.data.changelog
 
-import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.fast.ai.BuildConfig
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import java.util.TimeZone
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** One released version, from version.json at the commit that last changed it (see the generateChangelog Gradle task). */
 data class ChangelogEntry(

@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow
-import com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav
+import com.sonic.fast.ai.ui.settings.components.SettingsCardRow
+import com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav
 import androidx.compose.runtime.saveable.rememberSaveable
 
-import com.sonic.`super`.fast.ai.data.netcap.NetcapCert
-import com.sonic.`super`.fast.ai.data.netcap.NetcapCertTask
-import com.sonic.`super`.fast.ai.data.netcap.NetcapManager
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.data.netcap.NetcapCert
+import com.sonic.fast.ai.data.netcap.NetcapCertTask
+import com.sonic.fast.ai.data.netcap.NetcapManager
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.theme.QuotaGreen
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -202,7 +202,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
                 }
                 HorizontalDivider(thickness = .5.dp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = .2f))
                 SearchableSetting(SettingsSection.NETWORK_INTERCEPTOR, L.netcap.cert.autoTitle, hint = L.netcap.cert.autoHint, keywords = "certificate automatic") {
-                    com.sonic.`super`.fast.ai.ui.settings.components.SettingsSwitch(C.autoTitle, certAuto, {
+                    com.sonic.fast.ai.ui.settings.components.SettingsSwitch(C.autoTitle, certAuto, {
                         certAuto = it
                         NetcapManager.Prefs.setCertAuto(context, it)
                     }, hint = C.autoHint)

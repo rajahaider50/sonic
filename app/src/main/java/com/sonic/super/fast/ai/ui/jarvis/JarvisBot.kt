@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.jarvis
+package com.sonic.fast.ai.ui.jarvis
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -98,7 +98,7 @@ fun DrawScope.drawJarvisBot(
  */
 @Composable
 fun JarvisBotIcon(size: Dp, color: Color = Cyan, modifier: Modifier = Modifier, animated: Boolean = false, visor: Color = Color(0xFF07101C)) {
-    val avatar = jarvisAvatar()?.get(com.sonic.`super`.fast.ai.data.jarvis.JarvisAvatar.Slot.IDLE)
+    val avatar = jarvisAvatar()?.get(com.sonic.fast.ai.data.jarvis.JarvisAvatar.Slot.IDLE)
     if (avatar != null) {
         Canvas(modifier.size(size)) { drawAvatar(avatar, Offset(this.size.width / 2, this.size.height / 2), this.size.minDimension * 0.46f, color.alpha) }
         return
@@ -122,8 +122,8 @@ fun JarvisBotIcon(size: Dp, color: Color = Cyan, modifier: Modifier = Modifier, 
 /** The bot on a round glass badge (headers, the event card); the user's banner picture while the custom avatar is on. */
 @Composable
 fun JarvisBotBadge(size: Dp, color: Color = Cyan, animated: Boolean = false) {
-    val avatar = jarvisAvatar()?.get(com.sonic.`super`.fast.ai.data.jarvis.JarvisAvatar.Slot.BANNER)
-    val fill = if (avatar != null) com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences.avatarScale.state.collectAsState().value else 1f
+    val avatar = jarvisAvatar()?.get(com.sonic.fast.ai.data.jarvis.JarvisAvatar.Slot.BANNER)
+    val fill = if (avatar != null) com.sonic.fast.ai.data.jarvis.JarvisPreferences.avatarScale.state.collectAsState().value else 1f
     androidx.compose.foundation.layout.Box(Modifier.size(size), contentAlignment = androidx.compose.ui.Alignment.Center) {
         Canvas(Modifier.size(size)) {
             val c = Offset(this.size.width / 2, this.size.height / 2)

@@ -1,9 +1,9 @@
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.settings.components.*
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.BorderStroke
@@ -31,11 +31,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.rea.ReaManager
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.rea.ReaManager
+import com.sonic.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 
 /**
  * Settings → REA → Tool groups: the groups of REA tools that REA MCP servers show. Built-in groups come with the
@@ -109,7 +109,7 @@ private fun GroupList(
     onOpenRea: () -> Unit
 ) {
     var showUngrouped by rememberSaveable { mutableStateOf(false) }
-    com.sonic.`super`.fast.ai.ui.settings.search.SearchList(
+    com.sonic.fast.ai.ui.settings.search.SearchList(
         Modifier.fillMaxSize(),
         spacing = SettingsGap,
         complete = state.ready,

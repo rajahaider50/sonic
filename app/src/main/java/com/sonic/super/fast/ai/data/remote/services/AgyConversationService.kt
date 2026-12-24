@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.data.remote.services
+package com.sonic.fast.ai.data.remote.services
 
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.memory.MAX_CHAT_PAGE_BYTES
-import com.sonic.`super`.fast.ai.data.memory.MemoryPageInput
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.AgyHubClient.SummariesUpdate
+import com.sonic.fast.ai.data.memory.MAX_CHAT_PAGE_BYTES
+import com.sonic.fast.ai.data.memory.MemoryPageInput
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.AgyHubClient.SummariesUpdate
 
-import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.domain.model.Conversation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -53,7 +53,7 @@ class AgyConversationService {
      * Subscribes to live conversation summary updates pushed by the AGY daemon via typed Wire LanguageServerService.
      */
     fun subscribeToSummaries(hubUrl: String = AuthPreferences.currentHubUrl, cloud: Boolean = false): Flow<SummariesUpdate> = flow {
-        if (!com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.awaitHubReady(timeoutMs = 10_000L)) {
+        if (!com.sonic.fast.ai.data.remote.AgyBridgeService.instance.awaitHubReady(timeoutMs = 10_000L)) {
             throw Exception("Antigravity Hub is not running")
         }
         // cloud = the account's Antigravity cloud chats (Remote Agents), which the hub lists on request
@@ -67,7 +67,7 @@ class AgyConversationService {
 
                     for ((cid, summaryObj) in response.updates) {
                         // what the chat waits for and the step it is on, for notifications (idle chats: one map read)
-                        if (!cloud) com.sonic.`super`.fast.ai.data.attention.AttentionHub.onAgySummary(cid, summaryObj)
+                        if (!cloud) com.sonic.fast.ai.data.attention.AttentionHub.onAgySummary(cid, summaryObj)
                         val annotations = summaryObj.annotations
                         if (annotations != null) lastAnnotations[cid] = annotations else lastAnnotations.remove(cid)
                         val annTitle = annotations?.title?.takeIf { it.isNotBlank() }
@@ -122,7 +122,7 @@ class AgyConversationService {
                             Conversation(
                                 id = cid,
                                 // a summary made from the first prompt can carry the app's hidden blocks
-                                title = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.cleanTitle(summary),
+                                title = com.sonic.fast.ai.data.remote.PromptExpansion.cleanTitle(summary),
                                 modelId = "",
                                 sessionId = cid,
                                 summary = summary,
@@ -143,7 +143,7 @@ class AgyConversationService {
                             )
                         )
                     }
-                    if (!cloud) com.sonic.`super`.fast.ai.data.attention.AttentionHub.onAgyRemoved(removedIds)
+                    if (!cloud) com.sonic.fast.ai.data.attention.AttentionHub.onAgyRemoved(removedIds)
                     emit(SummariesUpdate(frameList, removedIds))
                 } catch (e: Exception) {
                     Log.e(TAG, "Error processing conversation updates: ${e.message}", e)
@@ -274,7 +274,7 @@ class AgyConversationService {
         val base = AuthPreferences.currentBridgeHttpUrl.trimEnd('/').takeIf { it.isNotBlank() } ?: return null
         val url = "$base/api/agy/$route?cascade=${java.net.URLEncoder.encode(cascadeId, "UTF-8")}&index=$stepIndex"
         val request = okhttp3.Request.Builder().url(url).get().build()
-        com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.client.newCall(request).execute().use { resp ->
+        com.sonic.fast.ai.data.remote.AgyBridgeService.instance.client.newCall(request).execute().use { resp ->
             if (resp.code == 404 || resp.code == 503) return null
             check(resp.isSuccessful) { "AGY $route failed (HTTP ${resp.code})" }
             val body = resp.body ?: return null
@@ -298,7 +298,7 @@ class AgyConversationService {
                 val query = java.net.URLEncoder.encode(id, "UTF-8")
                 val url = "$base/api/agy/memory-steps?cascade=$query&index=$offset&stream=1&tail=" + if (tail) 1 else 0
                 val request = okhttp3.Request.Builder().url(url).build()
-                com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.client.newCall(request).execute().use { resp ->
+                com.sonic.fast.ai.data.remote.AgyBridgeService.instance.client.newCall(request).execute().use { resp ->
                     val body = resp.body
                     if (resp.isSuccessful && body != null) {
                         when (body.contentType()?.subtype) {
@@ -369,7 +369,7 @@ class AgyConversationService {
         targetStepIndex: Int? = null,
         hubUrl: String = AuthPreferences.currentHubUrl
     ): Result<Int> = withContext(Dispatchers.IO) {
-        val resolvedModelStr = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.resolveModelEnum(modelEnum)
+        val resolvedModelStr = com.sonic.fast.ai.data.remote.AgyHubClient.resolveModelEnum(modelEnum)
         val modelProto = toModelProto(resolvedModelStr)
 
         val targetStep = if (targetStepIndex != null) {

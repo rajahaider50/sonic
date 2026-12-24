@@ -1,18 +1,18 @@
-package com.sonic.`super`.fast.ai.ui.attention
+package com.sonic.fast.ai.ui.attention
 
-import com.sonic.`super`.fast.ai.data.attention.AgentNotifier
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.data.attention.AgentNotifier
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import android.app.NotificationManager
 import android.content.Intent
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.SettingsRowGroup
-import com.sonic.`super`.fast.ai.ui.settings.SettingsRowItem
-import com.sonic.`super`.fast.ai.ui.settings.home.SettingsHomeIcons
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.SettingsRowGroup
+import com.sonic.fast.ai.ui.settings.SettingsRowItem
+import com.sonic.fast.ai.ui.settings.home.SettingsHomeIcons
 import androidx.compose.foundation.layout.height
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -55,9 +55,9 @@ fun ChatAlertsSettings() {
     val needsYou by AgentNotifier.notifyNeedsYou.collectAsState()
     val finished by AgentNotifier.notifyFinished.collectAsState()
     val banner by AgentNotifier.inAppBanner.collectAsState()
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!on, "attention.settings.chatNotifications",
+    com.sonic.fast.ai.ui.settings.search.searchDependency(!on, "attention.settings.chatNotifications",
         L.attention.settings.chatNotifications) { it.startsWith("attention.settings.") }
-    val ready = com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current
+    val ready = com.sonic.fast.ai.ui.settings.LocalSettingsReady.current
     val owner = LocalLifecycleOwner.current
     var resume by remember { mutableIntStateOf(0) }
     DisposableEffect(owner) {
@@ -79,8 +79,8 @@ fun ChatAlertsSettings() {
         }
     }
     val allowed = system?.allowed
-    com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(on && allowed == true &&
-        com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row == "attention.settings.notificationsOff")
+    com.sonic.fast.ai.ui.settings.search.missingSearchItem(on && allowed == true &&
+        com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row == "attention.settings.notificationsOff")
     val openSystem = {
         val intent = if (Build.VERSION.SDK_INT >= 26) {
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
@@ -153,7 +153,7 @@ fun ChatAlertsSettings() {
             }
         }
         Spacer(Modifier.height(SettingsGap))
-        SettingsRowGroup(listOf(SettingsRowItem(SettingsHomeIcons.Alerts, com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[2],
+        SettingsRowGroup(listOf(SettingsRowItem(SettingsHomeIcons.Alerts, com.sonic.fast.ai.ui.settings.home.homeAccents()[2],
             L.settings.alpha.channel, onClick = openSystem)))
     }
 }

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
 import android.content.ContentValues
 import android.content.Context
@@ -28,13 +28,13 @@ import androidx.compose.ui.window.DialogProperties
 import coil.compose.SubcomposeAsyncImage
 import coil.decode.SvgDecoder
 import coil.request.ImageRequest
-import com.sonic.`super`.fast.ai.ui.browser.PluginVersions
-import com.sonic.`super`.fast.ai.ui.components.MarkdownContent
+import com.sonic.fast.ai.ui.browser.PluginVersions
+import com.sonic.fast.ai.ui.components.MarkdownContent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** A plugin's icon from a local file path or URL, or a generic plugin icon when there is none or it fails to load. */
 @Composable

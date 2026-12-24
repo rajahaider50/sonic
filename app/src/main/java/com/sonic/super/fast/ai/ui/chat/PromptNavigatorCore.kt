@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
 import androidx.compose.runtime.Immutable
 import java.util.Arrays

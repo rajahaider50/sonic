@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.data.attention
+package com.sonic.fast.ai.data.attention
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.AgyBridgeService
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.AgyBridgeService
+import com.sonic.fast.ai.domain.model.AgentKind
 import android.util.Log
 import exa.language_server_pb.CascadeRunStatus
 import exa.language_server_pb.CascadeTrajectorySummary
@@ -272,7 +272,7 @@ object AttentionHub {
             val item = c?.waiting?.find { it.id == itemId } ?: return gone
             if (item.kind != APPROVAL) return Result.failure(IllegalStateException("Open the chat to answer this question."))
             val allow = action == "approve"
-            com.sonic.`super`.fast.ai.data.remote.AgyHubClient().handleCascadeUserInteraction(
+            com.sonic.fast.ai.data.remote.AgyHubClient().handleCascadeUserInteraction(
                 cascadeId = chatId, stepIndex = item.id.toIntOrNull() ?: return Result.failure(IllegalStateException("no step")),
                 trajectoryId = c?.trajectoryId.orEmpty(), allow = allow, scope = "PERMISSION_SCOPE_ONCE",
                 userDenyInstruction = if (allow) "" else (message ?: "The user rejected this."),
@@ -303,13 +303,13 @@ object AttentionHub {
 
     /** Sends [text] to the chat as the user's next message (the chat need not be open). */
     suspend fun reply(chatId: String, text: String): Result<Unit> {
-        if (!com.sonic.`super`.fast.ai.data.jarvis.JarvisController.isAttached) return Result.failure(IllegalStateException("Open Sonic first."))
-        return com.sonic.`super`.fast.ai.data.jarvis.JarvisDriver.send(chatId, text)
+        if (!com.sonic.fast.ai.data.jarvis.JarvisController.isAttached) return Result.failure(IllegalStateException("Open Sonic first."))
+        return com.sonic.fast.ai.data.jarvis.JarvisDriver.send(chatId, text)
     }
 
     /** Opens the chat in Sonic (the app is in front). */
     fun openInApp(chatId: String, agent: AgentKind) {
-        val vm = com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.peek() ?: return
+        val vm = com.sonic.fast.ai.ui.chat.ChatViewModelHolder.peek() ?: return
         vm.requestViewMode("CHAT")
         vm.openChatFromOutside(chatId, agent)
     }

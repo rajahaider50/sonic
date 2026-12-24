@@ -1,14 +1,14 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentAppRoot.kt (RootOpaqueSlideTransition),
 // 2026-12-16, GPL-3.0. One opaque slide for every Settings entry.
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.ui.components.hiddenWhileOffscreen
-import com.sonic.`super`.fast.ai.ui.components.LocalChatOverlays
-import com.sonic.`super`.fast.ai.ui.drawer.HistoryPaneState
-import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
-import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady
-import com.sonic.`super`.fast.ai.ui.settings.components.settingsMotion
-import com.sonic.`super`.fast.ai.ui.settings.components.settingsMotionEnabled
+import com.sonic.fast.ai.ui.components.hiddenWhileOffscreen
+import com.sonic.fast.ai.ui.components.LocalChatOverlays
+import com.sonic.fast.ai.ui.drawer.HistoryPaneState
+import com.sonic.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.fast.ai.ui.settings.LocalSettingsReady
+import com.sonic.fast.ai.ui.settings.components.settingsMotion
+import com.sonic.fast.ai.ui.settings.components.settingsMotionEnabled
 import android.os.Looper
 import android.os.MessageQueue
 import androidx.activity.compose.BackHandler

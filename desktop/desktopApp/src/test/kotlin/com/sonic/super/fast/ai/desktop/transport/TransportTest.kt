@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.desktop.transport
+package com.sonic.fast.ai.desktop.transport
 
-import com.sonic.`super`.fast.ai.data.remote.core.LocalDirectProxySelector
-import com.sonic.`super`.fast.ai.data.remote.core.TransportPolicy
-import com.sonic.`super`.fast.ai.desktop.profile.*
+import com.sonic.fast.ai.data.remote.core.LocalDirectProxySelector
+import com.sonic.fast.ai.data.remote.core.TransportPolicy
+import com.sonic.fast.ai.desktop.profile.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import mockwebserver3.MockResponse

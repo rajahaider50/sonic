@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.data.adb
+package com.sonic.fast.ai.data.adb
 
 import android.content.Context
 import android.util.Base64
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.local.LocalCommandResult
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootSetup
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.local.LocalCommandResult
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.local.chroot.ChrootSetup
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -321,9 +321,9 @@ object DeviceAccess {
 
     // ---------------- terminal commands ----------------
 
-    private fun token(): String = com.sonic.`super`.fast.ai.data.remote.LocalServerAuth.key(appContext)
+    private fun token(): String = com.sonic.fast.ai.data.remote.LocalServerAuth.key(appContext)
 
-    private fun port(): Int = com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer.instance.boundPort
+    private fun port(): Int = com.sonic.fast.ai.data.remote.AndroidLocalBridgeServer.instance.boundPort
 
     private fun configText(): String =
         "# Sonic's local server, for rish and android-su. $MARKER on every start; edits are overwritten.\n" +

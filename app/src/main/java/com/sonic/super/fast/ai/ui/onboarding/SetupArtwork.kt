@@ -1,12 +1,12 @@
 // Mode preview layout adapted from Mangi-11/Eta 0fbbd4b,
 // screens/settings/AppearanceSettingsScreen.kt (GPL-3.0). Original Sonic artwork.
-package com.sonic.`super`.fast.ai.ui.onboarding
+package com.sonic.fast.ai.ui.onboarding
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ThemeManager
-import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
-import com.sonic.`super`.fast.ai.ui.components.AppIconImage
-import com.sonic.`super`.fast.ai.ui.components.chatGlass
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ThemeManager
+import com.sonic.fast.ai.theme.isAppInDarkTheme
+import com.sonic.fast.ai.ui.components.AppIconImage
+import com.sonic.fast.ai.ui.components.chatGlass
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode

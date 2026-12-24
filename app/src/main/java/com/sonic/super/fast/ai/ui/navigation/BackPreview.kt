@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.navigation
+package com.sonic.fast.ai.ui.navigation
 
-import com.sonic.`super`.fast.ai.AppViewMode
+import com.sonic.fast.ai.AppViewMode
 import androidx.activity.BackEventCompat
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier

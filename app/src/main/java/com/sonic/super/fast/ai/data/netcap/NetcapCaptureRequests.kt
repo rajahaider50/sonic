@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.netcap
+package com.sonic.fast.ai.data.netcap
 
 import kotlinx.coroutines.CompletableDeferred
 import java.util.UUID

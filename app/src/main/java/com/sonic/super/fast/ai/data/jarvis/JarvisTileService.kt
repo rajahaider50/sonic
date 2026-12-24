@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.jarvis
+package com.sonic.fast.ai.data.jarvis
 
 import android.annotation.SuppressLint
 import android.app.PendingIntent
@@ -6,8 +6,8 @@ import android.content.Intent
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import com.sonic.`super`.fast.ai.MainActivity
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.MainActivity
+import com.sonic.fast.ai.i18n.L
 
 /**
  * The "Jarvis" Quick Settings tile: one tap talks to Jarvis from anywhere. While hands-free mode runs it starts
@@ -48,7 +48,7 @@ class JarvisTileService : TileService() {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .putExtra(EXTRA_TALK, JarvisPreferences.enabled.value)
         // MainActivity is exported: it starts listening only for an intent the app signed
-        com.sonic.`super`.fast.ai.data.security.AppIntentKey.sign(this, intent, com.sonic.`super`.fast.ai.data.security.AppIntentKey.JARVIS_TALK)
+        com.sonic.fast.ai.data.security.AppIntentKey.sign(this, intent, com.sonic.fast.ai.data.security.AppIntentKey.JARVIS_TALK)
         open(intent, 77)
     }
 

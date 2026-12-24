@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.agent
+package com.sonic.fast.ai.data.agent
 
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.ChatAttachment
 
 /** Pure text helpers shared by PromptExpansion, AttachedFiles and portable agent backends. */
 internal object PromptText {

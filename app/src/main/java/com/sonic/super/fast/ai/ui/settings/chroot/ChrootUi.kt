@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.ui.settings.chroot
+package com.sonic.fast.ai.ui.settings.chroot
 
 import androidx.compose.material3.MaterialTheme
-import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.fast.ai.theme.AppColors
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.mergedIntoRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,10 +44,10 @@ internal fun ChrootSection(
     title: String,
     subtitle: String? = null,
     icon: ImageVector? = null,
-    tint: Color = com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[0],
+    tint: Color = com.sonic.fast.ai.ui.settings.home.homeAccents()[0],
     content: @Composable ColumnScope.() -> Unit
 ) {
-    com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow {
+    com.sonic.fast.ai.ui.settings.components.SettingsCardRow {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (icon != null) {
@@ -146,7 +146,7 @@ internal fun ChrootNote(text: String, color: Color = MaterialTheme.colorScheme.o
 
 @Composable
 internal fun ChrootLog(lines: List<String>, running: Boolean) {
-    com.sonic.`super`.fast.ai.ui.settings.InstallationLog(lines, 0L, running)
+    com.sonic.fast.ai.ui.settings.InstallationLog(lines, 0L, running)
 }
 
 internal fun formatKb(kb: Long): String = when {

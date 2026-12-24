@@ -1,9 +1,9 @@
 // Measurements reconciled with Mangi-11/Eta 0fbbd4b (AgentAppShell.kt, AgentChatBody.kt,
 // AgentChatInputBar.kt), GPL-3.0. Sonic retains its taller 120 dp composer baseline.
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.ui.components.ChatActionSlot
-import com.sonic.`super`.fast.ai.ui.components.ChatTitleGap
+import com.sonic.fast.ai.ui.components.ChatActionSlot
+import com.sonic.fast.ai.ui.components.ChatTitleGap
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 

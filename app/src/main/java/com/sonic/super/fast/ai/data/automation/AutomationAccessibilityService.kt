@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.automation
+package com.sonic.fast.ai.data.automation
 
-import com.sonic.`super`.fast.ai.ui.components.pet.PetFloating
+import com.sonic.fast.ai.ui.components.pet.PetFloating
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.graphics.Bitmap

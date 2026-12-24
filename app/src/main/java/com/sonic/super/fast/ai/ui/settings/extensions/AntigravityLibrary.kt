@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
 import androidx.compose.animation.*
 import androidx.compose.foundation.BorderStroke
@@ -31,23 +31,23 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
-import com.sonic.`super`.fast.ai.data.remote.dto.BuildWithGooglePluginItemDto
-import com.sonic.`super`.fast.ai.data.remote.dto.InstalledPluginDto
-import com.sonic.`super`.fast.ai.data.remote.dto.SkillDefinitionDto
-import com.sonic.`super`.fast.ai.theme.*
-import com.sonic.`super`.fast.ai.ui.components.MarkdownContent
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.data.skills.AgentSkillDto
-import com.sonic.`super`.fast.ai.data.skills.AgentSkillsClient
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
-import com.sonic.`super`.fast.ai.ui.components.ChatToastType
+import com.sonic.fast.ai.data.remote.dto.BuildWithGooglePluginItemDto
+import com.sonic.fast.ai.data.remote.dto.InstalledPluginDto
+import com.sonic.fast.ai.data.remote.dto.SkillDefinitionDto
+import com.sonic.fast.ai.theme.*
+import com.sonic.fast.ai.ui.components.MarkdownContent
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.agents.AgentCard
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.skills.AgentSkillDto
+import com.sonic.fast.ai.data.skills.AgentSkillsClient
+import com.sonic.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.ChatToastType
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -72,7 +72,7 @@ internal fun AntigravityLibrary(
     errorMessage: String?,
     onClearStatus: () -> Unit,
 ) {
-    val target = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target
+    val target = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target
     var store by androidx.compose.runtime.saveable.rememberSaveable {
         mutableStateOf(target?.row == "settings.skillsAndPlugins.store")
     }

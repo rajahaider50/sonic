@@ -1,23 +1,23 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentAppShell.kt and AgentModelPicker.kt,
 // 2026-12-15, GPL-3.0. Sonic keeps project, status, shortcuts and nested chats.
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.data.homescreen.HomeShortcuts
-import com.sonic.`super`.fast.ai.data.local.LocalServerManager
-import com.sonic.`super`.fast.ai.data.run.RunManager
-import com.sonic.`super`.fast.ai.data.run.RunStatus
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.ui.agents.AgentStatusDot
-import com.sonic.`super`.fast.ai.ui.agents.AgentStatusEntry
-import com.sonic.`super`.fast.ai.ui.agents.AgentStatusMenu
-import com.sonic.`super`.fast.ai.ui.components.*
-import com.sonic.`super`.fast.ai.ui.drawer.ChatHeaderActionsMenu
-import com.sonic.`super`.fast.ai.ui.drawer.ClaudeDrawerActions
-import com.sonic.`super`.fast.ai.ui.onboarding.MenuTipAnchor
+import com.sonic.fast.ai.data.homescreen.HomeShortcuts
+import com.sonic.fast.ai.data.local.LocalServerManager
+import com.sonic.fast.ai.data.run.RunManager
+import com.sonic.fast.ai.data.run.RunStatus
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.ui.agents.AgentStatusDot
+import com.sonic.fast.ai.ui.agents.AgentStatusEntry
+import com.sonic.fast.ai.ui.agents.AgentStatusMenu
+import com.sonic.fast.ai.ui.components.*
+import com.sonic.fast.ai.ui.drawer.ChatHeaderActionsMenu
+import com.sonic.fast.ai.ui.drawer.ClaudeDrawerActions
+import com.sonic.fast.ai.ui.onboarding.MenuTipAnchor
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable

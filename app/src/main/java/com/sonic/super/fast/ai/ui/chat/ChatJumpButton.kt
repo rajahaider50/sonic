@@ -1,12 +1,12 @@
 // Scroll control adapted from Mangi-11/Eta 0fbbd4b, AgentChatBody.kt,
 // 2026-12-15, GPL-3.0. Keep Sonic's position, opacity and idle preferences.
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.data.preferences.JumpButtonConfig
-import com.sonic.`super`.fast.ai.data.preferences.JumpButtonPosition
-import com.sonic.`super`.fast.ai.data.preferences.JumpButtonSetting
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.*
+import com.sonic.fast.ai.data.preferences.JumpButtonConfig
+import com.sonic.fast.ai.data.preferences.JumpButtonPosition
+import com.sonic.fast.ai.data.preferences.JumpButtonSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.*
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween

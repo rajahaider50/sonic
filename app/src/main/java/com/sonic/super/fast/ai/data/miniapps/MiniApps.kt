@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.miniapps
+package com.sonic.fast.ai.data.miniapps
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -7,7 +7,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File

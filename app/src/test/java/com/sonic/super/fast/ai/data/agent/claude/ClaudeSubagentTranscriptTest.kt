@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.agent.claude
+package com.sonic.fast.ai.data.agent.claude
 
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.MessageRole
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals

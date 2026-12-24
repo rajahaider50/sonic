@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.teams
+package com.sonic.fast.ai.ui.teams
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.fast.ai.theme.ChatType
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.shape.CircleShape
@@ -27,14 +27,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.data.teams.ChatKind
-import com.sonic.`super`.fast.ai.data.teams.Member
-import com.sonic.`super`.fast.ai.data.teams.TeamChat
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.TeamSession
-import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.teams.ChatKind
+import com.sonic.fast.ai.data.teams.Member
+import com.sonic.fast.ai.data.teams.TeamChat
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.TeamSession
+import com.sonic.fast.ai.data.teams.health.MemberHealth
+import com.sonic.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.i18n.L
 
 /** People: each team as a section (tap its name → the team page), then members in no team. */
 @Composable
@@ -111,7 +111,7 @@ internal fun PersonRow(vm: ChatViewModel, m: Member, version: Long, badge: Strin
                 Text(m.name + (badge?.let { " · $it" } ?: ""), style = ChatType.history, fontWeight = FontWeight.Medium,
                     modifier = Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 // saved a lesson or a note about someone since the user last opened its Growth tab (docs/teams/05-growth.md)
-                if (remember(m.id, version) { com.sonic.`super`.fast.ai.data.teams.growth.Growth.grew(m.id) }) Text(L.teams.homeLists.newLesson,
+                if (remember(m.id, version) { com.sonic.fast.ai.data.teams.growth.Growth.grew(m.id) }) Text(L.teams.homeLists.newLesson,
                     style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 8.dp))
             }
             Text(

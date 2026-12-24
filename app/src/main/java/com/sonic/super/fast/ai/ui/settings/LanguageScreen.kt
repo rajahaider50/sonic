@@ -1,19 +1,19 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.`super`.fast.ai.ui.components.ChatDropdownMenu
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuDivider
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
-import com.sonic.`super`.fast.ai.ui.components.chatAnchor
-import com.sonic.`super`.fast.ai.ui.components.chatAnchorContent
-import com.sonic.`super`.fast.ai.ui.components.rememberChatAnchor
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.ChatDropdownMenu
+import com.sonic.fast.ai.ui.components.ChatMenuDivider
+import com.sonic.fast.ai.ui.components.ChatMenuRow
+import com.sonic.fast.ai.ui.components.chatAnchor
+import com.sonic.fast.ai.ui.components.chatAnchorContent
+import com.sonic.fast.ai.ui.components.rememberChatAnchor
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
-import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.selection.selectable
@@ -72,16 +72,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.searchTarget
-import com.sonic.`super`.fast.ai.i18n.LanguageManager
-import com.sonic.`super`.fast.ai.i18n.LanguageRepo
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.ui.components.bouncyVerticalScroll
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.rememberBouncyLazyScroll
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.searchTarget
+import com.sonic.fast.ai.i18n.LanguageManager
+import com.sonic.fast.ai.i18n.LanguageRepo
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.ui.components.bouncyVerticalScroll
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.rememberBouncyLazyScroll
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -306,7 +306,7 @@ internal fun LanguageScreen(
     val listState = rememberLazyListState()
     val installedPage = section == SettingsSection.LANGUAGE
     val fill = settingsCardColor()
-    com.sonic.`super`.fast.ai.ui.settings.search.SearchList(
+    com.sonic.fast.ai.ui.settings.search.SearchList(
         state = listState, spacing = if (installedPage) 0.dp else SettingsGap, complete = !loading,
         keyFor = { t ->
             when (t.row) {
@@ -353,7 +353,7 @@ internal fun LanguageScreen(
             }
             item(key = "links") {
                 Column(Modifier.padding(vertical = SettingsGap)) {
-                    com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks(
+                    com.sonic.fast.ai.ui.settings.home.DirectoryLinks(
                         SettingsSection.LANGUAGE_STORE to Icons.Outlined.CloudDownload,
                         SettingsSection.LANGUAGE_CREATE to Icons.Outlined.Add, open = open
                     )
@@ -640,7 +640,7 @@ private fun LanguageRow(
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (showSelection) SmallChip(L.settings.language.onScreen, primary)
                     if (info.variant.isNotBlank()) SmallChip(info.variant, primary)
-                    if (info.outdated > 0) SmallChip(L.settings.language.outdatedCount(info.outdated), com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[2])
+                    if (info.outdated > 0) SmallChip(L.settings.language.outdatedCount(info.outdated), com.sonic.fast.ai.ui.settings.home.homeAccents()[2])
                     if (update != null) SmallChip(L.settings.language.updateAvailable, primary)
                 }
             }
@@ -900,7 +900,7 @@ private fun LanguageDetailsSheet(
     val pack = details.pack
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val primary = MaterialTheme.colorScheme.primary
-    val success = com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[1]
+    val success = com.sonic.fast.ai.ui.settings.home.homeAccents()[1]
     val name = info?.name ?: pack?.name.orEmpty()
     val nativeName = info?.nativeName ?: pack?.nativeName.orEmpty()
     val variant = info?.variant ?: pack?.variant.orEmpty()
@@ -1101,7 +1101,7 @@ private fun SendToCommunityDialog(
             Column(Modifier.bouncyVerticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(L.settings.language.sendAbout, fontSize = 13.5.sp, lineHeight = 19.sp)
                 if (info.authors.isEmpty()) {
-                    Surface(shape = RoundedCornerShape(12.dp), color = com.sonic.`super`.fast.ai.theme.AppColors.warning.copy(alpha = 0.12f)) {
+                    Surface(shape = RoundedCornerShape(12.dp), color = com.sonic.fast.ai.theme.AppColors.warning.copy(alpha = 0.12f)) {
                         Row(Modifier.padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(L.settings.language.sendNoAuthors, fontSize = 12.5.sp, lineHeight = 17.sp, modifier = Modifier.weight(1f))
                             TextButton(onClick = onAddNames) { Text(L.settings.language.addNames) }

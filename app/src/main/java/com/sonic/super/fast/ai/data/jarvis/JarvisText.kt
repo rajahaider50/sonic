@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.jarvis
+package com.sonic.fast.ai.data.jarvis
 
-import com.sonic.`super`.fast.ai.data.remote.PromptExpansion
+import com.sonic.fast.ai.data.remote.PromptExpansion
 
 /**
  * A chat reply as words. Every agent stores more than the reply in a message's text: the model's thinking

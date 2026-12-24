@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.jarvis
+package com.sonic.fast.ai.data.jarvis
 
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisYesNo.Decision
+import com.sonic.fast.ai.data.jarvis.JarvisYesNo.Decision
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

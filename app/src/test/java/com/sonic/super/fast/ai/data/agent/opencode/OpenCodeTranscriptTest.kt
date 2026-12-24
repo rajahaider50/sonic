@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.agent.opencode
+package com.sonic.fast.ai.data.agent.opencode
 
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.ToolType
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
@@ -186,7 +186,7 @@ class OpenCodeTranscriptTest {
             {"question":"Which extras?","header":"Layout","multiple":true,"options":[{"label":"Search"},{"label":"Filters"}]}]}}"""))
         t.apply("form.created", questionForm("call_q"))
 
-        val replies = t.toChatMessages("ses_t").filter { it.role == com.sonic.`super`.fast.ai.domain.model.MessageRole.ASSISTANT }
+        val replies = t.toChatMessages("ses_t").filter { it.role == com.sonic.fast.ai.domain.model.MessageRole.ASSISTANT }
         // only the reply that asked shows the question, once
         assertTrue(replies.dropLast(1).all { it.toolCalls.isEmpty() })
         val call = replies.last().toolCalls.single()

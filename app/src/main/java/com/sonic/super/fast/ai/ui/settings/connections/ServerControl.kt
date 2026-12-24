@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.settings.connections
+package com.sonic.fast.ai.ui.settings.connections
 
-import com.sonic.`super`.fast.ai.ui.settings.*
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.`super`.fast.ai.ui.settings.navigation.*
+import com.sonic.fast.ai.ui.settings.*
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.navigation.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.runtime.*
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -58,11 +58,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.local.LocalServerManager
-import com.sonic.`super`.fast.ai.data.local.LocalServerStatus
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.RemoteServerManager
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.local.LocalServerManager
+import com.sonic.fast.ai.data.local.LocalServerStatus
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.RemoteServerManager
+import com.sonic.fast.ai.i18n.L
 
 /**
  * The user's own forwards: a port on the server (a dev server from `npm run dev`, a database admin page ...) made
@@ -126,7 +126,7 @@ internal fun PortForwardsCard(
                     !f.enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
                     active -> MaterialTheme.colorScheme.primary
                     failed -> MaterialTheme.colorScheme.error
-                    else -> com.sonic.`super`.fast.ai.theme.AppColors.warning
+                    else -> com.sonic.fast.ai.theme.AppColors.warning
                 }
                 val state = when {
                     !f.enabled -> L.common.off
@@ -221,11 +221,11 @@ internal fun RemoteServerCard(subtle: Color, onShowLog: () -> Unit) {
 
     val (label, color) = when (val s = status) {
         is LocalServerStatus.Running -> L.settings.serversSettings.bridgeRunningOnTheServer to MaterialTheme.colorScheme.primary
-        is LocalServerStatus.Starting -> L.common.starting to com.sonic.`super`.fast.ai.theme.AppColors.warning
-        is LocalServerStatus.Stopping -> L.settings.serversSettings.stopping to com.sonic.`super`.fast.ai.theme.AppColors.warning
-        is LocalServerStatus.Stopped -> L.settings.serversSettings.bridgeStopped to com.sonic.`super`.fast.ai.theme.AppColors.textSecondary
+        is LocalServerStatus.Starting -> L.common.starting to com.sonic.fast.ai.theme.AppColors.warning
+        is LocalServerStatus.Stopping -> L.settings.serversSettings.stopping to com.sonic.fast.ai.theme.AppColors.warning
+        is LocalServerStatus.Stopped -> L.settings.serversSettings.bridgeStopped to com.sonic.fast.ai.theme.AppColors.textSecondary
         is LocalServerStatus.Error -> s.message to MaterialTheme.colorScheme.error
-        is LocalServerStatus.Idle -> L.settings.serversSettings.notStarted to com.sonic.`super`.fast.ai.theme.AppColors.textSecondary
+        is LocalServerStatus.Idle -> L.settings.serversSettings.notStarted to com.sonic.fast.ai.theme.AppColors.textSecondary
     }
 
     Card(Modifier.searchableSetting(SettingsSection.SERVER_CONTROL, L.settings.serversSettings.serverControl, keywords = "start stop restart log remote").fillMaxWidth(), RoundedCornerShape(16.dp), CardDefaults.cardColors(containerColor = settingsCardColor()), border = null) {

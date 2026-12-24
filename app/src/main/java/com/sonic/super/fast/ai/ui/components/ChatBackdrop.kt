@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.AppViewMode
-import com.sonic.`super`.fast.ai.ui.foundation.LocalUiWindowChrome
-import com.sonic.`super`.fast.ai.theme.LocalUiSurfaceConfig
-import com.sonic.`super`.fast.ai.theme.ModernUi
-import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
+import com.sonic.fast.ai.AppViewMode
+import com.sonic.fast.ai.ui.foundation.LocalUiWindowChrome
+import com.sonic.fast.ai.theme.LocalUiSurfaceConfig
+import com.sonic.fast.ai.theme.ModernUi
+import com.sonic.fast.ai.theme.isAppInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -84,7 +84,7 @@ internal fun ChatWindow(
     visible: Boolean,
     pageVisible: Boolean,
     conversation: String,
-    agent: com.sonic.`super`.fast.ai.domain.model.AgentKind,
+    agent: com.sonic.fast.ai.domain.model.AgentKind,
     content: @Composable BoxScope.() -> Unit
 ) {
     val overlays = remember { ChatOverlays() }

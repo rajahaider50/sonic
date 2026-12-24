@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.data.teams
+package com.sonic.fast.ai.data.teams
 
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeTranscript
-import com.sonic.`super`.fast.ai.data.teams.engine.EngineSession
-import com.sonic.`super`.fast.ai.data.teams.run.TurnRunner
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.ui.chat.TeamDmHandoff
-import com.sonic.`super`.fast.ai.ui.chat.forConversation
-import com.sonic.`super`.fast.ai.ui.chat.isEmptyDraft
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeTranscript
+import com.sonic.fast.ai.data.teams.engine.EngineSession
+import com.sonic.fast.ai.data.teams.run.TurnRunner
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.ui.chat.TeamDmHandoff
+import com.sonic.fast.ai.ui.chat.forConversation
+import com.sonic.fast.ai.ui.chat.isEmptyDraft
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runTest

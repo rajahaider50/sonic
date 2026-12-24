@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.ide
+package com.sonic.fast.ai.ui.ide
 
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -26,21 +26,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.daemon.*
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.data.daemon.*
+import com.sonic.fast.ai.theme.ClaudeTerracotta
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.mergedIntoRow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
-import com.sonic.`super`.fast.ai.ui.components.gitStatusSpokenName
-import com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.components.gitStatusSpokenName
+import com.sonic.fast.ai.ui.components.rememberTalkBackOn
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 
@@ -594,7 +594,7 @@ fun GitSourceControlView(
                                         onClick = { showDiscardAllDialog = true },
                                         modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(24.dp)
                                     ) {
-                                        Icon(imageVector = Icons.Default.Undo, contentDescription = L.ide.gitSourceControlView.discardAll, modifier = Modifier.size(13.dp), tint = com.sonic.`super`.fast.ai.theme.AppColors.danger)
+                                        Icon(imageVector = Icons.Default.Undo, contentDescription = L.ide.gitSourceControlView.discardAll, modifier = Modifier.size(13.dp), tint = com.sonic.fast.ai.theme.AppColors.danger)
                                     }
                                     IconButton(
                                         onClick = {
@@ -606,7 +606,7 @@ fun GitSourceControlView(
                                         },
                                         modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(24.dp)
                                     ) {
-                                        Icon(imageVector = Icons.Default.Add, contentDescription = L.ide.gitSourceControlView.stageAll, modifier = Modifier.size(14.dp), tint = com.sonic.`super`.fast.ai.theme.AppColors.success)
+                                        Icon(imageVector = Icons.Default.Add, contentDescription = L.ide.gitSourceControlView.stageAll, modifier = Modifier.size(14.dp), tint = com.sonic.fast.ai.theme.AppColors.success)
                                     }
                                 }
                             }
@@ -651,7 +651,7 @@ fun GitSourceControlView(
                                         onClick = { showDiscardAllUntrackedDialog = true },
                                         modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(24.dp)
                                     ) {
-                                        Icon(imageVector = Icons.Default.Undo, contentDescription = L.ide.gitSourceControlView.discardAllUntracked, modifier = Modifier.size(13.dp), tint = com.sonic.`super`.fast.ai.theme.AppColors.danger)
+                                        Icon(imageVector = Icons.Default.Undo, contentDescription = L.ide.gitSourceControlView.discardAllUntracked, modifier = Modifier.size(13.dp), tint = com.sonic.fast.ai.theme.AppColors.danger)
                                     }
                                     IconButton(
                                         onClick = {
@@ -663,7 +663,7 @@ fun GitSourceControlView(
                                         },
                                         modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(24.dp)
                                     ) {
-                                        Icon(imageVector = Icons.Default.Add, contentDescription = L.ide.gitSourceControlView.stageAllUntracked, modifier = Modifier.size(14.dp), tint = com.sonic.`super`.fast.ai.theme.AppColors.success)
+                                        Icon(imageVector = Icons.Default.Add, contentDescription = L.ide.gitSourceControlView.stageAllUntracked, modifier = Modifier.size(14.dp), tint = com.sonic.fast.ai.theme.AppColors.success)
                                     }
                                 }
                             }
@@ -704,7 +704,7 @@ fun GitSourceControlView(
                             contentAlignment = Alignment.Center
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Icon(imageVector = Icons.Default.CheckCircle, contentDescription = null, tint = com.sonic.`super`.fast.ai.theme.AppColors.success, modifier = Modifier.size(28.dp))
+                                Icon(imageVector = Icons.Default.CheckCircle, contentDescription = null, tint = com.sonic.fast.ai.theme.AppColors.success, modifier = Modifier.size(28.dp))
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(L.ide.gitSourceControlView.workingTreeIsClean, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
@@ -800,20 +800,20 @@ fun GitSourceControlView(
                     if (configPromptReason != null) {
                         Surface(
                             shape = RoundedCornerShape(8.dp),
-                            color = com.sonic.`super`.fast.ai.theme.AppColors.warningContainer,
-                            border = androidx.compose.foundation.BorderStroke(1.dp, com.sonic.`super`.fast.ai.theme.AppColors.warning),
+                            color = com.sonic.fast.ai.theme.AppColors.warningContainer,
+                            border = androidx.compose.foundation.BorderStroke(1.dp, com.sonic.fast.ai.theme.AppColors.warning),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
                                 modifier = Modifier.padding(10.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(Icons.Default.Info, contentDescription = null, tint = com.sonic.`super`.fast.ai.theme.AppColors.warning, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Default.Info, contentDescription = null, tint = com.sonic.fast.ai.theme.AppColors.warning, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = configPromptReason!!,
                                     fontSize = 12.sp,
-                                    color = com.sonic.`super`.fast.ai.theme.AppColors.warning,
+                                    color = com.sonic.fast.ai.theme.AppColors.warning,
                                     lineHeight = 16.sp
                                 )
                             }
@@ -994,7 +994,7 @@ fun GitSourceControlView(
     if (executionError != null) {
         AlertDialog(
             onDismissRequest = { executionError = null },
-            icon = { Icon(Icons.Default.ErrorOutline, contentDescription = null, tint = com.sonic.`super`.fast.ai.theme.AppColors.danger) },
+            icon = { Icon(Icons.Default.ErrorOutline, contentDescription = null, tint = com.sonic.fast.ai.theme.AppColors.danger) },
             title = { Text(executionError!!.first, fontWeight = FontWeight.Bold, fontSize = 16.sp) },
             text = {
                 Column {
@@ -1174,7 +1174,7 @@ fun GitSourceControlView(
         val fileName = File(targetPath).name
         AlertDialog(
             onDismissRequest = { pendingDiscardFile = null },
-            icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = com.sonic.`super`.fast.ai.theme.AppColors.danger) },
+            icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = com.sonic.fast.ai.theme.AppColors.danger) },
             title = { Text(L.ide.gitSourceControlView.discardChanges, fontWeight = FontWeight.Bold) },
             text = { Text(L.ide.gitSourceControlView.areYouSureYouWantTo(fileName)) },
             confirmButton = {
@@ -1190,7 +1190,7 @@ fun GitSourceControlView(
                             isOperating = false
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = com.sonic.`super`.fast.ai.theme.AppColors.danger)
+                    colors = ButtonDefaults.buttonColors(containerColor = com.sonic.fast.ai.theme.AppColors.danger)
                 ) {
                     Text(L.ide.gitSourceControlView.discard)
                 }
@@ -1207,7 +1207,7 @@ fun GitSourceControlView(
     if (showDiscardAllDialog) {
         AlertDialog(
             onDismissRequest = { showDiscardAllDialog = false },
-            icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = com.sonic.`super`.fast.ai.theme.AppColors.danger) },
+            icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = com.sonic.fast.ai.theme.AppColors.danger) },
             title = { Text(L.ide.gitSourceControlView.discardAllChanges, fontWeight = FontWeight.Bold) },
             text = { Text(L.ide.gitSourceControlView.areYouSureYouWantTo2) },
             confirmButton = {
@@ -1222,7 +1222,7 @@ fun GitSourceControlView(
                             isOperating = false
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = com.sonic.`super`.fast.ai.theme.AppColors.danger)
+                    colors = ButtonDefaults.buttonColors(containerColor = com.sonic.fast.ai.theme.AppColors.danger)
                 ) {
                     Text(L.ide.gitSourceControlView.discardAll)
                 }
@@ -1239,7 +1239,7 @@ fun GitSourceControlView(
     if (showDiscardAllUntrackedDialog) {
         AlertDialog(
             onDismissRequest = { showDiscardAllUntrackedDialog = false },
-            icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = com.sonic.`super`.fast.ai.theme.AppColors.danger) },
+            icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = com.sonic.fast.ai.theme.AppColors.danger) },
             title = { Text(L.ide.gitSourceControlView.discardUntrackedFiles, fontWeight = FontWeight.Bold) },
             text = { Text(L.ide.gitSourceControlView.areYouSureYouWantTo3) },
             confirmButton = {
@@ -1255,7 +1255,7 @@ fun GitSourceControlView(
                             isOperating = false
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = com.sonic.`super`.fast.ai.theme.AppColors.danger)
+                    colors = ButtonDefaults.buttonColors(containerColor = com.sonic.fast.ai.theme.AppColors.danger)
                 ) {
                     Text(L.ide.gitSourceControlView.discardUntracked)
                 }
@@ -1273,7 +1273,7 @@ fun GitSourceControlView(
     if (showUnstageAllDialog) {
         AlertDialog(
             onDismissRequest = { showUnstageAllDialog = false },
-            icon = { Icon(Icons.Default.RemoveCircleOutline, contentDescription = null, tint = com.sonic.`super`.fast.ai.theme.AppColors.danger) },
+            icon = { Icon(Icons.Default.RemoveCircleOutline, contentDescription = null, tint = com.sonic.fast.ai.theme.AppColors.danger) },
             title = { Text(L.ide.gitSourceControlView.unstageAllChanges, fontWeight = FontWeight.Bold) },
             text = { Text(L.ide.gitSourceControlView.areYouSureYouWantTo4) },
             confirmButton = {
@@ -1508,11 +1508,11 @@ private fun GitFileRow(
     val parentDir = remember(file.path) { File(file.path).parent ?: "" }
 
     val (statusBg, statusFg) = when (file.status) {
-        "M" -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.warningContainer, com.sonic.`super`.fast.ai.theme.AppColors.warning)
-        "A", "U" -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.successContainer, com.sonic.`super`.fast.ai.theme.AppColors.success)
-        "D" -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.dangerContainer, com.sonic.`super`.fast.ai.theme.AppColors.danger)
-        "R" -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.infoContainer, com.sonic.`super`.fast.ai.theme.AppColors.info)
-        else -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.fill, com.sonic.`super`.fast.ai.theme.AppColors.textSecondary)
+        "M" -> Pair(com.sonic.fast.ai.theme.AppColors.warningContainer, com.sonic.fast.ai.theme.AppColors.warning)
+        "A", "U" -> Pair(com.sonic.fast.ai.theme.AppColors.successContainer, com.sonic.fast.ai.theme.AppColors.success)
+        "D" -> Pair(com.sonic.fast.ai.theme.AppColors.dangerContainer, com.sonic.fast.ai.theme.AppColors.danger)
+        "R" -> Pair(com.sonic.fast.ai.theme.AppColors.infoContainer, com.sonic.fast.ai.theme.AppColors.info)
+        else -> Pair(com.sonic.fast.ai.theme.AppColors.fill, com.sonic.fast.ai.theme.AppColors.textSecondary)
     }
 
     Row(
@@ -1569,7 +1569,7 @@ private fun GitFileRow(
                 Icon(
                     imageVector = Icons.Default.Undo,
                     contentDescription = L.ide.gitSourceControlView.discard,
-                    tint = com.sonic.`super`.fast.ai.theme.AppColors.danger,
+                    tint = com.sonic.fast.ai.theme.AppColors.danger,
                     modifier = Modifier.size(13.dp)
                 )
             }
@@ -1631,8 +1631,8 @@ private fun CommitLogRow(
                     Spacer(modifier = Modifier.width(4.dp))
                     Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.warningContainer,
-                        border = androidx.compose.foundation.BorderStroke(0.5.dp, com.sonic.`super`.fast.ai.theme.AppColors.warning)
+                        color = com.sonic.fast.ai.theme.AppColors.warningContainer,
+                        border = androidx.compose.foundation.BorderStroke(0.5.dp, com.sonic.fast.ai.theme.AppColors.warning)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -1641,7 +1641,7 @@ private fun CommitLogRow(
                             Icon(
                                 imageVector = Icons.Default.CloudOff,
                                 contentDescription = null,
-                                tint = com.sonic.`super`.fast.ai.theme.AppColors.warning,
+                                tint = com.sonic.fast.ai.theme.AppColors.warning,
                                 modifier = Modifier.size(9.dp)
                             )
                             Spacer(modifier = Modifier.width(2.dp))
@@ -1649,7 +1649,7 @@ private fun CommitLogRow(
                                 text = L.ide.gitSourceControlView.notPushed,
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = com.sonic.`super`.fast.ai.theme.AppColors.warning
+                                color = com.sonic.fast.ai.theme.AppColors.warning
                             )
                         }
                     }
@@ -1718,10 +1718,10 @@ private fun CommitLogRow(
 
                         details.changedFiles.forEach { fileChange ->
                             val (badgeBg, badgeFg) = when (fileChange.status) {
-                                "M" -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.warningContainer, com.sonic.`super`.fast.ai.theme.AppColors.warning)
-                                "A" -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.successContainer, com.sonic.`super`.fast.ai.theme.AppColors.success)
-                                "D" -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.dangerContainer, com.sonic.`super`.fast.ai.theme.AppColors.danger)
-                                else -> Pair(com.sonic.`super`.fast.ai.theme.AppColors.fill, com.sonic.`super`.fast.ai.theme.AppColors.textSecondary)
+                                "M" -> Pair(com.sonic.fast.ai.theme.AppColors.warningContainer, com.sonic.fast.ai.theme.AppColors.warning)
+                                "A" -> Pair(com.sonic.fast.ai.theme.AppColors.successContainer, com.sonic.fast.ai.theme.AppColors.success)
+                                "D" -> Pair(com.sonic.fast.ai.theme.AppColors.dangerContainer, com.sonic.fast.ai.theme.AppColors.danger)
+                                else -> Pair(com.sonic.fast.ai.theme.AppColors.fill, com.sonic.fast.ai.theme.AppColors.textSecondary)
                             }
 
                             Row(

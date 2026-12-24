@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.x11
+package com.sonic.fast.ai.data.x11
 
 import android.content.Context
 import android.content.Intent
@@ -8,14 +8,14 @@ import android.os.Process
 import android.system.Os
 import android.system.OsConstants
 import android.util.Log
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.local.LocalCommandResult
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.local.StorageSpace
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstall
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootSetup
-import com.sonic.`super`.fast.ai.data.updater.AppUpdateManager
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.local.LocalCommandResult
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.local.StorageSpace
+import com.sonic.fast.ai.data.local.chroot.ChrootInstall
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.local.chroot.ChrootSetup
+import com.sonic.fast.ai.data.updater.AppUpdateManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -33,7 +33,7 @@ import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.TimeUnit
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Settings → X11 Desktop: sets up Termux:X11 (the app that shows the desktop, its companion
@@ -698,7 +698,7 @@ object X11DesktopManager {
     private fun runTask(task: Task, block: suspend () -> Unit) {
         if (job?.isActive == true) return
         if (task in setOf(Task.COMPANION, Task.DESKTOP, Task.BROWSER) && !_state.value.chroot &&
-            com.sonic.`super`.fast.ai.data.local.TermuxSystemUpdate.state.value.running) {
+            com.sonic.fast.ai.data.local.TermuxSystemUpdate.state.value.running) {
             report(L.settings.terminal.updateBusy, isError = true)
             return
         }

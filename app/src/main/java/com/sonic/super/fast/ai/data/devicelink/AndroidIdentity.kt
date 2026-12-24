@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.devicelink
+package com.sonic.fast.ai.data.devicelink
 
-import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.fast.ai.BuildConfig
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import java.security.*

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai
+package com.sonic.fast.ai
 
 import android.os.Bundle
 import androidx.activity.compose.setContent
@@ -7,10 +7,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.core.graphics.drawable.toBitmap
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.theme.GeminiTheme
-import com.sonic.`super`.fast.ai.theme.isSystemInDarkThemeRobust
-import com.sonic.`super`.fast.ai.ui.components.LocalTerminalDialog
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.theme.GeminiTheme
+import com.sonic.fast.ai.theme.isSystemInDarkThemeRobust
+import com.sonic.fast.ai.ui.components.LocalTerminalDialog
 
 class TerminalActivity : SafeComponentActivity() {
 
@@ -21,7 +21,7 @@ class TerminalActivity : SafeComponentActivity() {
         if (redirectToAlphaPreview()) return
         enableEdgeToEdge()
         showTermuxIconInRecents()
-        com.sonic.`super`.fast.ai.data.service.SonicService.start(this, fromForeground = true)
+        com.sonic.fast.ai.data.service.SonicService.start(this, fromForeground = true)
 
         setContent {
             val initialThemeMode = remember { authPreferences.getThemeModeSync() }
@@ -47,8 +47,8 @@ class TerminalActivity : SafeComponentActivity() {
      * bitmap: the Pixel launcher's Recents ignores a task icon given as a resource id.
      */
     private fun showTermuxIconInRecents() {
-        if (com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager.getLauncherStyle(this) !=
-            com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager.STYLE_TERMUX
+        if (com.sonic.fast.ai.data.preferences.TerminalLauncherManager.getLauncherStyle(this) !=
+            com.sonic.fast.ai.data.preferences.TerminalLauncherManager.STYLE_TERMUX
         ) return
         try {
             val drawable = androidx.core.content.ContextCompat.getDrawable(this, R.mipmap.ic_termux_launcher) ?: return

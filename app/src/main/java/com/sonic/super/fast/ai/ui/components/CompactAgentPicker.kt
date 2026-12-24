@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.jarvis.Cyan
-import com.sonic.`super`.fast.ai.ui.jarvis.JarvisBotIcon
-import com.sonic.`super`.fast.ai.ui.teams.TeamsAccent
-import com.sonic.`super`.fast.ai.ui.teams.TeamsEmblemIcon
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.jarvis.Cyan
+import com.sonic.fast.ai.ui.jarvis.JarvisBotIcon
+import com.sonic.fast.ai.ui.teams.TeamsAccent
+import com.sonic.fast.ai.ui.teams.TeamsEmblemIcon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress

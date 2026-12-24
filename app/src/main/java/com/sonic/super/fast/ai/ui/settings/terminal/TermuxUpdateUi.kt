@@ -1,17 +1,17 @@
-package com.sonic.`super`.fast.ai.ui.settings.terminal
+package com.sonic.fast.ai.ui.settings.terminal
 
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.local.TermuxSystemUpdate
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.`super`.fast.ai.data.pc.PcConnect
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
-import com.sonic.`super`.fast.ai.ui.settings.setupForeground
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.SetupPtyDialog
-import com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.local.TermuxSystemUpdate
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.pc.PcConnect
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.fast.ai.ui.settings.setupForeground
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.SetupPtyDialog
+import com.sonic.fast.ai.ui.settings.components.SettingsCardRow
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -137,7 +137,7 @@ internal fun TermuxUpdatePrompt(
                                 prefs.resetTermuxReminder()
                                 onDismiss()
                             } catch (_: java.io.IOException) {
-                                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(text.writeFailed)
+                                com.sonic.fast.ai.ui.components.AppToastHelper.showToast(text.writeFailed)
                             } finally {
                                 saving = false
                             }
@@ -183,7 +183,7 @@ internal fun TermuxUpdateHost(prefs: AuthPreferences) {
         } else {
             LaunchedEffect(terminal) {
                 view = UpdateView.CLOSED
-                if (terminal != null) com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(text.upToDate)
+                if (terminal != null) com.sonic.fast.ai.ui.components.AppToastHelper.showToast(text.upToDate)
             }
         }
         return

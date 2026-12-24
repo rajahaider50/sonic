@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.debug
+package com.sonic.fast.ai.data.debug
 
 import android.system.Os
 import android.system.OsConstants

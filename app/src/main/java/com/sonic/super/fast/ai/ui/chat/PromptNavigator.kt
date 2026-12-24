@@ -1,17 +1,17 @@
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.ui.components.ChatAnchor
-import com.sonic.`super`.fast.ai.ui.components.ChatMenuKind
-import com.sonic.`super`.fast.ai.ui.components.ComposerDetailMenu
-import com.sonic.`super`.fast.ai.ui.components.LocalComposerChoices
-import com.sonic.`super`.fast.ai.ui.components.LocalMenuEntry
-import com.sonic.`super`.fast.ai.ui.components.chatAnchor
-import com.sonic.`super`.fast.ai.ui.components.rememberChatAnchor
-import com.sonic.`super`.fast.ai.ui.components.rememberChatConfirmation
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.ui.components.LocalChatPage
-import com.sonic.`super`.fast.ai.ui.components.navigationPillGlass
+import com.sonic.fast.ai.ui.components.ChatAnchor
+import com.sonic.fast.ai.ui.components.ChatMenuKind
+import com.sonic.fast.ai.ui.components.ComposerDetailMenu
+import com.sonic.fast.ai.ui.components.LocalComposerChoices
+import com.sonic.fast.ai.ui.components.LocalMenuEntry
+import com.sonic.fast.ai.ui.components.chatAnchor
+import com.sonic.fast.ai.ui.components.rememberChatAnchor
+import com.sonic.fast.ai.ui.components.rememberChatConfirmation
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.ui.components.LocalChatPage
+import com.sonic.fast.ai.ui.components.navigationPillGlass
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -69,8 +69,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
 
 /**
  * A jump to a prompt pauses "follow the reply" for its chat list ([FollowTail] checks it), so a reply that is still
@@ -166,9 +166,9 @@ private fun olderPromptsNotLoaded(): Boolean {
     val vm = ChatViewModelHolder.peek() ?: return false
     val conv = vm.currentConversation.value ?: return false
     return when (conv.agent) {
-        com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX -> vm.codexBackend.hasOlderHistory(conv.id)
-        com.sonic.`super`.fast.ai.domain.model.AgentKind.DSH -> vm.dshBackend.hasOlderHistory(conv.id)
-        com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE -> vm.openCodeBackend.hasOlderHistory(conv.id)
+        com.sonic.fast.ai.domain.model.AgentKind.CODEX -> vm.codexBackend.hasOlderHistory(conv.id)
+        com.sonic.fast.ai.domain.model.AgentKind.DSH -> vm.dshBackend.hasOlderHistory(conv.id)
+        com.sonic.fast.ai.domain.model.AgentKind.OPENCODE -> vm.openCodeBackend.hasOlderHistory(conv.id)
         else -> false
     }
 }

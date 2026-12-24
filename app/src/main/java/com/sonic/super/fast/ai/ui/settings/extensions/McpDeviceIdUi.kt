@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.data.remote.LocalServerAuth
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.remote.LocalServerAuth
+import com.sonic.fast.ai.i18n.L
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable

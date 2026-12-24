@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.ui.settings.chroot
+package com.sonic.fast.ai.ui.settings.chroot
 
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.local.StoragePaths
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootBind
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.local.StoragePaths
+import com.sonic.fast.ai.data.local.chroot.ChrootBind
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
 import androidx.compose.material3.MaterialTheme
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
-import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -47,9 +47,9 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.runtime.saveable.rememberSaveable
 
 internal val FolderSaver = androidx.compose.runtime.saveable.listSaver<List<ChrootBind>, String>(

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.netcap
+package com.sonic.fast.ai.ui.netcap
 
 import android.app.Activity
 import android.app.PendingIntent
@@ -23,14 +23,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.MainActivity
-import com.sonic.`super`.fast.ai.R
-import com.sonic.`super`.fast.ai.data.netcap.NetStore
-import com.sonic.`super`.fast.ai.data.netcap.NetcapCert
-import com.sonic.`super`.fast.ai.data.netcap.NetcapManager
-import com.sonic.`super`.fast.ai.data.netcap.NetcapVpnService
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.fast.ai.MainActivity
+import com.sonic.fast.ai.R
+import com.sonic.fast.ai.data.netcap.NetStore
+import com.sonic.fast.ai.data.netcap.NetcapCert
+import com.sonic.fast.ai.data.netcap.NetcapManager
+import com.sonic.fast.ai.data.netcap.NetcapVpnService
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.privatespace
+package com.sonic.fast.ai.data.privatespace
 
 import org.bouncycastle.crypto.generators.Argon2BytesGenerator
 import org.bouncycastle.crypto.params.Argon2Parameters

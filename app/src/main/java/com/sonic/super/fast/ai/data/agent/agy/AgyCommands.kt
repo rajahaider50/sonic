@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.data.agent.agy
+package com.sonic.fast.ai.data.agent.agy
 
-import com.sonic.`super`.fast.ai.data.agent.CommandState
-import com.sonic.`super`.fast.ai.data.agent.RunningCommand
-import com.sonic.`super`.fast.ai.data.agent.RunningCommandKillScope
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.data.agent.CommandState
+import com.sonic.fast.ai.data.agent.RunningCommand
+import com.sonic.fast.ai.data.agent.RunningCommandKillScope
+import com.sonic.fast.ai.domain.model.AgentKind
 import exa.language_server_pb.AgentStateUpdate
 import exa.language_server_pb.CascadeRunStatus
 import exa.language_server_pb.CortexStepStatus

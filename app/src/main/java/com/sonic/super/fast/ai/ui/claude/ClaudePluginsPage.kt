@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.claude
+package com.sonic.fast.ai.ui.claude
 
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.components.*
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,10 +44,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudePluginAction
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.agent.claude.ClaudePluginAction
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 
@@ -58,10 +58,10 @@ internal fun ClaudePluginsPage(deps: ClaudeSettingsDeps) {
     val data by deps.config.plugins.collectAsState()
     val failure by deps.config.pluginLoadError.collectAsState()
     val ops by deps.config.pluginOps.collectAsState()
-    val target = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target
-    var pending by remember { mutableStateOf<com.sonic.`super`.fast.ai.ui.settings.PluginRemoval?>(null) }
+    val target = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target
+    var pending by remember { mutableStateOf<com.sonic.fast.ai.ui.settings.PluginRemoval?>(null) }
     pending?.let { request ->
-        com.sonic.`super`.fast.ai.ui.settings.ConfirmToolRemoval(request.name, request.warning, { pending = null }) {
+        com.sonic.fast.ai.ui.settings.ConfirmToolRemoval(request.name, request.warning, { pending = null }) {
             pending = null
             request.remove()
         }
@@ -75,7 +75,7 @@ internal fun ClaudePluginsPage(deps: ClaudeSettingsDeps) {
     }
     var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     var marketSource by remember { mutableStateOf("") }
-    com.sonic.`super`.fast.ai.ui.settings.agents.AgentEditGuard(marketSource.isNotBlank()) { marketSource = "" }
+    com.sonic.fast.ai.ui.settings.agents.AgentEditGuard(marketSource.isNotBlank()) { marketSource = "" }
     var addingMarket by remember { mutableStateOf<String?>(null) }
     // Marketplaces tab: the marketplace whose plugins are shown under it, and the filter of that list
     var expandedMarket by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
@@ -85,7 +85,7 @@ internal fun ClaudePluginsPage(deps: ClaudeSettingsDeps) {
     // a repository Claude couldn't add as a marketplace: offer the "Set up with AI" request (the CLI's error is a toast)
     var aiSetup by remember { mutableStateOf<String?>(null) }
     var lastFailed by remember { mutableStateOf<String?>(null) }
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { deps.config.loadPlugins() }
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { deps.config.loadPlugins() }
     // the field empties once the marketplace add has finished, and the marketplace just added opens with its
     // plugins (the list is reloaded before the action ends), so they can be installed right there
     LaunchedEffect(ops) {
@@ -118,9 +118,9 @@ internal fun ClaudePluginsPage(deps: ClaudeSettingsDeps) {
     }
 
     val tabs: @Composable () -> Unit = {
-        com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard {
-            com.sonic.`super`.fast.ai.ui.settings.ToolTarget(com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE, project = null)
-            com.sonic.`super`.fast.ai.ui.settings.PluginChoices(tab, { tab = it },
+        com.sonic.fast.ai.ui.settings.agents.AgentCard {
+            com.sonic.fast.ai.ui.settings.ToolTarget(com.sonic.fast.ai.domain.model.AgentKind.CLAUDE, project = null)
+            com.sonic.fast.ai.ui.settings.PluginChoices(tab, { tab = it },
                 listOf(L.common.installed, L.claude.settings.discover, L.claude.settings.marketplaces),
                 listOf(
                     Modifier.searchableSetting(SettingsSection.CLAUDE_PAGE, L.common.installed, page = "PLUGINS"),
@@ -133,9 +133,9 @@ internal fun ClaudePluginsPage(deps: ClaudeSettingsDeps) {
     Column(Modifier.fillMaxSize()) {
         val d = data
         if (d == null) {
-            com.sonic.`super`.fast.ai.ui.settings.agents.AgentColumn {
+            com.sonic.fast.ai.ui.settings.agents.AgentColumn {
                 tabs()
-                com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow {
+                com.sonic.fast.ai.ui.settings.components.SettingsCardRow {
                     if (failure != null) {
                         Text(failure.orEmpty(), Modifier.padding(16.dp), color = MaterialTheme.colorScheme.error)
                         TextButton({ deps.config.loadPlugins() }) { Text(L.common.retry) }
@@ -165,7 +165,7 @@ internal fun ClaudePluginsPage(deps: ClaudeSettingsDeps) {
             if (tab == 2 && i >= 0) listState.animateScrollToItem(3 + i)
             scrollToMarket = null
         }
-        com.sonic.`super`.fast.ai.ui.settings.search.SearchList(
+        com.sonic.fast.ai.ui.settings.search.SearchList(
             state = listState, spacing = 12.dp,
             keyFor = { if (it.row == "claude.settings.addAMarketplace") "add" else "tabs" }
         ) {
@@ -198,7 +198,7 @@ internal fun ClaudePluginsPage(deps: ClaudeSettingsDeps) {
                                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
                                 OutlinedButton(onClick = { deps.config.pluginAction("update", ClaudePluginAction(plugin = p.key)) }, enabled = op == null) { Text(L.common.update, fontSize = 12.sp) }
-                                OutlinedButton(onClick = { pending = com.sonic.`super`.fast.ai.ui.settings.PluginRemoval(p.key, L.settings.extensions.removeAgentPlugin(p.key)) { deps.config.pluginAction("uninstall", ClaudePluginAction(plugin = p.key, scope = p.scope)) } }, enabled = op == null) {
+                                OutlinedButton(onClick = { pending = com.sonic.fast.ai.ui.settings.PluginRemoval(p.key, L.settings.extensions.removeAgentPlugin(p.key)) { deps.config.pluginAction("uninstall", ClaudePluginAction(plugin = p.key, scope = p.scope)) } }, enabled = op == null) {
                                     Text(L.common.uninstall, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
                                 }
                             }
@@ -206,7 +206,7 @@ internal fun ClaudePluginsPage(deps: ClaudeSettingsDeps) {
                     }
                 }
                 1 -> {
-                    item(key = "search") { com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard {
+                    item(key = "search") { com.sonic.fast.ai.ui.settings.agents.AgentCard {
                         OutlinedTextField(
                             query, { query = it }, singleLine = true,
                             placeholder = { Text(L.claude.settings.searchAvailablecountPlugins(available.size)) },
@@ -249,7 +249,7 @@ internal fun ClaudePluginsPage(deps: ClaudeSettingsDeps) {
                             Text(L.claude.settings.addAMarketplace, style = MaterialTheme.typography.titleMedium)
                             ToolHint(L.claude.settings.githubOwnerRepoAGitUrl)
                             lastFailed?.let { failed ->
-                                com.sonic.`super`.fast.ai.ui.settings.SetupWithAiLink(MaterialTheme.colorScheme.primary) { aiSetup = failed }
+                                com.sonic.fast.ai.ui.settings.SetupWithAiLink(MaterialTheme.colorScheme.primary) { aiSetup = failed }
                             }
                             Spacer(Modifier.height(6.dp))
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -288,7 +288,7 @@ internal fun ClaudePluginsPage(deps: ClaudeSettingsDeps) {
                                         IconButton(onClick = { deps.config.pluginAction("marketplace-update", ClaudePluginAction(name = m.name)) }) {
                                             Icon(Icons.Outlined.Refresh, L.claude.settings.refreshCatalog)
                                         }
-                                        IconButton(onClick = { pending = com.sonic.`super`.fast.ai.ui.settings.PluginRemoval(m.name, L.settings.extensions.removeMarket(m.name)) { deps.config.pluginAction("marketplace-remove", ClaudePluginAction(name = m.name)) } }) {
+                                        IconButton(onClick = { pending = com.sonic.fast.ai.ui.settings.PluginRemoval(m.name, L.settings.extensions.removeMarket(m.name)) { deps.config.pluginAction("marketplace-remove", ClaudePluginAction(name = m.name)) } }) {
                                             Icon(Icons.Outlined.Delete, L.common.remove, tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f))
                                         }
                                     }
@@ -333,12 +333,12 @@ internal fun ClaudePluginsPage(deps: ClaudeSettingsDeps) {
         }
     }
     aiSetup?.let { src ->
-        com.sonic.`super`.fast.ai.ui.settings.SetupWithAiDialog(src, com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE, L.claude.settings.claudeCodeFoundNoPluginMarketplace, com.sonic.`super`.fast.ai.ui.settings.RepoSetupKind.PLUGINS) { aiSetup = null }
+        com.sonic.fast.ai.ui.settings.SetupWithAiDialog(src, com.sonic.fast.ai.domain.model.AgentKind.CLAUDE, L.claude.settings.claudeCodeFoundNoPluginMarketplace, com.sonic.fast.ai.ui.settings.RepoSetupKind.PLUGINS) { aiSetup = null }
     }
 }
 
 /** Whether marketplace [m] is the one added from [source] (owner/repo, a GitHub URL or a git URL). */
-private fun sameMarketSource(m: com.sonic.`super`.fast.ai.data.agent.claude.ClaudeMarketplace, source: String): Boolean {
+private fun sameMarketSource(m: com.sonic.fast.ai.data.agent.claude.ClaudeMarketplace, source: String): Boolean {
     fun norm(x: String) = x.trim().trimEnd('/').removeSuffix(".git").lowercase()
         .removePrefix("https://").removePrefix("http://").removePrefix("www.").removePrefix("github.com/")
     val src = norm(source)

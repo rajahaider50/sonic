@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionColumn
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchTarget
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.connections.ConnectionCard
+import com.sonic.fast.ai.ui.settings.connections.ConnectionColumn
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchTarget
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.data.admin.SonicDeviceAdminReceiver
+import com.sonic.fast.ai.data.admin.SonicDeviceAdminReceiver
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -28,14 +28,14 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlinx.coroutines.delay
-import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsAvailability
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.fast.ai.ui.settings.navigation.SettingsAvailability
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
 
 @Composable
 internal fun DataRecovery(access: SettingsAvailability, open: (SettingsSection) -> Unit) {
     val context = LocalContext.current
-    val termux = com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(context)
+    val termux = com.sonic.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(context)
     var analyzer by remember { mutableStateOf(false) }
     val links = buildList {
         if (access.allows(BACKUPS) && termux) add(BACKUPS to Icons.Outlined.Inventory2)
@@ -56,7 +56,7 @@ internal fun DataRecovery(access: SettingsAvailability, open: (SettingsSection) 
             DirectoryLinks(APP_RESET to Icons.Outlined.DeleteOutline, open = open)
         }
     }
-    if (analyzer) com.sonic.`super`.fast.ai.ui.files.StorageAnalyzer { analyzer = false }
+    if (analyzer) com.sonic.fast.ai.ui.files.StorageAnalyzer { analyzer = false }
 }
 
 @Composable

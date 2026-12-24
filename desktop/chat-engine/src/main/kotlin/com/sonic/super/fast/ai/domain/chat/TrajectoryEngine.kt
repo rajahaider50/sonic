@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.domain.chat
+package com.sonic.fast.ai.domain.chat
 
-import com.sonic.`super`.fast.ai.data.media.DesktopInlineMediaCache
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.data.media.DesktopInlineMediaCache
+import com.sonic.fast.ai.domain.model.ChatAttachment
 
 /** Construct on the session worker. Never reuse an engine when switching account or agent. */
 class TrajectoryEngine(

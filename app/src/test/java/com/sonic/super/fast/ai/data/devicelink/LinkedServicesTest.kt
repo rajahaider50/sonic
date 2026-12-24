@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.devicelink
+package com.sonic.fast.ai.data.devicelink
 
-import com.sonic.`super`.fast.ai.i18n.ProtectedTexts
+import com.sonic.fast.ai.i18n.ProtectedTexts
 import java.nio.ByteBuffer
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*

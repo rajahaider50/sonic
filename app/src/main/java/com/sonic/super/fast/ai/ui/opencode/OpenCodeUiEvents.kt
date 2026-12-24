@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.opencode
+package com.sonic.fast.ai.ui.opencode
 
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow

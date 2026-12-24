@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.settings.search
+package com.sonic.fast.ai.ui.settings.search
 
-import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady
-import com.sonic.`super`.fast.ai.ui.settings.components.SettingsList
+import com.sonic.fast.ai.ui.settings.LocalSettingsReady
+import com.sonic.fast.ai.ui.settings.components.SettingsList
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.runtime.*

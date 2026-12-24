@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.ui.agents
+package com.sonic.fast.ai.ui.agents
 
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.`super`.fast.ai.theme.ChatType
-import com.sonic.`super`.fast.ai.theme.LocalChatType
-import com.sonic.`super`.fast.ai.ui.components.messagePanel
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.theme.ChatType
+import com.sonic.fast.ai.theme.LocalChatType
+import com.sonic.fast.ai.ui.components.messagePanel
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.BorderStroke
@@ -63,16 +63,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.components.MarkdownContent
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
-import com.sonic.`super`.fast.ai.ui.components.accent
-import com.sonic.`super`.fast.ai.ui.components.label
-import com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.components.MarkdownContent
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.components.accent
+import com.sonic.fast.ai.ui.components.label
+import com.sonic.fast.ai.ui.components.rememberTalkBackOn
+import com.sonic.fast.ai.i18n.L
 
-private val AllowGreen: androidx.compose.ui.graphics.Color get() = com.sonic.`super`.fast.ai.theme.AppColors.success
-private val DenyRed: androidx.compose.ui.graphics.Color get() = com.sonic.`super`.fast.ai.theme.AppColors.danger
+private val AllowGreen: androidx.compose.ui.graphics.Color get() = com.sonic.fast.ai.theme.AppColors.success
+private val DenyRed: androidx.compose.ui.graphics.Color get() = com.sonic.fast.ai.theme.AppColors.danger
 
 class ApprovalChoice(val label: String, val description: String? = null, val onClick: () -> Unit)
 
@@ -115,7 +115,7 @@ fun AgentApprovalPanel(
     active: Boolean = true
 ) {
     val item = items.firstOrNull() ?: return
-    com.sonic.`super`.fast.ai.ui.components.FilterObscuredTouches() // an overlay can't tap "Allow" through this panel (Android 7–11)
+    com.sonic.fast.ai.ui.components.FilterObscuredTouches() // an overlay can't tap "Allow" through this panel (Android 7–11)
     val accent = item.agent.accent()
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
@@ -213,7 +213,7 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
                 Spacer(Modifier.height(8.dp))
                 Box(Modifier.fillMaxWidth().messagePanel(
                     MaterialTheme.colorScheme.surfaceContainer,
-                    MaterialTheme.colorScheme.onSurface.copy(alpha = if (com.sonic.`super`.fast.ai.theme.isAppInDarkTheme()) .13f else .075f)
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = if (com.sonic.fast.ai.theme.isAppInDarkTheme()) .13f else .075f)
                 )) {
                     Text(
                         previewText(item.preview),
@@ -355,7 +355,7 @@ private fun previewText(raw: String): AnnotatedString = buildAnnotatedString {
             line.startsWith("+ ") -> withStyle(SpanStyle(color = AllowGreen)) { append(line) }
             line.startsWith("- ") -> withStyle(SpanStyle(color = DenyRed)) { append(line) }
             line.startsWith("$ ") -> withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(line) }
-            line.startsWith("# ") -> withStyle(SpanStyle(color = com.sonic.`super`.fast.ai.theme.AppColors.textSecondary)) { append(line) }
+            line.startsWith("# ") -> withStyle(SpanStyle(color = com.sonic.fast.ai.theme.AppColors.textSecondary)) { append(line) }
             else -> append(line)
         }
     }

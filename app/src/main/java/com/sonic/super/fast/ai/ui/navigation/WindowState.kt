@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.ui.navigation
+package com.sonic.fast.ai.ui.navigation
 
-import com.sonic.`super`.fast.ai.AppViewMode
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsLaunch
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsRoute
-import com.sonic.`super`.fast.ai.ui.teams.TeamsEntry
+import com.sonic.fast.ai.AppViewMode
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.navigation.SettingsLaunch
+import com.sonic.fast.ai.ui.settings.navigation.SettingsRoute
+import com.sonic.fast.ai.ui.teams.TeamsEntry
 import android.os.Bundle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.listSaver
@@ -78,7 +78,7 @@ private fun Bundle.restoreVisit(): WindowVisit? {
             visit.chat = ChatTarget(chat, agent, getString("team"))
             visit.sharedDraft = getBoolean("sharedDraft")
             visit.unsent = getString("draftSession")?.let { session ->
-                com.sonic.`super`.fast.ai.domain.model.Conversation(
+                com.sonic.fast.ai.domain.model.Conversation(
                     id = chat, agent = agent, sessionId = session, modelId = getString("model").orEmpty(),
                     workspaceUri = getString("workspace").orEmpty(), cloudProjectId = getString("cloud")
                 )

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.homescreen
+package com.sonic.fast.ai.data.homescreen
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -13,7 +13,7 @@ import android.graphics.Typeface
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.IconCompat
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.AgentKind
 
 /**
  * Launcher icons for home-screen shortcuts, drawn as adaptive icons (the launcher cuts them to its own shape): a

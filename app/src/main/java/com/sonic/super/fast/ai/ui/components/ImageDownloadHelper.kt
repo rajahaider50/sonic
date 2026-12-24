@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import android.content.ContentValues
 import android.content.Context
@@ -14,7 +14,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.core.content.FileProvider
-import com.sonic.`super`.fast.ai.data.remote.HubMediaResolver
+import com.sonic.fast.ai.data.remote.HubMediaResolver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -25,7 +25,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 val LocalSnackbarHostState = staticCompositionLocalOf<SnackbarHostState?> { null }
 
@@ -87,7 +87,7 @@ object ImageDownloadHelper {
     }
 
     private fun saveVideoToDownloads(context: Context, source: String, title: String): Uri? = try {
-        val clean = com.sonic.`super`.fast.ai.data.remote.HubMediaResolver.displayNameOf(source)
+        val clean = com.sonic.fast.ai.data.remote.HubMediaResolver.displayNameOf(source)
         val extension = clean.substringBefore('?').substringAfterLast('.', "mp4").lowercase().takeIf { it.length in 2..4 } ?: "mp4"
         val mimeType = when (extension) {
             "webm" -> "video/webm"
@@ -100,10 +100,10 @@ object ImageDownloadHelper {
         val fileName = if (safeTitle.isNotBlank()) "VID_${safeTitle}_$timestamp.$extension" else "VID_$timestamp.$extension"
 
         // a file only the bridge sees (Server mode, a Linux distro) is streamed from it, never loaded whole into memory
-        val media = com.sonic.`super`.fast.ai.data.remote.HubMediaResolver.mediaStreamFor(source)
+        val media = com.sonic.fast.ai.data.remote.HubMediaResolver.mediaStreamFor(source)
         val input: java.io.InputStream? = when {
             media.viaBridge -> {
-                val resp = com.sonic.`super`.fast.ai.data.files.FileExplorerApi.transferClient.newCall(Request.Builder().url(media.uri.toString()).get().build()).execute()
+                val resp = com.sonic.fast.ai.data.files.FileExplorerApi.transferClient.newCall(Request.Builder().url(media.uri.toString()).get().build()).execute()
                 if (resp.isSuccessful) resp.body?.byteStream() else { resp.close(); null }
             }
             media.uri.scheme == "http" || media.uri.scheme == "https" -> {
@@ -233,9 +233,9 @@ object ImageDownloadHelper {
 
         if (source.startsWith("http://") || source.startsWith("https://")) {
             return try {
-                val fixedSource = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.rebaseBridgeUrl(source)
-                val client = if (com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.isBridgeUrl(fixedSource))
-                    com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.client else OkHttpClient()
+                val fixedSource = com.sonic.fast.ai.data.preferences.AuthPreferences.rebaseBridgeUrl(source)
+                val client = if (com.sonic.fast.ai.data.preferences.AuthPreferences.isBridgeUrl(fixedSource))
+                    com.sonic.fast.ai.data.remote.AgyBridgeService.instance.client else OkHttpClient()
                 val req = Request.Builder()
                     .url(fixedSource)
                     .header("User-Agent", "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36 Sonic/1.0")

@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.domain.model.ChatMessage
 import android.util.Log
 import android.view.Choreographer
 import java.io.FilterInputStream

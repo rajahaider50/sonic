@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components.feedselect
+package com.sonic.fast.ai.ui.components.feedselect
 
 import android.content.res.Configuration
 import android.widget.Toast
@@ -84,13 +84,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.audio.ChatReadAloud
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.ChatSurface
-import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
-import com.sonic.`super`.fast.ai.ui.components.chatGlass
-import com.sonic.`super`.fast.ai.ui.components.chatHeaderOverhang
+import com.sonic.fast.ai.data.audio.ChatReadAloud
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.ChatSurface
+import com.sonic.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.fast.ai.ui.components.chatGlass
+import com.sonic.fast.ai.ui.components.chatHeaderOverhang
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
@@ -222,7 +222,7 @@ fun FeedSelectionLayer(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
-    val copyText = com.sonic.`super`.fast.ai.ui.components.rememberChatCopy()
+    val copyText = com.sonic.fast.ai.ui.components.rememberChatCopy()
     val context = LocalContext.current
     val density = LocalDensity.current
     state.haptic = LocalHapticFeedback.current

@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.netcap
+package com.sonic.fast.ai.ui.netcap
 
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
 import android.util.Base64
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,13 +36,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.netcap.NetBodyInfo
-import com.sonic.`super`.fast.ai.data.netcap.NetcapApi
-import com.sonic.`super`.fast.ai.data.netcap.objects
-import com.sonic.`super`.fast.ai.data.netcap.strings
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.data.netcap.NetBodyInfo
+import com.sonic.fast.ai.data.netcap.NetcapApi
+import com.sonic.fast.ai.data.netcap.objects
+import com.sonic.fast.ai.data.netcap.strings
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.ui.components.AppToastHelper
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -138,7 +138,7 @@ internal fun BodyView(flowId: Long, side: String, info: NetBodyInfo, modifier: M
                         menu = false
                         scope.launch {
                             netTry {
-                                if (info.decodedSize > com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.MAX_CHARS) {
+                                if (info.decodedSize > com.sonic.fast.ai.data.clipboard.SafeClipboard.MAX_CHARS) {
                                     AppToastHelper.showToast(L.netcap.ui.tooBigToCopy(fmtSize(info.decodedSize)))
                                 } else {
                                     // the body file, not the pages (a page holds at most 5,000 lines)
@@ -471,7 +471,7 @@ private fun ImageView(flowId: Long, side: String) {
     when {
         error != null -> Text(error!!, color = AppColors.danger, modifier = Modifier.padding(12.dp))
         path == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(Modifier.size(24.dp)) }
-        else -> com.sonic.`super`.fast.ai.ui.ide.ImageAssetViewer(filePath = path!!, fileName = path!!.substringAfterLast('/'), modifier = Modifier.fillMaxSize())
+        else -> com.sonic.fast.ai.ui.ide.ImageAssetViewer(filePath = path!!, fileName = path!!.substringAfterLast('/'), modifier = Modifier.fillMaxSize())
     }
 }
 

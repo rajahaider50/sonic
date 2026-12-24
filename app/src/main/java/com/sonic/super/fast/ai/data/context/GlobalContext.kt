@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.data.context
+package com.sonic.fast.ai.data.context
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.PromptExpansion
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.PromptExpansion
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -58,7 +58,7 @@ object GlobalContext {
         val p = context.applicationContext.getSharedPreferences("global_context", Context.MODE_PRIVATE)
         PromptVariables.init(context, p)
         filesDir = context.applicationContext.filesDir.absolutePath
-        com.sonic.`super`.fast.ai.data.render.RenderBundle.init(context)
+        com.sonic.fast.ai.data.render.RenderBundle.init(context)
         _builtInEnabled.value = p.getBoolean("builtin_enabled", true)
         _entries.value = runCatching {
             val arr = JSONArray(p.getString("entries", "[]"))
@@ -118,7 +118,7 @@ object GlobalContext {
         get() = when {
             AuthPreferences.pcOverride != null -> RunPlace.PC
             AuthPreferences.isRemoteEndpoint() -> RunPlace.SERVER
-            com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.isActiveNow() -> RunPlace.CHROOT
+            com.sonic.fast.ai.data.local.chroot.ChrootManager.isActiveNow() -> RunPlace.CHROOT
             else -> RunPlace.SONIC
         }
 
@@ -144,7 +144,7 @@ object GlobalContext {
                 append("- Root & phone access: the phone may be rooted (`su -c '…'`), connected to adb (`adb shell …`) or have Shizuku (`rish -c '…'`). Never use any of them on your own; only when the user asks you to.\n\n")
             }
             RunPlace.CHROOT -> {
-                val inst = com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.activeInstallNow()
+                val inst = com.sonic.fast.ai.data.local.chroot.ChrootManager.activeInstallNow()
                 val user = inst?.user ?: "ubuntu"
                 append("- An Android phone, inside a rooted Ubuntu chroot (${inst?.os?.takeIf { it.isNotBlank() } ?: "Ubuntu"}): a normal glibc Ubuntu where apt, /tmp, /usr and /etc work. It shares Android's kernel and has no systemd (`systemctl` does not work): start services yourself.\n")
                 append("- You run as user `$user` (home /home/$user). `sudo` (often without a password) gives root of the WHOLE PHONE, not only of Ubuntu.\n")
@@ -187,9 +187,9 @@ object GlobalContext {
     private fun firstAppBody(): String = buildList {
         if (_builtInEnabled.value) add(builtInText())
         // Settings → STEM & diagrams: the extra blocks this chat renders (normal chats only, not Jarvis)
-        com.sonic.`super`.fast.ai.data.render.RenderBundle.promptSection(canReadFiles = canReadAppFiles)?.let { add(it) }
+        com.sonic.fast.ai.data.render.RenderBundle.promptSection(canReadFiles = canReadAppFiles)?.let { add(it) }
         // Settings → Language → AI replies: sent even with the built-in context off
-        com.sonic.`super`.fast.ai.i18n.LanguageManager.aiReplyContext()?.let { add(it) }
+        com.sonic.fast.ai.i18n.LanguageManager.aiReplyContext()?.let { add(it) }
     }.joinToString("\n\n")
 
     private fun firstBody(app: String, own: String): String = buildString {
@@ -323,7 +323,7 @@ object GlobalContext {
     fun jarvisGuideSection(): String? {
         val parts = mutableListOf<String>()
         if (_builtInEnabled.value) parts += "## Sonic app context (for you and every chat you start)\n" + builtInText("###")
-        com.sonic.`super`.fast.ai.i18n.LanguageManager.aiReplyContext()?.let { parts += it }
+        com.sonic.fast.ai.i18n.LanguageManager.aiReplyContext()?.let { parts += it }
         val own = active().filter { it.forJarvis && !it.everyMessage }
         if (own.isNotEmpty()) parts += "## The user's own instructions\n$JARVIS_PRIORITY\n\n" + entriesBlock(own)
         return parts.takeIf { it.isNotEmpty() }?.joinToString("\n\n")
@@ -345,7 +345,7 @@ object GlobalContext {
     fun taskBody(): String? {
         val parts = mutableListOf<String>()
         if (_builtInEnabled.value) parts += "[Sonic app context: from the app, not the user. Follow it for this whole chat.]\n\n" + builtInText()
-        com.sonic.`super`.fast.ai.i18n.LanguageManager.aiReplyContext()?.let { parts += it }
+        com.sonic.fast.ai.i18n.LanguageManager.aiReplyContext()?.let { parts += it }
         val own = active().filter { it.forJarvis }
         if (own.isNotEmpty()) parts += "## The user's own instructions\n" + entriesBlock(own)
         return parts.takeIf { it.isNotEmpty() }?.joinToString("\n\n")

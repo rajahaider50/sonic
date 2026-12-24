@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.desktop.shell
+package com.sonic.fast.ai.desktop.shell
 
-import com.sonic.`super`.fast.ai.desktop.compatibleVersion
-import com.sonic.`super`.fast.ai.desktop.profile.*
-import com.sonic.`super`.fast.ai.desktop.transport.*
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.desktop.compatibleVersion
+import com.sonic.fast.ai.desktop.profile.*
+import com.sonic.fast.ai.desktop.transport.*
+import com.sonic.fast.ai.domain.model.AgentKind
 import java.awt.Rectangle
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.*

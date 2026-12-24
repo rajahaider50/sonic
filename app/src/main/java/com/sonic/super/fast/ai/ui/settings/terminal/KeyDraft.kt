@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.ui.settings.terminal
+package com.sonic.fast.ai.ui.settings.terminal
 
-import com.sonic.`super`.fast.ai.data.local.ExtraKeySpec
-import com.sonic.`super`.fast.ai.data.local.TerminalExtraKeys
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.local.ExtraKeySpec
+import com.sonic.fast.ai.data.local.TerminalExtraKeys
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
 import androidx.compose.runtime.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch

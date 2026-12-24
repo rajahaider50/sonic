@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.ui.settings.navigation
+package com.sonic.fast.ai.ui.settings.navigation
 
-import com.sonic.`super`.fast.ai.ui.navigation.restoreRoute
-import com.sonic.`super`.fast.ai.ui.navigation.saveRoute
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.search.SettingsSearchNav
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchTarget
-import com.sonic.`super`.fast.ai.ui.settings.chain
+import com.sonic.fast.ai.ui.navigation.restoreRoute
+import com.sonic.fast.ai.ui.navigation.saveRoute
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.search.SettingsSearchNav
+import com.sonic.fast.ai.ui.settings.search.SearchTarget
+import com.sonic.fast.ai.ui.settings.chain
 import android.os.Bundle
 import androidx.compose.runtime.*
 
@@ -34,17 +34,17 @@ internal class SettingsNavigation(
     private var delivered: SettingsLaunch? = null
     private var pendingLeave by mutableStateOf<(() -> Unit)?>(null)
     val confirmingLeave get() = pendingLeave != null
-    var drafts: MutableMap<Long, com.sonic.`super`.fast.ai.ui.settings.connections.ServerDraft> = mutableStateMapOf()
+    var drafts: MutableMap<Long, com.sonic.fast.ai.ui.settings.connections.ServerDraft> = mutableStateMapOf()
     val serversUnsaved get() = current.section.serverEditor && drafts[visit.editor]?.dirty == true
-    var terminals: MutableMap<Long, com.sonic.`super`.fast.ai.ui.settings.terminal.TerminalDraft> = mutableStateMapOf()
+    var terminals: MutableMap<Long, com.sonic.fast.ai.ui.settings.terminal.TerminalDraft> = mutableStateMapOf()
     val terminalDraft get() = terminals[visit.id]
     // Keep only the live editor callbacks here. No draft content enters a route or saved Bundle.
     val agentEdits = mutableStateMapOf<Long, () -> Unit>()
     val agentUnsaved get() = agentEdits.containsKey(visit.id)
-    var teamRules: MutableMap<Long, com.sonic.`super`.fast.ai.ui.teams.TeamRuleDraft> = mutableStateMapOf()
+    var teamRules: MutableMap<Long, com.sonic.fast.ai.ui.teams.TeamRuleDraft> = mutableStateMapOf()
     val teamUnsaved get() = teamRules[visit.editor]?.dirty == true
 
-    fun openRule(draft: com.sonic.`super`.fast.ai.ui.teams.TeamRuleDraft) {
+    fun openRule(draft: com.sonic.fast.ai.ui.teams.TeamRuleDraft) {
         if (current.section != SettingsSection.TEAMS_FRESH || searchOpen || confirmingLeave) return
         open(SettingsSection.TEAMS_RULE)
         if (current.section == SettingsSection.TEAMS_RULE) teamRules[visit.editor] = draft

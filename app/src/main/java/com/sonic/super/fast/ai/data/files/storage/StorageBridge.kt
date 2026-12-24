@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.data.files.storage
+package com.sonic.fast.ai.data.files.storage
 
-import com.sonic.`super`.fast.ai.data.files.ExplorerEntry
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.files.ExplorerEntry
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.i18n.L
 import android.content.Context
 import kotlinx.coroutines.*
 import okhttp3.*
@@ -89,7 +89,7 @@ internal class StorageEndpoint(ctx: Context) {
 
     companion object {
         private val client by lazy {
-            OkHttpClient.Builder().proxySelector(com.sonic.`super`.fast.ai.data.remote.core.LocalDirectProxySelector)
+            OkHttpClient.Builder().proxySelector(com.sonic.fast.ai.data.remote.core.LocalDirectProxySelector)
                 .followRedirects(false).followSslRedirects(false).retryOnConnectionFailure(false)
                 .connectTimeout(5, TimeUnit.SECONDS).readTimeout(90, TimeUnit.SECONDS).build()
         }

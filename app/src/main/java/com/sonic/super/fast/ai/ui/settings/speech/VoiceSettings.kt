@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.settings.speech
+package com.sonic.fast.ai.ui.settings.speech
 
-import com.sonic.`super`.fast.ai.data.audio.ChatReadAloud
-import com.sonic.`super`.fast.ai.data.audio.speech.*
-import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences as Jarvis
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.data.audio.ChatReadAloud
+import com.sonic.fast.ai.data.audio.speech.*
+import com.sonic.fast.ai.data.jarvis.JarvisPreferences as Jarvis
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchDependency
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*

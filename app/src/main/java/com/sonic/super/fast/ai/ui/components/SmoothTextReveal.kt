@@ -1,5 +1,5 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, SmoothTextReveal.kt, GPL-3.0, 2026-12-15.
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.text.AnnotatedString

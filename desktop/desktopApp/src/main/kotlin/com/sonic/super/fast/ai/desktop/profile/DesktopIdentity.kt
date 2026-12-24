@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.desktop.profile
+package com.sonic.fast.ai.desktop.profile
 
-import com.sonic.`super`.fast.ai.data.devicelink.*
+import com.sonic.fast.ai.data.devicelink.*
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
 import java.nio.file.LinkOption.NOFOLLOW_LINKS

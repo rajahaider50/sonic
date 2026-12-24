@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.power
+package com.sonic.fast.ai.data.power
 
 import android.content.Context
 import android.net.wifi.WifiManager

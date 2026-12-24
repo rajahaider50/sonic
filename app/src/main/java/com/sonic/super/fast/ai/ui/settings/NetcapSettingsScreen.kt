@@ -1,31 +1,31 @@
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchDependency
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 
-import com.sonic.`super`.fast.ai.data.netcap.InterceptorLauncher
-import com.sonic.`super`.fast.ai.data.netcap.NetcapFeature
-import com.sonic.`super`.fast.ai.data.netcap.NetcapManager
-import com.sonic.`super`.fast.ai.data.netcap.NetcapRootCapture
-import com.sonic.`super`.fast.ai.data.netcap.NetcapVpnService
-import com.sonic.`super`.fast.ai.data.adb.RootShell
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.`super`.fast.ai.ui.netcap.CertMissingDialog
-import com.sonic.`super`.fast.ai.ui.netcap.NetFloating
-import com.sonic.`super`.fast.ai.ui.netcap.NetSettingsJump
-import com.sonic.`super`.fast.ai.ui.netcap.certWarningNeeded
+import com.sonic.fast.ai.data.netcap.InterceptorLauncher
+import com.sonic.fast.ai.data.netcap.NetcapFeature
+import com.sonic.fast.ai.data.netcap.NetcapManager
+import com.sonic.fast.ai.data.netcap.NetcapRootCapture
+import com.sonic.fast.ai.data.netcap.NetcapVpnService
+import com.sonic.fast.ai.data.adb.RootShell
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.ui.netcap.CertMissingDialog
+import com.sonic.fast.ai.ui.netcap.NetFloating
+import com.sonic.fast.ai.ui.netcap.NetSettingsJump
+import com.sonic.fast.ai.ui.netcap.certWarningNeeded
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
-import com.sonic.`super`.fast.ai.ui.components.bouncyVerticalScroll
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.ui.components.bouncyVerticalScroll
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
@@ -57,8 +57,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.toggleable
 

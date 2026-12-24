@@ -1,36 +1,36 @@
-package com.sonic.`super`.fast.ai.data.teams.engine
+package com.sonic.fast.ai.data.teams.engine
 
 import android.app.Application
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeBridgeClient
-import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend
-import com.sonic.`super`.fast.ai.data.agent.claude.CrewSpawnFrame
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend
-import com.sonic.`super`.fast.ai.data.agent.codex.androidCodexBackend
-import com.sonic.`super`.fast.ai.data.agent.codex.androidCodexBridgeClient
-import com.sonic.`super`.fast.ai.data.agent.codex.CodexState
-import com.sonic.`super`.fast.ai.data.agent.codex.codexProviderOf
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshBridgeClient
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshMcpServer
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeBridgeClient
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend
-import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
-import com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer
-import com.sonic.`super`.fast.ai.data.remote.LocalServerAuth
-import com.sonic.`super`.fast.ai.data.teams.Access
-import com.sonic.`super`.fast.ai.data.teams.TeamSession
-import com.sonic.`super`.fast.ai.domain.chat.TrajectoryEngine
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.data.agent.ChatSessionStore
+import com.sonic.fast.ai.data.agent.claude.ClaudeBridgeClient
+import com.sonic.fast.ai.data.agent.claude.ClaudeChatBackend
+import com.sonic.fast.ai.data.agent.claude.CrewSpawnFrame
+import com.sonic.fast.ai.data.agent.codex.CodexChatBackend
+import com.sonic.fast.ai.data.agent.codex.androidCodexBackend
+import com.sonic.fast.ai.data.agent.codex.androidCodexBridgeClient
+import com.sonic.fast.ai.data.agent.codex.CodexState
+import com.sonic.fast.ai.data.agent.codex.codexProviderOf
+import com.sonic.fast.ai.data.agent.dsh.DshBridgeClient
+import com.sonic.fast.ai.data.agent.dsh.DshChatBackend
+import com.sonic.fast.ai.data.agent.dsh.DshMcpServer
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeBridgeClient
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeChatBackend
+import com.sonic.fast.ai.data.remote.AgyHubClient
+import com.sonic.fast.ai.data.remote.AndroidLocalBridgeServer
+import com.sonic.fast.ai.data.remote.LocalServerAuth
+import com.sonic.fast.ai.data.teams.Access
+import com.sonic.fast.ai.data.teams.TeamSession
+import com.sonic.fast.ai.domain.chat.TrajectoryEngine
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.chat.ChatViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeout
-import com.sonic.`super`.fast.ai.data.teams.chats.WorkPage
+import com.sonic.fast.ai.data.teams.chats.WorkPage
 import exa.language_server_pb.Slice
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonNull
@@ -173,7 +173,7 @@ class EngineRunner(private val app: Application, private val scope: CoroutineSco
             val id = java.util.UUID.randomUUID().toString()
             val chosen = s.model.ifBlank { vm.agyBackend.selectedModelId.value }
             val enum = AgyHubClient.resolveModelEnum(chosen)
-            val ws = s.folder ?: com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(app).absolutePath
+            val ws = s.folder ?: com.sonic.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(app).absolutePath
             hub.startCascade(id, enum, if (ws.startsWith("file://")) ws else "file://$ws").getOrThrow()
             vm.agyBackend.rememberChatModel(id, chosen)
             AgySession(vm, hub, id, enum).apply { appliedModel = chosen; appliedEffort = s.effort; appliedPersonaKey = s.personaKey }
@@ -337,7 +337,7 @@ class EngineRunner(private val app: Application, private val scope: CoroutineSco
         },
         allowed_tools = listOf("mcp__$MCP_NAME"),
         // outward commands ask even in auto modes: the broker sends them to Needs you
-        ask_tools = com.sonic.`super`.fast.ai.data.teams.safety.Policy.CLAUDE_ASK_RULES
+        ask_tools = com.sonic.fast.ai.data.teams.safety.Policy.CLAUDE_ASK_RULES
     )
 
     /** Codex: developer instructions + its own MCP server whose tools are approved without asking. */
@@ -364,7 +364,7 @@ class EngineRunner(private val app: Application, private val scope: CoroutineSco
             }
             add(rule("${OPENCODE_SERVER}_*", "allow"))
             // outward commands ask (last match wins): the broker sends them to Needs you
-            com.sonic.`super`.fast.ai.data.teams.safety.Policy.OPENCODE_ASK_PREFIXES.forEach { p ->
+            com.sonic.fast.ai.data.teams.safety.Policy.OPENCODE_ASK_PREFIXES.forEach { p ->
                 add(buildJsonObject { put("action", "shell"); put("resource", "$p*"); put("effect", "ask") })
             }
         }
@@ -410,7 +410,7 @@ class EngineRunner(private val app: Application, private val scope: CoroutineSco
 
     /** Antigravity's global `sonic_team` MCP entry (only after the user allowed it). */
     private fun ensureAgyTools() {
-        val spec = com.sonic.`super`.fast.ai.domain.model.McpServerSpec(serverName = GLOBAL_NAME, serverUrl = "$baseUrl/team", headers = deviceHeaders)
+        val spec = com.sonic.fast.ai.domain.model.McpServerSpec(serverName = GLOBAL_NAME, serverUrl = "$baseUrl/team", headers = deviceHeaders)
         runCatching { vm.saveMcpServer(spec) }.onFailure { Log.w(TAG, "AGY team tools: ${it.message}") }
     }
 

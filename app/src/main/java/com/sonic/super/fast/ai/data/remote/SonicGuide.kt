@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.data.remote
+package com.sonic.fast.ai.data.remote
 
-import com.sonic.`super`.fast.ai.data.daemon.FileReadOutcome
-import com.sonic.`super`.fast.ai.data.daemon.IdeApiClient
-import com.sonic.`super`.fast.ai.data.daemon.computeSha256
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.daemon.FileReadOutcome
+import com.sonic.fast.ai.data.daemon.IdeApiClient
+import com.sonic.fast.ai.data.daemon.computeSha256
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import android.content.Context
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers

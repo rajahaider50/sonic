@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.domain.chat
+package com.sonic.fast.ai.domain.chat
 
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
-import com.sonic.`super`.fast.ai.domain.model.ToolType
-import com.sonic.`super`.fast.ai.data.remote.core.hubws.HubProtoJson
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.domain.model.ToolType
+import com.sonic.fast.ai.data.remote.core.hubws.HubProtoJson
 import exa.language_server_pb.Step
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

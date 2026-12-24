@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.devicelink
+package com.sonic.fast.ai.data.devicelink
 
 import java.io.IOException
 import java.nio.ByteBuffer

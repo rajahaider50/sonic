@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.domain.model
+package com.sonic.fast.ai.domain.model
 
-import com.sonic.`super`.fast.ai.data.remote.dto.CortexRequestedInteractionDto
+import com.sonic.fast.ai.data.remote.dto.CortexRequestedInteractionDto
 import kotlinx.serialization.Serializable
 
 /**

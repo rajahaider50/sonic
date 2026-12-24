@@ -1,12 +1,12 @@
-package com.sonic.`super`.fast.ai.ui.files
+package com.sonic.fast.ai.ui.files
 
-import com.sonic.`super`.fast.ai.data.files.FileKinds.formatSize
-import com.sonic.`super`.fast.ai.data.files.ExplorerEntry
-import com.sonic.`super`.fast.ai.data.files.ExplorerSide
-import com.sonic.`super`.fast.ai.data.files.FileOpener
-import com.sonic.`super`.fast.ai.data.files.storage.*
-import com.sonic.`super`.fast.ai.data.local.TermuxStorageSetupManager
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.files.FileKinds.formatSize
+import com.sonic.fast.ai.data.files.ExplorerEntry
+import com.sonic.fast.ai.data.files.ExplorerSide
+import com.sonic.fast.ai.data.files.FileOpener
+import com.sonic.fast.ai.data.files.storage.*
+import com.sonic.fast.ai.data.local.TermuxStorageSetupManager
+import com.sonic.fast.ai.i18n.L
 import android.os.StatFs
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*

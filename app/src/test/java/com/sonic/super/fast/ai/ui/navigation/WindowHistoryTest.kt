@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.ui.navigation
+package com.sonic.fast.ai.ui.navigation
 
-import com.sonic.`super`.fast.ai.AppViewMode
-import com.sonic.`super`.fast.ai.AppViewMode.*
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsLaunch
-import com.sonic.`super`.fast.ai.ui.teams.TeamsEntry
-import com.sonic.`super`.fast.ai.ui.teams.TeamsHistory
-import com.sonic.`super`.fast.ai.ui.teams.TeamsRoute
+import com.sonic.fast.ai.AppViewMode
+import com.sonic.fast.ai.AppViewMode.*
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.navigation.SettingsLaunch
+import com.sonic.fast.ai.ui.teams.TeamsEntry
+import com.sonic.fast.ai.ui.teams.TeamsHistory
+import com.sonic.fast.ai.ui.teams.TeamsRoute
 import org.junit.Assert.*
 import org.junit.Test
 

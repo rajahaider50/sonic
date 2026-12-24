@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Handler
@@ -39,11 +39,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.`super`.fast.ai.data.render.RenderBundle
-import com.sonic.`super`.fast.ai.data.render.RenderComponent
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
-import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
+import com.sonic.fast.ai.data.render.RenderBundle
+import com.sonic.fast.ai.data.render.RenderComponent
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.theme.isAppInDarkTheme
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -54,7 +54,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 import java.io.File
 import java.security.MessageDigest
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * A STEM block in the chat: Diagram / Code tabs, copy, fullscreen (and restart for simulations). When its part is

@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.data.jarvis
+package com.sonic.fast.ai.data.jarvis
 
-import com.sonic.`super`.fast.ai.data.audio.speech.VoiceProfiles
+import com.sonic.fast.ai.data.audio.speech.VoiceProfiles
 import android.content.Context
 import android.content.SharedPreferences
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.AgentKind
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 

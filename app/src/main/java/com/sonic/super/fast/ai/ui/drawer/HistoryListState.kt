@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.drawer
+package com.sonic.fast.ai.ui.drawer
 
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.*

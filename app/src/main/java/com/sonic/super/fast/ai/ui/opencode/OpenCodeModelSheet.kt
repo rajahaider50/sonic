@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.opencode
+package com.sonic.fast.ai.ui.opencode
 
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import com.sonic.`super`.fast.ai.ui.models.ModelPickerPanel
-import com.sonic.`super`.fast.ai.ui.models.ModelResults
-import com.sonic.`super`.fast.ai.ui.models.selectedModelRow
-import com.sonic.`super`.fast.ai.ui.models.NoModelMatches
+import com.sonic.fast.ai.ui.models.ModelPickerPanel
+import com.sonic.fast.ai.ui.models.ModelResults
+import com.sonic.fast.ai.ui.models.selectedModelRow
+import com.sonic.fast.ai.ui.models.NoModelMatches
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.selection.selectable
@@ -43,18 +43,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.components.OpenCodeAccent
-import com.sonic.`super`.fast.ai.ui.models.ProviderChip
-import com.sonic.`super`.fast.ai.ui.models.ProviderFilterRow
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeChatBackend
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.components.OpenCodeAccent
+import com.sonic.fast.ai.ui.models.ProviderChip
+import com.sonic.fast.ai.ui.models.ProviderFilterRow
+import com.sonic.fast.ai.i18n.L
 
 /** OpenCode's model picker: every model of the connected providers, grouped by provider, with provider chips and search. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OpenCodeModelPicker(backend: OpenCodeChatBackend, onDismiss: () -> Unit) {
-    val confirmChoice = com.sonic.`super`.fast.ai.ui.components.rememberChatConfirmation()
+    val confirmChoice = com.sonic.fast.ai.ui.components.rememberChatConfirmation()
     val models by backend.availableModels.collectAsState()
     val selected by backend.selectedModelId.collectAsState()
     val isRunning by backend.isCurrentChatActivelyRunning.collectAsState()

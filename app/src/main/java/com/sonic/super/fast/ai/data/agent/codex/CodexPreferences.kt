@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.agent.codex
+package com.sonic.fast.ai.data.agent.codex
 
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow

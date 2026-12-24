@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.local
+package com.sonic.fast.ai.data.local
 
 import android.content.SharedPreferences
 import android.os.Process
@@ -63,7 +63,7 @@ internal class LocalServerProcesses(private val prefs: SharedPreferences) {
             signalRemaining(OsConstants.SIGTERM)
             if (awaitExit(1_500) == null) {
                 signalRemaining(OsConstants.SIGKILL)
-                check(awaitExit(1_000) != null) { com.sonic.`super`.fast.ai.i18n.L.local.serverManager.stillStopping }
+                check(awaitExit(1_000) != null) { com.sonic.fast.ai.i18n.L.local.serverManager.stillStopping }
             }
         }
         prefs.edit().remove(KEY).apply()

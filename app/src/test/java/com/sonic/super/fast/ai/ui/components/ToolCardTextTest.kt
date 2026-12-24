@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -77,12 +77,12 @@ class ToolCardTextTest {
 
     @Test
     fun numberedReadsLoseTheirNumbers() {
-        val strip = com.sonic.`super`.fast.ai.domain.chat.NumberedLines::strip
+        val strip = com.sonic.fast.ai.domain.chat.NumberedLines::strip
         assertEquals(12 to "a\n\nb", strip("    12→a\n    13→\n    14→b"))
         assertEquals(1 to "x: 1\ny", strip("1: x: 1\n2: y\n"))
         assertEquals(null, strip("plain text\n2: y"))
         assertEquals(null, strip("1: a\n3: b"))
-        assertEquals(" (lines 12-14)", com.sonic.`super`.fast.ai.domain.chat.NumberedLines.range(12, 3))
+        assertEquals(" (lines 12-14)", com.sonic.fast.ai.domain.chat.NumberedLines.range(12, 3))
     }
 
     @Test

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
 import androidx.compose.runtime.*
 import kotlinx.coroutines.flow.StateFlow

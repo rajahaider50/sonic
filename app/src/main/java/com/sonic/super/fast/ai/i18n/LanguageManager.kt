@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.i18n
+package com.sonic.fast.ai.i18n
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -608,7 +608,7 @@ object LanguageManager {
             description = description?.trim() ?: lang.description,
             authors = authors?.let(::cleanAuthors) ?: lang.authors,
             basedOn = lang.basedOn,
-            appVersion = com.sonic.`super`.fast.ai.BuildConfig.VERSION_NAME,
+            appVersion = com.sonic.fast.ai.BuildConfig.VERSION_NAME,
             strings = strings, sources = sources
         )
         save(updated)
@@ -655,7 +655,7 @@ object LanguageManager {
             description = description.trim().ifBlank { base?.description.orEmpty() },
             authors = cleanAuthors(authors.ifEmpty { base?.authors.orEmpty() }),
             basedOn = base?.let { it.packId.ifBlank { it.basedOn } }.orEmpty(),
-            appVersion = com.sonic.`super`.fast.ai.BuildConfig.VERSION_NAME,
+            appVersion = com.sonic.fast.ai.BuildConfig.VERSION_NAME,
             strings = base?.strings ?: emptyMap(), sources = base?.sources ?: emptyMap()
         )
         save(lang)
@@ -754,7 +754,7 @@ object LanguageManager {
     /** English as a language file: a template with every key, for translating outside the app. */
     private fun englishAsLanguage(): Language {
         val src = source()
-        return Language(ENGLISH, ENGLISH, "English", "English", false, Origin.ENGLISH, appVersion = com.sonic.`super`.fast.ai.BuildConfig.VERSION_NAME,
+        return Language(ENGLISH, ENGLISH, "English", "English", false, Origin.ENGLISH, appVersion = com.sonic.fast.ai.BuildConfig.VERSION_NAME,
             strings = src.keys.indices.associate { src.keys[it] to src.values[it] })
     }
 
@@ -785,7 +785,7 @@ object LanguageManager {
             variant = read.variant, description = read.description, authors = cleanAuthors(read.authors),
             // a community pack's file names its id: the copy remembers it, so improvements can go back to that pack
             basedOn = read.basedOn.ifBlank { o.optString("id").trim().takeIf { LanguageRepo.PACK_ID.matches(it) }.orEmpty() },
-            appVersion = read.appVersion.ifBlank { com.sonic.`super`.fast.ai.BuildConfig.VERSION_NAME },
+            appVersion = read.appVersion.ifBlank { com.sonic.fast.ai.BuildConfig.VERSION_NAME },
             strings = strings, sources = read.sources.filterKeys { it in strings }
         )
         save(lang)
@@ -843,7 +843,7 @@ object LanguageManager {
         }
         sb.append(if (lang.authors.isEmpty()) "],\n" else "\n  ],\n")
         sb.append("  \"based_on\": "); q(lang.basedOn); sb.append(",\n")
-        sb.append("  \"app_version\": "); q(lang.appVersion.ifBlank { com.sonic.`super`.fast.ai.BuildConfig.VERSION_NAME }); sb.append(",\n")
+        sb.append("  \"app_version\": "); q(lang.appVersion.ifBlank { com.sonic.fast.ai.BuildConfig.VERSION_NAME }); sb.append(",\n")
         val ordered = lang.strings.keys.sortedBy { src.index[it] ?: Int.MAX_VALUE }
         sb.append("  \"strings\": {")
         ordered.forEachIndexed { n, k ->

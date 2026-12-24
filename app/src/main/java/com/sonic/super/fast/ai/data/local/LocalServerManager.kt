@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.data.local
+package com.sonic.fast.ai.data.local
 
-import com.sonic.`super`.fast.ai.data.agent.AgentPreferences
-import com.sonic.`super`.fast.ai.data.devicelink.*
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.agent.AgentPreferences
+import com.sonic.fast.ai.data.devicelink.*
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.i18n.L
 import android.content.Context
 import android.os.Environment
 import android.util.Log
@@ -14,9 +14,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.AgyBridgeService
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.AgyBridgeService
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.File
@@ -345,19 +345,19 @@ object LocalServerManager {
         } else {
             authPrefs.getAgyBridgeBinaryPathSync().trim().ifBlank { AuthPreferences.DEFAULT_BRIDGE_BINARY_PATH }
         }
-        val agyCmd = if (isChroot) authPrefs.getChrootAgyBinSync().trim().ifBlank { com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.DEFAULT_AGY_BIN }
+        val agyCmd = if (isChroot) authPrefs.getChrootAgyBinSync().trim().ifBlank { com.sonic.fast.ai.data.remote.RemoteServerManager.DEFAULT_AGY_BIN }
             else authPrefs.getAgyBinaryPathSync().trim().ifBlank { AuthPreferences.DEFAULT_AGY_BINARY_PATH }
 
         val token = authPrefs.getSecurityTokenSync()
         val bridgePort = try {
-            java.net.URI(AuthPreferences.currentBridgeHttpUrl).port.takeIf { it > 0 } ?: com.sonic.`super`.fast.ai.BuildConfig.BRIDGE_PORT
+            java.net.URI(AuthPreferences.currentBridgeHttpUrl).port.takeIf { it > 0 } ?: com.sonic.fast.ai.BuildConfig.BRIDGE_PORT
         } catch (_: Exception) {
-            com.sonic.`super`.fast.ai.BuildConfig.BRIDGE_PORT
+            com.sonic.fast.ai.BuildConfig.BRIDGE_PORT
         }
         val hubPort = try {
-            java.net.URI(AuthPreferences.currentHubUrl).port.takeIf { it > 0 } ?: com.sonic.`super`.fast.ai.BuildConfig.HUB_PORT
+            java.net.URI(AuthPreferences.currentHubUrl).port.takeIf { it > 0 } ?: com.sonic.fast.ai.BuildConfig.HUB_PORT
         } catch (_: Exception) {
-            com.sonic.`super`.fast.ai.BuildConfig.HUB_PORT
+            com.sonic.fast.ai.BuildConfig.HUB_PORT
         }
         val tzOffset = java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis()) / 1000
 
@@ -366,7 +366,7 @@ object LocalServerManager {
         } else {
             ""
         }
-        val claudeCmd = if (isChroot) authPrefs.getChrootClaudeBinSync().trim().ifBlank { com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.DEFAULT_CLAUDE_BIN }
+        val claudeCmd = if (isChroot) authPrefs.getChrootClaudeBinSync().trim().ifBlank { com.sonic.fast.ai.data.remote.RemoteServerManager.DEFAULT_CLAUDE_BIN }
             else authPrefs.getClaudeBinaryPathSync().trim()
         val claudeBinParam = if (claudeCmd.isNotBlank() && AgentKind.CLAUDE in AgentPreferences.enabledSync(context)) {
             " --claude-bin \"$claudeCmd\""
@@ -374,7 +374,7 @@ object LocalServerManager {
             ""
         }
 
-        val openCodeCmd = if (isChroot) authPrefs.getChrootOpenCodeBinSync().trim().ifBlank { com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.DEFAULT_OPENCODE_BIN }
+        val openCodeCmd = if (isChroot) authPrefs.getChrootOpenCodeBinSync().trim().ifBlank { com.sonic.fast.ai.data.remote.RemoteServerManager.DEFAULT_OPENCODE_BIN }
             else authPrefs.getOpenCodeBinaryPathSync().trim()
         val openCodeBinParam = if (openCodeCmd.isNotBlank() && AgentKind.OPENCODE in AgentPreferences.enabledSync(context)) {
             " --opencode-bin \"$openCodeCmd\""
@@ -382,7 +382,7 @@ object LocalServerManager {
             ""
         }
 
-        val codexCmd = if (isChroot) authPrefs.getChrootCodexBinSync().trim().ifBlank { com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.DEFAULT_CODEX_BIN }
+        val codexCmd = if (isChroot) authPrefs.getChrootCodexBinSync().trim().ifBlank { com.sonic.fast.ai.data.remote.RemoteServerManager.DEFAULT_CODEX_BIN }
             else authPrefs.getCodexBinaryPathSync().trim()
         val codexBinParam = if (codexCmd.isNotBlank() && AgentKind.CODEX in AgentPreferences.enabledSync(context)) {
             " --codex-bin \"$codexCmd\""
@@ -418,7 +418,7 @@ object LocalServerManager {
     fun forceKillAll() {
         if (AuthPreferences.currentRemoteMode) {
             // Leaving the app must not stop the server: only drop the SSH connection and its forwards
-            com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.disconnect()
+            com.sonic.fast.ai.data.remote.RemoteServerManager.disconnect()
             return
         }
         recoveryEnabled = false
@@ -455,7 +455,7 @@ object LocalServerManager {
             if (hasInitialAutoStarted) return
             if (!AgentPreferences.hasChosenSync(context)) return
             hasInitialAutoStarted = true
-            com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.autoStart(context)
+            com.sonic.fast.ai.data.remote.RemoteServerManager.autoStart(context)
             return
         }
         localContext = context.applicationContext
@@ -533,7 +533,7 @@ object LocalServerManager {
     fun startServer(context: Context, forceRestart: Boolean = false) {
         if (AuthPreferences.currentRemoteMode) {
             hasInitialAutoStarted = true
-            com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.start(context, forceRestart)
+            com.sonic.fast.ai.data.remote.RemoteServerManager.start(context, forceRestart)
             return
         }
         launchLocal(context.applicationContext, forceRestart)
@@ -584,7 +584,7 @@ object LocalServerManager {
         // `opencode` in the terminal (only while the in-app install exists)
         LocalEnvironmentManager.ensureOpenCodeWrapper(appContext)
         // `rish` (Shizuku) in the terminal, and the local server's port/key it reads
-        com.sonic.`super`.fast.ai.data.adb.DeviceAccess.ensureTerminalCommands(appContext)
+        com.sonic.fast.ai.data.adb.DeviceAccess.ensureTerminalCommands(appContext)
         // after an app update the package hooks and the dpkg wrapper are refreshed here too, not only in a new terminal
         TermuxRelocation.ensurePackageHooks(appContext)
         // termux-* commands: Sonic's dispatcher; then the default packages (termux-api, which provides the commands, and ripgrep)
@@ -593,8 +593,8 @@ object LocalServerManager {
 
         val command = resolveServerCommand(appContext)?.let { base ->
             if (AgentKind.AGY in AgentPreferences.enabledSync(appContext) &&
-                com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider.supported()
-            ) base + com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider.launchFlags() else base
+                com.sonic.fast.ai.data.agent.agy.AgyProvider.supported()
+            ) base + com.sonic.fast.ai.data.agent.agy.AgyProvider.launchFlags() else base
         }
         if (command == null) {
             _status.value = LocalServerStatus.Error("No bridge command")
@@ -658,7 +658,7 @@ object LocalServerManager {
             return
         }
         // `rish` and `android-su` in the chroot (and the port/key they read), off the start path
-        managerScope.launch { runCatching { com.sonic.`super`.fast.ai.data.adb.DeviceAccess.ensureChrootCommands(context) } }
+        managerScope.launch { runCatching { com.sonic.fast.ai.data.adb.DeviceAccess.ensureChrootCommands(context) } }
         // the chroot's own ports (an install from before they existed still had the Termux defaults; set ones stay)
         AuthPreferences(context).applyLocalRuntimeUrls(chroot = true)
         val healthUrl = AuthPreferences.currentBridgeHttpUrl.trimEnd('/') + "/api/health"
@@ -802,7 +802,7 @@ object LocalServerManager {
     @Synchronized
     fun stopServer() {
         if (AuthPreferences.currentRemoteMode) {
-            com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.stop()
+            com.sonic.fast.ai.data.remote.RemoteServerManager.stop()
             return
         }
         localContext?.let { rememberStop(it, true) }
@@ -829,7 +829,7 @@ object LocalServerManager {
     suspend fun restartServerAndWait(context: Context) {
         if (AuthPreferences.currentRemoteMode) {
             hasInitialAutoStarted = true
-            com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.restartAndWait(context)
+            com.sonic.fast.ai.data.remote.RemoteServerManager.restartAndWait(context)
             return
         }
         launchLocal(context.applicationContext, forceRestart = true).join()
@@ -839,7 +839,7 @@ object LocalServerManager {
     suspend fun stopServerCompletely() {
         hasInitialAutoStarted = true
         if (AuthPreferences.currentRemoteMode) {
-            com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.stopCompletely()
+            com.sonic.fast.ai.data.remote.RemoteServerManager.stopCompletely()
             return
         }
         recoveryEnabled = false
@@ -854,7 +854,7 @@ object LocalServerManager {
     fun restartServer(context: Context) {
         if (AuthPreferences.currentRemoteMode) {
             hasInitialAutoStarted = true
-            com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.restart(context)
+            com.sonic.fast.ai.data.remote.RemoteServerManager.restart(context)
             return
         }
         launchLocal(context.applicationContext, forceRestart = true)

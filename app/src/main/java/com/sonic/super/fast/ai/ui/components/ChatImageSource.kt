@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.data.media.InlineMediaStore
-import com.sonic.`super`.fast.ai.data.remote.HubMediaResolver
+import com.sonic.fast.ai.data.media.InlineMediaStore
+import com.sonic.fast.ai.data.remote.HubMediaResolver
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.miniapps
+package com.sonic.fast.ai.data.miniapps
 
 import android.app.NotificationChannel
 import android.app.NotificationChannelGroup
@@ -19,15 +19,15 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
 import androidx.core.app.RemoteInput
 import androidx.core.graphics.drawable.IconCompat
-import com.sonic.`super`.fast.ai.R
-import com.sonic.`super`.fast.ai.ui.miniapps.MiniAppLaunchActivity
+import com.sonic.fast.ai.R
+import com.sonic.fast.ai.ui.miniapps.MiniAppLaunchActivity
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Mini app notifications, close to what a native app gets from Android:
@@ -136,14 +136,14 @@ object MiniAppNotify {
 
     // signed: MiniAppLaunchActivity is exported (links from websites too), and only a real tap may be a notification event
     private fun launchIntent(context: Context, app: MiniApp, tag: String, action: String) =
-        com.sonic.`super`.fast.ai.data.security.AppIntentKey.sign(
+        com.sonic.fast.ai.data.security.AppIntentKey.sign(
             context,
             Intent(context, MiniAppLaunchActivity::class.java)
                 .setAction(Intent.ACTION_VIEW)
                 .setData(Uri.parse("sonic-notif://${Uri.encode(app.id)}/${Uri.encode(tag)}/${Uri.encode(action)}"))
                 .putExtra(EXTRA_APP, app.id).putExtra(EXTRA_NOTIF, tag).putExtra(EXTRA_ACTION, action)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            com.sonic.`super`.fast.ai.data.security.AppIntentKey.miniAppNotification(app.id, tag, action)
+            com.sonic.fast.ai.data.security.AppIntentKey.miniAppNotification(app.id, tag, action)
         )
 
     private fun broadcastIntent(context: Context, app: MiniApp, tag: String, action: String) =

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.ide
+package com.sonic.fast.ai.ui.ide
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -20,10 +20,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.daemon.DaemonStatus
-import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.fast.ai.data.daemon.DaemonStatus
+import com.sonic.fast.ai.data.daemon.IdeDaemonManager
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,9 +76,9 @@ fun DaemonLogsDialog(
                 Surface(
                     shape = RoundedCornerShape(8.dp),
                     color = when (status) {
-                        DaemonStatus.RUNNING -> com.sonic.`super`.fast.ai.theme.AppColors.success
-                        DaemonStatus.STARTING -> com.sonic.`super`.fast.ai.theme.AppColors.warning
-                        else -> com.sonic.`super`.fast.ai.theme.AppColors.danger
+                        DaemonStatus.RUNNING -> com.sonic.fast.ai.theme.AppColors.success
+                        DaemonStatus.STARTING -> com.sonic.fast.ai.theme.AppColors.warning
+                        else -> com.sonic.fast.ai.theme.AppColors.danger
                     },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -145,7 +145,7 @@ fun DaemonLogsDialog(
                 // Terminal Log Console
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
+                    color = com.sonic.fast.ai.theme.AppColors.editorBg,
                     modifier = Modifier
                         .fillMaxSize()
                         .weight(1f)
@@ -172,10 +172,10 @@ fun DaemonLogsDialog(
                                         fontFamily = FontFamily.Monospace,
                                         fontSize = 11.sp,
                                         color = when {
-                                            logLine.contains("🎉") || logLine.contains("✅") -> com.sonic.`super`.fast.ai.theme.AppColors.success
-                                            logLine.contains("❌") -> com.sonic.`super`.fast.ai.theme.AppColors.danger
-                                            logLine.contains("SSH Execution Output") -> com.sonic.`super`.fast.ai.theme.AppColors.info
-                                            else -> com.sonic.`super`.fast.ai.theme.AppColors.editorText
+                                            logLine.contains("🎉") || logLine.contains("✅") -> com.sonic.fast.ai.theme.AppColors.success
+                                            logLine.contains("❌") -> com.sonic.fast.ai.theme.AppColors.danger
+                                            logLine.contains("SSH Execution Output") -> com.sonic.fast.ai.theme.AppColors.info
+                                            else -> com.sonic.fast.ai.theme.AppColors.editorText
                                         }
                                     ),
                                     modifier = Modifier.padding(vertical = 2.dp)

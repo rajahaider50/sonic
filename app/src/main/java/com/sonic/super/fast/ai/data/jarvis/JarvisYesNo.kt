@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.jarvis
+package com.sonic.fast.ai.data.jarvis
 
 /**
  * Reads the user's spoken answer to an approval question. Anything that is not clearly a yes is not a yes:

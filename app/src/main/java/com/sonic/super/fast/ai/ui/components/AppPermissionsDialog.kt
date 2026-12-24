@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.data.power.BatteryAccess
+import com.sonic.fast.ai.data.power.BatteryAccess
 import androidx.compose.material.icons.outlined.BatteryChargingFull
 import android.Manifest
 import android.content.Context
@@ -47,8 +47,8 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import com.sonic.`super`.fast.ai.theme.*
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.*
+import com.sonic.fast.ai.i18n.L
 
 object PermissionUtils {
 

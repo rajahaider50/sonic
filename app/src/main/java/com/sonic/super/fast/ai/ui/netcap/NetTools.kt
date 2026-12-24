@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.netcap
+package com.sonic.fast.ai.ui.netcap
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,12 +25,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.netcap.NetSession
-import com.sonic.`super`.fast.ai.data.netcap.NetStore
-import com.sonic.`super`.fast.ai.data.netcap.NetcapApi
-import com.sonic.`super`.fast.ai.data.netcap.objects
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.fast.ai.data.netcap.NetSession
+import com.sonic.fast.ai.data.netcap.NetStore
+import com.sonic.fast.ai.data.netcap.NetcapApi
+import com.sonic.fast.ai.data.netcap.objects
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 

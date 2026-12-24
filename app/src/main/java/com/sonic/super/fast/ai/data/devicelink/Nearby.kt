@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.devicelink
+package com.sonic.fast.ai.data.devicelink
 
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import java.net.Inet6Address
 import java.net.InetAddress
 import java.net.UnknownHostException

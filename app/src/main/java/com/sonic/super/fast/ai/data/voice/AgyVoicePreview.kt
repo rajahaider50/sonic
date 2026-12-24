@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.data.voice
+package com.sonic.fast.ai.data.voice
 
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.core.AgyCsrfManager
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.core.AgyCsrfManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -18,7 +18,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
 import java.util.concurrent.TimeUnit
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** The headers every request to the agy hub carries (security header with the hub token, proxy header). */
 internal fun Request.Builder.agyHubHeaders(): Request.Builder {
@@ -51,7 +51,7 @@ object AgyVoicePreview {
     private val nextSample = mutableMapOf<String, Int>()
 
     private val client: OkHttpClient by lazy {
-        OkHttpClient.Builder().proxySelector(com.sonic.`super`.fast.ai.data.remote.core.LocalDirectProxySelector).connectTimeout(8, TimeUnit.SECONDS).callTimeout(20, TimeUnit.SECONDS).build()
+        OkHttpClient.Builder().proxySelector(com.sonic.fast.ai.data.remote.core.LocalDirectProxySelector).connectTimeout(8, TimeUnit.SECONDS).callTimeout(20, TimeUnit.SECONDS).build()
     }
 
     /** Plays [voice] (the next of its samples each time). */
@@ -67,8 +67,8 @@ object AgyVoicePreview {
             if (_loading.value != voice) return@launch
             _loading.value = null
             val file = result.getOrElse {
-                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
-                    L.voice.agyVoicePreview.couldntLoadVoiceSSampleMessage(voice, it.message), com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
+                com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
+                    L.voice.agyVoicePreview.couldntLoadVoiceSSampleMessage(voice, it.message), com.sonic.fast.ai.ui.components.ChatToastType.ERROR
                 )
                 return@launch
             }

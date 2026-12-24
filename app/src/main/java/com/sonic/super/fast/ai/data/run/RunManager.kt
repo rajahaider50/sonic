@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.data.run
+package com.sonic.fast.ai.data.run
 
 import android.content.Context
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.local.LocalPtySession
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.local.LocalPtySession
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -64,7 +64,7 @@ object RunManager {
 
     // A build keeps the CPU awake while it runs (the Run screen also keeps the screen on while it is in front)
     private var appContext: Context? = null
-    private val wakeLock = com.sonic.`super`.fast.ai.data.power.CpuLock("Sonic:run")
+    private val wakeLock = com.sonic.fast.ai.data.power.CpuLock("Sonic:run")
 
     init {
         scope.launch {
@@ -163,13 +163,13 @@ object RunManager {
                     if (code != null) {
                         finish(entry, code)
                         runCatching { entry.session.close() }
-                        com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.killTmuxSession(entry.tmuxName)
+                        com.sonic.fast.ai.data.remote.RemoteServerManager.killTmuxSession(entry.tmuxName)
                         return@launch
                     }
                     delay(1500)
                 }
                 finish(entry, markerOnScreen(entry.session))
-                com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.killTmuxSession(entry.tmuxName)
+                com.sonic.fast.ai.data.remote.RemoteServerManager.killTmuxSession(entry.tmuxName)
             } else {
                 entry.session.isExited.first { it }
                 val code = runCatching { entry.session.terminalSession.let { if (!it.isRunning) it.exitStatus else null } }.getOrNull()
@@ -204,7 +204,7 @@ object RunManager {
     private fun kill(entry: RunEntry, markStopped: Boolean = true) {
         if (entry.tmuxName != null) {
             runCatching { entry.session.close() }
-            com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.killTmuxSession(entry.tmuxName)
+            com.sonic.fast.ai.data.remote.RemoteServerManager.killTmuxSession(entry.tmuxName)
         } else {
             killTree(entry.session)
         }

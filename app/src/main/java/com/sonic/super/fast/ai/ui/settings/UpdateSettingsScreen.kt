@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard
-import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionColumn
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.connections.ConnectionCard
+import com.sonic.fast.ai.ui.settings.connections.ConnectionColumn
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -13,9 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.updater.*
-import com.sonic.`super`.fast.ai.ui.updater.AppUpdateDialog
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.updater.*
+import com.sonic.fast.ai.ui.updater.AppUpdateDialog
 
 @Composable
 internal fun UpdateSettingsScreen() {
@@ -24,7 +24,7 @@ internal fun UpdateSettingsScreen() {
     var updateInfo by remember { mutableStateOf<AppUpdateInfo?>(null) }
 
     // Developer options → Always get beta updates: the switch stays on (it is changed there)
-    val alwaysBeta = !BuildConfig.IS_ALPHA && com.sonic.`super`.fast.ai.data.debug.DeveloperOptions.alwaysBeta(context)
+    val alwaysBeta = !BuildConfig.IS_ALPHA && com.sonic.fast.ai.data.debug.DeveloperOptions.alwaysBeta(context)
     var betaUpdates by remember(alwaysBeta) { mutableStateOf(BetaUpdates.isEnabled(context)) }
     // turned off by themselves when this stable version was installed (until the user turns them on or off here)
     var betaTurnedOff by remember { mutableStateOf(BetaUpdates.turnedOffByStable(context)) }

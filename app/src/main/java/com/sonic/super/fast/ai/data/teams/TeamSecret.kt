@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.teams
+package com.sonic.fast.ai.data.teams
 
 import android.content.Context
 import java.security.MessageDigest

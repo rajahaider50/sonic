@@ -1,20 +1,20 @@
-package com.sonic.`super`.fast.ai.ui.settings.connections
+package com.sonic.fast.ai.ui.settings.connections
 
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.`super`.fast.ai.data.pc.PcConnect
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.RemoteServerManager
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
-import com.sonic.`super`.fast.ai.ui.settings.*
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.`super`.fast.ai.ui.settings.navigation.*
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.data.pc.PcConnect
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.RemoteServerManager
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.ui.settings.*
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.fast.ai.ui.settings.navigation.*
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -105,8 +105,8 @@ internal fun ResetPage() {
 internal fun ServerPage(vm: ChatViewModel, nav: SettingsNavigation, visit: SettingsVisit, install: () -> Unit) {
     val page = visit.route.section
     if (PcConnect.active() != null) {
-        com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(true)
-        com.sonic.`super`.fast.ai.ui.pc.PcServersNotice { nav.open(CONNECT_PC) }
+        com.sonic.fast.ai.ui.settings.search.missingSearchItem(true)
+        com.sonic.fast.ai.ui.pc.PcServersNotice { nav.open(CONNECT_PC) }
         return
     }
     val context = LocalContext.current
@@ -134,7 +134,7 @@ internal fun ServerPage(vm: ChatViewModel, nav: SettingsNavigation, visit: Setti
     }
     with(draft) {
         val subtle = MaterialTheme.colorScheme.onSurfaceVariant
-        val requestedRow = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+        val requestedRow = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
         val target = remember(draft) { requestedRow }
         val needsDirect = target in setOf("settings.serversSettings.portsOnTheServer", "settings.serversSettings.proxyAccessHeaderSecondLayer",
             "settings.serversSettings.headerName", "settings.serversSettings.headerValueSecret", "settings.serversSettings.bridgeListensOn",
@@ -160,7 +160,7 @@ internal fun ServerPage(vm: ChatViewModel, nav: SettingsNavigation, visit: Setti
                 if (!dirty || page == SERVER_CONTROL || page == SERVER_FORWARDS) return@ConnectionColumn
             }
             if (blocked) {
-                com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(true)
+                com.sonic.fast.ai.ui.settings.search.missingSearchItem(true)
                 ConnectionCard { Text(L.settings.connections.missing) }
                 DirectoryLinks(SERVERS to Icons.Outlined.Dns, open = nav::serverPage)
                 return@ConnectionColumn
@@ -175,7 +175,7 @@ internal fun ServerPage(vm: ChatViewModel, nav: SettingsNavigation, visit: Setti
             Validation {
                 when (page) {
                     SERVERS -> {
-                        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(true, "settings.serversSettings.agentsRunOn", L.settings.serversSettings.agentsRunOn) {
+                        com.sonic.fast.ai.ui.settings.search.searchDependency(true, "settings.serversSettings.agentsRunOn", L.settings.serversSettings.agentsRunOn) {
                             when (it) {
                                 "settings.connections.installChoice", "common.ubuntuChroot", "settings.chrootSettingsScreens.restoreABackup" -> remote || (BuildConfig.HAS_CHROOT && !phoneChroot)
                                 "settings.chrootSettingsScreens.getTheChrootBuild" -> remote || phoneChroot || BuildConfig.HAS_CHROOT
@@ -186,16 +186,16 @@ internal fun ServerPage(vm: ChatViewModel, nav: SettingsNavigation, visit: Setti
                         Location()
                         Profiles()
                         if (!remote && phoneChroot) {
-                            com.sonic.`super`.fast.ai.ui.settings.chroot.ChrootRuntimeCard(
+                            com.sonic.fast.ai.ui.settings.chroot.ChrootRuntimeCard(
                                 selected = ubuntuPath, select = { ubuntuPath = it },
                                 onManage = { nav.open(SettingsRoute.Ubuntu(it)) },
                                 onInstalled = { ubuntuPath = it.path; saveFeedback = L.settings.connections.finish; saveIsError = false })
                         } else if (!remote) {
                             val installer by LocalEnvironmentManager.installerState.collectAsState()
                             val startingState = remember(draft) { installer }
-                            if (LocalSettingsReady.current && installer is com.sonic.`super`.fast.ai.data.local.LocalInstallerState.Success && startingState !== installer && !dirty)
+                            if (LocalSettingsReady.current && installer is com.sonic.fast.ai.data.local.LocalInstallerState.Success && startingState !== installer && !dirty)
                                 LaunchedEffect(installer) { nav.drafts.remove(visit.editor) }
-                            com.sonic.`super`.fast.ai.ui.settings.chroot.TermuxRuntimeCard(onInstall = { nav.guardedAction(install) })
+                            com.sonic.fast.ai.ui.settings.chroot.TermuxRuntimeCard(onInstall = { nav.guardedAction(install) })
                             if (LocalEnvironmentManager.isTermuxInstalled(context) && !AuthPreferences.currentRemoteMode)
                                 DirectoryLinks(APP_RESET to Icons.Outlined.DeleteOutline, open = nav::open)
                         }
@@ -226,8 +226,8 @@ internal fun ServerPage(vm: ChatViewModel, nav: SettingsNavigation, visit: Setti
                             if (AuthPreferences.currentRemoteTunnel) {
                                 listOf(AuthPreferences.currentBridgeHttpUrl, AuthPreferences.currentHubUrl).forEach { url -> runCatching { java.net.URI(url).port }.getOrNull()?.let { add(it) } }
                             }
-                            add(com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance.hostPort())
-                            add(com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer.instance.boundPort)
+                            add(com.sonic.fast.ai.ui.browser.BrowserExtensionManager.instance.hostPort())
+                            add(com.sonic.fast.ai.data.remote.AndroidLocalBridgeServer.instance.boundPort)
                         }
                         PortForwardsCard(subtle, reserved, forwards) { forwards = it }
                     }
@@ -252,7 +252,7 @@ private fun ServerDraft.Location() {
                 Row(Modifier.fillMaxWidth().selectable(mode == key, role = Role.RadioButton, onClick = change)
                     .heightIn(min = 52.dp).padding(16.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Icon(icon, null, Modifier.size(24.dp), tint = com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[0])
+                    Icon(icon, null, Modifier.size(24.dp), tint = com.sonic.fast.ai.ui.settings.home.homeAccents()[0])
                     Column(Modifier.weight(1f)) {
                         Text(name, fontWeight = FontWeight.Medium, fontSize = 16.sp)
                         Text(hint, color = MaterialTheme.colorScheme.onSurfaceVariant)

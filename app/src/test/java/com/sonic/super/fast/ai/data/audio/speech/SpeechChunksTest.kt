@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.audio.speech
+package com.sonic.fast.ai.data.audio.speech
 
-import com.sonic.`super`.fast.ai.data.audio.SpeechSegment
+import com.sonic.fast.ai.data.audio.SpeechSegment
 import org.junit.Assert.*
 import org.junit.Test
 

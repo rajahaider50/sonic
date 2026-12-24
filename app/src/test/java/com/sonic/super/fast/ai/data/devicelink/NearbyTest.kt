@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.devicelink
+package com.sonic.fast.ai.data.devicelink
 
 import java.net.InetAddress
 import java.security.KeyPairGenerator

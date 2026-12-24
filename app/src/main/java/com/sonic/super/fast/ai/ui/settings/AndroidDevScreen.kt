@@ -1,8 +1,8 @@
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -29,17 +29,17 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.adb.AdbConnectManager
-import com.sonic.`super`.fast.ai.data.androiddev.AndroidDevManager
-import com.sonic.`super`.fast.ai.data.androiddev.AndroidDevManager.Component
-import com.sonic.`super`.fast.ai.data.androiddev.AndroidDevManager.Framework
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.data.adb.AdbConnectManager
+import com.sonic.fast.ai.data.androiddev.AndroidDevManager
+import com.sonic.fast.ai.data.androiddev.AndroidDevManager.Component
+import com.sonic.fast.ai.data.androiddev.AndroidDevManager.Framework
+import com.sonic.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.components.mergedIntoRow
 import kotlinx.coroutines.delay
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 
 /**
  * Settings → Android Development: installs what is needed to build Android apps on the phone (Kotlin / Java /
@@ -72,7 +72,7 @@ fun AndroidDevScreen(
     val busy = state.busy
 
     // Installs and first builds take minutes: keep the screen on while one runs (the manager also holds a wake lock)
-    com.sonic.`super`.fast.ai.ui.components.KeepScreenOn(LocalSettingsPresented.current && busy)
+    com.sonic.fast.ai.ui.components.KeepScreenOn(LocalSettingsPresented.current && busy)
 
     val scroll = rememberScrollState()
     var confirm by remember(state.source, state.runtimePath, state.containerName, busy) { mutableStateOf<String?>(null) }
@@ -81,9 +81,9 @@ fun AndroidDevScreen(
         Modifier.fillMaxSize().settingsScroll(scroll).padding(horizontal = 16.dp, vertical = SettingsGap),
         verticalArrangement = Arrangement.spacedBy(SettingsGap)
     ) {
-        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!state.isError || busy || state.logTask != "files",
+        com.sonic.fast.ai.ui.settings.search.searchDependency(!state.isError || busy || state.logTask != "files",
             "settings.androidDev.setupFiles", L.settings.androidDev.setupFiles) { it == "settings.setup.retryFiles" }
-        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!state.isError || busy || state.logTask != "doctor",
+        com.sonic.fast.ai.ui.settings.search.searchDependency(!state.isError || busy || state.logTask != "doctor",
             "settings.androidDev.checkTheTools", L.settings.androidDev.checkTheTools) { it == "settings.setup.retryCheck" }
         SetupOutput(
             SettingsSection.ANDROID_DEV.title, state.runId, busy, state.progress, state.log, state.message, state.isError,
@@ -107,7 +107,7 @@ fun AndroidDevScreen(
             return@Column
         }
         if (!state.bootstrapInstalled) {
-            com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(true)
+            com.sonic.fast.ai.ui.settings.search.missingSearchItem(true)
             DevInfoCard(L.settings.androidDev.installTheTerminalFirst, cardBg, cardBorder) {
                 Hint(L.settings.androidDev.theToolsInstallIntoSonicsTerminal)
             }
@@ -116,7 +116,7 @@ fun AndroidDevScreen(
             return@Column
         }
 
-        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!state.chroot, "common.install", L.common.install) {
+        com.sonic.fast.ai.ui.settings.search.searchDependency(!state.chroot, "common.install", L.common.install) {
             it == "settings.setup.checkEnvironment"
         }
         if (state.chroot) {
@@ -132,8 +132,8 @@ fun AndroidDevScreen(
                 }
             }
         }
-        val requestedRow = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
-        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(busy, "common.install", L.common.install) {
+        val requestedRow = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+        com.sonic.fast.ai.ui.settings.search.searchDependency(busy, "common.install", L.common.install) {
             it in listOf("settings.setup.review", "common.selectAll", "common.clear")
         }
         // Step 1: setup files, downloaded on demand (nothing of this ships in the app)
@@ -157,9 +157,9 @@ fun AndroidDevScreen(
                     AndroidDevManager.setSource(it)
                     AndroidDevManager.checkForUpdate()
                 }
-                com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(state.filesReady, "settings.androidDev.setupFiles",
+                com.sonic.fast.ai.ui.settings.search.searchDependency(state.filesReady, "settings.androidDev.setupFiles",
                     L.settings.androidDev.setupFiles) { it == "settings.androidDev.getSetupFiles" }
-                com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!state.filesReady || state.filesUpdate != null, "settings.androidDev.setupFiles",
+                com.sonic.fast.ai.ui.settings.search.searchDependency(!state.filesReady || state.filesUpdate != null, "settings.androidDev.setupFiles",
                     L.settings.androidDev.setupFiles) { it == "settings.androidDev.downloadAgain" }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     when {
@@ -305,7 +305,7 @@ private fun InstallStep(state: AndroidDevManager.State) {
                 val reason = wanted.firstOrNull { part in it.needs }
                 if (part in wanted || reason == null) line else line + "\n" + L.settings.setup.autoAdded(reason.label)
             }, !state.filesReady,
-            total = com.sonic.`super`.fast.ai.data.local.StorageSpace.format(plan.sumOf { com.sonic.`super`.fast.ai.data.local.StorageSpace.parseSize(it.size) }),
+            total = com.sonic.fast.ai.data.local.StorageSpace.format(plan.sumOf { com.sonic.fast.ai.data.local.StorageSpace.parseSize(it.size) }),
             onCancel = { review = false },
             onInstall = {
                 review = false
@@ -319,7 +319,7 @@ private fun InstallStep(state: AndroidDevManager.State) {
         2, L.common.install,
         if (readyCount > 0) L.settings.androidDev.readycountOfEntriescountReady(readyCount, Framework.entries.size) else null,
         initiallyOpen = !state.anyReady,
-        reveal = (state.isError && state.batch.isNotEmpty()) || com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row in
+        reveal = (state.isError && state.batch.isNotEmpty()) || com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row in
             listOf("settings.androidDev.whatWillYouBuild", "settings.androidDev.allPartsInstallRepairOrUpdate", "settings.setup.review")
     ) {
         Hint(L.settings.androidDev.pickWhatYouWantToBuild)
@@ -476,11 +476,11 @@ private fun SkillCard(state: AndroidDevManager.State, busy: Boolean, cardBg: Col
 
 @Composable
 private fun TerminalCard(state: AndroidDevManager.State, cardBg: Color, cardBorder: BorderStroke) {
-    val requested = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+    val requested = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
     var open by androidx.compose.runtime.saveable.rememberSaveable {
         mutableStateOf(requested == "settings.androidDev.setUpInTheTerminal")
     }
-    val repo = runCatching { com.sonic.`super`.fast.ai.ui.browser.PluginRepositories.parse(state.source) }.getOrNull()
+    val repo = runCatching { com.sonic.fast.ai.ui.browser.PluginRepositories.parse(state.source) }.getOrNull()
     val raw = "https://raw.githubusercontent.com/${repo?.slug ?: "rajahaider50/sonic_plugins"}/${repo?.ref?.ifBlank { "main" } ?: "main"}/android-dev/skills/android-dev/scripts"
     val s = "\$PREFIX/share/sonic-android/android-setup.sh"
     // In the Ubuntu chroot the script runs inside it, as root (Sonic copies the files to /opt/sonic/share/sonic-android)
@@ -520,9 +520,9 @@ private fun TerminalCard(state: AndroidDevManager.State, cardBg: Color, cardBord
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RemoveCard(state: AndroidDevManager.State, busy: Boolean, cardBg: Color, cardBorder: BorderStroke, onConfirm: (String) -> Unit) {
-    val requested = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row == "settings.androidDev.freeSpaceRemove"
+    val requested = com.sonic.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row == "settings.androidDev.freeSpaceRemove"
     if (state.installed.none { it == Component.SDK || it == Component.FLUTTER || it == Component.LAUNCHER }) {
-        com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(requested && state.ready)
+        com.sonic.fast.ai.ui.settings.search.missingSearchItem(requested && state.ready)
         return
     }
     var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(requested) }

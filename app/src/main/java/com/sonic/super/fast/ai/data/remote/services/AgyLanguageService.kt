@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.remote.services
+package com.sonic.fast.ai.data.remote.services
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.core.AgyCsrfManager
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.core.AgyCsrfManager
 import exa.language_server_pb.GrpcLanguageServerServiceClient
 import exa.language_server_pb.LanguageServerServiceClient
 
@@ -32,7 +32,7 @@ val AgyLanguageService: LanguageServerServiceClient by lazy {
         hubUrl
     }.trimEnd('/')
 
-    GrpcLanguageServerServiceClient(com.sonic.`super`.fast.ai.data.remote.core.hubws.HubTransport.grpcClient(normalizedUrl))
+    GrpcLanguageServerServiceClient(com.sonic.fast.ai.data.remote.core.hubws.HubTransport.grpcClient(normalizedUrl))
 }
 
 /**

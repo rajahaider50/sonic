@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.teams
+package com.sonic.fast.ai.ui.teams
 
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,16 +45,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.data.teams.ChatKind
-import com.sonic.`super`.fast.ai.data.teams.Routine
-import com.sonic.`super`.fast.ai.data.teams.TeamCore
-import com.sonic.`super`.fast.ai.data.teams.timers.RoutineSchedule
-import com.sonic.`super`.fast.ai.data.teams.timers.Routines
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
-import com.sonic.`super`.fast.ai.ui.components.ChatToastType
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.data.teams.ChatKind
+import com.sonic.fast.ai.data.teams.Routine
+import com.sonic.fast.ai.data.teams.TeamCore
+import com.sonic.fast.ai.data.teams.timers.RoutineSchedule
+import com.sonic.fast.ai.data.teams.timers.Routines
+import com.sonic.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.ChatToastType
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import java.text.DateFormatSymbols
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -80,7 +80,7 @@ fun RoutinesPage(onBack: () -> Unit, onChat: (String) -> Unit) {
                 item {
                     SettingSwitch(L.teams.routinesUi.runRoutines, L.teams.routinesUi.routinesRunOnlyWhileSonicIs, company.routinesOn) {
                         TeamCore.saveCompany(company.copy(routinesOn = it))
-                        com.sonic.`super`.fast.ai.data.teams.timers.RoutineAlarm.schedule(TeamCore.app)
+                        com.sonic.fast.ai.data.teams.timers.RoutineAlarm.schedule(TeamCore.app)
                     }
                     SettingSwitch(L.teams.routinesUi.runAMissedRoutineLater, L.teams.routinesUi.offARunMissedWhileSonic, company.catchUpMissed) {
                         TeamCore.saveCompany(company.copy(catchUpMissed = it))

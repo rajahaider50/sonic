@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.settings.search
+package com.sonic.fast.ai.ui.settings.search
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.components.moveTalkBackFocus
-import com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsNavigation
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsRoute
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.components.moveTalkBackFocus
+import com.sonic.fast.ai.ui.components.rememberTalkBackOn
+import com.sonic.fast.ai.ui.settings.navigation.SettingsNavigation
+import com.sonic.fast.ai.ui.settings.navigation.SettingsRoute
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -62,7 +62,7 @@ internal fun SettingsSearchOverlay(
     nav: SettingsNavigation, state: SettingsSearchState, load: IndexLoad, settled: Boolean, retry: () -> Unit
 ) {
     val context = LocalContext.current.applicationContext
-    val petPrefs = remember(context) { com.sonic.`super`.fast.ai.data.preferences.AuthPreferences(context) }
+    val petPrefs = remember(context) { com.sonic.fast.ai.data.preferences.AuthPreferences(context) }
     val petJson by petPrefs.petSettingsJson.collectAsState(initial = "")
     val keyboard = LocalSoftwareKeyboardController.current
     val ime = WindowInsets.isImeVisible
@@ -84,12 +84,12 @@ internal fun SettingsSearchOverlay(
         SettingsSearchScreen(state, load.index, nav.search, settled, load.failed, retry,
             onOpen = { entry ->
                 if (nav.visit.id == id && nav.searchOpen && !nav.confirmingLeave) {
-                    val petSetting = entry.section == com.sonic.`super`.fast.ai.ui.settings.SettingsSection.PET_EDIT && entry.page == null
+                    val petSetting = entry.section == com.sonic.fast.ai.ui.settings.SettingsSection.PET_EDIT && entry.page == null
                     val route = if (petSetting) {
-                        val pet = com.sonic.`super`.fast.ai.ui.components.pet.PetSettings.fromJson(petJson)
+                        val pet = com.sonic.fast.ai.ui.components.pet.PetSettings.fromJson(petJson)
                         val packOnly = entry.id.substringAfter('/') !in setOf("common.name", "settings.alpha.tryAction", "pets.settings.resetLook", "pets.settings.colors")
                         val selected = if (pet.usesPack) "pack:" + pet.packId else pet.kind.id
-                        if (packOnly && !pet.usesPack) SettingsRoute.of(com.sonic.`super`.fast.ai.ui.settings.SettingsSection.MY_PETS)
+                        if (packOnly && !pet.usesPack) SettingsRoute.of(com.sonic.fast.ai.ui.settings.SettingsSection.MY_PETS)
                         else SettingsRoute.fromSearch(entry.section, selected)
                     } else SettingsRoute.fromSearch(entry.section, entry.page)
                     nav.openResult(route) {

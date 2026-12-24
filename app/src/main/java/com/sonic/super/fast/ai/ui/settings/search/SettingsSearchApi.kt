@@ -1,15 +1,15 @@
-package com.sonic.`super`.fast.ai.ui.settings.search
+package com.sonic.fast.ai.ui.settings.search
 
 import androidx.compose.material3.MaterialTheme
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import android.widget.Toast
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalDensity
-import com.sonic.`super`.fast.ai.ui.settings.components.LocalSearchInset
-import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.components.LocalSearchInset
+import com.sonic.fast.ai.ui.settings.LocalSettingsReady
+import com.sonic.fast.ai.ui.settings.SettingsSection
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
@@ -27,7 +27,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.unit.dp
-import com.sonic.`super`.fast.ai.ui.components.talkBackFocusMark
+import com.sonic.fast.ai.ui.components.talkBackFocusMark
 
 /*
  * Settings search, the part the pages use.
@@ -87,7 +87,7 @@ fun Modifier.searchTarget(section: SettingsSection, title: String, entity: Strin
     val focus = remember { FocusRequester() }
     val flash = remember(t.token) { Animatable(0f) }
     var height by remember(t.token) { mutableStateOf(0) }
-    val speak = com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn()
+    val speak = com.sonic.fast.ai.ui.components.rememberTalkBackOn()
     val view = androidx.compose.ui.platform.LocalView.current
     val inset = LocalSearchInset.current
     val gap = with(LocalDensity.current) { 12.dp.toPx() }
@@ -102,7 +102,7 @@ fun Modifier.searchTarget(section: SettingsSection, title: String, entity: Strin
         if (nav.target != t) return@LaunchedEffect
         if (speak) {
             @Suppress("DEPRECATION")
-            if (!com.sonic.`super`.fast.ai.ui.components.moveTalkBackFocus(view, SettingsSearchNav.TARGET_MARK))
+            if (!com.sonic.fast.ai.ui.components.moveTalkBackFocus(view, SettingsSearchNav.TARGET_MARK))
                 view.announceForAccessibility(title)
         }
         t.dependency?.let { Toast.makeText(view.context, L.settings.targets.requires(it), Toast.LENGTH_SHORT).show() }

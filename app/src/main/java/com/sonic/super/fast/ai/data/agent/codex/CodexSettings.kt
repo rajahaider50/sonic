@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.agent.codex
+package com.sonic.fast.ai.data.agent.codex
 
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.json.JsonArray

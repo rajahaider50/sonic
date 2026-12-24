@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.desktop.profile
+package com.sonic.fast.ai.desktop.profile
 
-import com.sonic.`super`.fast.ai.data.media.DesktopInlineMediaCache
+import com.sonic.fast.ai.data.media.DesktopInlineMediaCache
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.LinkOption.NOFOLLOW_LINKS

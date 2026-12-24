@@ -1,8 +1,8 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AppearanceSettings.kt and AgentAppTheme.kt, 2026-12-15.
 // GPL-3.0. See docs/eta_ui_guide/PROGRESS.md for changes and third-party notices.
-package com.sonic.`super`.fast.ai.theme
+package com.sonic.fast.ai.theme
 
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider

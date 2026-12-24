@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.security
+package com.sonic.fast.ai.data.security
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -8,9 +8,9 @@ import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.sonic.`super`.fast.ai.MainActivity
-import com.sonic.`super`.fast.ai.R
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.MainActivity
+import com.sonic.fast.ai.R
+import com.sonic.fast.ai.i18n.L
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

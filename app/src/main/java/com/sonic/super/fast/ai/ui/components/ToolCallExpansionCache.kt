@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.runtime.mutableStateMapOf
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.domain.model.ToolCall
 
 /**
  * In-RAM expansion state cache for tool calls in chat.

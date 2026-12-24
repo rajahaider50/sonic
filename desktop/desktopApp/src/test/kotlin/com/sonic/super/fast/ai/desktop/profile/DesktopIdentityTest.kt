@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.desktop.profile
+package com.sonic.fast.ai.desktop.profile
 
-import com.sonic.`super`.fast.ai.data.devicelink.*
-import com.sonic.`super`.fast.ai.desktop.shell.*
-import com.sonic.`super`.fast.ai.desktop.transport.*
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.data.devicelink.*
+import com.sonic.fast.ai.desktop.shell.*
+import com.sonic.fast.ai.desktop.transport.*
+import com.sonic.fast.ai.domain.model.AgentKind
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.security.SecureRandom

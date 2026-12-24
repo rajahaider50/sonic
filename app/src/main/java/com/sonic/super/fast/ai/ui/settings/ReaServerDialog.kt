@@ -1,8 +1,8 @@
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.components.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
@@ -38,12 +38,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.rea.ReaManager
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
-import com.sonic.`super`.fast.ai.ui.components.bouncyVerticalScroll
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.data.rea.ReaManager
+import com.sonic.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.ui.components.bouncyVerticalScroll
+import com.sonic.fast.ai.ui.components.mergedIntoRow
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * The REA preset of every agent's MCP settings (Antigravity, Claude Code, OpenCode, Codex): adds or updates an REA MCP server.
@@ -144,7 +144,7 @@ internal fun ReaServerDialog(
                     Text(L.settings.rea.reaIsNotInstalledYetSet, fontSize = 12.5.sp, color = Amber)
                     if (onOpenRea != null) OutlinedButton(onClick = onOpenRea) { Text(L.settings.rea.openReaSetup) }
                 }
-                if (com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) {
+                if (com.sonic.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) {
                     Text(
                         L.settings.rea.serverModeIsOnAgentsStart,
                         fontSize = 12.5.sp, color = Amber

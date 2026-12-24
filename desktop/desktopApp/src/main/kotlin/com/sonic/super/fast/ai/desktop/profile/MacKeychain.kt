@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.desktop.profile
+package com.sonic.fast.ai.desktop.profile
 
 import com.sun.jna.Library
 import com.sun.jna.Native

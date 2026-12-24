@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.adb
+package com.sonic.fast.ai.data.adb
 
 import android.app.Notification
 import android.app.Service

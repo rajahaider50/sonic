@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.pc
+package com.sonic.fast.ai.data.pc
 
 import java.math.BigInteger
 import java.nio.ByteBuffer

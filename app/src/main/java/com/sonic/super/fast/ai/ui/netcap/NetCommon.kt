@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.netcap
+package com.sonic.fast.ai.ui.netcap
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -43,12 +43,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.`super`.fast.ai.data.netcap.NetApps
-import com.sonic.`super`.fast.ai.data.netcap.NetRow
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.data.netcap.NetApps
+import com.sonic.fast.ai.data.netcap.NetRow
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.ui.components.AppToastHelper
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

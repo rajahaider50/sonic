@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.sonic.super.fast.ai.wireproto"
+    namespace = "com.sonic.fast.ai.wireproto"
     compileSdk = 37
     compileSdkMinor = 2
     defaultConfig {

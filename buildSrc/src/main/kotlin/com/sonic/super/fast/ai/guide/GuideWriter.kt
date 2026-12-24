@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.guide
+package com.sonic.fast.ai.guide
 
-import com.sonic.`super`.fast.ai.build.StrictJson
+import com.sonic.fast.ai.build.StrictJson
 import java.io.File
 
 /** The APK and Settings search consume the same deduplicated rows. No device or account data. */

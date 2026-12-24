@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.TerminalLauncherManager
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.ui.settings.search.searchDependency
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -75,9 +75,9 @@ internal fun LauncherSettings() {
                     }.padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Box(Modifier.size(32.dp).clip(RoundedCornerShape(8.dp))) {
-                            if (classic) Image(painterResource(com.sonic.`super`.fast.ai.R.drawable.ic_termux_foreground), null,
+                            if (classic) Image(painterResource(com.sonic.fast.ai.R.drawable.ic_termux_foreground), null,
                                 Modifier.matchParentSize().background(Color.Black).padding(3.dp))
-                            else com.sonic.`super`.fast.ai.ui.components.AppIconImage(contentDescription = L.settings.shell.antiTerm,
+                            else com.sonic.fast.ai.ui.components.AppIconImage(contentDescription = L.settings.shell.antiTerm,
                                 modifier = Modifier.matchParentSize())
                         }
                         Column(Modifier.weight(1f)) {

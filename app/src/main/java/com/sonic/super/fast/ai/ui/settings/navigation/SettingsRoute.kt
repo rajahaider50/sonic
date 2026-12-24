@@ -1,13 +1,13 @@
-package com.sonic.`super`.fast.ai.ui.settings.navigation
+package com.sonic.fast.ai.ui.settings.navigation
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.i18n.LanguageManager
-import com.sonic.`super`.fast.ai.ui.claude.ClaudeSettingsPage
-import com.sonic.`super`.fast.ai.ui.codex.CodexSettingsPage
-import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
-import com.sonic.`super`.fast.ai.ui.dsh.DshSettingsPage
-import com.sonic.`super`.fast.ai.ui.opencode.OpenCodeSettingsPage
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.LanguageManager
+import com.sonic.fast.ai.ui.claude.ClaudeSettingsPage
+import com.sonic.fast.ai.ui.codex.CodexSettingsPage
+import com.sonic.fast.ai.ui.components.pet.PetKind
+import com.sonic.fast.ai.ui.dsh.DshSettingsPage
+import com.sonic.fast.ai.ui.opencode.OpenCodeSettingsPage
+import com.sonic.fast.ai.ui.settings.SettingsSection
 
 /** The page and its argument travel together, including while the previous page slides out. */
 internal sealed class SettingsRoute(val section: SettingsSection) {
@@ -28,7 +28,7 @@ internal sealed class SettingsRoute(val section: SettingsSection) {
         is Dsh -> L.settings.shell.agentPage(section.title, page.title)
         is ReaGroup -> L.settings.reaGroups.editTools
         is Pet -> if (id.startsWith("pack:")) {
-            com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks.info(id.removePrefix("pack:"))?.name ?: section.title
+            com.sonic.fast.ai.ui.components.pet.pack.PetPacks.info(id.removePrefix("pack:"))?.name ?: section.title
         } else PetKind.entries.firstOrNull { it.id == id && it != PetKind.PACK }?.displayName ?: section.title
         else -> when (section) {
             SettingsSection.MCP, SettingsSection.AGY_MCP_CATALOG, SettingsSection.SKILLS_PLUGINS, SettingsSection.AGY_PLUGINS,
@@ -61,7 +61,7 @@ internal sealed class SettingsRoute(val section: SettingsSection) {
             SettingsSection.DSH_PAGE -> Dsh(DshSettingsPage.SERVER)
             SettingsSection.PET_EDIT -> Pet(PetKind.GEMMY.id)
             SettingsSection.LANGUAGE_TEXTS -> LanguageTexts(LanguageManager.currentId)
-            SettingsSection.UBUNTU_CHROOT, SettingsSection.UBUNTU_SESSION, SettingsSection.UBUNTU_STORAGE, SettingsSection.UBUNTU_NETWORK, SettingsSection.UBUNTU_PACKAGES, SettingsSection.UBUNTU_BACKUP, SettingsSection.UBUNTU_MAINTENANCE -> Ubuntu(com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.activePath.value, section)
+            SettingsSection.UBUNTU_CHROOT, SettingsSection.UBUNTU_SESSION, SettingsSection.UBUNTU_STORAGE, SettingsSection.UBUNTU_NETWORK, SettingsSection.UBUNTU_PACKAGES, SettingsSection.UBUNTU_BACKUP, SettingsSection.UBUNTU_MAINTENANCE -> Ubuntu(com.sonic.fast.ai.data.local.chroot.ChrootManager.activePath.value, section)
             else -> Simple(section)
         }
 
@@ -72,7 +72,7 @@ internal sealed class SettingsRoute(val section: SettingsSection) {
             SettingsSection.CODEX_PAGE -> CodexSettingsPage.entries.find { it.name == page }?.let { Codex(it) }
             SettingsSection.DSH_PAGE -> DshSettingsPage.entries.find { it.name == page }?.let { Dsh(it) }
             SettingsSection.PET_EDIT -> if (page != null && page.startsWith("pack:")) {
-                com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks.info(page.removePrefix("pack:"))?.let { Pet(page) }
+                com.sonic.fast.ai.ui.components.pet.pack.PetPacks.info(page.removePrefix("pack:"))?.let { Pet(page) }
             } else PetKind.entries.find { it != PetKind.PACK && it.id == page }?.let { Pet(it.id) }
             else -> of(section)
         }

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.domain.chat
+package com.sonic.fast.ai.domain.chat
 
 /**
  * Messages an Antigravity voice call puts into the chat. When you ask the voice for real work, it hands the request to

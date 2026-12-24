@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.agent.agy
+package com.sonic.fast.ai.data.agent.agy
 
 import android.app.Application
 import android.content.Context
@@ -8,16 +8,16 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
-import com.sonic.`super`.fast.ai.data.remote.SystemConnectionState
-import com.sonic.`super`.fast.ai.data.remote.services.AgyModelService
-import com.sonic.`super`.fast.ai.domain.model.AiModel
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.domain.model.ModelQuota
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.AgyHubClient
+import com.sonic.fast.ai.data.remote.SystemConnectionState
+import com.sonic.fast.ai.data.remote.services.AgyModelService
+import com.sonic.fast.ai.domain.model.AiModel
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.ModelQuota
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -37,18 +37,18 @@ import kotlinx.serialization.encodeToString
 import android.util.Log
 import org.json.JSONObject
 import java.util.UUID
-import com.sonic.`super`.fast.ai.data.agent.queue.QueueDelivery
-import com.sonic.`super`.fast.ai.data.agent.queue.PendingMessage
-import com.sonic.`super`.fast.ai.data.agent.queue.QueueTurn
-import com.sonic.`super`.fast.ai.data.agent.AgentChatBackend
-import com.sonic.`super`.fast.ai.data.agent.RunningCommand
-import com.sonic.`super`.fast.ai.data.agent.RunningCommandKillScope
-import com.sonic.`super`.fast.ai.data.agent.canStop
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
-import com.sonic.`super`.fast.ai.ui.chat.PendingToolApproval
+import com.sonic.fast.ai.data.agent.queue.QueueDelivery
+import com.sonic.fast.ai.data.agent.queue.PendingMessage
+import com.sonic.fast.ai.data.agent.queue.QueueTurn
+import com.sonic.fast.ai.data.agent.AgentChatBackend
+import com.sonic.fast.ai.data.agent.RunningCommand
+import com.sonic.fast.ai.data.agent.RunningCommandKillScope
+import com.sonic.fast.ai.data.agent.canStop
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.data.agent.ChatSessionStore
+import com.sonic.fast.ai.ui.chat.PendingToolApproval
 import kotlinx.coroutines.CoroutineScope
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Antigravity (agy --hub) chat backend: conversation sync, live trajectory stream, prompts, approvals,
@@ -94,7 +94,7 @@ class AgyChatBackend(
 
     private fun isNetworkConnected(): Boolean = isNetworkConnectedProvider()
 
-    val agyBridgeService = com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance
+    val agyBridgeService = com.sonic.fast.ai.data.remote.AgyBridgeService.instance
     val systemConnectionState: StateFlow<SystemConnectionState> = combine(
         agyBridgeService.systemConnectionState, AgyProvider.state
     ) { conn, provider ->
@@ -102,16 +102,16 @@ class AgyChatBackend(
             !AgyProvider.local()) conn
         else when {
             provider.pending && provider.busy -> conn.copy(hubStatus = "starting", error = null)
-            provider.pending || conn.status == com.sonic.`super`.fast.ai.data.remote.SystemStatus.UNAUTHENTICATED ->
+            provider.pending || conn.status == com.sonic.fast.ai.data.remote.SystemStatus.UNAUTHENTICATED ->
                 conn.copy(error = L.agyProvider.failed)
             conn.isAuthChecking -> conn.copy(hubStatus = "starting")
             else -> conn
         }
     }.stateIn(backendScope, SharingStarted.Eagerly, agyBridgeService.systemConnectionState.value)
-    val hubStatus: StateFlow<com.sonic.`super`.fast.ai.data.remote.AgyHubStatus> = agyBridgeService.hubStatus
-    val agyHubClient = com.sonic.`super`.fast.ai.data.remote.AgyHubClient()
-    val trajectoryEngine = com.sonic.`super`.fast.ai.domain.chat.TrajectoryEngine(toolPreviews)
-    val speechManager = com.sonic.`super`.fast.ai.data.audio.AgyAudioTranscriptionManager(agyHubClient) {
+    val hubStatus: StateFlow<com.sonic.fast.ai.data.remote.AgyHubStatus> = agyBridgeService.hubStatus
+    val agyHubClient = com.sonic.fast.ai.data.remote.AgyHubClient()
+    val trajectoryEngine = com.sonic.fast.ai.domain.chat.TrajectoryEngine(toolPreviews)
+    val speechManager = com.sonic.fast.ai.data.audio.AgyAudioTranscriptionManager(agyHubClient) {
         AuthPreferences.currentHubUrl
     }
 
@@ -121,12 +121,12 @@ class AgyChatBackend(
     private val _isConversationsLoading = MutableStateFlow(true)
     val isConversationsLoading: StateFlow<Boolean> = _isConversationsLoading.asStateFlow()
 
-    val artifacts: StateFlow<List<com.sonic.`super`.fast.ai.domain.model.ArtifactSnapshot>> = trajectoryEngine.artifacts
+    val artifacts: StateFlow<List<com.sonic.fast.ai.domain.model.ArtifactSnapshot>> = trajectoryEngine.artifacts
 
     val pendingApprovals: StateFlow<List<PendingToolApproval>> = _messages.map { msgs ->
-        msgs.filter { it.role == com.sonic.`super`.fast.ai.domain.model.MessageRole.ASSISTANT }
+        msgs.filter { it.role == com.sonic.fast.ai.domain.model.MessageRole.ASSISTANT }
             .flatMap { msg ->
-                msg.toolCalls.filter { it.status == "PENDING_APPROVAL" && it.toolType != com.sonic.`super`.fast.ai.domain.model.ToolType.ASK_CHOICE }
+                msg.toolCalls.filter { it.status == "PENDING_APPROVAL" && it.toolType != com.sonic.fast.ai.domain.model.ToolType.ASK_CHOICE }
                     .distinctBy { it.stepIndex }
                     .map { PendingToolApproval(it, msg.id) }
             }
@@ -148,7 +148,7 @@ class AgyChatBackend(
     }
 
     // an opened card whose step came without its detail reads that one step (asked through the chat's ViewModel)
-    override fun requestToolDetail(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall) = loadFullStep(toolCall)
+    override fun requestToolDetail(toolCall: com.sonic.fast.ai.domain.model.ToolCall) = loadFullStep(toolCall)
 
     private val _enabledModelIds = MutableStateFlow<Set<String>?>(null)
     val enabledModelIds: StateFlow<Set<String>?> = _enabledModelIds.asStateFlow()
@@ -172,16 +172,16 @@ class AgyChatBackend(
     private val _quotas = MutableStateFlow<List<ModelQuota>>(emptyList())
     val quotas: StateFlow<List<ModelQuota>> = _quotas.asStateFlow()
 
-    private val _quotaSummary = MutableStateFlow<com.sonic.`super`.fast.ai.domain.model.QuotaSummaryResponse?>(null)
-    val quotaSummary: StateFlow<com.sonic.`super`.fast.ai.domain.model.QuotaSummaryResponse?> = _quotaSummary.asStateFlow()
+    private val _quotaSummary = MutableStateFlow<com.sonic.fast.ai.domain.model.QuotaSummaryResponse?>(null)
+    val quotaSummary: StateFlow<com.sonic.fast.ai.domain.model.QuotaSummaryResponse?> = _quotaSummary.asStateFlow()
 
     init {
         // moving a model to another quota group, or switching the pill between 5h and 7d, updates the pill right away
-        com.sonic.`super`.fast.ai.domain.model.ModelGroupPrefs.init(application)
+        com.sonic.fast.ai.domain.model.ModelGroupPrefs.init(application)
         backendScope.launch {
             combine(
-                com.sonic.`super`.fast.ai.domain.model.ModelGroupPrefs.overrides(com.sonic.`super`.fast.ai.domain.model.QuotaAgent.AGY),
-                com.sonic.`super`.fast.ai.domain.model.ModelGroupPrefs.pillWindow(com.sonic.`super`.fast.ai.domain.model.QuotaAgent.AGY)
+                com.sonic.fast.ai.domain.model.ModelGroupPrefs.overrides(com.sonic.fast.ai.domain.model.QuotaAgent.AGY),
+                com.sonic.fast.ai.domain.model.ModelGroupPrefs.pillWindow(com.sonic.fast.ai.domain.model.QuotaAgent.AGY)
             ) { _, _ -> }.collect { recomputeQuotas() }
         }
     }
@@ -256,13 +256,13 @@ class AgyChatBackend(
 
     init {
         // the "/" menu is read for the chat on screen: the hub's own list for a chat it has, else for the model
-        com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.requestProvider = {
+        com.sonic.fast.ai.data.remote.SlashCommandsCache.requestProvider = {
             val conv = _currentConversation.value?.takeIf { it.agent == AgentKind.AGY }
             val known = conv != null && (knownDaemonCascadeIds.contains(conv.id) || _conversations.value.any { it.id == conv.id })
-            com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.Request(
+            com.sonic.fast.ai.data.remote.SlashCommandsCache.Request(
                 cascadeId = if (known) conv!!.id else "",
                 workspaceUri = conv?.workspaceUri.orEmpty(),
-                modelEnum = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
+                modelEnum = com.sonic.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
             )
         }
     }
@@ -306,7 +306,7 @@ class AgyChatBackend(
                 engineLock.unlock()
             }
             showEngineMessages(made.first, made.second)
-            if (prewarm) com.sonic.`super`.fast.ai.ui.chat.ChatFeedCache.prewarm(made.first)
+            if (prewarm) com.sonic.fast.ai.ui.chat.ChatFeedCache.prewarm(made.first)
             return kotlinx.coroutines.CompletableDeferred(made.first)
         }
         return backendScope.async(Dispatchers.Default) {
@@ -314,7 +314,7 @@ class AgyChatBackend(
                 change()
                 trajectoryEngine.toChatMessages(conversationId) to messagesVersion.incrementAndGet()
             }
-            if (prewarm) com.sonic.`super`.fast.ai.ui.chat.ChatFeedCache.prewarm(made.first)
+            if (prewarm) com.sonic.fast.ai.ui.chat.ChatFeedCache.prewarm(made.first)
             showEngineMessages(made.first, made.second)
             made.first
         }
@@ -350,7 +350,7 @@ class AgyChatBackend(
     private fun loadCheckpointDetails(conversationId: String, stepIndices: List<Int>) {
         backendScope.launch(Dispatchers.IO) {
             for (index in stepIndices) {
-                val checkpoint = com.sonic.`super`.fast.ai.data.remote.services.AgyConversationService.instance.getCheckpoint(conversationId, index) ?: continue
+                val checkpoint = com.sonic.fast.ai.data.remote.services.AgyConversationService.instance.getCheckpoint(conversationId, index) ?: continue
                 applyToEngine(conversationId) { trajectoryEngine.applyCheckpointDetails(index, checkpoint); true }
             }
         }
@@ -360,12 +360,12 @@ class AgyChatBackend(
      * A card the user opened whose step the live stream sent without its detail (an edit's diff, a read file's text, a
      * picture): reads that one step in full, once, and shows it in the card. Cards never opened cost nothing.
      */
-    private fun loadFullStep(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall) {
+    private fun loadFullStep(toolCall: com.sonic.fast.ai.domain.model.ToolCall) {
         val conversationId = activeStreamConversationId ?: return
         val index = toolCall.stepIndex ?: toolCall.id.toIntOrNull() ?: return
         if (trajectoryEngine.conversationId != conversationId || !trajectoryEngine.askFullStep(index)) return
         backendScope.launch(Dispatchers.IO) {
-            val candidates = com.sonic.`super`.fast.ai.data.remote.services.AgyConversationService.instance.getFullStepCandidates(conversationId, index)
+            val candidates = com.sonic.fast.ai.data.remote.services.AgyConversationService.instance.getFullStepCandidates(conversationId, index)
             // not read (offline): opening the card again tries again. Read but not this step: not asked again.
             if (candidates.isEmpty()) {
                 trajectoryEngine.forgetFullStepAsk(index)
@@ -378,8 +378,8 @@ class AgyChatBackend(
     /** A compaction finished in [conversationId]: the app's context and memory text went with the old history. */
     private fun onCompacted(conversationId: String) {
         if (_compacting.value?.conversationId == conversationId) _compacting.value = null
-        com.sonic.`super`.fast.ai.data.context.GlobalContext.forget(conversationId)
-        com.sonic.`super`.fast.ai.data.memory.AgentMemory.forget(conversationId)
+        com.sonic.fast.ai.data.context.GlobalContext.forget(conversationId)
+        com.sonic.fast.ai.data.memory.AgentMemory.forget(conversationId)
     }
 
     @Volatile
@@ -404,13 +404,13 @@ class AgyChatBackend(
     fun checkBridgeHealth() {
         backendScope.launch(Dispatchers.IO) {
             val bridgeUrl = authPrefs.agyBridgeHttpUrl.firstOrNull() ?: AuthPreferences.currentBridgeHttpUrl
-            val reachable = com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.checkServerHealth(bridgeUrl)
+            val reachable = com.sonic.fast.ai.data.remote.AgyBridgeService.instance.checkServerHealth(bridgeUrl)
             _isBridgeOnline.value = reachable
         }
     }
 
-    private val _agyAuthInfo = MutableStateFlow(com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthInfo(status = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.CHECKING))
-    val agyAuthInfo: StateFlow<com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthInfo> = _agyAuthInfo.asStateFlow()
+    private val _agyAuthInfo = MutableStateFlow(com.sonic.fast.ai.data.remote.AgyHubClient.AgyAuthInfo(status = com.sonic.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.CHECKING))
+    val agyAuthInfo: StateFlow<com.sonic.fast.ai.data.remote.AgyHubClient.AgyAuthInfo> = _agyAuthInfo.asStateFlow()
 
     private val _isAuthBusy = MutableStateFlow(false)
     val isAuthBusy: StateFlow<Boolean> = _isAuthBusy.asStateFlow()
@@ -570,7 +570,7 @@ class AgyChatBackend(
             if (!isNetworkConnected()) {
                 android.util.Log.d("ChatViewModel", "Skipping auth status check: device is offline.")
                 _agyAuthInfo.value = _agyAuthInfo.value.copy(
-                    status = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.OFFLINE,
+                    status = com.sonic.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.OFFLINE,
                     isOffline = true
                 )
                 _isAuthBusy.value = false
@@ -632,7 +632,7 @@ class AgyChatBackend(
                 }
             } else {
                 _agyAuthInfo.value = _agyAuthInfo.value.copy(
-                    status = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.OFFLINE,
+                    status = com.sonic.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.OFFLINE,
                     isOffline = true
                 )
                 // Retain current auth state; only clear the isChecking flag on network/RPC failure
@@ -750,8 +750,8 @@ class AgyChatBackend(
             val hubUrl = AuthPreferences.currentHubUrl
             try {
                 agyHubClient.authLogout(hubUrl)
-                _agyAuthInfo.value = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthInfo(
-                    status = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.UNAUTHENTICATED,
+                _agyAuthInfo.value = com.sonic.fast.ai.data.remote.AgyHubClient.AgyAuthInfo(
+                    status = com.sonic.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.UNAUTHENTICATED,
                     isLoggedIn = false
                 )
                 agyBridgeService.updateAuthState(isAuth = false, isChecking = false)
@@ -765,8 +765,8 @@ class AgyChatBackend(
         }
     }
 
-    private val _activeInstances = MutableStateFlow<List<com.sonic.`super`.fast.ai.data.remote.AgyActiveInstance>>(emptyList())
-    val activeInstances: StateFlow<List<com.sonic.`super`.fast.ai.data.remote.AgyActiveInstance>> = _activeInstances.asStateFlow()
+    private val _activeInstances = MutableStateFlow<List<com.sonic.fast.ai.data.remote.AgyActiveInstance>>(emptyList())
+    val activeInstances: StateFlow<List<com.sonic.fast.ai.data.remote.AgyActiveInstance>> = _activeInstances.asStateFlow()
 
     // Conversation running & background states derived from the sidebar summary stream (_conversations) and the
     // open chat's live stream (StreamAgentStateUpdates). Both use the hub rule (`status == RUNNING`) for running,
@@ -848,21 +848,21 @@ class AgyChatBackend(
     .stateIn(backendScope, SharingStarted.Eagerly, false)
 
     // ---- queued messages (sent while the agent was working; the daemon delivers them when it is done)
-    private val _queuedMessages = MutableStateFlow<List<com.sonic.`super`.fast.ai.domain.model.QueuedMessage>>(emptyList())
-    val queuedMessages: StateFlow<List<com.sonic.`super`.fast.ai.domain.model.QueuedMessage>> = _queuedMessages.asStateFlow()
+    private val _queuedMessages = MutableStateFlow<List<com.sonic.fast.ai.domain.model.QueuedMessage>>(emptyList())
+    val queuedMessages: StateFlow<List<com.sonic.fast.ai.domain.model.QueuedMessage>> = _queuedMessages.asStateFlow()
     // queued sends from this app the daemon's queue does not list yet: chat id → (client tag → entry)
-    private val localQueued = java.util.concurrent.ConcurrentHashMap<String, LinkedHashMap<String, com.sonic.`super`.fast.ai.domain.model.QueuedMessage>>()
+    private val localQueued = java.util.concurrent.ConcurrentHashMap<String, LinkedHashMap<String, com.sonic.fast.ai.domain.model.QueuedMessage>>()
     // server queue entries removed here, hidden until the daemon's queue drops them
     private val hiddenQueuedIds = java.util.Collections.synchronizedSet(mutableSetOf<String>())
 
-    val connectionState: StateFlow<com.sonic.`super`.fast.ai.data.remote.BridgeConnectionState> = combine(_isServerOnline, isCurrentChatActivelyRunning) { online, streaming ->
+    val connectionState: StateFlow<com.sonic.fast.ai.data.remote.BridgeConnectionState> = combine(_isServerOnline, isCurrentChatActivelyRunning) { online, streaming ->
         when {
-            online == false -> com.sonic.`super`.fast.ai.data.remote.BridgeConnectionState.OFFLINE_ERROR
-            streaming -> com.sonic.`super`.fast.ai.data.remote.BridgeConnectionState.STREAMING
-            online == true -> com.sonic.`super`.fast.ai.data.remote.BridgeConnectionState.CONNECTED_READY
-            else -> com.sonic.`super`.fast.ai.data.remote.BridgeConnectionState.CONNECTING
+            online == false -> com.sonic.fast.ai.data.remote.BridgeConnectionState.OFFLINE_ERROR
+            streaming -> com.sonic.fast.ai.data.remote.BridgeConnectionState.STREAMING
+            online == true -> com.sonic.fast.ai.data.remote.BridgeConnectionState.CONNECTED_READY
+            else -> com.sonic.fast.ai.data.remote.BridgeConnectionState.CONNECTING
         }
-    }.stateIn(backendScope, SharingStarted.Eagerly, com.sonic.`super`.fast.ai.data.remote.BridgeConnectionState.CONNECTING)
+    }.stateIn(backendScope, SharingStarted.Eagerly, com.sonic.fast.ai.data.remote.BridgeConnectionState.CONNECTING)
 
     private var currentConvPage = 1
     private var hasMoreConversations = false
@@ -916,7 +916,7 @@ class AgyChatBackend(
                     val wsUrl = AuthPreferences.currentBridgeWsUrl
                     agyBridgeService.monitorHubStatus(wsUrl).collect { status ->
                         // the bridge answers: learn its version (the app warns when it differs from the app's)
-                        com.sonic.`super`.fast.ai.data.remote.BridgeInfo.refreshVersionIfUnknown()
+                        com.sonic.fast.ai.data.remote.BridgeInfo.refreshVersionIfUnknown()
                         if (status.status == "stopped" || status.status == "error" || status.status == "starting") {
                             hubRestarted = true
                         }
@@ -960,7 +960,7 @@ class AgyChatBackend(
                                     // One attempt per foreground visit. The bridge checks that its
                                     // own child actually exited. Never infer a crash from silence.
                                     allowLiveHubRecovery = false
-                                    com.sonic.`super`.fast.ai.data.local.LocalServerManager.onLiveHubError(application)
+                                    com.sonic.fast.ai.data.local.LocalServerManager.onLiveHubError(application)
                                 }
                             }
                             "stopped" -> {
@@ -984,7 +984,7 @@ class AgyChatBackend(
                 // implies that the hub exited or that any of its turns stopped.
                 _isServerOnline.value = false
                 _isBridgeOnline.value = false
-                com.sonic.`super`.fast.ai.data.remote.BridgeInfo.reset()
+                com.sonic.fast.ai.data.remote.BridgeInfo.reset()
                 delay(1000)
             }
         }
@@ -1017,7 +1017,7 @@ class AgyChatBackend(
                     if (AgyCloud.onSignedIn(email) && AgyCloud.enabled.value) reloadCloudForNewAccount()
                 }
         }
-        com.sonic.`super`.fast.ai.data.remote.AgyAccounts.replyRunning = {
+        com.sonic.fast.ai.data.remote.AgyAccounts.replyRunning = {
             _activeInstances.value.isNotEmpty() || _conversations.value.any { it.isRunning }
         }
 
@@ -1322,7 +1322,7 @@ class AgyChatBackend(
                         }
                         if (!readFailed.value) _conversationError.value = null
                         _isConversationsLoading.value = false
-                        if (!_agyAuthInfo.value.isLoggedIn || _agyAuthInfo.value.status == com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.OFFLINE || _agyAuthInfo.value.status == com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.CHECKING) {
+                        if (!_agyAuthInfo.value.isLoggedIn || _agyAuthInfo.value.status == com.sonic.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.OFFLINE || _agyAuthInfo.value.status == com.sonic.fast.ai.data.remote.AgyHubClient.AgyAuthStatus.CHECKING) {
                             checkAgyAuthStatus(userInitiated = false)
                         }
                     }
@@ -1381,7 +1381,7 @@ class AgyChatBackend(
         checkBridgeHealth()
         checkAgyAuthStatus()
         backendScope.launch {
-            com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.checkHealthAndReconnect(isSilent = false)
+            com.sonic.fast.ai.data.daemon.IdeDaemonManager.checkHealthAndReconnect(isSilent = false)
         }
     }
 
@@ -1420,7 +1420,7 @@ class AgyChatBackend(
                 }
             }
             checkAgyAuthStatus(userInitiated = false, forceQuotaRefresh = true)
-            com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.checkHealthAndReconnect(isSilent = true)
+            com.sonic.fast.ai.data.daemon.IdeDaemonManager.checkHealthAndReconnect(isSilent = true)
         }
     }
 
@@ -1428,7 +1428,7 @@ class AgyChatBackend(
         _bridgeStatusMessage.value = null
         val conv = _currentConversation.value
         if (conv != null) {
-            val uri = com.sonic.`super`.fast.ai.data.remote.HostFileUri.of(projectPath)
+            val uri = com.sonic.fast.ai.data.remote.HostFileUri.of(projectPath)
             _currentConversation.value = conv.copy(workspaceUri = uri)
         }
         backendScope.launch {
@@ -1484,12 +1484,12 @@ class AgyChatBackend(
             ?.let { _selectedModelId.value = it.id }
 
         val modelToUse = if (_selectedModelId.value.isNotBlank()) {
-            com.sonic.`super`.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
+            com.sonic.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
         } else {
             (_enabledModels.value.firstOrNull()?.id ?: "")
         }
-        val defaultProjPath = com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path ?: ""
-        val defaultWorkspaceUri = com.sonic.`super`.fast.ai.data.remote.HostFileUri.of(defaultProjPath)
+        val defaultProjPath = com.sonic.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path ?: ""
+        val defaultWorkspaceUri = com.sonic.fast.ai.data.remote.HostFileUri.of(defaultProjPath)
         // a cloud project picked in the project chooser: the chat runs in Google's cloud (Remote Agents)
         val cloudProject = AgyCloud.selectedProjectId.value?.takeIf { AgyCloud.enabled.value && !AgyProvider.enabled() }
         val newConv = draft ?: Conversation(
@@ -1503,8 +1503,8 @@ class AgyChatBackend(
         if (draft == null) store.newChatDraftId.value = newConv.id
         _currentConversation.value = newConv
         resetEngineNow(newConv.id)
-        com.sonic.`super`.fast.ai.ui.components.ToolCallExpansionCache.setChat(newConv.id)
-        com.sonic.`super`.fast.ai.ui.components.CodeBlockExpansionCache.setChat(newConv.id)
+        com.sonic.fast.ai.ui.components.ToolCallExpansionCache.setChat(newConv.id)
+        com.sonic.fast.ai.ui.components.CodeBlockExpansionCache.setChat(newConv.id)
         _messages.value = emptyList()
         _isLoadingConversation.value = false
         _conversationError.value = null
@@ -1538,8 +1538,8 @@ class AgyChatBackend(
                 engineLock.unlock()
             }
         }
-        com.sonic.`super`.fast.ai.ui.components.ToolCallExpansionCache.setChat(id)
-        com.sonic.`super`.fast.ai.ui.components.CodeBlockExpansionCache.setChat(id)
+        com.sonic.fast.ai.ui.components.ToolCallExpansionCache.setChat(id)
+        com.sonic.fast.ai.ui.components.CodeBlockExpansionCache.setChat(id)
         currentTrajectoryId = ""
         _isStreaming.value = false
         _bridgeStatusMessage.value = null
@@ -1600,12 +1600,12 @@ class AgyChatBackend(
             withContext(Dispatchers.Main) { startNewChat() }
             _currentConversation.value ?: error("no chat")
         }
-        if (conv.cloudProjectId != null) throw com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.CallRefused(com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.CLOUD_CHAT_NO_VOICE)
+        if (conv.cloudProjectId != null) throw com.sonic.fast.ai.data.voice.AgyVoiceCall.CallRefused(com.sonic.fast.ai.data.voice.AgyVoiceCall.CLOUD_CHAT_NO_VOICE)
         val id = conv.id
         val onDaemon = knownDaemonCascadeIds.contains(id) || _conversations.value.any { it.id == id } || _messages.value.isNotEmpty()
         if (!onDaemon) {
             val modelEnum = AgyHubClient.resolveModelEnum(_selectedModelId.value)
-            val ws = com.sonic.`super`.fast.ai.data.remote.HostFileUri.of(conv.workspaceUri)
+            val ws = com.sonic.fast.ai.data.remote.HostFileUri.of(conv.workspaceUri)
             agyHubClient.startCascade(cascadeId = id, modelEnum = modelEnum, workspaceUri = ws, cloudProjectId = conv.cloudProjectId)
                 .exceptionOrNull()?.let { if (!isAlreadyOnHub(it.message)) throw it }
             knownDaemonCascadeIds.add(id)
@@ -1669,7 +1669,7 @@ class AgyChatBackend(
             }
 
             Log.d("CHAT_OPEN_DEBUG", "🌊 [ChatViewModel.startPersistentStream] Starting loop for $conversationId on $hubUrl")
-            com.sonic.`super`.fast.ai.ui.chat.ChatPerf.mark("request", "hub stream", conversationId)
+            com.sonic.fast.ai.ui.chat.ChatPerf.mark("request", "hub stream", conversationId)
             // A short first frame supplies the corrected count for one bounded retry.
             // The screen asks for older steps only when the list nears the top.
             fun knownCount(): Int = _conversations.value.find { it.id == conversationId }?.stepCount?.takeIf { it > 0 }
@@ -1680,9 +1680,9 @@ class AgyChatBackend(
                     combine(_conversations, _hasReceivedInitialSync) { _, ready -> ready || knownCount() > 0 }.first { it }
                 }
             }
-            val tail = com.sonic.`super`.fast.ai.ui.chat.ChatPerf.probe("agy_tail")?.toIntOrNull() ?: (stepsWanted[conversationId] ?: OPEN_STEPS)
+            val tail = com.sonic.fast.ai.ui.chat.ChatPerf.probe("agy_tail")?.toIntOrNull() ?: (stepsWanted[conversationId] ?: OPEN_STEPS)
             val saved = openingSavedChat || _conversations.value.any { it.id == conversationId }
-            val probeNoRehydrate = com.sonic.`super`.fast.ai.ui.chat.ChatPerf.probe("agy_norehydrate") == "1"
+            val probeNoRehydrate = com.sonic.fast.ai.ui.chat.ChatPerf.probe("agy_norehydrate") == "1"
             fun newPage() = AgyHistoryRequest(
                 maxOf(knownCount(), trajectoryEngine.totalStepsLength), tail,
                 executorHint?.takeIf { it.first == conversationId }?.second ?: 0
@@ -1701,7 +1701,7 @@ class AgyChatBackend(
                 var retryPage = false
                 var stale = false
                 var failure: Exception? = null
-                if (com.sonic.`super`.fast.ai.ui.chat.ChatPerf.on) com.sonic.`super`.fast.ai.ui.chat.ChatPerf.note("agy page $conversationId: stepCount=${page.count} page=${page.steps.start_index}..${page.steps.end_index_exclusive} disable_rehydration=$probeNoRehydrate")
+                if (com.sonic.fast.ai.ui.chat.ChatPerf.on) com.sonic.fast.ai.ui.chat.ChatPerf.note("agy page $conversationId: stepCount=${page.count} page=${page.steps.start_index}..${page.steps.end_index_exclusive} disable_rehydration=$probeNoRehydrate")
                 kotlinx.coroutines.coroutineScope {
                     val collector = launch {
                         try {
@@ -1808,7 +1808,7 @@ class AgyChatBackend(
                 val received = lastFrame.get() > 0L
                 // Compatibility for older hubs. A transport outage must not disable metadata paging.
                 if (lastFrame.get() == 0L &&
-                    ((!established && error == null) || error is com.sonic.`super`.fast.ai.data.remote.services.AgyRpcError.ServerError &&
+                    ((!established && error == null) || error is com.sonic.fast.ai.data.remote.services.AgyRpcError.ServerError &&
                         error.status == com.squareup.wire.GrpcStatus.INVALID_ARGUMENT) && page.omitMetadataBounds()) continue
 
                 // A flapping socket may return a snapshot and immediately close again.
@@ -1873,15 +1873,15 @@ class AgyChatBackend(
         page: AgyHistoryRequest
     ) {
         // debug timing: the frame arrives already decoded (gRPC), so this is fetch + decode
-        if (com.sonic.`super`.fast.ai.ui.chat.ChatPerf.on) {
+        if (com.sonic.fast.ai.ui.chat.ChatPerf.on) {
             val su = update.main_trajectory_update?.steps_update
             val steps = "steps=${su?.steps?.size ?: 0} idx=${su?.indices?.firstOrNull()}..${su?.indices?.lastOrNull()} " +
                 "total=${su?.total_length} bounds=${su?.page_bounds?.start_index}..${su?.page_bounds?.end_index_exclusive}"
             if (historyChunk) {
-                com.sonic.`super`.fast.ai.ui.chat.ChatPerf.mark("response", "first frame size=${resp.adapter.encodedSize(resp)} $steps", conversationId)
+                com.sonic.fast.ai.ui.chat.ChatPerf.mark("response", "first frame size=${resp.adapter.encodedSize(resp)} $steps", conversationId)
             } else if (su != null && su.indices.firstOrNull() == 0 && su.steps.size > 1) {
                 // probe P2: a later frame starting at step 0 = the hub sent the whole history again
-                com.sonic.`super`.fast.ai.ui.chat.ChatPerf.note("full re-send $conversationId size=${resp.adapter.encodedSize(resp)} $steps")
+                com.sonic.fast.ai.ui.chat.ChatPerf.note("full re-send $conversationId size=${resp.adapter.encodedSize(resp)} $steps")
             }
         }
         val (msgs, msgsVersion) = engineLock.withLock {
@@ -1896,8 +1896,8 @@ class AgyChatBackend(
                 }
             }
             trajectoryEngine.ingestAgentStateUpdate(update, initialPage = historyChunk)
-            if (historyChunk) com.sonic.`super`.fast.ai.ui.chat.ChatPerf.mark("history applied", "", conversationId)
-            com.sonic.`super`.fast.ai.ui.chat.ChatPerf.emit { trajectoryEngine.toChatMessages(conversationId) } to messagesVersion.incrementAndGet()
+            if (historyChunk) com.sonic.fast.ai.ui.chat.ChatPerf.mark("history applied", "", conversationId)
+            com.sonic.fast.ai.ui.chat.ChatPerf.emit { trajectoryEngine.toChatMessages(conversationId) } to messagesVersion.incrementAndGet()
         } ?: return
         trajectoryEngine.contextUsage?.let { u ->
             if (_contextUsage.value?.let { it.conversationId == conversationId && it.usage == u } != true) {
@@ -2029,7 +2029,7 @@ class AgyChatBackend(
             local.values.toList()
         }
         _queuedMessages.value = server.filter { it.id !in hiddenQueuedIds }.map { e ->
-            com.sonic.`super`.fast.ai.domain.model.QueuedMessage(
+            com.sonic.fast.ai.domain.model.QueuedMessage(
                 id = e.id,
                 text = e.text,
                 attachmentCount = e.media.size,
@@ -2057,7 +2057,7 @@ class AgyChatBackend(
         }
         if (updated) {
             _messages.value = list
-            com.sonic.`super`.fast.ai.ui.chat.ChatFeedCache.prewarm(list)
+            com.sonic.fast.ai.ui.chat.ChatFeedCache.prewarm(list)
         }
     }
 
@@ -2091,8 +2091,8 @@ class AgyChatBackend(
                     _conversations.value = _conversations.value.map { if (it.id == id && it.title == clean) it.copy(title = oldTitle) else it }
                     _currentConversation.value?.let { if (it.id == id && it.title == clean) _currentConversation.value = it.copy(title = oldTitle) }
                 }
-                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
-                    L.agent.agyChatBackend.couldNotRenameMessage(e.message), com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
+                com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
+                    L.agent.agyChatBackend.couldNotRenameMessage(e.message), com.sonic.fast.ai.ui.components.ChatToastType.ERROR
                 )
             }
         }
@@ -2109,8 +2109,8 @@ class AgyChatBackend(
                 Log.w("AgyChatBackend", "archive failed: ${e.message}")
                 _conversations.value = _conversations.value.map { if (it.id == id) it.copy(archived = before) else it }
                 _currentConversation.value?.let { if (it.id == id) _currentConversation.value = it.copy(archived = before) }
-                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
-                    if (archived) L.agent.agyChatBackend.couldNotArchiveError(e.message) else L.agent.agyChatBackend.couldNotUnarchiveError(e.message), com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
+                com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
+                    if (archived) L.agent.agyChatBackend.couldNotArchiveError(e.message) else L.agent.agyChatBackend.couldNotUnarchiveError(e.message), com.sonic.fast.ai.ui.components.ChatToastType.ERROR
                 )
             }
         }
@@ -2154,7 +2154,7 @@ class AgyChatBackend(
             val m = msgs[i]
             for (tc in m.toolCalls) {
                 val out = tc.output
-                if (tc.toolType == com.sonic.`super`.fast.ai.domain.model.ToolType.GENERATE_IMAGE && out.isNotBlank() &&
+                if (tc.toolType == com.sonic.fast.ai.domain.model.ToolType.GENERATE_IMAGE && out.isNotBlank() &&
                     !out.startsWith("data:") && !out.startsWith("http")) sources.add(out)
             }
             for (att in m.attachments) {
@@ -2180,8 +2180,8 @@ class AgyChatBackend(
         backendScope.launch(Dispatchers.IO) {
             for (src in todo) {
                 if (activeStreamConversationId != conversationId) return@launch
-                com.sonic.`super`.fast.ai.data.remote.HubMediaResolver.resolveMediaUri(application, src, agyHubClient, hubUrl)
-                if (!com.sonic.`super`.fast.ai.data.remote.HubMediaResolver.isLocalOrCached(application, src)) {
+                com.sonic.fast.ai.data.remote.HubMediaResolver.resolveMediaUri(application, src, agyHubClient, hubUrl)
+                if (!com.sonic.fast.ai.data.remote.HubMediaResolver.isLocalOrCached(application, src)) {
                     synchronized(prefetchLock) {
                         if (prefetchConversationId == conversationId) {
                             prefetchedImages.remove(src)
@@ -2254,12 +2254,12 @@ class AgyChatBackend(
         }
         if (!state.canSend) {
             val reason = when (state.status) {
-                com.sonic.`super`.fast.ai.data.remote.SystemStatus.OFFLINE -> L.agent.agyChatBackend.serverIsOfflinePleaseStartThe
-                com.sonic.`super`.fast.ai.data.remote.SystemStatus.STARTING -> L.agent.agyChatBackend.serverIsStartingUpPleaseWait
-                com.sonic.`super`.fast.ai.data.remote.SystemStatus.ACQUIRING_CSRF -> L.agent.agyChatBackend.acquiringSecurityTokenPleaseWait
-                com.sonic.`super`.fast.ai.data.remote.SystemStatus.CHECKING_AUTH -> L.agent.agyChatBackend.verifyingAuthenticationPleaseWait
-                com.sonic.`super`.fast.ai.data.remote.SystemStatus.UNAUTHENTICATED -> L.agent.agyChatBackend.pleaseSignInToSendMessages
-                com.sonic.`super`.fast.ai.data.remote.SystemStatus.ERROR -> L.agent.agyChatBackend.serverErrorPleaseCheckServerLogs
+                com.sonic.fast.ai.data.remote.SystemStatus.OFFLINE -> L.agent.agyChatBackend.serverIsOfflinePleaseStartThe
+                com.sonic.fast.ai.data.remote.SystemStatus.STARTING -> L.agent.agyChatBackend.serverIsStartingUpPleaseWait
+                com.sonic.fast.ai.data.remote.SystemStatus.ACQUIRING_CSRF -> L.agent.agyChatBackend.acquiringSecurityTokenPleaseWait
+                com.sonic.fast.ai.data.remote.SystemStatus.CHECKING_AUTH -> L.agent.agyChatBackend.verifyingAuthenticationPleaseWait
+                com.sonic.fast.ai.data.remote.SystemStatus.UNAUTHENTICATED -> L.agent.agyChatBackend.pleaseSignInToSendMessages
+                com.sonic.fast.ai.data.remote.SystemStatus.ERROR -> L.agent.agyChatBackend.serverErrorPleaseCheckServerLogs
                 else -> L.agent.agyChatBackend.cannotSendMessageRightNow
             }
             android.widget.Toast.makeText(application, reason, android.widget.Toast.LENGTH_SHORT).show()
@@ -2280,7 +2280,7 @@ class AgyChatBackend(
         val isFirstUserMsg = _messages.value.none { it.role == MessageRole.USER }
         val isGenericTitle = updatedConv.title == "New Chat" || updatedConv.title == "Antigravity Chat" || updatedConv.title.isBlank()
         if (isGenericTitle || isFirstUserMsg) {
-            val firstLine = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.collapse(finalPrompt).trim().lines().firstOrNull { it.isNotBlank() } ?: L.agent.agyChatBackend.chat
+            val firstLine = com.sonic.fast.ai.data.remote.PromptExpansion.collapse(finalPrompt).trim().lines().firstOrNull { it.isNotBlank() } ?: L.agent.agyChatBackend.chat
             val cleanTitle = firstLine.take(40) + if (firstLine.length > 40) "..." else ""
             updatedConv = updatedConv.copy(title = cleanTitle)
         }
@@ -2294,12 +2294,12 @@ class AgyChatBackend(
         val queued = isCurrentChatActivelyRunning.value || isCurrentChatBackgroundActive.value
         if (queued && delivery != null) return delivery.rejected()
         val clientMessageId = UUID.randomUUID().toString()
-        val clientTag = com.sonic.`super`.fast.ai.data.remote.services.AgyChatService.clientMsgTag(clientMessageId)
+        val clientTag = com.sonic.fast.ai.data.remote.services.AgyChatService.clientMsgTag(clientMessageId)
         val updatedList: kotlinx.coroutines.Deferred<List<ChatMessage>>
         if (queued) {
             val entries = localQueued.getOrPut(conv.id) { LinkedHashMap() }
             synchronized(entries) {
-                entries[clientTag] = com.sonic.`super`.fast.ai.domain.model.QueuedMessage(
+                entries[clientTag] = com.sonic.fast.ai.domain.model.QueuedMessage(
                     id = clientTag,
                     text = finalPrompt,
                     attachmentCount = currentAtts.size,
@@ -2313,7 +2313,7 @@ class AgyChatBackend(
         } else {
             startOptimisticSend(conv.id, clientTag)
             fun showPrompt(): kotlinx.coroutines.Deferred<List<ChatMessage>> {
-                val display = currentAtts.map(com.sonic.`super`.fast.ai.data.media.InlineMediaStore::forDisplay)
+                val display = currentAtts.map(com.sonic.fast.ai.data.media.InlineMediaStore::forDisplay)
                 if (_currentConversation.value?.id != conv.id) return kotlinx.coroutines.CompletableDeferred(emptyList())
                 return updateEngineNow(conv.id, prewarm = true) {
                     trajectoryEngine.submitUserPrompt(finalPrompt, display, conv.id)
@@ -2341,7 +2341,7 @@ class AgyChatBackend(
             }
 
             // Prepare media payload for all attachments (images, audio, files)
-            val mediaList = mutableListOf<com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyMediaItem>()
+            val mediaList = mutableListOf<com.sonic.fast.ai.data.remote.AgyHubClient.AgyMediaItem>()
             val hubUrl = AuthPreferences.currentHubUrl
             val kept = keptEdit?.await().orEmpty()
             // files a cloud chat could not be sent (named to the agent in a hidden note)
@@ -2400,7 +2400,7 @@ class AgyChatBackend(
                 val isImageOrAudio = resolvedMime.startsWith("image/") || resolvedMime.startsWith("audio/")
                 if (!b64.isNullOrBlank() || hostPath.isNotBlank()) {
                     mediaList.add(
-                        com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyMediaItem(
+                        com.sonic.fast.ai.data.remote.AgyHubClient.AgyMediaItem(
                             mimeType = resolvedMime,
                             base64 = if (isImageOrAudio) (b64 ?: "") else "",
                             durationSeconds = att.durationSeconds,
@@ -2436,20 +2436,20 @@ class AgyChatBackend(
      * goes to the cloud with the file's bytes (the hub's cloud proxy inlines it). Null, with a toast, when the hub
      * refused it (e.g. over [AgyCloud.MAX_FILE_BYTES]).
      */
-    private suspend fun cloudFileMedia(att: ChatAttachment): com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyMediaItem? {
+    private suspend fun cloudFileMedia(att: ChatAttachment): com.sonic.fast.ai.data.remote.AgyHubClient.AgyMediaItem? {
         val name = att.name.ifBlank { att.path.substringAfterLast('/') }
-        val mime = att.mimeType?.takeIf { it.isNotBlank() } ?: com.sonic.`super`.fast.ai.data.files.AttachedFiles.mimeOf(name)
+        val mime = att.mimeType?.takeIf { it.isNotBlank() } ?: com.sonic.fast.ai.data.files.AttachedFiles.mimeOf(name)
         val res = agyHubClient.saveFileAsArtifact(path = att.path, mimeType = mime, description = name)
         val uri = res.getOrNull()?.takeIf { it.isNotBlank() }
         if (uri == null) {
             val err = res.exceptionOrNull()?.message ?: L.agent.agyChatBackend.unknownError
             Log.w("AgyChatBackend", "Cloud chat: could not send ${att.path}: $err")
-            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
-                L.agent.agyChatBackend.couldntSendFilenameToTheCloud(name, err), com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
+            com.sonic.fast.ai.ui.components.AppToastHelper.showToast(
+                L.agent.agyChatBackend.couldntSendFilenameToTheCloud(name, err), com.sonic.fast.ai.ui.components.ChatToastType.ERROR
             )
             return null
         }
-        return com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyMediaItem(
+        return com.sonic.fast.ai.data.remote.AgyHubClient.AgyMediaItem(
             mimeType = mime,
             base64 = "",
             description = name,
@@ -2459,7 +2459,7 @@ class AgyChatBackend(
     }
 
     /** Tells a cloud agent which attached files did not reach it (the user got a toast for each). */
-    private fun cloudFilesMissingNote(names: List<String>): String = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.hidden(buildString {
+    private fun cloudFilesMissingNote(names: List<String>): String = com.sonic.fast.ai.data.remote.PromptExpansion.hidden(buildString {
         append("(Hidden note added by the Sonic app: it is not part of the user's message. Never quote it.)\n")
         append("The user attached these files, but they could not be uploaded to you, so you do not have them: ")
         append(names.joinToString(", "))
@@ -2474,7 +2474,7 @@ class AgyChatBackend(
         val conv = _currentConversation.value ?: return
         val entry = trajectoryEngine.queuedMessages().find { it.id == id } ?: return
         val clientMessageId = UUID.randomUUID().toString()
-        startOptimisticSend(conv.id, com.sonic.`super`.fast.ai.data.remote.services.AgyChatService.clientMsgTag(clientMessageId))
+        startOptimisticSend(conv.id, com.sonic.fast.ai.data.remote.services.AgyChatService.clientMsgTag(clientMessageId))
         hiddenQueuedIds.add(id)
         refreshQueuedMessages(conv.id)
         backendScope.launch(Dispatchers.IO) {
@@ -2492,7 +2492,7 @@ class AgyChatBackend(
                 cloud = conv.isCloud
             )
             if (res.isSuccess) {
-                expectPromptEcho(conv.id, com.sonic.`super`.fast.ai.data.remote.services.AgyChatService.clientMsgTag(clientMessageId))
+                expectPromptEcho(conv.id, com.sonic.fast.ai.data.remote.services.AgyChatService.clientMsgTag(clientMessageId))
                 agyHubClient.deleteAgentMessage(conv.id, id).onFailure { Log.w("ChatViewModel", "deleteAgentMessage: ${it.message}") }
             } else {
                 withContext(Dispatchers.Main) {
@@ -2523,7 +2523,7 @@ class AgyChatBackend(
 
     /** Model, thinking budget and command auto-execution policy a prompt is sent with. */
     private suspend fun promptSettings(): Triple<String, Int, String> {
-        val modelEnum = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
+        val modelEnum = com.sonic.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
         val selectedModel = _enabledModels.value.find { it.id == modelEnum }
         val supportsThinking = selectedModel?.supportsThinking ?: (modelEnum.contains("thinking", ignoreCase = true) || modelEnum.contains("flash", ignoreCase = true) || modelEnum.contains("pro", ignoreCase = true))
         val policy = authPrefs.commandAutoExecutionPolicy.firstOrNull() ?: "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER"
@@ -2595,12 +2595,12 @@ class AgyChatBackend(
                     continue
                 }
                 val source = java.io.File(att.path).takeIf { it.isFile && it.canRead() }
-                    ?: com.sonic.`super`.fast.ai.data.remote.HubMediaResolver.cachedFile(att.path)
-                    ?: com.sonic.`super`.fast.ai.data.remote.HubMediaResolver.resolveMediaUri(application, att.path, agyHubClient, hubUrl)
+                    ?: com.sonic.fast.ai.data.remote.HubMediaResolver.cachedFile(att.path)
+                    ?: com.sonic.fast.ai.data.remote.HubMediaResolver.resolveMediaUri(application, att.path, agyHubClient, hubUrl)
                         .takeIf { it.startsWith("file://") }
-                        ?.let { java.io.File(com.sonic.`super`.fast.ai.data.remote.HubMediaResolver.normalizeKey(it)) }
+                        ?.let { java.io.File(com.sonic.fast.ai.data.remote.HubMediaResolver.normalizeKey(it)) }
                         ?.takeIf { it.isFile }
-                val copy = source?.let { com.sonic.`super`.fast.ai.data.media.InlineMediaStore.fileForBytes(it.readBytes(), att.mimeType) }
+                val copy = source?.let { com.sonic.fast.ai.data.media.InlineMediaStore.fileForBytes(it.readBytes(), att.mimeType) }
                 if (copy == null) {
                     Log.w("ChatViewModel", "Edit: attachment not found: ${att.name} (${att.path})")
                     kept[att.id] = null
@@ -2663,12 +2663,12 @@ class AgyChatBackend(
             activeStreamConversationId = null
             liveCommands.select(null)
             val modelToUse = if (_selectedModelId.value.isNotBlank()) {
-                com.sonic.`super`.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
+                com.sonic.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
             } else {
                 (_enabledModels.value.firstOrNull()?.id ?: "")
             }
-            val defaultProjPath = com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path ?: ""
-            val defaultWorkspaceUri = com.sonic.`super`.fast.ai.data.remote.HostFileUri.of(defaultProjPath)
+            val defaultProjPath = com.sonic.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path ?: ""
+            val defaultWorkspaceUri = com.sonic.fast.ai.data.remote.HostFileUri.of(defaultProjPath)
             val newConv = Conversation(
                 id = UUID.randomUUID().toString(),
                 title = "New Chat",
@@ -2693,7 +2693,7 @@ class AgyChatBackend(
                     }
                 }
             }
-            val modelEnum = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
+            val modelEnum = com.sonic.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
             val res = agyHubClient.revertUserMessage(conv.id, modelEnum, targetMsg.stepIndex, hubUrl)
             if (res.isSuccess) {
                 val targetStep = res.getOrThrow()
@@ -2726,9 +2726,9 @@ class AgyChatBackend(
         currentHistory: List<ChatMessage>,
         isRetryAfterRefresh: Boolean = false,
         existingAssistantMsgId: String? = null,
-        existingToolCalls: List<com.sonic.`super`.fast.ai.domain.model.ToolCall> = emptyList(),
+        existingToolCalls: List<com.sonic.fast.ai.domain.model.ToolCall> = emptyList(),
         priorTextPrefix: String = "",
-        mediaItems: List<com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyMediaItem> = emptyList(),
+        mediaItems: List<com.sonic.fast.ai.data.remote.AgyHubClient.AgyMediaItem> = emptyList(),
         // the text to send; null = the last user message of [currentHistory]
         promptText: String? = null,
         // queued for after the current work: no reply placeholder, it shows in the queued-messages card
@@ -2740,7 +2740,7 @@ class AgyChatBackend(
 
         val assistantMsgId = if (queued) (currentAssistantMsgId ?: "") else existingAssistantMsgId ?: UUID.randomUUID().toString()
         if (!queued) currentAssistantMsgId = assistantMsgId
-        val clientTag = clientMessageId?.let { com.sonic.`super`.fast.ai.data.remote.services.AgyChatService.clientMsgTag(it) }
+        val clientTag = clientMessageId?.let { com.sonic.fast.ai.data.remote.services.AgyChatService.clientMsgTag(it) }
 
         // a queued message that could not be sent: out of the queue card, and say so
         suspend fun failQueued(err: String) = withContext(Dispatchers.Main) {
@@ -2780,7 +2780,7 @@ class AgyChatBackend(
         val userPrompt = promptText ?: currentHistory.lastOrNull { it.role == MessageRole.USER }?.content ?: ""
         // a leading Antigravity command (`/compact`, `/goal …`) goes as its scope item and the rest as text: the hub runs
         // a command only that way (as plain text it is just a prompt)
-        val leading = com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.leadingCommands(userPrompt)
+        val leading = com.sonic.fast.ai.data.remote.SlashCommandsCache.leadingCommands(userPrompt)
         val commandItems = leading?.first.orEmpty().map { info ->
             exa.language_server_pb.TextOrScopeItem(
                 item = exa.language_server_pb.ContextScopeItem(slash_command = exa.language_server_pb.SlashCommandScopeItem(info = info))
@@ -2788,18 +2788,18 @@ class AgyChatBackend(
         }
         val promptBody = leading?.second ?: userPrompt
         // a compaction that starts now (a queued one starts later, after the current work)
-        if (!queued && leading?.first?.any { it.name.equals(com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.COMPACT, ignoreCase = true) } == true) {
+        if (!queued && leading?.first?.any { it.name.equals(com.sonic.fast.ai.data.remote.SlashCommandsCache.COMPACT, ignoreCase = true) } == true) {
             _compacting.value = Compacting(conv.id)
         }
         val deliveryStrategy = if (queued) exa.language_server_pb.MessageDeliveryStrategy.MESSAGE_DELIVERY_STRATEGY_WHEN_IDLE
             else exa.language_server_pb.MessageDeliveryStrategy.MESSAGE_DELIVERY_STRATEGY_NEXT_INVOCATION
-        val modelEnum = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
+        val modelEnum = com.sonic.fast.ai.data.remote.AgyHubClient.resolveModelEnum(_selectedModelId.value)
         val selectedModel = _enabledModels.value.find { it.id == modelEnum }
         val supportsThinking = selectedModel?.supportsThinking ?: (modelEnum.contains("thinking", ignoreCase = true) || modelEnum.contains("flash", ignoreCase = true) || modelEnum.contains("pro", ignoreCase = true))
         val thinkingBudget = if (supportsThinking) 8192 else 0
 
         val convWorkspace = conv.workspaceUri
-        val workspaceUri = com.sonic.`super`.fast.ai.data.remote.HostFileUri.of(convWorkspace)
+        val workspaceUri = com.sonic.fast.ai.data.remote.HostFileUri.of(convWorkspace)
 
         val isKnownOnDaemon = knownDaemonCascadeIds.contains(conv.id) ||
                 (totalStepsCount > 0 && conv.title != "New Chat" && conv.title != "Antigravity Chat" && conv.title.isNotBlank())
@@ -2849,7 +2849,7 @@ class AgyChatBackend(
                     }
                     knownDaemonCascadeIds.add(conv.id)
                     if (workspaceUri.isNotBlank()) {
-                        val projName = com.sonic.`super`.fast.ai.data.remote.HostFileUri.name(workspaceUri)
+                        val projName = com.sonic.fast.ai.data.remote.HostFileUri.name(workspaceUri)
                         agyHubClient.updateProjectSettings(
                             projectId = "default-cli-project",
                             projectName = projName,
@@ -2884,8 +2884,8 @@ class AgyChatBackend(
                 if (clientMessageId != null && !conv.isCloud) {
                     val ws = _currentConversation.value?.takeIf { it.id == conv.id }?.workspaceUri?.takeIf { it.isNotBlank() } ?: conv.workspaceUri
                     val title = promptText ?: userPrompt
-                    if (queued || delivery?.immediate == true) com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurnInBackground(AgentKind.AGY, conv.id, ws, clientMessageId, title)
-                    else com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurn(AgentKind.AGY, conv.id, ws, clientMessageId, title)
+                    if (queued || delivery?.immediate == true) com.sonic.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurnInBackground(AgentKind.AGY, conv.id, ws, clientMessageId, title)
+                    else com.sonic.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurn(AgentKind.AGY, conv.id, ws, clientMessageId, title)
                 }
 
                 var sendRes = agyHubClient.sendUserPrompt(
@@ -3037,9 +3037,9 @@ class AgyChatBackend(
         content: String,
         thought: String? = null,
         thoughtDuration: Long? = null,
-        toolCalls: List<com.sonic.`super`.fast.ai.domain.model.ToolCall> = emptyList(),
+        toolCalls: List<com.sonic.fast.ai.domain.model.ToolCall> = emptyList(),
         isStreaming: Boolean,
-        tokenUsage: com.sonic.`super`.fast.ai.domain.model.TokenUsage? = null,
+        tokenUsage: com.sonic.fast.ai.domain.model.TokenUsage? = null,
         rawPayload: String? = null,
         forceImmediate: Boolean = false
     ) {
@@ -3080,7 +3080,7 @@ class AgyChatBackend(
             }
         }
         if (!isStreaming) {
-            com.sonic.`super`.fast.ai.ui.chat.ChatFeedCache.prewarm(_messages.value)
+            com.sonic.fast.ai.ui.chat.ChatFeedCache.prewarm(_messages.value)
         }
     }
 
@@ -3120,7 +3120,7 @@ class AgyChatBackend(
         }
     }
 
-    fun applyQuotaSummary(summary: com.sonic.`super`.fast.ai.domain.model.QuotaSummaryResponse) {
+    fun applyQuotaSummary(summary: com.sonic.fast.ai.domain.model.QuotaSummaryResponse) {
         if (AgyProvider.enabled() || AgyProvider.blocked()) return
         _quotaSummary.value = summary
         recomputeQuotas()
@@ -3134,14 +3134,14 @@ class AgyChatBackend(
      */
     private fun recomputeQuotas() {
         val summary = _quotaSummary.value ?: return
-        val groups = com.sonic.`super`.fast.ai.domain.model.AgyQuotaGroups.groups(summary)
-        val overrides = com.sonic.`super`.fast.ai.domain.model.ModelGroupPrefs.overrides(com.sonic.`super`.fast.ai.domain.model.QuotaAgent.AGY).value
-        val pill = com.sonic.`super`.fast.ai.domain.model.ModelGroupPrefs.pillWindow(com.sonic.`super`.fast.ai.domain.model.QuotaAgent.AGY).value
+        val groups = com.sonic.fast.ai.domain.model.AgyQuotaGroups.groups(summary)
+        val overrides = com.sonic.fast.ai.domain.model.ModelGroupPrefs.overrides(com.sonic.fast.ai.domain.model.QuotaAgent.AGY).value
+        val pill = com.sonic.fast.ai.domain.model.ModelGroupPrefs.pillWindow(com.sonic.fast.ai.domain.model.QuotaAgent.AGY).value
         _quotas.value = _availableModels.value.mapNotNull { model ->
-            val group = com.sonic.`super`.fast.ai.domain.model.AgyQuotaGroups.groupOf(model, groups, overrides) ?: return@mapNotNull null
+            val group = com.sonic.fast.ai.domain.model.AgyQuotaGroups.groupOf(model, groups, overrides) ?: return@mapNotNull null
             // under 0.05% left reads as "0.0%" in the pill
             val weeklyEmpty = group.tightestWeekly?.let { it.remaining * 100f < 0.05f } == true
-            val window = if (weeklyEmpty) com.sonic.`super`.fast.ai.domain.model.QuotaPillWindow.WEEKLY else pill
+            val window = if (weeklyEmpty) com.sonic.fast.ai.domain.model.QuotaPillWindow.WEEKLY else pill
             group.toModelQuota(model.id, window)
         }
     }
@@ -3174,7 +3174,7 @@ class AgyChatBackend(
                         failureError = L.agyProvider.empty
                     }
                     if (models.isNotEmpty()) {
-                        com.sonic.`super`.fast.ai.data.remote.AgyHubClient.updateModelRegistry(models)
+                        com.sonic.fast.ai.data.remote.AgyHubClient.updateModelRegistry(models)
                         _availableModels.value = models
                         val currentSelected = _selectedModelId.value
                         val existingValidModel = if (currentSelected.isNotBlank()) {
@@ -3265,7 +3265,7 @@ class AgyChatBackend(
     }
 
     fun approveAndExecuteTerminalTool(
-        toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall,
+        toolCall: com.sonic.fast.ai.domain.model.ToolCall,
         messageId: String,
         scope: String? = null
     ) {
@@ -3276,7 +3276,7 @@ class AgyChatBackend(
 
         updateEngineNow(conv.id) {
             trajectoryEngine.markStepResponded(stepIndex)
-            trajectoryEngine.optimisticUpdateStepStatus(stepIndex, com.sonic.`super`.fast.ai.data.remote.dto.CortexStepStatuses.RUNNING)
+            trajectoryEngine.optimisticUpdateStepStatus(stepIndex, com.sonic.fast.ai.data.remote.dto.CortexStepStatuses.RUNNING)
         }
 
         backendScope.launch {
@@ -3302,13 +3302,13 @@ class AgyChatBackend(
                 // Roll back optimistic state on failure so UI accurately reflects reality
                 updateEngineNow(conv.id) {
                     trajectoryEngine.unmarkStepResponded(stepIndex)
-                    trajectoryEngine.optimisticUpdateStepStatus(stepIndex, com.sonic.`super`.fast.ai.data.remote.dto.CortexStepStatuses.WAITING)
+                    trajectoryEngine.optimisticUpdateStepStatus(stepIndex, com.sonic.fast.ai.data.remote.dto.CortexStepStatuses.WAITING)
                 }
             }
         }
     }
 
-    fun rejectTerminalTool(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall, messageId: String, reason: String? = null) {
+    fun rejectTerminalTool(toolCall: com.sonic.fast.ai.domain.model.ToolCall, messageId: String, reason: String? = null) {
         val conv = _currentConversation.value ?: return
         val stepIndex = toolCall.stepIndex ?: return
         val trajectoryId = toolCall.trajectoryId?.takeIf { it.isNotBlank() }
@@ -3317,7 +3317,7 @@ class AgyChatBackend(
         val denyInstruction = reason ?: "User rejected this command."
         updateEngineNow(conv.id) {
             trajectoryEngine.markStepResponded(stepIndex)
-            trajectoryEngine.optimisticUpdateStepStatus(stepIndex, com.sonic.`super`.fast.ai.data.remote.dto.CortexStepStatuses.CANCELED, output = denyInstruction)
+            trajectoryEngine.optimisticUpdateStepStatus(stepIndex, com.sonic.fast.ai.data.remote.dto.CortexStepStatuses.CANCELED, output = denyInstruction)
         }
         _isStreaming.value = false
 
@@ -3342,7 +3342,7 @@ class AgyChatBackend(
                 // Roll back optimistic state on failure so UI accurately reflects reality
                 updateEngineNow(conv.id) {
                     trajectoryEngine.unmarkStepResponded(stepIndex)
-                    trajectoryEngine.optimisticUpdateStepStatus(stepIndex, com.sonic.`super`.fast.ai.data.remote.dto.CortexStepStatuses.WAITING)
+                    trajectoryEngine.optimisticUpdateStepStatus(stepIndex, com.sonic.fast.ai.data.remote.dto.CortexStepStatuses.WAITING)
                 }
             }
         }
@@ -3360,7 +3360,7 @@ class AgyChatBackend(
         }
     }
 
-    fun terminateRunningTerminalTool(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall, messageId: String) {
+    fun terminateRunningTerminalTool(toolCall: com.sonic.fast.ai.domain.model.ToolCall, messageId: String) {
         val conv = _currentConversation.value ?: return
         val stepIndex = toolCall.stepIndex ?: return
 
@@ -3368,7 +3368,7 @@ class AgyChatBackend(
         updateEngineNow(conv.id) {
             trajectoryEngine.optimisticUpdateStepStatus(
                 stepIndex = stepIndex,
-                status = com.sonic.`super`.fast.ai.data.remote.dto.CortexStepStatuses.CANCELED,
+                status = com.sonic.fast.ai.data.remote.dto.CortexStepStatuses.CANCELED,
                 output = L.agent.agyChatBackend.commandTerminatedByUser
             )
         }
@@ -3387,7 +3387,7 @@ class AgyChatBackend(
         }
     }
 
-    fun proceedAfterTermination(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall, messageId: String, userInstructions: String?) {
+    fun proceedAfterTermination(toolCall: com.sonic.fast.ai.domain.model.ToolCall, messageId: String, userInstructions: String?) {
         _terminatedToolDialog.value = null
         val conv = _currentConversation.value ?: return
         val msg = _messages.value.find { it.id == messageId } ?: return
@@ -3419,9 +3419,9 @@ class AgyChatBackend(
     }
 
     fun submitUserChoices(
-        toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall,
+        toolCall: com.sonic.fast.ai.domain.model.ToolCall,
         messageId: String,
-        responses: List<com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto>,
+        responses: List<com.sonic.fast.ai.data.remote.dto.AskQuestionResponseItemDto>,
         summaryDisplay: String
     ) {
         val conv = _currentConversation.value ?: return
@@ -3432,7 +3432,7 @@ class AgyChatBackend(
                 trajectoryEngine.markStepResponded(stepIndex)
                 trajectoryEngine.optimisticUpdateStepStatus(
                     stepIndex = stepIndex,
-                    status = com.sonic.`super`.fast.ai.data.remote.dto.CortexStepStatuses.DONE,
+                    status = com.sonic.fast.ai.data.remote.dto.CortexStepStatuses.DONE,
                     output = summaryDisplay
                 )
             }
@@ -3473,9 +3473,9 @@ class AgyChatBackend(
     }
 
     fun skipUserChoices(
-        toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall,
+        toolCall: com.sonic.fast.ai.domain.model.ToolCall,
         messageId: String,
-        responses: List<com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto> = emptyList()
+        responses: List<com.sonic.fast.ai.data.remote.dto.AskQuestionResponseItemDto> = emptyList()
     ) {
         val conv = _currentConversation.value ?: return
         val stepIndex = toolCall.stepIndex
@@ -3486,7 +3486,7 @@ class AgyChatBackend(
                 trajectoryEngine.markStepResponded(stepIndex)
                 trajectoryEngine.optimisticUpdateStepStatus(
                     stepIndex = stepIndex,
-                    status = com.sonic.`super`.fast.ai.data.remote.dto.CortexStepStatuses.DONE,
+                    status = com.sonic.fast.ai.data.remote.dto.CortexStepStatuses.DONE,
                     output = skipSummary
                 )
             }
@@ -3517,9 +3517,9 @@ class AgyChatBackend(
                 } else {
                     val questionnaire = toolCall.questionnaire
                     questionnaire?.questions?.map { q ->
-                        com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto(
+                        com.sonic.fast.ai.data.remote.dto.AskQuestionResponseItemDto(
                             question = q.prompt,
-                            options = q.options.map { com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionOptionDto(id = it.id, text = it.label) },
+                            options = q.options.map { com.sonic.fast.ai.data.remote.dto.AskQuestionOptionDto(id = it.id, text = it.label) },
                             isMultiSelect = if (q.isMultiSelect) true else null,
                             skipped = true
                         )
@@ -3540,7 +3540,7 @@ class AgyChatBackend(
         }
     }
 
-    fun cancelUserChoices(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall, messageId: String) {
+    fun cancelUserChoices(toolCall: com.sonic.fast.ai.domain.model.ToolCall, messageId: String) {
         val conv = _currentConversation.value ?: return
         val stepIndex = toolCall.stepIndex
         val hubUrl = AuthPreferences.currentHubUrl
@@ -3550,7 +3550,7 @@ class AgyChatBackend(
                 trajectoryEngine.markStepResponded(stepIndex)
                 trajectoryEngine.optimisticUpdateStepStatus(
                     stepIndex = stepIndex,
-                    status = com.sonic.`super`.fast.ai.data.remote.dto.CortexStepStatuses.CANCELED,
+                    status = com.sonic.fast.ai.data.remote.dto.CortexStepStatuses.CANCELED,
                     output = L.agent.agyChatBackend.questionnaireCancelledByUser
                 )
             }
@@ -3670,7 +3670,7 @@ class AgyChatBackend(
         leaveStream()
         streamingJob?.cancel()
         // the singleton must not keep this backend (and its ViewModel) alive
-        com.sonic.`super`.fast.ai.data.remote.AgyAccounts.replyRunning = { false }
+        com.sonic.fast.ai.data.remote.AgyAccounts.replyRunning = { false }
     }
 }
 

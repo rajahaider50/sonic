@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.data.memory
+package com.sonic.fast.ai.data.memory
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.data.checkpoint.ProjectCheckpoints
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.domain.model.AgentKind
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

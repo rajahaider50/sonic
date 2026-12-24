@@ -1,16 +1,16 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
-import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
-import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsNavigation
+import com.sonic.fast.ai.ui.chat.ChatViewModel
+import com.sonic.fast.ai.ui.settings.navigation.SettingsNavigation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
 
 @Composable
 internal fun ExtensionDestination(vm: ChatViewModel, nav: SettingsNavigation, section: SettingsSection) {
     when (section) {
         WEBVIEW_EXTENSIONS, PLUGIN_REPOSITORIES -> WebViewExtensionsScreen(section, nav::open) {
-            if (com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY in vm.enabledAgents.value) vm.refreshMcpServers()
+            if (com.sonic.fast.ai.domain.model.AgentKind.AGY in vm.enabledAgents.value) vm.refreshMcpServers()
         }
         PLUGIN_AUTHORS -> PluginAuthors()
         SLASH_COMMANDS -> CustomSlashCommandsScreen()

@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
 import androidx.compose.animation.*
 import androidx.compose.foundation.BorderStroke
@@ -27,11 +27,11 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionOptionDto
-import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto
-import com.sonic.`super`.fast.ai.domain.model.*
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.remote.dto.AskQuestionOptionDto
+import com.sonic.fast.ai.data.remote.dto.AskQuestionResponseItemDto
+import com.sonic.fast.ai.domain.model.*
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.i18n.L
 
 /** True where the chat shows unanswered questions in the docked question panel; the card then stays compact. */
 val LocalQuestionPanelActive = staticCompositionLocalOf { false }
@@ -90,8 +90,8 @@ fun ChoiceQuestionnaireCard(
             .fillMaxWidth()
             .blockMargin(6.dp),
         shape = RoundedCornerShape(12.dp),
-        color = com.sonic.`super`.fast.ai.theme.AppColors.card,
-        border = BorderStroke(1.2.dp, com.sonic.`super`.fast.ai.theme.AppColors.border)
+        color = com.sonic.fast.ai.theme.AppColors.card,
+        border = BorderStroke(1.2.dp, com.sonic.fast.ai.theme.AppColors.border)
     ) {
         Column(
             modifier = Modifier
@@ -134,7 +134,7 @@ fun ChoiceQuestionnaireCard(
                 if (qIndex < questionnaire.questions.lastIndex) {
                     Spacer(modifier = Modifier.height(18.dp))
                     HorizontalDivider(
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.card,
+                        color = com.sonic.fast.ai.theme.AppColors.card,
                         thickness = 1.dp,
                         modifier = Modifier.padding(vertical = 4.dp)
                     )
@@ -159,7 +159,7 @@ fun ChoiceQuestionnaireCard(
                     Text(
                         text = L.common.cancel,
                         fontSize = 12.5.sp,
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.textSecondary
+                        color = com.sonic.fast.ai.theme.AppColors.textSecondary
                     )
                 }
 
@@ -183,7 +183,7 @@ fun ChoiceQuestionnaireCard(
                         Text(
                             text = L.common.skip,
                             fontSize = 12.5.sp,
-                            color = com.sonic.`super`.fast.ai.theme.AppColors.textSecondary
+                            color = com.sonic.fast.ai.theme.AppColors.textSecondary
                         )
                     }
 
@@ -274,7 +274,7 @@ private fun QuestionBlockView(
             Icon(
                 imageVector = Icons.Outlined.ChatBubbleOutline,
                 contentDescription = null,
-                tint = com.sonic.`super`.fast.ai.theme.AppColors.textSecondary,
+                tint = com.sonic.fast.ai.theme.AppColors.textSecondary,
                 modifier = Modifier.size(16.dp)
             )
 
@@ -284,7 +284,7 @@ private fun QuestionBlockView(
                 text = question.prompt,
                 fontSize = 13.5.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = com.sonic.`super`.fast.ai.theme.AppColors.onBackground,
+                color = com.sonic.fast.ai.theme.AppColors.onBackground,
                 modifier = Modifier.weight(1f).semantics { heading() }
             )
 
@@ -292,14 +292,14 @@ private fun QuestionBlockView(
                 Spacer(modifier = Modifier.width(8.dp))
                 Surface(
                     shape = RoundedCornerShape(4.dp),
-                    color = com.sonic.`super`.fast.ai.theme.AppColors.fill,
+                    color = com.sonic.fast.ai.theme.AppColors.fill,
                     modifier = Modifier.padding(start = 4.dp)
                 ) {
                     Text(
                         text = L.components.choiceQuestionnaireCard.multiSelect,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Medium,
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.textSecondary,
+                        color = com.sonic.fast.ai.theme.AppColors.textSecondary,
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                     )
                 }
@@ -307,14 +307,14 @@ private fun QuestionBlockView(
                 Spacer(modifier = Modifier.width(8.dp))
                 Surface(
                     shape = RoundedCornerShape(4.dp),
-                    color = com.sonic.`super`.fast.ai.theme.AppColors.fill,
+                    color = com.sonic.fast.ai.theme.AppColors.fill,
                     modifier = Modifier.padding(start = 4.dp)
                 ) {
                     Text(
                         text = "$questionNumber of $totalQuestions",
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Medium,
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.textSecondary,
+                        color = com.sonic.fast.ai.theme.AppColors.textSecondary,
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                     )
                 }
@@ -327,7 +327,7 @@ private fun QuestionBlockView(
             Text(
                 text = description,
                 fontSize = 11.5.sp,
-                color = com.sonic.`super`.fast.ai.theme.AppColors.textSecondary,
+                color = com.sonic.fast.ai.theme.AppColors.textSecondary,
                 modifier = Modifier.padding(start = 24.dp)
             )
         }
@@ -381,21 +381,21 @@ private fun QuestionBlockView(
                             Text(
                                 text = L.components.choiceQuestionnaireCard.typeYourCustomAnswerHere,
                                 fontSize = 12.sp,
-                                color = com.sonic.`super`.fast.ai.theme.AppColors.textSecondary
+                                color = com.sonic.fast.ai.theme.AppColors.textSecondary
                             )
                         },
                         textStyle = androidx.compose.ui.text.TextStyle(
                             fontSize = 12.5.sp,
-                            color = com.sonic.`super`.fast.ai.theme.AppColors.onBackground
+                            color = com.sonic.fast.ai.theme.AppColors.onBackground
                         ),
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 3,
                         shape = RoundedCornerShape(8.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = ClaudeTerracotta,
-                            unfocusedBorderColor = com.sonic.`super`.fast.ai.theme.AppColors.border,
-                            focusedContainerColor = com.sonic.`super`.fast.ai.theme.AppColors.fill,
-                            unfocusedContainerColor = com.sonic.`super`.fast.ai.theme.AppColors.fill
+                            unfocusedBorderColor = com.sonic.fast.ai.theme.AppColors.border,
+                            focusedContainerColor = com.sonic.fast.ai.theme.AppColors.fill,
+                            unfocusedContainerColor = com.sonic.fast.ai.theme.AppColors.fill
                         )
                     )
                 }
@@ -413,8 +413,8 @@ private fun OptionRow(
     isMultiSelect: Boolean,
     onClick: () -> Unit
 ) {
-    val bgColor = if (isSelected) com.sonic.`super`.fast.ai.theme.AppColors.fill else com.sonic.`super`.fast.ai.theme.AppColors.card
-    val borderColor = if (isSelected) ClaudeTerracotta.copy(alpha = 0.8f) else com.sonic.`super`.fast.ai.theme.AppColors.border
+    val bgColor = if (isSelected) com.sonic.fast.ai.theme.AppColors.fill else com.sonic.fast.ai.theme.AppColors.card
+    val borderColor = if (isSelected) ClaudeTerracotta.copy(alpha = 0.8f) else com.sonic.fast.ai.theme.AppColors.border
 
     Surface(
         modifier = Modifier
@@ -438,7 +438,7 @@ private fun OptionRow(
             // Number Box [ 1 ], [ 2 ], etc. matching screenshot
             Surface(
                 shape = RoundedCornerShape(4.dp),
-                color = if (isSelected) ClaudeTerracotta else com.sonic.`super`.fast.ai.theme.AppColors.fill,
+                color = if (isSelected) ClaudeTerracotta else com.sonic.fast.ai.theme.AppColors.fill,
                 modifier = Modifier.size(20.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -447,7 +447,7 @@ private fun OptionRow(
                         fontFamily = FontFamily.Monospace,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (isSelected) Color.White else com.sonic.`super`.fast.ai.theme.AppColors.onBackground
+                        color = if (isSelected) Color.White else com.sonic.fast.ai.theme.AppColors.onBackground
                     )
                 }
             }
@@ -460,13 +460,13 @@ private fun OptionRow(
                     text = label,
                     fontSize = 12.5.sp,
                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                    color = if (isSelected) com.sonic.`super`.fast.ai.theme.AppColors.onBackground else com.sonic.`super`.fast.ai.theme.AppColors.onBackground
+                    color = if (isSelected) com.sonic.fast.ai.theme.AppColors.onBackground else com.sonic.fast.ai.theme.AppColors.onBackground
                 )
                 if (!description.isNullOrBlank()) {
                     Text(
                         text = description,
                         fontSize = 10.5.sp,
-                        color = com.sonic.`super`.fast.ai.theme.AppColors.textSecondary
+                        color = com.sonic.fast.ai.theme.AppColors.textSecondary
                     )
                 }
             }
@@ -481,7 +481,7 @@ private fun OptionRow(
                     .background(if (isSelected) ClaudeTerracotta else Color.Transparent)
                     .border(
                         1.2.dp,
-                        if (isSelected) ClaudeTerracotta else com.sonic.`super`.fast.ai.theme.AppColors.textSecondary,
+                        if (isSelected) ClaudeTerracotta else com.sonic.fast.ai.theme.AppColors.textSecondary,
                         if (isMultiSelect) RoundedCornerShape(4.dp) else CircleShape
                     ),
                 contentAlignment = Alignment.Center

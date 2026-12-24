@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.foundation
+package com.sonic.fast.ai.ui.foundation
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets

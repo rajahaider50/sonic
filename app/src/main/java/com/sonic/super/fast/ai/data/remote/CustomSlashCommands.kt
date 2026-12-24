@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.remote
+package com.sonic.fast.ai.data.remote
 
 import android.content.Context
 import androidx.compose.runtime.mutableStateListOf
@@ -154,13 +154,13 @@ object CustomSlashCommands {
 
     /** Adds [command], or replaces the one named [previousName]. Throws with a readable message if invalid. */
     fun save(command: CustomSlashCommand, previousName: String? = null) {
-        require(NAME.matches(command.name)) { com.sonic.`super`.fast.ai.i18n.L.settings.alpha.badCommand }
-        require(!command.name.equals("plu", ignoreCase = true)) { com.sonic.`super`.fast.ai.i18n.L.settings.alpha.reserved }
+        require(NAME.matches(command.name)) { com.sonic.fast.ai.i18n.L.settings.alpha.badCommand }
+        require(!command.name.equals("plu", ignoreCase = true)) { com.sonic.fast.ai.i18n.L.settings.alpha.reserved }
         require(!command.name.equals(SonicGuide.COMMAND, ignoreCase = true) || command.name.equals(previousName, ignoreCase = true)) {
-            com.sonic.`super`.fast.ai.i18n.L.chat.appGuide.reserved
+            com.sonic.fast.ai.i18n.L.chat.appGuide.reserved
         }
-        require(commands.none { it.name.equals(command.name, ignoreCase = true) && !it.name.equals(previousName, ignoreCase = true) }) { com.sonic.`super`.fast.ai.i18n.L.settings.alpha.exists(command.name) }
-        require(command.expansion.isNotBlank() || command.pluginId.isNotBlank()) { com.sonic.`super`.fast.ai.i18n.L.settings.alpha.emptyCommand }
+        require(commands.none { it.name.equals(command.name, ignoreCase = true) && !it.name.equals(previousName, ignoreCase = true) }) { com.sonic.fast.ai.i18n.L.settings.alpha.exists(command.name) }
+        require(command.expansion.isNotBlank() || command.pluginId.isNotBlank()) { com.sonic.fast.ai.i18n.L.settings.alpha.emptyCommand }
         val index = commands.indexOfFirst { it.name.equals(previousName, ignoreCase = true) }
         if (index >= 0) commands[index] = command else commands.add(command)
         persist()

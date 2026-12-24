@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.domain.chat
+package com.sonic.fast.ai.domain.chat
 
-import com.sonic.`super`.fast.ai.data.files.AttachedFiles
-import com.sonic.`super`.fast.ai.data.files.FileKinds
-import com.sonic.`super`.fast.ai.data.media.InlineMediaStore
-import com.sonic.`super`.fast.ai.data.remote.services.AgyModelService
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.data.files.AttachedFiles
+import com.sonic.fast.ai.data.files.FileKinds
+import com.sonic.fast.ai.data.media.InlineMediaStore
+import com.sonic.fast.ai.data.remote.services.AgyModelService
+import com.sonic.fast.ai.domain.model.ChatAttachment
 
 /** Bind trajectory processing to the current bridge and the app's live model registry. */
 class TrajectoryEngine(toolPreviews: Boolean = false) : TrajectoryProcessor(toolPreviews, InlineMediaStore) {

@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.ui.chat
+package com.sonic.fast.ai.ui.chat
 
-import com.sonic.`super`.fast.ai.ui.components.AgentControlMenu
-import com.sonic.`super`.fast.ai.ui.components.ContextDropdown
-import com.sonic.`super`.fast.ai.ui.components.ContextMeter
-import com.sonic.`super`.fast.ai.ui.components.ContextTokenRow
-import com.sonic.`super`.fast.ai.domain.model.AgyQuotaGroups
-import com.sonic.`super`.fast.ai.domain.model.QuotaAgent
-import com.sonic.`super`.fast.ai.ui.models.QuotaControls
-import com.sonic.`super`.fast.ai.ui.models.QuotaModel
-import com.sonic.`super`.fast.ai.ui.models.groupModelsByBaseName
+import com.sonic.fast.ai.ui.components.AgentControlMenu
+import com.sonic.fast.ai.ui.components.ContextDropdown
+import com.sonic.fast.ai.ui.components.ContextMeter
+import com.sonic.fast.ai.ui.components.ContextTokenRow
+import com.sonic.fast.ai.domain.model.AgyQuotaGroups
+import com.sonic.fast.ai.domain.model.QuotaAgent
+import com.sonic.fast.ai.ui.models.QuotaControls
+import com.sonic.fast.ai.ui.models.QuotaModel
+import com.sonic.fast.ai.ui.models.groupModelsByBaseName
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bolt
@@ -38,14 +38,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.AiModel
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.theme.QuotaGreen
-import com.sonic.`super`.fast.ai.ui.claude.usageColor
-import com.sonic.`super`.fast.ai.ui.components.AgyAccent
+import com.sonic.fast.ai.data.remote.AgyHubClient
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.AiModel
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.theme.QuotaGreen
+import com.sonic.fast.ai.ui.claude.usageColor
+import com.sonic.fast.ai.ui.components.AgyAccent
 import exa.language_server_pb.ContextWindowUsage
 
 /** Antigravity's command permission presets, as Settings → Commands & Permissions sets them. */
@@ -165,9 +165,9 @@ fun AgyControlsStrip(
     // the chosen model's own limit: switching models changes it at once (the hub's reading follows with the next reply)
     val maxTokens = model?.contextLimit?.takeIf { it > 0 } ?: usage?.max_context_tokens ?: 0
     // Older agy versions can be updated through Settings → Account & CLI.
-    val window = com.sonic.`super`.fast.ai.ui.navigation.LocalWindowNavigation.current
-    if (com.sonic.`super`.fast.ai.ui.navigation.LocalBranchActive.current) {
-        com.sonic.`super`.fast.ai.ui.agents.AgyUpdateDialog(hubOnline) { window.settings(com.sonic.`super`.fast.ai.ui.settings.SettingsSection.AGY_CLI) }
+    val window = com.sonic.fast.ai.ui.navigation.LocalWindowNavigation.current
+    if (com.sonic.fast.ai.ui.navigation.LocalBranchActive.current) {
+        com.sonic.fast.ai.ui.agents.AgyUpdateDialog(hubOnline) { window.settings(com.sonic.fast.ai.ui.settings.SettingsSection.AGY_CLI) }
     }
     // Browser chip: agy's own web page for local chats (a cloud chat runs in Google's cloud)
     val browserChip = !isCloud

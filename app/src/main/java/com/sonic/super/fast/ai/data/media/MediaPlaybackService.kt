@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.media
+package com.sonic.fast.ai.data.media
 
 import android.app.Notification
 import android.app.NotificationManager
@@ -24,8 +24,8 @@ import androidx.core.content.IntentCompat
  */
 class MediaPlaybackService : Service() {
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val wakeLock = com.sonic.`super`.fast.ai.data.power.CpuLock("Sonic:browser-media")
-    private val wifiLock = com.sonic.`super`.fast.ai.data.power.WifiPerformanceLock("Sonic:browser-media-wifi")
+    private val wakeLock = com.sonic.fast.ai.data.power.CpuLock("Sonic:browser-media")
+    private val wifiLock = com.sonic.fast.ai.data.power.WifiPerformanceLock("Sonic:browser-media-wifi")
     private val expireWifi = Runnable { wifiLock.set(this, false) }
     private var isForeground = false
     private var pendingWakeRelease: Runnable? = null
@@ -206,7 +206,7 @@ class MediaPlaybackService : Service() {
                 }
                 return
             }
-            com.sonic.`super`.fast.ai.data.power.CpuLock("Sonic:browser-media-pulse").acquire(context, durationMs)
+            com.sonic.fast.ai.data.power.CpuLock("Sonic:browser-media-pulse").acquire(context, durationMs)
         }
 
         fun stop(context: Context) {

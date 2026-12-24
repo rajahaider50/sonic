@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
 import android.widget.Toast
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
@@ -28,15 +28,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
-import com.sonic.`super`.fast.ai.theme.GeminiBlue
+import com.sonic.fast.ai.theme.ClaudeTerracotta
+import com.sonic.fast.ai.theme.GeminiBlue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 data class FileDetailsInfo(
     val name: String,
@@ -101,7 +101,7 @@ fun FileDetailsDialog(
     val details by produceState(quickDetails, filePath) {
         value = withContext(Dispatchers.IO) { extractFileDetails(filePath) }
     }
-    val kind = remember(details.name) { com.sonic.`super`.fast.ai.data.files.FileKinds.of(details.name) }
+    val kind = remember(details.name) { com.sonic.fast.ai.data.files.FileKinds.of(details.name) }
     // only text belongs in the editor; videos, PDFs, archives… get the app chooser
     val opensInIde = kind.isTextual
 
@@ -116,7 +116,7 @@ fun FileDetailsDialog(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = com.sonic.`super`.fast.ai.data.files.FileKinds.icon(kind, details.name),
+                            imageVector = com.sonic.fast.ai.data.files.FileKinds.icon(kind, details.name),
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(20.dp)

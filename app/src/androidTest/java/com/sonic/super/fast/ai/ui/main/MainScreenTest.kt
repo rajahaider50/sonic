@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.main
+package com.sonic.fast.ai.ui.main
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule

@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.data.files.storage
+package com.sonic.fast.ai.data.files.storage
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.data.files.ExplorerEntry
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.data.files.ExplorerEntry
 import android.content.Context
 import android.media.MediaScannerConnection
 import android.system.ErrnoException

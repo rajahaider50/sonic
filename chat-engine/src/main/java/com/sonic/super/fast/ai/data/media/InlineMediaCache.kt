@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.media
+package com.sonic.fast.ai.data.media
 
-import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.fast.ai.domain.model.ChatAttachment
 import okio.ByteString
 import java.io.File
 import java.io.IOException

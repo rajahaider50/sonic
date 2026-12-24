@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.components.pet
+package com.sonic.fast.ai.ui.components.pet
 
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import org.json.JSONObject
 
 /**
@@ -33,21 +33,21 @@ data class PetSettings(
     /** The picture pet shown when [kind] is [PetKind.PACK]. */
     val packId: String = "",
     /** Each picture pet's own look (colours, speed, mirror, size, name). */
-    val packLooks: Map<String, com.sonic.`super`.fast.ai.ui.components.pet.pack.PackLook> = emptyMap(),
+    val packLooks: Map<String, com.sonic.fast.ai.ui.components.pet.pack.PackLook> = emptyMap(),
     /** Picture pets while an agent works: 0 full, 1 calm (short bursts), 2 still. */
     val workAnim: Int = 1
 ) {
     fun look(k: PetKind = kind): PetLook = looks[k] ?: PetLook()
     fun withLook(k: PetKind, look: PetLook) = copy(looks = looks + (k to look))
-    fun packLook(id: String = packId): com.sonic.`super`.fast.ai.ui.components.pet.pack.PackLook = packLooks[id] ?: com.sonic.`super`.fast.ai.ui.components.pet.pack.PackLook()
-    fun withPackLook(id: String, l: com.sonic.`super`.fast.ai.ui.components.pet.pack.PackLook) = copy(packLooks = packLooks + (id to l))
+    fun packLook(id: String = packId): com.sonic.fast.ai.ui.components.pet.pack.PackLook = packLooks[id] ?: com.sonic.fast.ai.ui.components.pet.pack.PackLook()
+    fun withPackLook(id: String, l: com.sonic.fast.ai.ui.components.pet.pack.PackLook) = copy(packLooks = packLooks + (id to l))
     /** Shows the picture pet [id]. */
     fun withPack(id: String) = copy(kind = PetKind.PACK, packId = id)
     val usesPack: Boolean get() = kind == PetKind.PACK && packId.isNotEmpty()
 
     /** The pet's name as shown (nickname, the pack's name, or the pet's own). */
     fun displayName(): String = if (kind == PetKind.PACK) {
-        packLook().nickname.trim().ifEmpty { com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks.info(packId)?.name ?: L.pets.packs.kindName }
+        packLook().nickname.trim().ifEmpty { com.sonic.fast.ai.ui.components.pet.pack.PetPacks.info(packId)?.name ?: L.pets.packs.kindName }
     } else look().name(kind)
 
     /** The preset these values match, or null (custom). */
@@ -136,18 +136,18 @@ data class PetSettings(
                         )
                     }
                 }
-                val packLooks = HashMap<String, com.sonic.`super`.fast.ai.ui.components.pet.pack.PackLook>()
+                val packLooks = HashMap<String, com.sonic.fast.ai.ui.components.pet.pack.PackLook>()
                 o.optJSONObject("packLooks")?.let { pl ->
                     pl.keys().forEach { id ->
                         val l = pl.optJSONObject(id) ?: return@forEach
-                        packLooks[id] = com.sonic.`super`.fast.ai.ui.components.pet.pack.PackLook(
+                        packLooks[id] = com.sonic.fast.ai.ui.components.pet.pack.PackLook(
                             look = l.optInt("l", 0).coerceIn(0, 8),
                             hue = l.optDouble("h", 0.0).toFloat().coerceIn(-180f, 180f),
                             sat = l.optDouble("s", 1.0).toFloat().coerceIn(0f, 2f),
                             bright = l.optDouble("b", 0.0).toFloat().coerceIn(-0.5f, 0.5f),
                             stateSources = buildMap {
                                 val sources = l.optJSONObject("sources")
-                                val states = com.sonic.`super`.fast.ai.ui.components.pet.pack.PackStates.ALL
+                                val states = com.sonic.fast.ai.ui.components.pet.pack.PackStates.ALL
                                 for (state in states) {
                                     val source = sources?.optString(state) ?: continue
                                     if (source in states && source != state) put(state, source)
@@ -198,23 +198,23 @@ data class PetSettings(
  */
 internal fun createArtFor(s: PetSettings, d: Float, live: Boolean = true): PetArt {
     if (s.kind == PetKind.PACK) {
-        val lp = com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks.load(s.packId)
-        if (lp != null) return com.sonic.`super`.fast.ai.ui.components.pet.pack.SpritePetArt(d, lp, s.packLook(), s.workAnim, live)
+        val lp = com.sonic.fast.ai.ui.components.pet.pack.PetPacks.load(s.packId)
+        if (lp != null) return com.sonic.fast.ai.ui.components.pet.pack.SpritePetArt(d, lp, s.packLook(), s.workAnim, live)
         return createPetArt(PetKind.GEMMY, PetLook(), d)
     }
     return createPetArt(s.kind, s.look(), d)
 }
 
 /** Picture pet [packId] in [look] (Settings previews). */
-internal fun createPackArt(packId: String, look: com.sonic.`super`.fast.ai.ui.components.pet.pack.PackLook, workAnim: Int, d: Float): PetArt? =
-    com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks.load(packId)?.let { com.sonic.`super`.fast.ai.ui.components.pet.pack.SpritePetArt(d, it, look, workAnim, live = false) }
+internal fun createPackArt(packId: String, look: com.sonic.fast.ai.ui.components.pet.pack.PackLook, workAnim: Int, d: Float): PetArt? =
+    com.sonic.fast.ai.ui.components.pet.pack.PetPacks.load(packId)?.let { com.sonic.fast.ai.ui.components.pet.pack.SpritePetArt(d, it, look, workAnim, live = false) }
 
 /** What the pet in [s] says (a picture pet: its pack's lines, Sonic's own where it has none). */
 internal fun linesFor(s: PetSettings): PetLines = if (s.kind == PetKind.PACK) packLines(s.packId, s.displayName())
 else PetLines(s.kind, s.look().name(s.kind), axe = s.look().option(s.kind) == 0)
 
 internal fun packLines(packId: String, name: String): PetLines {
-    val m = com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks.load(packId)?.manifest
+    val m = com.sonic.fast.ai.ui.components.pet.pack.PetPacks.load(packId)?.manifest
     return PetLines(PetKind.PACK, name, custom = m?.ext?.lines.orEmpty(), emoji = m?.ext?.emoji ?: PetKind.PACK.emoji,
         special = m?.ext?.specialLine.orEmpty())
 }
@@ -224,7 +224,7 @@ internal class PetMenuLabels(val specialEmoji: String, val specialLabel: String,
 
 internal fun menuLabelsFor(s: PetSettings): PetMenuLabels {
     if (s.kind == PetKind.PACK) {
-        val ext = com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks.load(s.packId)?.manifest?.ext
+        val ext = com.sonic.fast.ai.ui.components.pet.pack.PetPacks.load(s.packId)?.manifest?.ext
         return PetMenuLabels(ext?.specialEmoji ?: PetKind.PACK.specialEmoji, ext?.specialName?.ifEmpty { null } ?: L.pets.packs.special, ext?.treat ?: PetKind.PACK.treatEmoji)
     }
     return PetMenuLabels(s.kind.specialEmoji, s.kind.specialLabel(s.look()), s.kind.treatEmoji)

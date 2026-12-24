@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.opencode
+package com.sonic.fast.ai.ui.opencode
 
-import com.sonic.`super`.fast.ai.ui.components.AgentControlMenu
+import com.sonic.fast.ai.ui.components.AgentControlMenu
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -43,16 +43,16 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodePreferences
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeTranscript
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.agents.ApprovalChoice
-import com.sonic.`super`.fast.ai.ui.agents.ApprovalItem
-import com.sonic.`super`.fast.ai.ui.components.OpenCodeAccent
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeChatBackend
+import com.sonic.fast.ai.data.agent.opencode.OpenCodePreferences
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeTranscript
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.agents.ApprovalChoice
+import com.sonic.fast.ai.ui.agents.ApprovalItem
+import com.sonic.fast.ai.ui.components.OpenCodeAccent
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * OpenCode's permission requests as approval-panel items: allow once, always allow (OpenCode remembers the pattern
@@ -110,8 +110,8 @@ fun openCodeModeDescription(mode: String): String = when (mode) {
 /** Icon and color of an approval mode (chip and sheet). */
 @Composable
 fun openCodeModeColor(mode: String): androidx.compose.ui.graphics.Color = when (mode) {
-    OpenCodePreferences.MODE_AUTO -> com.sonic.`super`.fast.ai.theme.AppColors.warning
-    OpenCodePreferences.MODE_DEFAULT -> com.sonic.`super`.fast.ai.theme.AppColors.accentAlt
+    OpenCodePreferences.MODE_AUTO -> com.sonic.fast.ai.theme.AppColors.warning
+    OpenCodePreferences.MODE_DEFAULT -> com.sonic.fast.ai.theme.AppColors.accentAlt
     else -> OpenCodeAccent
 }
 
@@ -173,9 +173,9 @@ fun OpenCodeControlsStrip(backend: OpenCodeChatBackend) {
         if (levels.isNotEmpty() && !binary) {
             val level = variant?.takeIf { it != "none" }
             Choice(
-                L.claude.chatControls.effort, Icons.Outlined.Speed, com.sonic.`super`.fast.ai.ui.claude.effortLabel(level), OpenCodeAccent,
+                L.claude.chatControls.effort, Icons.Outlined.Speed, com.sonic.fast.ai.ui.claude.effortLabel(level), OpenCodeAccent,
                 options = listOf<String?>(null) + levels, selected = level,
-                label = { com.sonic.`super`.fast.ai.ui.claude.effortLabel(it) }, select = { backend.setVariant(it) }
+                label = { com.sonic.fast.ai.ui.claude.effortLabel(it) }, select = { backend.setVariant(it) }
             )
         }
         if (canTurnOff || thinkingOff) {

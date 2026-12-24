@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.data.localllm
+package com.sonic.fast.ai.data.localllm
 
 import android.content.Context
 import android.os.Build
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 
 /** Where on-device models can run. */
 object LocalLlm {
@@ -12,7 +12,7 @@ object LocalLlm {
      */
     fun availableHere(context: Context): Boolean {
         val abiOk = Build.SUPPORTED_ABIS.any { it == "arm64-v8a" || it == "x86_64" }
-        val chroot = com.sonic.`super`.fast.ai.BuildConfig.HAS_CHROOT && AuthPreferences(context).isChrootModeSync()
+        val chroot = com.sonic.fast.ai.BuildConfig.HAS_CHROOT && AuthPreferences(context).isChrootModeSync()
         return abiOk && !chroot && !AuthPreferences.isRemoteEndpoint()
     }
 }

@@ -1,18 +1,18 @@
-package com.sonic.`super`.fast.ai.data.jarvis
+package com.sonic.fast.ai.data.jarvis
 
-import com.sonic.`super`.fast.ai.data.audio.speech.VoiceProvider
+import com.sonic.fast.ai.data.audio.speech.VoiceProvider
 
 import android.content.Context
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.data.agent.ChatCompletionMonitor
-import com.sonic.`super`.fast.ai.data.daemon.IdeApiClient
-import com.sonic.`super`.fast.ai.data.daemon.ProjectItem
-import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.AiModel
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.Conversation
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.data.agent.ChatCompletionMonitor
+import com.sonic.fast.ai.data.daemon.IdeApiClient
+import com.sonic.fast.ai.data.daemon.ProjectItem
+import com.sonic.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.AiModel
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.Conversation
+import com.sonic.fast.ai.domain.model.MessageRole
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -476,11 +476,11 @@ object JarvisMcp {
                     text("ok")
                 }
                 "jarvis_ignore" -> { JarvisController.onIgnored(args.optString("reason")); text("Ignored. Say nothing.") }
-                "jarvis_teams" -> text(com.sonic.`super`.fast.ai.data.teams.JarvisTeams.overview())
-                "jarvis_teams_send" -> com.sonic.`super`.fast.ai.data.teams.JarvisTeams.send(args.optString("to"), args.optString("text"),
+                "jarvis_teams" -> text(com.sonic.fast.ai.data.teams.JarvisTeams.overview())
+                "jarvis_teams_send" -> com.sonic.fast.ai.data.teams.JarvisTeams.send(args.optString("to"), args.optString("text"),
                     asTask = args.optString("as").ifBlank { "task" } != "message", title = args.optString("title").ifBlank { null })
                     .fold({ text(it) }, { error(it.message ?: "failed") })
-                "jarvis_teams_answer" -> com.sonic.`super`.fast.ai.data.teams.JarvisTeams.answer(args.optString("id"), args.optString("action"), args.optString("text"))
+                "jarvis_teams_answer" -> com.sonic.fast.ai.data.teams.JarvisTeams.answer(args.optString("id"), args.optString("action"), args.optString("text"))
                     .fold({ text(it) }, { error(it.message ?: "failed") })
                 "jarvis_help" -> text((if (textChat) JarvisSkill.commandGuide() else JarvisSkill.guide()) + "\n\n## jarvis_mcp tools\n" + JarvisSkill.catalog())
                 "jarvis_task_start" -> taskStart(args, caller)
@@ -544,7 +544,7 @@ object JarvisMcp {
                     if (u.isEmpty()) return error("url is required")
                     if (!u.startsWith("http://") && !u.startsWith("https://")) u = "https://$u"
                     withContext(Dispatchers.Main) {
-                        com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager.instance.openUrl(u, newTab = args.optBoolean("new_tab", true))
+                        com.sonic.fast.ai.ui.browser.BrowserSessionManager.instance.openUrl(u, newTab = args.optBoolean("new_tab", true))
                     }
                     vm.requestViewMode("BROWSER")
                     text("Opened $u.")
@@ -622,7 +622,7 @@ object JarvisMcp {
                     if (mode !in listOf("default", "acceptEdits", "plan", "auto", "dontAsk")) return error("Unknown mode $mode")
                     // Jarvis may make the chat stricter on its own; asking less needs the user's tap
                     if (mode != "default" && mode != "plan" &&
-                        !com.sonic.`super`.fast.ai.data.security.UserConfirm.ask(context, L.jarvis.mcp.letJarvisAskYouLess, L.jarvis.mcp.jarvisWantsToSwitchTheClaude(mode))) {
+                        !com.sonic.fast.ai.data.security.UserConfirm.ask(context, L.jarvis.mcp.letJarvisAskYouLess, L.jarvis.mcp.jarvisWantsToSwitchTheClaude(mode))) {
                         return error("The user did not allow it, so the permission mode was not changed.")
                     }
                     b.setPermissionMode(mode)
@@ -1160,27 +1160,27 @@ object JarvisMcp {
 
     private fun openSettings(args: JSONObject): JSONObject {
         val want = args.optString("section").trim().lowercase().replace(' ', '_')
-        val all = com.sonic.`super`.fast.ai.ui.settings.navigation.jarvisSettingsPages()
-        val exact = com.sonic.`super`.fast.ai.ui.settings.SettingsSection.entries.firstOrNull { it.name.equals(want, true) }
-        fun unavailable() = error(com.sonic.`super`.fast.ai.i18n.L.settings.targets.unknown(want,
-            all.filter { it != com.sonic.`super`.fast.ai.ui.settings.SettingsSection.MAIN }.joinToString { it.name.lowercase() }))
+        val all = com.sonic.fast.ai.ui.settings.navigation.jarvisSettingsPages()
+        val exact = com.sonic.fast.ai.ui.settings.SettingsSection.entries.firstOrNull { it.name.equals(want, true) }
+        fun unavailable() = error(com.sonic.fast.ai.i18n.L.settings.targets.unknown(want,
+            all.filter { it != com.sonic.fast.ai.ui.settings.SettingsSection.MAIN }.joinToString { it.name.lowercase() }))
         val alias = when (want) {
-            "theme", "dark_mode" -> com.sonic.`super`.fast.ai.ui.settings.SettingsSection.THEMES
-            "font" -> com.sonic.`super`.fast.ai.ui.settings.SettingsSection.APPEARANCE
-            "voice", "hands_free" -> com.sonic.`super`.fast.ai.ui.settings.SettingsSection.JARVIS
-            "plugins" -> com.sonic.`super`.fast.ai.ui.settings.SettingsSection.WEBVIEW_EXTENSIONS
-            "permissions", "approvals" -> com.sonic.`super`.fast.ai.ui.settings.SettingsSection.COMMANDS
-            "server", "remote" -> com.sonic.`super`.fast.ai.ui.settings.SettingsSection.SERVERS
+            "theme", "dark_mode" -> com.sonic.fast.ai.ui.settings.SettingsSection.THEMES
+            "font" -> com.sonic.fast.ai.ui.settings.SettingsSection.APPEARANCE
+            "voice", "hands_free" -> com.sonic.fast.ai.ui.settings.SettingsSection.JARVIS
+            "plugins" -> com.sonic.fast.ai.ui.settings.SettingsSection.WEBVIEW_EXTENSIONS
+            "permissions", "approvals" -> com.sonic.fast.ai.ui.settings.SettingsSection.COMMANDS
+            "server", "remote" -> com.sonic.fast.ai.ui.settings.SettingsSection.SERVERS
             else -> null
         }
         val s = exact ?: alias
             ?: all.firstOrNull { it.title.lowercase().contains(want.replace('_', ' ')) }
             ?: all.firstOrNull { it.name.lowercase().contains(want) || want.contains(it.name.lowercase()) }
             ?: return unavailable()
-        if (s !in all && (exact == null || s !in com.sonic.`super`.fast.ai.ui.settings.navigation.jarvisSettingsPages(includeDefaults = true)))
+        if (s !in all && (exact == null || s !in com.sonic.fast.ai.ui.settings.navigation.jarvisSettingsPages(includeDefaults = true)))
             return unavailable()
         JarvisController.requestSettings(s.name)
-        return text(com.sonic.`super`.fast.ai.i18n.L.settings.targets.opened(s.title))
+        return text(com.sonic.fast.ai.i18n.L.settings.targets.opened(s.title))
     }
 
     private fun windowJson(usedFraction: Double, resetMs: Long?, label: String): JSONObject = JSONObject().apply {
@@ -1241,7 +1241,7 @@ object JarvisMcp {
         if ((which == "all" || which == "codex") && AgentKind.CODEX in vm.enabledAgents.value) {
             if (refresh) vm.codexBackend.refreshRateLimits()
             val limits = vm.codexBackend.rateLimits.value
-            fun win(w: com.sonic.`super`.fast.ai.data.agent.codex.CodexLimitWindow?): Any = w?.let {
+            fun win(w: com.sonic.fast.ai.data.agent.codex.CodexLimitWindow?): Any = w?.let {
                 val mins = it.windowMinutes
                 val label = when {
                     mins == null -> "limit"
@@ -1539,19 +1539,19 @@ object JarvisMcp {
             choice("theme_mode", "Light, dark or follow the system", false, listOf("LIGHT", "DARK", "SYSTEM"), { vm.themeMode.value }, { vm.setThemeMode(it) }),
             Setting("theme", "Eta light or dark. Use theme_mode to follow the system.",
                 "eta_light|eta_dark", false,
-                get = { com.sonic.`super`.fast.ai.theme.ThemeManager.current.let { "${it.id} (${it.name}, ${if (it.dark) "dark" else "light"})" } },
+                get = { com.sonic.fast.ai.theme.ThemeManager.current.let { "${it.id} (${it.name}, ${if (it.dark) "dark" else "light"})" } },
                 set = { v ->
-                    val t = com.sonic.`super`.fast.ai.theme.ThemeManager.find(v)
-                    if (t != null) { com.sonic.`super`.fast.ai.theme.ThemeManager.select(t); null }
+                    val t = com.sonic.fast.ai.theme.ThemeManager.find(v)
+                    if (t != null) { com.sonic.fast.ai.theme.ThemeManager.select(t); null }
                     else "No theme \"$v\". Themes: ${com.sonic.super.fast.ai.theme.ThemeManager.all().joinToString { "${it.name} (${it.id})" }}"
                 }),
             Setting("app_language", "The app's language by id or name (en = English). Translating: the language_mcp tools.",
                 "en|or a language's id or name", false,
-                get = { com.sonic.`super`.fast.ai.i18n.LanguageManager.load(com.sonic.`super`.fast.ai.i18n.LanguageManager.currentId)?.let { "${it.id} (${it.name})" } },
+                get = { com.sonic.fast.ai.i18n.LanguageManager.load(com.sonic.fast.ai.i18n.LanguageManager.currentId)?.let { "${it.id} (${it.name})" } },
                 set = { v ->
-                    val lang = com.sonic.`super`.fast.ai.i18n.LanguageManager.find(v)
-                    if (lang != null && com.sonic.`super`.fast.ai.i18n.LanguageManager.apply(lang.id)) null
-                    else "No language \"$v\". Languages: " + com.sonic.`super`.fast.ai.i18n.LanguageManager.refreshList().joinToString { "${it.name} (${it.id})" }
+                    val lang = com.sonic.fast.ai.i18n.LanguageManager.find(v)
+                    if (lang != null && com.sonic.fast.ai.i18n.LanguageManager.apply(lang.id)) null
+                    else "No language \"$v\". Languages: " + com.sonic.fast.ai.i18n.LanguageManager.refreshList().joinToString { "${it.name} (${it.id})" }
                 }),
             Setting("chat_font_scale", "Chat text size", "0.8-1.6", false, get = { vm.chatFontScale.first() }, set = { v ->
                 val n = v.trim().removeSuffix("x").toFloatOrNull()
@@ -1892,10 +1892,10 @@ object JarvisMcp {
 
     /** "notes", "group/notes", "group/sub/notes", "https://<host>/group/notes(.git)" → clone URL and optional repo. */
     private fun findGitLabRepo(
-        repos: List<com.sonic.`super`.fast.ai.data.gitlab.GitLabManager.Repo>,
+        repos: List<com.sonic.fast.ai.data.gitlab.GitLabManager.Repo>,
         wanted: String,
         host: String
-    ): Pair<String, com.sonic.`super`.fast.ai.data.gitlab.GitLabManager.Repo?>? {
+    ): Pair<String, com.sonic.fast.ai.data.gitlab.GitLabManager.Repo?>? {
         val w = wanted.trim().removeSuffix("/").removeSuffix(".git")
         val name = w.removePrefix("https://").removePrefix("http://").removePrefix("$host/")
         val hit = repos.firstOrNull { it.fullName.equals(name, true) }
@@ -1911,7 +1911,7 @@ object JarvisMcp {
         gitlabProblem(context)?.let { return error(it) }
         val wanted = args.optString("repo").trim()
         if (wanted.isEmpty()) return error("repo is required")
-        val gl = com.sonic.`super`.fast.ai.data.gitlab.GitLabManager
+        val gl = com.sonic.fast.ai.data.gitlab.GitLabManager
         val repos = gl.reposNow().getOrDefault(emptyList())
         val (url, repo) = findGitLabRepo(repos, wanted, gl.state.value.host) ?: run {
             val close = repos.filter { it.name.contains(wanted.take(4), true) }.take(5).joinToString { it.fullName }
@@ -1945,7 +1945,7 @@ object JarvisMcp {
         }
         val remote = args.optString("remote").trim().ifEmpty { "origin" }
         if (!remote.matches(Regex("[A-Za-z0-9_.-]+"))) return error("remote may only use letters, numbers, '.', '_' and '-'")
-        val result = com.sonic.`super`.fast.ai.data.gitlab.GitLabManager.createRepoNow(
+        val result = com.sonic.fast.ai.data.gitlab.GitLabManager.createRepoNow(
             name = name,
             private = args.optBoolean("private", true),
             description = args.optString("description").trim().takeIf { it.isNotEmpty() },
@@ -1997,11 +1997,11 @@ object JarvisMcp {
         if (f.startsWith("/") || f.startsWith("~")) return f to f.substringAfterLast('/')
         if (project != null && f.contains('/')) {
             val p = project.path.trimEnd('/') + "/" + f.removePrefix("./")
-            if (com.sonic.`super`.fast.ai.data.files.FileExplorerApi.stat(p).isSuccess) return p to f.substringAfterLast('/')
+            if (com.sonic.fast.ai.data.files.FileExplorerApi.stat(p).isSuccess) return p to f.substringAfterLast('/')
         }
         // just a name: search the project's files by name on the bridge (no full file tree download)
         val root = project?.path ?: return null
-        val files = com.sonic.`super`.fast.ai.data.files.FileExplorerApi.searchFileNames(root, f.substringAfterLast('/'), limit = 200)
+        val files = com.sonic.fast.ai.data.files.FileExplorerApi.searchFileNames(root, f.substringAfterLast('/'), limit = 200)
         val lower = f.lowercase()
         val hit = files.firstOrNull { it.name.equals(f, true) }
             ?: files.firstOrNull { it.path.lowercase().endsWith("/$lower") }
@@ -2018,10 +2018,10 @@ object JarvisMcp {
             if (IdeDaemonManager.activeProject.value?.path != p.path) { IdeDaemonManager.setActiveProject(p); vm.onProjectChanged(p.path) }
         }
         val (path, name) = resolveFile(file) ?: return error("Could not find \"$file\" in the active project. Open the right project first.")
-        when (val r = com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.open(path, name, -1)) {
-            is com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.Outcome.Opened -> Unit
-            is com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.Outcome.NeedsConfirm -> return error("$name is a binary file and cannot be opened in the editor.")
-            is com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.Outcome.Failed -> return error(r.message)
+        when (val r = com.sonic.fast.ai.data.files.IdeFileLauncher.open(path, name, -1)) {
+            is com.sonic.fast.ai.data.files.IdeFileLauncher.Outcome.Opened -> Unit
+            is com.sonic.fast.ai.data.files.IdeFileLauncher.Outcome.NeedsConfirm -> return error("$name is a binary file and cannot be opened in the editor.")
+            is com.sonic.fast.ai.data.files.IdeFileLauncher.Outcome.Failed -> return error(r.message)
         }
         if (args.optBoolean("show_ide", true)) vm.requestViewMode("IDE")
         return text("Opened $name.")

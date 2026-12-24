@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.browser
+package com.sonic.fast.ai.ui.browser
 
 import org.junit.Assert.assertEquals
 import org.junit.Rule

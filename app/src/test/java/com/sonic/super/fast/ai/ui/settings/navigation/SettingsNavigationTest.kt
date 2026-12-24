@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.ui.settings.navigation
+package com.sonic.fast.ai.ui.settings.navigation
 
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.ui.claude.ClaudeSettingsPage
-import com.sonic.`super`.fast.ai.ui.codex.CodexSettingsPage
-import com.sonic.`super`.fast.ai.ui.dsh.DshSettingsPage
-import com.sonic.`super`.fast.ai.ui.opencode.OpenCodeSettingsPage
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.`super`.fast.ai.ui.settings.chain
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchTarget
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.ui.claude.ClaudeSettingsPage
+import com.sonic.fast.ai.ui.codex.CodexSettingsPage
+import com.sonic.fast.ai.ui.dsh.DshSettingsPage
+import com.sonic.fast.ai.ui.opencode.OpenCodeSettingsPage
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.chain
+import com.sonic.fast.ai.ui.settings.search.SearchTarget
 import androidx.compose.runtime.mutableStateOf
 import org.junit.Assert.*
 import org.junit.Test

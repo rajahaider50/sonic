@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.settings
+package com.sonic.fast.ai.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -54,20 +54,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.`super`.fast.ai.data.skills.AgentSkillDto
-import com.sonic.`super`.fast.ai.data.skills.AgentSkillsClient
-import com.sonic.`super`.fast.ai.data.skills.RepoSkillsInspectResponse
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.theme.QuotaAmber
-import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
-import com.sonic.`super`.fast.ai.ui.components.ChatToastType
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
-import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.fast.ai.data.skills.AgentSkillDto
+import com.sonic.fast.ai.data.skills.AgentSkillsClient
+import com.sonic.fast.ai.data.skills.RepoSkillsInspectResponse
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.theme.QuotaAmber
+import com.sonic.fast.ai.ui.claude.ClaudeCard
+import com.sonic.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.ChatToastType
+import com.sonic.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.ui.components.toggleRowSemantics
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.components.SettingsRule
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.ui.settings.components.SettingsRule
 import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.saveable.rememberSaveable
 
@@ -124,7 +124,7 @@ fun AgentSkillsPanel(agent: AgentKind, onEditing: (Boolean, Boolean) -> Unit = {
     var installing by remember { mutableStateOf(false) }
 
     if (agent != AgentKind.AGY) {
-        com.sonic.`super`.fast.ai.ui.settings.agents.AgentEditGuard(source.isNotBlank() && !installing) {
+        com.sonic.fast.ai.ui.settings.agents.AgentEditGuard(source.isNotBlank() && !installing) {
             source = ""
             found = null
             picked.clear()
@@ -532,7 +532,7 @@ internal fun SkillMarkdown(folder: String, name: String, description: String, cl
     }
     var content by remember(file) { mutableStateOf<String?>(null) }
     LaunchedEffect(file) {
-        content = if (folder.isBlank()) "" else com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.readFile(file).orEmpty()
+        content = if (folder.isBlank()) "" else com.sonic.fast.ai.data.daemon.IdeApiClient.readFile(file).orEmpty()
     }
     AlertDialog(onDismissRequest = close, title = { Text(name) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -542,7 +542,7 @@ internal fun SkillMarkdown(folder: String, name: String, description: String, cl
             when {
                 markdown == null -> Text(L.common.loading)
                 markdown.isBlank() -> Text(L.settings.skillsAndPlugins.noMarkdownContentFoundInSkill)
-                else -> com.sonic.`super`.fast.ai.ui.components.MarkdownContent(content = markdown)
+                else -> com.sonic.fast.ai.ui.components.MarkdownContent(content = markdown)
             }
         }
     }, confirmButton = { TextButton(close) { Text(L.common.close) } })

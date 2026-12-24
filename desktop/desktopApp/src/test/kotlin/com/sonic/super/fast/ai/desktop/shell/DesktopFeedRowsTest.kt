@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.desktop.shell
+package com.sonic.fast.ai.desktop.shell
 
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.domain.model.MessageRole
-import com.sonic.`super`.fast.ai.domain.model.ToolCall
-import com.sonic.`super`.fast.ai.ui.chat.FeedWindowState
-import com.sonic.`super`.fast.ai.ui.components.MarkdownBlock
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.domain.model.MessageRole
+import com.sonic.fast.ai.domain.model.ToolCall
+import com.sonic.fast.ai.ui.chat.FeedWindowState
+import com.sonic.fast.ai.ui.components.MarkdownBlock
 import org.junit.Assert.*
 import org.junit.Test
 

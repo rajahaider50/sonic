@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.netcap
+package com.sonic.fast.ai.ui.netcap
 
-import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,12 +24,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.netcap.ApiClient
-import com.sonic.`super`.fast.ai.data.netcap.ApiRow
-import com.sonic.`super`.fast.ai.data.netcap.NetRow
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.data.netcap.ApiClient
+import com.sonic.fast.ai.data.netcap.ApiRow
+import com.sonic.fast.ai.data.netcap.NetRow
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.ui.components.AppToastHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -222,7 +222,7 @@ internal fun ApiRunnerScreen(startId: String?) {
         scope.launch {
             dataFile = withContext(Dispatchers.IO) {
                 runCatching {
-                    val dir = File(com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context), ".sonic/apis/files").apply { mkdirs() }
+                    val dir = File(com.sonic.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context), ".sonic/apis/files").apply { mkdirs() }
                     val name = context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null } ?: "data.csv"
                     val dst = File(dir, "data-" + name.replace(Regex("[^A-Za-z0-9._-]"), "_"))
                     context.contentResolver.openInputStream(uri)?.use { i -> dst.outputStream().use { i.copyTo(it) } }
@@ -531,18 +531,18 @@ internal fun SaveToApisDialog(r: NetRow, onDismiss: () -> Unit) {
 internal fun ApiFolderScreen(id: String) {
     val host = LocalNetHost.current
     val scope = rememberCoroutineScope()
-    val d = remember { com.sonic.`super`.fast.ai.data.netcap.ApiDraft() }
+    val d = remember { com.sonic.fast.ai.data.netcap.ApiDraft() }
     var raw by remember { mutableStateOf<JSONObject?>(null) }
     val vars = remember { mutableStateListOf<ApiRow>() }
     var kind by remember { mutableStateOf("folder") }
     var part by remember { mutableIntStateOf(0) } // 0 auth, 1 variables, 2 scripts, 3 notes
     LaunchedEffect(id) {
-        val o = netTry { com.sonic.`super`.fast.ai.data.netcap.NetcapApi.get("/v1/api/item", mapOf("id" to id)) } ?: return@LaunchedEffect
+        val o = netTry { com.sonic.fast.ai.data.netcap.NetcapApi.get("/v1/api/item", mapOf("id" to id)) } ?: return@LaunchedEffect
         kind = o.optString("kind", "folder")
         val data = o.optJSONObject("data") ?: JSONObject()
         raw = data
         d.load(JSONObject(data.toString()).put("docs", data.optString("description")))
-        vars.clear(); com.sonic.`super`.fast.ai.data.netcap.objectsOf(data.optJSONArray("variables")).forEach { vars.add(ApiRow.parse(it)) }
+        vars.clear(); com.sonic.fast.ai.data.netcap.objectsOf(data.optJSONArray("variables")).forEach { vars.add(ApiRow.parse(it)) }
     }
     fun save() {
         val base = raw ?: return

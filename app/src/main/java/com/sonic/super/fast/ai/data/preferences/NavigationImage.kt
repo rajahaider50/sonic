@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.preferences
+package com.sonic.fast.ai.data.preferences
 
 import android.content.Context
 import android.graphics.Bitmap

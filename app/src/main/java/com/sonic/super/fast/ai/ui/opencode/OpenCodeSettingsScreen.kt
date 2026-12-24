@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.opencode
+package com.sonic.fast.ai.ui.opencode
 
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.components.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -81,33 +81,33 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeCustomModel
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeCustomProvider
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodePreferences
-import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState
-import com.sonic.`super`.fast.ai.data.agent.opencode.a
-import com.sonic.`super`.fast.ai.data.agent.opencode.obj
-import com.sonic.`super`.fast.ai.data.agent.opencode.str
-import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
-import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
-import com.sonic.`super`.fast.ai.ui.components.ChatToastType
-import com.sonic.`super`.fast.ai.ui.components.OpenCodeAccent
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeChatBackend
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeCustomModel
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeCustomProvider
+import com.sonic.fast.ai.data.agent.opencode.OpenCodePreferences
+import com.sonic.fast.ai.data.agent.opencode.OpenCodeState
+import com.sonic.fast.ai.data.agent.opencode.a
+import com.sonic.fast.ai.data.agent.opencode.obj
+import com.sonic.fast.ai.data.agent.opencode.str
+import com.sonic.fast.ai.ui.claude.ClaudeCard
+import com.sonic.fast.ai.ui.components.AppToastHelper
+import com.sonic.fast.ai.ui.components.ChatToastType
+import com.sonic.fast.ai.ui.components.OpenCodeAccent
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.agents.ProviderPart
-import com.sonic.`super`.fast.ai.ui.settings.agents.ProviderParts
-import com.sonic.`super`.fast.ai.ui.settings.agents.rememberEditorClose
-import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.agents.ProviderPart
+import com.sonic.fast.ai.ui.settings.agents.ProviderParts
+import com.sonic.fast.ai.ui.settings.agents.rememberEditorClose
+import com.sonic.fast.ai.ui.components.mergedIntoRow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.selection.selectable
 
 private fun toast(msg: String, ok: Boolean = true) =
@@ -138,7 +138,7 @@ fun OpenCodeSettingsScreen(
             Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            com.sonic.`super`.fast.ai.ui.settings.AgentSkillsPanel(com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE)
+            com.sonic.fast.ai.ui.settings.AgentSkillsPanel(com.sonic.fast.ai.domain.model.AgentKind.OPENCODE)
         }
         return
     }
@@ -167,24 +167,24 @@ fun OpenCodeSettingsScreen(
         loading = false
     }
 
-    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
+    if (com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
         if (page == OpenCodeSettingsPage.SERVER) backend.refreshCliJob()
         if (page == OpenCodeSettingsPage.SERVER || page == OpenCodeSettingsPage.PROVIDERS) reload()
     }
     val job by backend.cliJob.collectAsState()
     val jobRunning = job?.running == true
     // a finished install changes everything on this page
-    if (page == OpenCodeSettingsPage.SERVER && com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(jobRunning) { if (!jobRunning && job != null) reload() }
+    if (page == OpenCodeSettingsPage.SERVER && com.sonic.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(jobRunning) { if (!jobRunning && job != null) reload() }
 
     Column(
         Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        if (page == OpenCodeSettingsPage.SERVER) com.sonic.`super`.fast.ai.ui.settings.agents.AgentTarget(L.drawer.chatHistoryDrawer.opencode)
+        if (page == OpenCodeSettingsPage.SERVER) com.sonic.fast.ai.ui.settings.agents.AgentTarget(L.drawer.chatHistoryDrawer.opencode)
         // ---- server
         if (page == OpenCodeSettingsPage.SERVER) ClaudeCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                com.sonic.`super`.fast.ai.ui.agents.AgentMark(com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE, size = 40.dp)
+                com.sonic.fast.ai.ui.agents.AgentMark(com.sonic.fast.ai.domain.model.AgentKind.OPENCODE, size = 40.dp)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(L.drawer.chatHistoryDrawer.opencode, fontWeight = FontWeight.Bold, fontSize = 15.sp)
@@ -233,7 +233,7 @@ fun OpenCodeSettingsScreen(
                         CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = OpenCodeAccent)
                     }
                 }
-                job?.let { j -> com.sonic.`super`.fast.ai.ui.settings.agents.AgentJob(j.kind, j.running, j.exit_code, j.log) }
+                job?.let { j -> com.sonic.fast.ai.ui.settings.agents.AgentJob(j.kind, j.running, j.exit_code, j.log) }
                 if (state == OpenCodeState.NOT_INSTALLED) {
                     Text(
                         L.settings.agents.manualInstall + "\n" + "curl -fsSL https://opencode.ai/v2/install | bash",
@@ -275,7 +275,7 @@ fun OpenCodeSettingsScreen(
             }
         }
         if (page == OpenCodeSettingsPage.SERVER && status?.installed == true) {
-            com.sonic.`super`.fast.ai.ui.agents.AgentUninstallCard(
+            com.sonic.fast.ai.ui.agents.AgentUninstallCard(
                 agentName = L.drawer.chatHistoryDrawer.opencode,
                 jobRunning = jobRunning,
                 uninstalling = jobRunning && job?.kind == "uninstall",
@@ -321,7 +321,7 @@ fun OpenCodeSettingsScreen(
         )) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 agents.ifEmpty {
-                    listOf(com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeAgent("build", "build", ""), com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeAgent("plan", "plan", ""))
+                    listOf(com.sonic.fast.ai.data.agent.opencode.OpenCodeAgent("build", "build", ""), com.sonic.fast.ai.data.agent.opencode.OpenCodeAgent("plan", "plan", ""))
                 }.forEach { a ->
                     FilterChip(selected = defaultAgent == a.id, onClick = { backend.prefs.setAgent(a.id) }, label = { Text(a.name.replaceFirstChar { it.uppercase() }) })
                 }
@@ -336,7 +336,7 @@ fun OpenCodeSettingsScreen(
 
         // ---- response timeout (top of Providers page, where API providers live)
         if (page == OpenCodeSettingsPage.PROVIDERS) {
-            com.sonic.`super`.fast.ai.ui.agents.AgentTimeoutCard(
+            com.sonic.fast.ai.ui.agents.AgentTimeoutCard(
                 seconds = responseTimeoutSec,
                 presets = listOf(90, 180, 300, 600, 900, 1800, 0),
                 zeroLabel = L.common.off,
@@ -756,7 +756,7 @@ private fun ModelCapabilityChips(model: OpenCodeCustomModel, onChange: (OpenCode
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 CUSTOM_EFFORT_LEVELS.forEach { level ->
                     val on = level in active
-                    val label = if (level == "none") L.common.off else com.sonic.`super`.fast.ai.ui.claude.effortLabel(level).replace("Extra high", "X-high")
+                    val label = if (level == "none") L.common.off else com.sonic.fast.ai.ui.claude.effortLabel(level).replace("Extra high", "X-high")
                     FilterChip(
                         selected = on,
                         onClick = {

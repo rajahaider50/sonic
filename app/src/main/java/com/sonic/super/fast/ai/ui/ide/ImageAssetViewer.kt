@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.ide
+package com.sonic.fast.ai.ui.ide
 
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
@@ -29,7 +29,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -58,7 +58,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.net.URLEncoder
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 @Composable
 fun ImageAssetViewer(
@@ -134,8 +134,8 @@ fun ImageAssetViewer(
             .background(
                 when (bgMode) {
                     1 -> Color.White
-                    2 -> com.sonic.`super`.fast.ai.theme.AppColors.editorBg
-                    else -> com.sonic.`super`.fast.ai.theme.AppColors.editorBg
+                    2 -> com.sonic.fast.ai.theme.AppColors.editorBg
+                    else -> com.sonic.fast.ai.theme.AppColors.editorBg
                 }
             )
     ) {
@@ -211,7 +211,7 @@ fun ImageAssetViewer(
                 .padding(12.dp)
                 .fillMaxWidth(0.92f),
             shape = RoundedCornerShape(10.dp),
-            color = com.sonic.`super`.fast.ai.theme.AppColors.editorPanel.copy(alpha = 0.93f),
+            color = com.sonic.fast.ai.theme.AppColors.editorPanel.copy(alpha = 0.93f),
             tonalElevation = 6.dp
         ) {
             Row(
@@ -330,8 +330,8 @@ private fun CheckerboardCanvas(modifier: Modifier = Modifier) {
         val squareSize = 16.dp.toPx()
         val cols = (size.width / squareSize).toInt() + 1
         val rows = (size.height / squareSize).toInt() + 1
-        val dark = com.sonic.`super`.fast.ai.theme.AppColors.editorPanel
-        val light = com.sonic.`super`.fast.ai.theme.AppColors.editorLine
+        val dark = com.sonic.fast.ai.theme.AppColors.editorPanel
+        val light = com.sonic.fast.ai.theme.AppColors.editorLine
 
         for (c in 0 until cols) {
             for (r in 0 until rows) {

@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.agent.codex
+package com.sonic.fast.ai.data.agent.codex
 
-import com.sonic.`super`.fast.ai.data.memory.readChatPage
-import com.sonic.`super`.fast.ai.data.agent.opencode.bool
-import com.sonic.`super`.fast.ai.data.agent.opencode.long
-import com.sonic.`super`.fast.ai.data.agent.opencode.o
-import com.sonic.`super`.fast.ai.data.agent.opencode.obj
-import com.sonic.`super`.fast.ai.data.agent.opencode.str
+import com.sonic.fast.ai.data.memory.readChatPage
+import com.sonic.fast.ai.data.agent.opencode.bool
+import com.sonic.fast.ai.data.agent.opencode.long
+import com.sonic.fast.ai.data.agent.opencode.o
+import com.sonic.fast.ai.data.agent.opencode.obj
+import com.sonic.fast.ai.data.agent.opencode.str
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.trySendBlocking
@@ -73,7 +73,7 @@ private data class SimpleResponse(val success: Boolean = false, val error: Strin
 data class CodexTurnMeta(
     val model: String?,
     val effort: String?,
-    val usage: com.sonic.`super`.fast.ai.domain.model.TokenUsage?,
+    val usage: com.sonic.fast.ai.domain.model.TokenUsage?,
     val durationMs: Long?
 )
 
@@ -249,7 +249,7 @@ class CodexBridgeClient(
                     usage = u?.let {
                         val input = it.long("input_tokens") ?: 0
                         val cached = it.long("cached_input_tokens") ?: 0
-                        com.sonic.`super`.fast.ai.domain.model.TokenUsage(
+                        com.sonic.fast.ai.domain.model.TokenUsage(
                             promptTokens = (input - cached).coerceAtLeast(0).toInt(),
                             outputTokens = (it.long("output_tokens") ?: 0).toInt(),
                             cachedTokens = cached.toInt(),
@@ -276,9 +276,9 @@ class CodexBridgeClient(
     }
 
     /** Inspects what uninstalling Codex will remove (binary/package size/paths and optional ~/.codex data). */
-    suspend fun uninstallInfo(): Result<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo> = runCatching {
+    suspend fun uninstallInfo(): Result<com.sonic.fast.ai.ui.agents.AgentUninstallInfo> = runCatching {
         val text = execute(Request.Builder().url(url("/cli/uninstall-info")).get().build())
-        val info = CodexJson.decodeFromString<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo>(text)
+        val info = CodexJson.decodeFromString<com.sonic.fast.ai.ui.agents.AgentUninstallInfo>(text)
         if (info.success && !info.installed && info.reason.isBlank() && info.method.isBlank()) {
             error("The bridge is older than the app (no Codex uninstall). Update the bridge.")
         }

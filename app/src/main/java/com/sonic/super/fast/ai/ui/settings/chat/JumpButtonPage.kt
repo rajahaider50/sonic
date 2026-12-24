@@ -1,10 +1,10 @@
-package com.sonic.`super`.fast.ai.ui.settings.chat
+package com.sonic.fast.ai.ui.settings.chat
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.ui.components.chatSymbolVector
-import com.sonic.`super`.fast.ai.ui.chat.jumpPlacement
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.ui.settings.SettingsSection
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.ui.components.chatSymbolVector
+import com.sonic.fast.ai.ui.chat.jumpPlacement
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -13,9 +13,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import com.sonic.`super`.fast.ai.ui.settings.components.*
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.data.preferences.*
+import com.sonic.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.data.preferences.*
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -34,9 +34,9 @@ private fun formatJumpDelay(delayMs: Long): String = when {
 
 @Composable
 internal fun JumpButtonPage(onDismiss: () -> Unit) {
-    val config by com.sonic.`super`.fast.ai.data.preferences.JumpButtonSetting.config.collectAsState()
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(
-        config.position == com.sonic.`super`.fast.ai.data.preferences.JumpButtonPosition.CENTER,
+    val config by com.sonic.fast.ai.data.preferences.JumpButtonSetting.config.collectAsState()
+    com.sonic.fast.ai.ui.settings.search.searchDependency(
+        config.position == com.sonic.fast.ai.data.preferences.JumpButtonPosition.CENTER,
         "settings.dialog.jumpButtonPosition", L.settings.dialog.jumpButtonPosition
     ) { it == "settings.personal.edge" }
     var previewIdle by remember(config.idleDelayMs) { mutableStateOf(false) }
@@ -47,10 +47,10 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
         animationSpec = tween(if (effectivePreviewIdle) 220 else 90),
         label = "Jump preview alpha"
     )
-    val defaultConfig = remember { com.sonic.`super`.fast.ai.data.preferences.JumpButtonConfig() }
+    val defaultConfig = remember { com.sonic.fast.ai.data.preferences.JumpButtonConfig() }
 
     var trial by remember(config) { mutableStateOf(false) }
-    val ready = com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current
+    val ready = com.sonic.fast.ai.ui.settings.LocalSettingsReady.current
     LaunchedEffect(trial, ready) {
         if (trial && ready) {
             previewIdle = false
@@ -61,7 +61,7 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
             trial = false
         }
     }
-    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!idleFadeActive, "settings.dialog.jumpButtonFadeAfter",
+    com.sonic.fast.ai.ui.settings.search.searchDependency(!idleFadeActive, "settings.dialog.jumpButtonFadeAfter",
         L.settings.dialog.jumpButtonFadeAfter) { it == "settings.alpha.tryFade" }
     val preview: @Composable () -> Unit = {
         SettingsCardRow {
@@ -96,8 +96,8 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
             }
             SettingsRule()
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                if (config.position != com.sonic.`super`.fast.ai.data.preferences.JumpButtonPosition.CENTER) {
-                    val sideLabel = if (config.position == com.sonic.`super`.fast.ai.data.preferences.JumpButtonPosition.LEFT) {
+                if (config.position != com.sonic.fast.ai.data.preferences.JumpButtonPosition.CENTER) {
+                    val sideLabel = if (config.position == com.sonic.fast.ai.data.preferences.JumpButtonPosition.LEFT) {
                         L.settings.dialog.jumpButtonFromLeftEdge
                     } else {
                         L.settings.dialog.jumpButtonFromRightEdge
@@ -111,7 +111,7 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
                         steps = 23,
                         onValueChange = { v ->
                             val snapped = ((v / 2f).roundToInt() * 2).coerceIn(0, 48)
-                            com.sonic.`super`.fast.ai.data.preferences.JumpButtonSetting.update(config.copy(sideOffsetDp = snapped))
+                            com.sonic.fast.ai.data.preferences.JumpButtonSetting.update(config.copy(sideOffsetDp = snapped))
                         }
                     )
                 }
@@ -127,7 +127,7 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
                     steps = 23,
                     onValueChange = { v ->
                         val snapped = ((v / 2f).roundToInt() * 2).coerceIn(0, 48)
-                        com.sonic.`super`.fast.ai.data.preferences.JumpButtonSetting.update(config.copy(bottomOffsetDp = snapped))
+                        com.sonic.fast.ai.data.preferences.JumpButtonSetting.update(config.copy(bottomOffsetDp = snapped))
                     }
                 )
             }
@@ -145,7 +145,7 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
                     onValueChange = { v ->
                         previewIdle = false
                         val snapped = ((v * 20f).roundToInt() / 20f).coerceIn(0.5f, 1f)
-                        com.sonic.`super`.fast.ai.data.preferences.JumpButtonSetting.update(config.copy(defaultOpacity = snapped))
+                        com.sonic.fast.ai.data.preferences.JumpButtonSetting.update(config.copy(defaultOpacity = snapped))
                     }
                 )
 
@@ -161,7 +161,7 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
                     onValueChange = { v ->
                         val snapped = ((v * 20f).roundToInt() / 20f).coerceIn(0.25f, 1f)
                         previewIdle = snapped < 1f && config.idleDelayMs > 0L
-                        com.sonic.`super`.fast.ai.data.preferences.JumpButtonSetting.update(config.copy(idleOpacity = snapped))
+                        com.sonic.fast.ai.data.preferences.JumpButtonSetting.update(config.copy(idleOpacity = snapped))
                     }
                 )
 
@@ -180,7 +180,7 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
                         val units = v.roundToInt().coerceIn(0, 20)
                         val ms = units * 500L
                         if (ms == 0L) previewIdle = false
-                        com.sonic.`super`.fast.ai.data.preferences.JumpButtonSetting.update(config.copy(idleDelayMs = ms))
+                        com.sonic.fast.ai.data.preferences.JumpButtonSetting.update(config.copy(idleDelayMs = ms))
                     }
                 )
             }

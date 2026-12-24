@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.components.pet.pack
+package com.sonic.fast.ai.ui.components.pet.pack
 
 import android.animation.ValueAnimator
 import android.content.BroadcastReceiver
@@ -10,7 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
-import com.sonic.`super`.fast.ai.data.attention.AttentionHub
+import com.sonic.fast.ai.data.attention.AttentionHub
 import kotlinx.coroutines.launch
 import java.util.concurrent.CopyOnWriteArraySet
 
@@ -113,7 +113,7 @@ internal object PackSignals {
                 for (c in chats.values) {
                     if (c.state != AttentionHub.WORKING) continue
                     // Teams feeds the pet its own way: its members' chats are not counted here
-                    if (com.sonic.`super`.fast.ai.data.agent.HiddenChats.isQuiet(c.id)) continue
+                    if (com.sonic.fast.ai.data.agent.HiddenChats.isQuiet(c.id)) continue
                     run++
                     val step = c.step ?: continue
                     when {

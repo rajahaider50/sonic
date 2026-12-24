@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.browser
+package com.sonic.fast.ai.ui.browser
 
 /** Input and viewport control shared by all browser extensions. */
 object BrowserAutomationScripts {

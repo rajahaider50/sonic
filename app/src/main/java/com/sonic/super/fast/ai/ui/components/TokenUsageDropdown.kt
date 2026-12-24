@@ -1,11 +1,11 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, ChatStatsPopover.kt, 2026-12-16, GPL-3.0.
 // Sonic reports per-reply counts and provider details, including individual calls.
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.data.preferences.ReplyCostSetting
-import com.sonic.`super`.fast.ai.domain.model.TokenUsage
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.fast.ai.data.preferences.ReplyCostSetting
+import com.sonic.fast.ai.domain.model.TokenUsage
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.ChatType
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

@@ -1,14 +1,14 @@
 // Material drawer behavior from Sonic b57fddc7. The sidebar contents keep the
 // Phase 6 design, with their own safe insets and solid controls.
-package com.sonic.`super`.fast.ai.ui.drawer
+package com.sonic.fast.ai.ui.drawer
 
-import com.sonic.`super`.fast.ai.ui.components.LocalChatKey
-import com.sonic.`super`.fast.ai.ui.components.LocalChatLive
-import com.sonic.`super`.fast.ai.ui.components.LocalChatOverlays
-import com.sonic.`super`.fast.ai.ui.components.LocalChatPage
-import com.sonic.`super`.fast.ai.ui.components.LocalChatScene
-import com.sonic.`super`.fast.ai.ui.components.LocalNavigationGlass
-import com.sonic.`super`.fast.ai.ui.components.hiddenWhileOffscreen
+import com.sonic.fast.ai.ui.components.LocalChatKey
+import com.sonic.fast.ai.ui.components.LocalChatLive
+import com.sonic.fast.ai.ui.components.LocalChatOverlays
+import com.sonic.fast.ai.ui.components.LocalChatPage
+import com.sonic.fast.ai.ui.components.LocalChatScene
+import com.sonic.fast.ai.ui.components.LocalNavigationGlass
+import com.sonic.fast.ai.ui.components.hiddenWhileOffscreen
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets

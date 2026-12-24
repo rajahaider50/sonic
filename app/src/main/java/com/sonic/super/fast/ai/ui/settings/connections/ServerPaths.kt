@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.ui.settings.connections
+package com.sonic.fast.ai.ui.settings.connections
 
-import com.sonic.`super`.fast.ai.ui.settings.*
-import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.`super`.fast.ai.ui.settings.navigation.*
-import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.fast.ai.ui.settings.*
+import com.sonic.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.fast.ai.ui.settings.navigation.*
+import com.sonic.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.fast.ai.data.local.chroot.ChrootManager
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.runtime.*
-import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.fast.ai.ui.settings.components.*
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,9 +35,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.RemoteServerManager
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.RemoteServerManager
+import com.sonic.fast.ai.i18n.L
 
 @Composable
 internal fun ServerDraft.Paths() {
@@ -99,7 +99,7 @@ internal fun ServerDraft.Paths() {
                     }
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(chrootBridgeBin, { chrootBridgeBin = it; saveFeedback = null }, label = { Text(L.settings.serversSettings.ideBridge) },
-                        placeholder = { Text(com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.BRIDGE_IN_CHROOT) }, modifier = Modifier.searchableSetting(SettingsSection.SERVER_PATHS, L.settings.serversSettings.ideBridge).fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(com.sonic.fast.ai.data.local.chroot.ChrootManager.BRIDGE_IN_CHROOT) }, modifier = Modifier.searchableSetting(SettingsSection.SERVER_PATHS, L.settings.serversSettings.ideBridge).fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(chrootAgyBin, { chrootAgyBin = it; saveFeedback = null }, label = { Text(L.settings.serversSettings.agyHubAgy) },
                         placeholder = { Text(RemoteServerManager.DEFAULT_AGY_BIN) }, modifier = Modifier.searchableSetting(SettingsSection.SERVER_PATHS, L.settings.serversSettings.agyHubAgy).fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
@@ -117,7 +117,7 @@ internal fun ServerDraft.Paths() {
                         fontSize = 13.sp, color = subtle)
                     Text(L.settings.serversSettings.installingFromTheAppSettingsEach,
                         fontSize = 13.sp, color = subtle)
-                    Text(L.settings.serversSettings.ideBridgeSonicPutsThisApp(com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.BRIDGE_IN_CHROOT),
+                    Text(L.settings.serversSettings.ideBridgeSonicPutsThisApp(com.sonic.fast.ai.data.local.chroot.ChrootManager.BRIDGE_IN_CHROOT),
                         fontSize = 13.sp, color = subtle)
                     Spacer(Modifier.height(10.dp))
                     OutlinedButton(

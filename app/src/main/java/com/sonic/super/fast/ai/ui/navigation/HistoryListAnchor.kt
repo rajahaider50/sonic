@@ -1,7 +1,7 @@
-package com.sonic.`super`.fast.ai.ui.navigation
+package com.sonic.fast.ai.ui.navigation
 
-import com.sonic.`super`.fast.ai.ui.drawer.HistoryFilter
-import com.sonic.`super`.fast.ai.ui.drawer.HistoryListState
+import com.sonic.fast.ai.ui.drawer.HistoryFilter
+import com.sonic.fast.ai.ui.drawer.HistoryListState
 
 /**
  * Pure in-memory scroll and filter position for a [HistoryListState] and optional search copy.

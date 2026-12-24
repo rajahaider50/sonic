@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.local
+package com.sonic.fast.ai.data.local
 
 import android.content.Context
 import android.system.Os

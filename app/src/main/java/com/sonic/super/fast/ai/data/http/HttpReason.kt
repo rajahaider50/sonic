@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.http
+package com.sonic.fast.ai.data.http
 
 /**
  * The reason phrase of a `WebResourceResponse`.

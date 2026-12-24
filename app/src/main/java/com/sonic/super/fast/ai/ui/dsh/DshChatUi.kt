@@ -1,14 +1,14 @@
-package com.sonic.`super`.fast.ai.ui.dsh
+package com.sonic.fast.ai.ui.dsh
 
-import com.sonic.`super`.fast.ai.ui.components.AgentControlMenu
-import com.sonic.`super`.fast.ai.ui.components.ContextDropdown
-import com.sonic.`super`.fast.ai.ui.components.ContextMeter
-import com.sonic.`super`.fast.ai.ui.components.ContextTokenRow
+import com.sonic.fast.ai.ui.components.AgentControlMenu
+import com.sonic.fast.ai.ui.components.ContextDropdown
+import com.sonic.fast.ai.ui.components.ContextMeter
+import com.sonic.fast.ai.ui.components.ContextTokenRow
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import com.sonic.`super`.fast.ai.ui.models.ModelPickerPanel
-import com.sonic.`super`.fast.ai.ui.models.ModelResults
-import com.sonic.`super`.fast.ai.ui.models.selectedModelRow
-import com.sonic.`super`.fast.ai.ui.models.NoModelMatches
+import com.sonic.fast.ai.ui.models.ModelPickerPanel
+import com.sonic.fast.ai.ui.models.ModelResults
+import com.sonic.fast.ai.ui.models.selectedModelRow
+import com.sonic.fast.ai.ui.models.NoModelMatches
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -80,21 +80,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshApprovals
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshPending
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshPreferences
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshState
-import com.sonic.`super`.fast.ai.data.agent.dsh.DshTranscript
-import com.sonic.`super`.fast.ai.data.agent.opencode.str
-import com.sonic.`super`.fast.ai.domain.model.AgentKind
-import com.sonic.`super`.fast.ai.domain.model.AiModel
-import com.sonic.`super`.fast.ai.domain.model.ChatMessage
-import com.sonic.`super`.fast.ai.ui.agents.ApprovalChoice
-import com.sonic.`super`.fast.ai.ui.agents.ApprovalItem
-import com.sonic.`super`.fast.ai.ui.components.DshAccent
+import com.sonic.fast.ai.data.agent.dsh.DshApprovals
+import com.sonic.fast.ai.data.agent.dsh.DshChatBackend
+import com.sonic.fast.ai.data.agent.dsh.DshPending
+import com.sonic.fast.ai.data.agent.dsh.DshPreferences
+import com.sonic.fast.ai.data.agent.dsh.DshState
+import com.sonic.fast.ai.data.agent.dsh.DshTranscript
+import com.sonic.fast.ai.data.agent.opencode.str
+import com.sonic.fast.ai.domain.model.AgentKind
+import com.sonic.fast.ai.domain.model.AiModel
+import com.sonic.fast.ai.domain.model.ChatMessage
+import com.sonic.fast.ai.ui.agents.ApprovalChoice
+import com.sonic.fast.ai.ui.agents.ApprovalItem
+import com.sonic.fast.ai.ui.components.DshAccent
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * dsh's approval requests as approval-panel items: allow once, or deny with an optional note dsh gets right away.
@@ -132,7 +132,7 @@ fun dshApprovalItems(pending: List<DshPending>, backend: DshChatBackend, message
             target = tool?.filePath,
             preview = when {
                 shell -> tool?.command?.takeIf { it.isNotBlank() }?.let { "$ $it" }
-                tool?.toolType == com.sonic.`super`.fast.ai.domain.model.ToolType.EDIT_FILE -> tool.output.takeIf { it.isNotBlank() }?.lines()?.take(40)?.joinToString("\n")
+                tool?.toolType == com.sonic.fast.ai.domain.model.ToolType.EDIT_FILE -> tool.output.takeIf { it.isNotBlank() }?.lines()?.take(40)?.joinToString("\n")
                 else -> tool?.command?.takeIf { it.isNotBlank() && it != tool.filePath }
             },
             // (the reason is Sonic's own approval mode: the chip shows it)
@@ -182,8 +182,8 @@ fun dshApprovalIcon(mode: String): androidx.compose.ui.graphics.vector.ImageVect
 
 @Composable
 fun dshApprovalColor(mode: String): Color = when (mode) {
-    DshApprovals.FULL -> com.sonic.`super`.fast.ai.theme.AppColors.danger
-    DshApprovals.EDITS -> com.sonic.`super`.fast.ai.theme.AppColors.success
+    DshApprovals.FULL -> com.sonic.fast.ai.theme.AppColors.danger
+    DshApprovals.EDITS -> com.sonic.fast.ai.theme.AppColors.success
     else -> DshAccent
 }
 
@@ -210,21 +210,21 @@ fun DshControlsStrip(backend: DshChatBackend) {
     val approvalMode by backend.approvalMode.collectAsState()
     val todos by backend.todos.collectAsState()
     val context by backend.contextInfo.collectAsState()
-    var contextOpen by remember(com.sonic.`super`.fast.ai.ui.components.LocalChatKey.current) { mutableStateOf(false) }
+    var contextOpen by remember(com.sonic.fast.ai.ui.components.LocalChatKey.current) { mutableStateOf(false) }
     var browserDialog by remember { mutableStateOf(false) }
     val modeName = if (plan) L.dsh.chatUi.plan else L.dsh.chatUi.code
     AgentControlMenu(
         AgentKind.DSH,
         indicator = when {
             approvalMode == DshApprovals.FULL -> dshApprovalColor(approvalMode)
-            plan -> com.sonic.`super`.fast.ai.theme.AppColors.accentTeal
+            plan -> com.sonic.fast.ai.theme.AppColors.accentTeal
             else -> null
         },
         status = "$modeName, ${dshApprovalLabel(approvalMode)}"
     ) {
         Choice(
             L.dsh.chatUi.mode, if (plan) Icons.Outlined.Lightbulb else Icons.Outlined.Code, modeName,
-            if (plan) com.sonic.`super`.fast.ai.theme.AppColors.accentTeal else DshAccent,
+            if (plan) com.sonic.fast.ai.theme.AppColors.accentTeal else DshAccent,
             options = listOf(false, true), selected = plan,
             label = { if (it) L.dsh.chatUi.plan else L.dsh.chatUi.code }
         ) { if (it != plan) backend.setPlanMode(it) }
@@ -245,14 +245,14 @@ fun DshControlsStrip(backend: DshChatBackend) {
             Action(
                 L.dsh.chatUi.context, Icons.Outlined.DataUsage,
                 if (share >= 0) "$share%" else tokens(used),
-                if (share >= 80) com.sonic.`super`.fast.ai.theme.AppColors.warning else MaterialTheme.colorScheme.onSurfaceVariant
+                if (share >= 80) com.sonic.fast.ai.theme.AppColors.warning else MaterialTheme.colorScheme.onSurfaceVariant
             ) { contextOpen = true }
         }
         if (todos.isNotEmpty()) {
             val done = todos.count { it.second == "completed" }
             Section(
                 L.dsh.chatUi.toDos, Icons.Outlined.Checklist, "$done / ${todos.size}",
-                if (done == todos.size) com.sonic.`super`.fast.ai.theme.AppColors.success else DshAccent
+                if (done == todos.size) com.sonic.fast.ai.theme.AppColors.success else DshAccent
             ) {
                 todos.forEach { (text, status) ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp, horizontal = 18.dp), verticalAlignment = Alignment.Top) {
@@ -330,7 +330,7 @@ fun DshBrowserDialog(backend: DshChatBackend, sessionId: String?, onDismiss: () 
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var loading by remember { mutableStateOf(true) }
-    var link by remember { mutableStateOf<com.sonic.`super`.fast.ai.data.agent.dsh.DshWebLink?>(null) }
+    var link by remember { mutableStateOf<com.sonic.fast.ai.data.agent.dsh.DshWebLink?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     // a chat that exists only in the app yet has nothing to open
@@ -344,7 +344,7 @@ fun DshBrowserDialog(backend: DshChatBackend, sessionId: String?, onDismiss: () 
         loading = false
     }
     LaunchedEffect(Unit) { load() }
-    val remote = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
+    val remote = com.sonic.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
     val dshRunning = backend.status.collectAsState().value?.running == true
     val l = link
     AlertDialog(
@@ -369,7 +369,7 @@ fun DshBrowserDialog(backend: DshChatBackend, sessionId: String?, onDismiss: () 
                         Text(if (chat != null) L.dsh.chatUi.dshsWebPageOpensOnThis else
                             L.dsh.chatUi.dshsWebPageOpensOnIts, fontSize = 13.sp, lineHeight = 18.sp)
                         if (remote) Text(L.dsh.chatUi.theServerRunsOnAnotherMachine, fontSize = 12.sp,
-                            color = com.sonic.`super`.fast.ai.theme.AppColors.warning)
+                            color = com.sonic.fast.ai.theme.AppColors.warning)
                     }
                 }
                 error?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
@@ -414,8 +414,8 @@ fun DshBrowserDialog(backend: DshChatBackend, sessionId: String?, onDismiss: () 
                 l != null && l.success && l.url.isNotBlank() -> Column(horizontalAlignment = Alignment.End) {
                     Button(
                         onClick = {
-                            com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager.instance.openUrl(l.url, newTab = true)
-                            com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.peek()?.requestViewMode("BROWSER")
+                            com.sonic.fast.ai.ui.browser.BrowserSessionManager.instance.openUrl(l.url, newTab = true)
+                            com.sonic.fast.ai.ui.chat.ChatViewModelHolder.peek()?.requestViewMode("BROWSER")
                             onDismiss()
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = DshAccent, contentColor = Color.White)
@@ -431,7 +431,7 @@ fun DshBrowserDialog(backend: DshChatBackend, sessionId: String?, onDismiss: () 
                     TextButton(onClick = {
                         (context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)
                             ?.setPrimaryClip(ClipData.newPlainText("DeepSeek Harness", l.url))
-                        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.dsh.chatUi.linkCopied, com.sonic.`super`.fast.ai.ui.components.ChatToastType.SUCCESS)
+                        com.sonic.fast.ai.ui.components.AppToastHelper.showToast(L.dsh.chatUi.linkCopied, com.sonic.fast.ai.ui.components.ChatToastType.SUCCESS)
                         onDismiss()
                     }) {
                         Icon(Icons.Outlined.ContentCopy, null, Modifier.size(15.dp))
@@ -450,7 +450,7 @@ fun DshBrowserDialog(backend: DshChatBackend, sessionId: String?, onDismiss: () 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DshModelPicker(backend: DshChatBackend, onDismiss: () -> Unit) {
-    val confirmChoice = com.sonic.`super`.fast.ai.ui.components.rememberChatConfirmation()
+    val confirmChoice = com.sonic.fast.ai.ui.components.rememberChatConfirmation()
     val models by backend.availableModels.collectAsState()
     val selected by backend.selectedModelId.collectAsState()
     val isRunning by backend.isCurrentChatActivelyRunning.collectAsState()
@@ -473,8 +473,8 @@ fun DshModelPicker(backend: DshChatBackend, onDismiss: () -> Unit) {
     ) {
         val byProvider = remember(models) { models.groupBy { DshPreferences.providerOf(it.id) } }
         val chips = if (byProvider.size < 2) emptyList() else {
-            listOf(com.sonic.`super`.fast.ai.ui.models.ProviderChip("", L.models.providerFilter.all, models.size)) +
-                byProvider.map { (id, list) -> com.sonic.`super`.fast.ai.ui.models.ProviderChip(id, list.first().baseName.ifBlank { id }, list.size, list.any { it.id == selected }) }
+            listOf(com.sonic.fast.ai.ui.models.ProviderChip("", L.models.providerFilter.all, models.size)) +
+                byProvider.map { (id, list) -> com.sonic.fast.ai.ui.models.ProviderChip(id, list.first().baseName.ifBlank { id }, list.size, list.any { it.id == selected }) }
         }
         val shownProvider = filter.takeIf { f -> chips.any { it.key == f } }.orEmpty()
         val shown = remember(models, query, shownProvider) {
@@ -484,7 +484,7 @@ fun DshModelPicker(backend: DshChatBackend, onDismiss: () -> Unit) {
                 }.filterValues { it.isNotEmpty() }
         }
         val filters: (@Composable () -> Unit)? = if (chips.isEmpty()) null else ({
-            com.sonic.`super`.fast.ai.ui.models.ProviderFilterRow(chips, shownProvider, DshAccent) {
+            com.sonic.fast.ai.ui.models.ProviderFilterRow(chips, shownProvider, DshAccent) {
                 filter = it
                 backend.prefs.setPickerProvider(it)
             }
@@ -567,21 +567,21 @@ private fun DshModelRow(m: AiModel, isOn: Boolean, onPick: () -> Unit) {
 /** The chat on screen is a DeepSeek Harness chat. */
 @Composable
 fun isDshChatOnScreen(): Boolean =
-    com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.peek()?.activeAgent?.collectAsState()?.value == AgentKind.DSH
+    com.sonic.fast.ai.ui.chat.ChatViewModelHolder.peek()?.activeAgent?.collectAsState()?.value == AgentKind.DSH
 
 /** The same, outside composition (a click or send handler). */
 fun dshChatOnScreenNow(): Boolean =
-    com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.peek()?.currentConversation?.value?.agent == AgentKind.DSH
+    com.sonic.fast.ai.ui.chat.ChatViewModelHolder.peek()?.currentConversation?.value?.agent == AgentKind.DSH
 
 /** Where DeepSeek Harness stands (installed, server), for the chat screen. */
 @Composable
 fun dshStateOnScreen(): DshState =
-    com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.peek()?.dshBackend?.state?.collectAsState()?.value ?: DshState.CHECKING
+    com.sonic.fast.ai.ui.chat.ChatViewModelHolder.peek()?.dshBackend?.state?.collectAsState()?.value ?: DshState.CHECKING
 
 /** The dsh chat's controls strip, for the chat screen (with the question to reinstall an npm install of dsh). */
 @Composable
 fun DshControlsStripOnScreen() {
-    com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.peek()?.dshBackend?.let {
+    com.sonic.fast.ai.ui.chat.ChatViewModelHolder.peek()?.dshBackend?.let {
         DshControlsStrip(it)
         DshReinstallDialog(it)
     }
@@ -590,7 +590,7 @@ fun DshControlsStripOnScreen() {
 /** dsh's model picker, for the chat screen. */
 @Composable
 fun DshModelPickerOnScreen(onDismiss: () -> Unit) {
-    val b = com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.peek()?.dshBackend ?: return
+    val b = com.sonic.fast.ai.ui.chat.ChatViewModelHolder.peek()?.dshBackend ?: return
     DshModelPicker(b, onDismiss = onDismiss)
 }
 
@@ -600,7 +600,7 @@ fun DshModelPickerOnScreen(onDismiss: () -> Unit) {
  */
 fun runDshAppCommand(text: String, openModelPicker: () -> Unit, openSettings: (DshSettingsPage?) -> Unit): Boolean {
     if (!dshChatOnScreenNow()) return false
-    val vm = com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.peek() ?: return false
+    val vm = com.sonic.fast.ai.ui.chat.ChatViewModelHolder.peek() ?: return false
     val cmd = vm.dshBackend.appCommand(text) ?: return false
     when (cmd) {
         DshChatBackend.AppCommand.MODEL_PICKER -> openModelPicker()
@@ -613,9 +613,9 @@ fun runDshAppCommand(text: String, openModelPicker: () -> Unit, openSettings: (D
 
 /** The setup card a fresh dsh chat shows while dsh can't be used (not installed, server off…). */
 @Composable
-fun DshSetupPromptOnScreen(entry: com.sonic.`super`.fast.ai.ui.agents.AgentStatusEntry?, onServerLogs: () -> Unit) {
+fun DshSetupPromptOnScreen(entry: com.sonic.fast.ai.ui.agents.AgentStatusEntry?, onServerLogs: () -> Unit) {
     val state = dshStateOnScreen()
-    com.sonic.`super`.fast.ai.ui.agents.AgentSetupPrompt(
+    com.sonic.fast.ai.ui.agents.AgentSetupPrompt(
         agent = AgentKind.DSH,
         title = when (state) {
             DshState.CHECKING -> L.dsh.chatUi.startingDeepseekHarness
@@ -634,6 +634,6 @@ fun DshSetupPromptOnScreen(entry: com.sonic.`super`.fast.ai.ui.agents.AgentStatu
 /** Settings rows that open a dsh page from the chat (install, providers). */
 @Composable
 fun DshProvidersHint() {
-    val window = com.sonic.`super`.fast.ai.ui.navigation.LocalWindowNavigation.current
+    val window = com.sonic.fast.ai.ui.navigation.LocalWindowNavigation.current
     OutlinedButton(onClick = { window.dsh(DshSettingsPage.PROVIDERS) }, shape = RoundedCornerShape(12.dp)) { Text(L.dsh.chatUi.providersAndKeys) }
 }

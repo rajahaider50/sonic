@@ -1,11 +1,11 @@
-package com.sonic.`super`.fast.ai.data.egm
+package com.sonic.fast.ai.data.egm
 
 import android.content.Context
 import android.util.Log
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.`super`.fast.ai.data.remote.SlashCommandItem
-import com.sonic.`super`.fast.ai.ui.browser.PluginVersions
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.fast.ai.data.remote.SlashCommandItem
+import com.sonic.fast.ai.ui.browser.PluginVersions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -24,7 +24,7 @@ import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 import java.util.zip.ZipInputStream
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Settings → Agents → EGM: Google's Elephant-Goldfish Model (github.com/google/elephant-goldfish-model, Apache-2.0).

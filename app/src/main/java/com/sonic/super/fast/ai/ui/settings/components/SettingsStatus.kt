@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.settings.components
+package com.sonic.fast.ai.ui.settings.components
 
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*

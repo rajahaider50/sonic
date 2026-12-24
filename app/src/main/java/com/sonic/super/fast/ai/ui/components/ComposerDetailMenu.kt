@@ -1,11 +1,11 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentChatModelControls.kt and
 // ChatStatsPopover.kt, 2026-12-16, GPL-3.0. Sonic shares the sliders anchor.
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.theme.AppColors
-import com.sonic.`super`.fast.ai.theme.ChatMono
-import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.theme.AppColors
+import com.sonic.fast.ai.theme.ChatMono
+import com.sonic.fast.ai.theme.ChatType
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*

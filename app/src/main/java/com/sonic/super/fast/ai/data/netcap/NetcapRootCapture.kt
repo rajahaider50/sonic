@@ -1,9 +1,9 @@
-package com.sonic.`super`.fast.ai.data.netcap
+package com.sonic.fast.ai.data.netcap
 
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.adb.RootShell
+import com.sonic.fast.ai.data.adb.RootShell
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

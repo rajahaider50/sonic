@@ -1,18 +1,18 @@
-package com.sonic.`super`.fast.ai.data.remote.services
+package com.sonic.fast.ai.data.remote.services
 
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider
-import com.sonic.`super`.fast.ai.i18n.L
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyMediaItem
-import com.sonic.`super`.fast.ai.data.remote.AgyHubClient.Companion.resolveModelEnum
+import com.sonic.fast.ai.data.agent.agy.AgyProvider
+import com.sonic.fast.ai.i18n.L
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.remote.AgyHubClient.AgyMediaItem
+import com.sonic.fast.ai.data.remote.AgyHubClient.Companion.resolveModelEnum
 
-import com.sonic.`super`.fast.ai.data.remote.dto.AgyStreamFrameDto
-import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionInteractionDto
-import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto
-import com.sonic.`super`.fast.ai.data.remote.dto.CancelCascadeStepsRequestDto
-import com.sonic.`super`.fast.ai.data.remote.dto.CascadeInteractionPayloadDto
-import com.sonic.`super`.fast.ai.data.remote.dto.HandleCascadeUserInteractionRequestDto
+import com.sonic.fast.ai.data.remote.dto.AgyStreamFrameDto
+import com.sonic.fast.ai.data.remote.dto.AskQuestionInteractionDto
+import com.sonic.fast.ai.data.remote.dto.AskQuestionResponseItemDto
+import com.sonic.fast.ai.data.remote.dto.CancelCascadeStepsRequestDto
+import com.sonic.fast.ai.data.remote.dto.CascadeInteractionPayloadDto
+import com.sonic.fast.ai.data.remote.dto.HandleCascadeUserInteractionRequestDto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -117,7 +117,7 @@ class AgyChatService {
         val resolvedModelStr = resolveModelEnum(modelEnum)
         val modelProto = toModelProto(resolvedModelStr)
         val normalizedUri = if (workspaceUri.isNotBlank() && cloudProjectId == null) {
-            com.sonic.`super`.fast.ai.data.remote.HostFileUri.of(workspaceUri)
+            com.sonic.fast.ai.data.remote.HostFileUri.of(workspaceUri)
         } else ""
 
         val req = StartCascadeRequest(
@@ -240,7 +240,7 @@ class AgyChatService {
         modelEnum: String
     ): Result<List<exa.language_server_pb.SlashCommandDefinition>> = withContext(Dispatchers.IO) {
         val modelProto = toModelProto(resolveModelEnum(modelEnum))
-        val uri = workspaceUri.takeIf { it.isNotBlank() }?.let { com.sonic.`super`.fast.ai.data.remote.HostFileUri.of(it) }
+        val uri = workspaceUri.takeIf { it.isNotBlank() }?.let { com.sonic.fast.ai.data.remote.HostFileUri.of(it) }
         val req = exa.language_server_pb.GetSlashCommandsRequest(
             cascade_id = cascadeId,
             // without a chat the hub needs the model ("plan model not specified" otherwise)

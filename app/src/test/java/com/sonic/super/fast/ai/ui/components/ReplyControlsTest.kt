@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.ui.components
+package com.sonic.fast.ai.ui.components
 
-import com.sonic.`super`.fast.ai.domain.model.TokenUsage
+import com.sonic.fast.ai.domain.model.TokenUsage
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

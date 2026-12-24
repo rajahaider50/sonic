@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.agent.agy
+package com.sonic.fast.ai.data.agent.agy
 
 import android.util.Log
 import kotlinx.coroutines.runBlocking
@@ -54,7 +54,7 @@ object CloudPreviewServer {
 
     private fun start(conversationId: String, vmPort: Int): Running {
         val server = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
-        com.sonic.`super`.fast.ai.data.security.LocalPorts.add(server.localPort)
+        com.sonic.fast.ai.data.security.LocalPorts.add(server.localPort)
         val running = Running(server, conversationId, vmPort)
         pool.execute {
             while (!server.isClosed) {
@@ -97,7 +97,7 @@ object CloudPreviewServer {
                         .associate { it.substringBefore('=') to java.net.URLDecoder.decode(it.substringAfter('=', ""), "UTF-8") }
                     val to = q["to"]?.takeIf { it.startsWith("/") && !it.startsWith("//") } ?: "/"
                     if (!java.security.MessageDigest.isEqual(q["t"].orEmpty().toByteArray(), r.token.toByteArray())) {
-                        write(out, 403, "Forbidden", mapOf("Content-Type" to "text/plain"), com.sonic.`super`.fast.ai.i18n.L.agent.cloudPreviewServer.openThePreviewFromSonicAgain.toByteArray())
+                        write(out, 403, "Forbidden", mapOf("Content-Type" to "text/plain"), com.sonic.fast.ai.i18n.L.agent.cloudPreviewServer.openThePreviewFromSonicAgain.toByteArray())
                         return
                     }
                     write(out, 302, "Found", mapOf(
@@ -110,7 +110,7 @@ object CloudPreviewServer {
                 val cookies = cookieHeader.split(';').map { it.trim() }.filter { it.isNotEmpty() }
                 val ours = cookies.firstOrNull { it.startsWith("${r.cookieName}=") }?.substringAfter('=').orEmpty()
                 if (!java.security.MessageDigest.isEqual(ours.toByteArray(), r.token.toByteArray())) {
-                    write(out, 403, "Forbidden", mapOf("Content-Type" to "text/plain"), com.sonic.`super`.fast.ai.i18n.L.agent.cloudPreviewServer.openThePreviewFromSonicAgain.toByteArray())
+                    write(out, 403, "Forbidden", mapOf("Content-Type" to "text/plain"), com.sonic.fast.ai.i18n.L.agent.cloudPreviewServer.openThePreviewFromSonicAgain.toByteArray())
                     return
                 }
                 // the preview's own cookie never goes on to the VM

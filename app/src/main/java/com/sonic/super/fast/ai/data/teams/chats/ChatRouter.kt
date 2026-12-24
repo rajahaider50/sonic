@@ -1,8 +1,8 @@
-package com.sonic.`super`.fast.ai.data.teams.chats
+package com.sonic.fast.ai.data.teams.chats
 
-import com.sonic.`super`.fast.ai.data.teams.Member
-import com.sonic.`super`.fast.ai.data.teams.Team
-import com.sonic.`super`.fast.ai.data.teams.TeamChat
+import com.sonic.fast.ai.data.teams.Member
+import com.sonic.fast.ai.data.teams.Team
+import com.sonic.fast.ai.data.teams.TeamChat
 
 /**
  * Who answers a line in a group or team chat (docs/teams/03-conversations.md § Who answers): a reply → that member;

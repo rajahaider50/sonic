@@ -1,6 +1,6 @@
-package com.sonic.`super`.fast.ai.data.service
+package com.sonic.fast.ai.data.service
 
-import com.sonic.`super`.fast.ai.data.power.WorkPower
+import com.sonic.fast.ai.data.power.WorkPower
 import android.app.ActivityManager
 import android.app.Notification
 import android.app.NotificationChannel
@@ -22,13 +22,13 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
-import com.sonic.`super`.fast.ai.MainActivity
-import com.sonic.`super`.fast.ai.R
-import com.sonic.`super`.fast.ai.data.local.LocalServerManager
-import com.sonic.`super`.fast.ai.data.local.LocalTerminalManager
-import com.sonic.`super`.fast.ai.ui.bubble.FloatingChatActivity
-import com.sonic.`super`.fast.ai.ui.components.PermissionUtils
-import com.sonic.`super`.fast.ai.ui.components.pet.PetFloating
+import com.sonic.fast.ai.MainActivity
+import com.sonic.fast.ai.R
+import com.sonic.fast.ai.data.local.LocalServerManager
+import com.sonic.fast.ai.data.local.LocalTerminalManager
+import com.sonic.fast.ai.ui.bubble.FloatingChatActivity
+import com.sonic.fast.ai.ui.components.PermissionUtils
+import com.sonic.fast.ai.ui.components.pet.PetFloating
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 open class SonicService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
 
@@ -86,7 +86,7 @@ open class SonicService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedS
          * the main thread) and Android ends the app.
          */
         fun start(context: Context, fromForeground: Boolean = false) {
-            val intent = Intent(context, com.sonic.`super`.fast.ai.app.TermuxService::class.java)
+            val intent = Intent(context, com.sonic.fast.ai.app.TermuxService::class.java)
             if (!fromForeground) {
                 startInBackground(context, intent)
                 return
@@ -116,7 +116,7 @@ open class SonicService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedS
             if (foreground.value != null || BackgroundRecovery.hasExited(context) ||
                 !BackgroundRecovery.wasServiceStarted(context) || !PermissionUtils.hasNotificationPermission(context)
             ) return
-            val intent = Intent(context, com.sonic.`super`.fast.ai.app.TermuxService::class.java).setAction(ACTION_RESTORE_AFTER_BOOT)
+            val intent = Intent(context, com.sonic.fast.ai.app.TermuxService::class.java).setAction(ACTION_RESTORE_AFTER_BOOT)
             try {
                 startInBackground(context, intent)
             } catch (e: RuntimeException) {
@@ -139,7 +139,7 @@ open class SonicService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedS
 
         fun stop(context: Context) {
             BackgroundRecovery.onUserExit(context)
-            val intent = Intent(context, com.sonic.`super`.fast.ai.app.TermuxService::class.java).setAction(ACTION_STOP_SERVICE)
+            val intent = Intent(context, com.sonic.fast.ai.app.TermuxService::class.java).setAction(ACTION_STOP_SERVICE)
             context.startService(intent)
         }
     }
@@ -162,14 +162,14 @@ open class SonicService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedS
         observeTerminalSessions()
         observeWorkingChats()
         observeTeams()
-        com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer.instance.start(this)
+        com.sonic.fast.ai.data.remote.AndroidLocalBridgeServer.instance.start(this)
     }
 
     /** Teams' line: only its text changes this notification (no sound, no new notification), and only when it differs. */
     private fun observeTeams() {
         serviceScope.launch {
-            com.sonic.`super`.fast.ai.data.teams.TeamCore.version
-                .map { runCatching { com.sonic.`super`.fast.ai.data.teams.TeamCore.statusLine() }.getOrNull() }
+            com.sonic.fast.ai.data.teams.TeamCore.version
+                .map { runCatching { com.sonic.fast.ai.data.teams.TeamCore.statusLine() }.getOrNull() }
                 .distinctUntilChanged()
                 .collect { line ->
                     if (line == teamsLine) return@collect
@@ -181,7 +181,7 @@ open class SonicService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedS
 
     private fun observeWorkingChats() {
         serviceScope.launch {
-            com.sonic.`super`.fast.ai.data.attention.AgentNotifier.workingLine.collect { line ->
+            com.sonic.fast.ai.data.attention.AgentNotifier.workingLine.collect { line ->
                 if (line == workingLine) return@collect
                 workingLine = line
                 updateNotification()
@@ -247,9 +247,9 @@ open class SonicService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedS
         serviceScope.launch {
             kotlinx.coroutines.flow.combine(
                 LocalTerminalManager.sessions,
-                com.sonic.`super`.fast.ai.data.run.RunManager.runs
+                com.sonic.fast.ai.data.run.RunManager.runs
             ) { sessions, runs ->
-                sessions.size to runs.count { it.status == com.sonic.`super`.fast.ai.data.run.RunStatus.RUNNING }
+                sessions.size to runs.count { it.status == com.sonic.fast.ai.data.run.RunStatus.RUNNING }
             }.collect { (sessions, running) ->
                 currentSessionCount = sessions
                 currentRunCount = running
@@ -323,7 +323,7 @@ open class SonicService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedS
         )
 
         // Exit action
-        val exitIntent = Intent(this, com.sonic.`super`.fast.ai.app.TermuxService::class.java).setAction(ACTION_STOP_SERVICE)
+        val exitIntent = Intent(this, com.sonic.fast.ai.app.TermuxService::class.java).setAction(ACTION_STOP_SERVICE)
         val exitPendingIntent = PendingIntent.getService(
             this, 1, exitIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
@@ -331,7 +331,7 @@ open class SonicService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedS
 
         // WakeLock toggle action
         val wakeAction = if (wakeLockHeld) ACTION_WAKE_UNLOCK else ACTION_WAKE_LOCK
-        val toggleWakeLockIntent = Intent(this, com.sonic.`super`.fast.ai.app.TermuxService::class.java).setAction(wakeAction)
+        val toggleWakeLockIntent = Intent(this, com.sonic.fast.ai.app.TermuxService::class.java).setAction(wakeAction)
         val wakePendingIntent = PendingIntent.getService(
             this, 2, toggleWakeLockIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
@@ -386,7 +386,7 @@ open class SonicService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedS
         }
         // the Ubuntu chroot runs outside the app's processes: Settings → Ubuntu chroot says what happens to it now
         try {
-            com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.onAppExit(this)
+            com.sonic.fast.ai.data.local.chroot.ChrootManager.onAppExit(this)
         } catch (e: Exception) {
             Log.w(TAG, "Error applying the chroot exit setting: ${e.message}")
         }

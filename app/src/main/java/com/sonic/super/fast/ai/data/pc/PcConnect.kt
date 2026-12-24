@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.pc
+package com.sonic.fast.ai.data.pc
 
 import android.content.Context
 import android.content.Intent
@@ -7,8 +7,8 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import android.util.Log
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
-import com.sonic.`super`.fast.ai.data.ssh.SshSessionFactory
+import com.sonic.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.data.ssh.SshSessionFactory
 import com.jcraft.jsch.ChannelExec
 import com.jcraft.jsch.ChannelSftp
 import com.jcraft.jsch.JSch
@@ -34,7 +34,7 @@ import java.net.HttpURLConnection
 import java.net.InetSocketAddress
 import java.net.URL
 import kotlin.coroutines.resume
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /**
  * Connect to PC: the agents run on a PC (the Sonic bridge VS Code started there) and this app is a second screen for
@@ -415,7 +415,7 @@ object PcConnect {
             noteConnected(pc.id, address, token, probeShell(s))
             null
         } catch (e: Exception) {
-            com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.friendly(e, pc = true)
+            com.sonic.fast.ai.data.remote.RemoteServerManager.friendly(e, pc = true)
         } finally {
             runCatching { s?.disconnect() }
         }
@@ -554,8 +554,8 @@ object PcConnect {
     /** Label of the way back: the server set in Where agents run, or this phone's own runtime (Termux or Ubuntu chroot). */
     fun ownModeLabel(): String = when {
         AuthPreferences.storedRemoteMode -> L.pc.connect.useMyServer
-        com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.isActiveNow() -> L.pc.connect.useThisPhoneUbuntuChroot
-        appContext?.let { com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(it) } == true -> L.pc.connect.useThisPhoneSonic
+        com.sonic.fast.ai.data.local.chroot.ChrootManager.isActiveNow() -> L.pc.connect.useThisPhoneUbuntuChroot
+        appContext?.let { com.sonic.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(it) } == true -> L.pc.connect.useThisPhoneSonic
         else -> L.pc.connect.useThisPhone
     }
 
@@ -569,9 +569,9 @@ object PcConnect {
         if (pcId != null && get(pcId) == null) return
         val wasLocal = !AuthPreferences.currentRemoteMode
         if (wasLocal) {
-            runCatching { com.sonic.`super`.fast.ai.data.local.LocalServerManager.stopServerCompletely() }
+            runCatching { com.sonic.fast.ai.data.local.LocalServerManager.stopServerCompletely() }
         } else {
-            com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.disconnect()
+            com.sonic.fast.ai.data.remote.RemoteServerManager.disconnect()
         }
         prefs(app)?.edit()?.apply {
             if (pcId != null) putBoolean(KEY_ENABLED, true)

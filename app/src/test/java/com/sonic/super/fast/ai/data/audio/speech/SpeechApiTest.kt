@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.audio.speech
+package com.sonic.fast.ai.data.audio.speech
 
 import kotlinx.serialization.json.*
 import okhttp3.Request

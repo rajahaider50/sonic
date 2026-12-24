@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.data.agent.local
+package com.sonic.fast.ai.data.agent.local
 
 import android.content.Context
 import kotlinx.serialization.Serializable

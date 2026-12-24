@@ -1,21 +1,21 @@
-package com.sonic.`super`.fast.ai.theme
+package com.sonic.fast.ai.theme
 
-import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.`super`.fast.ai.ui.components.AndroidAgentLogoPainter
-import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.`super`.fast.ai.ui.components.LocalAgentLogoPainter
-import com.sonic.`super`.fast.ai.ui.components.overlayReady
-import com.sonic.`super`.fast.ai.ui.foundation.LocalReducedMotion
-import com.sonic.`super`.fast.ai.ui.foundation.LocalUiBackHandler
-import com.sonic.`super`.fast.ai.ui.foundation.LocalUiHaptics
-import com.sonic.`super`.fast.ai.ui.foundation.LocalUiPopupDelegate
-import com.sonic.`super`.fast.ai.ui.foundation.LocalUiSelectionHost
-import com.sonic.`super`.fast.ai.ui.foundation.LocalUiWindowChrome
-import com.sonic.`super`.fast.ai.ui.foundation.UiBackHandlerDelegate
-import com.sonic.`super`.fast.ai.ui.foundation.UiHaptics
-import com.sonic.`super`.fast.ai.ui.foundation.UiPopupDelegate
-import com.sonic.`super`.fast.ai.ui.foundation.UiSelectionHost
-import com.sonic.`super`.fast.ai.ui.foundation.UiWindowChrome
+import com.sonic.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.fast.ai.ui.components.AndroidAgentLogoPainter
+import com.sonic.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.fast.ai.ui.components.LocalAgentLogoPainter
+import com.sonic.fast.ai.ui.components.overlayReady
+import com.sonic.fast.ai.ui.foundation.LocalReducedMotion
+import com.sonic.fast.ai.ui.foundation.LocalUiBackHandler
+import com.sonic.fast.ai.ui.foundation.LocalUiHaptics
+import com.sonic.fast.ai.ui.foundation.LocalUiPopupDelegate
+import com.sonic.fast.ai.ui.foundation.LocalUiSelectionHost
+import com.sonic.fast.ai.ui.foundation.LocalUiWindowChrome
+import com.sonic.fast.ai.ui.foundation.UiBackHandlerDelegate
+import com.sonic.fast.ai.ui.foundation.UiHaptics
+import com.sonic.fast.ai.ui.foundation.UiPopupDelegate
+import com.sonic.fast.ai.ui.foundation.UiSelectionHost
+import com.sonic.fast.ai.ui.foundation.UiWindowChrome
 import android.app.Activity
 import android.app.UiModeManager
 import android.content.Context
@@ -112,7 +112,7 @@ internal fun baseScheme(appearance: EtaAppearance, dark: Boolean, system: Boolea
         appearance = appearance,
         dark = dark,
         controller = appearance.controller(dark, system),
-        languageVersion = com.sonic.`super`.fast.ai.i18n.LanguageManager.version,
+        languageVersion = com.sonic.fast.ai.i18n.LanguageManager.version,
     )
 
 private class AndroidUiHaptics(private val feedback: HapticFeedback) : UiHaptics {
@@ -132,7 +132,7 @@ private val AndroidUiBackHandler = UiBackHandlerDelegate { enabled, onBack ->
 private object AndroidUiPopupDelegate : UiPopupDelegate {
     @Composable
     override fun overlayReady(dismissIme: Boolean, onDismissRequest: () -> Unit): Boolean =
-        com.sonic.`super`.fast.ai.ui.components.overlayReady(dismissIme, onDismissRequest)
+        com.sonic.fast.ai.ui.components.overlayReady(dismissIme, onDismissRequest)
 
     @Composable
     override fun FallbackDropdownMenu(
@@ -160,7 +160,7 @@ private class AndroidUiSelectionHost(private val context: Context) : UiSelection
 @Composable
 internal fun savedDarkMode(): Boolean {
     val context = LocalContext.current.applicationContext
-    val prefs = remember(context) { com.sonic.`super`.fast.ai.data.preferences.AuthPreferences(context) }
+    val prefs = remember(context) { com.sonic.fast.ai.data.preferences.AuthPreferences(context) }
     val mode by prefs.themeMode.collectAsState(initial = remember(prefs) { prefs.getThemeModeSync() })
     val system = isSystemInDarkThemeRobust()
     return when (mode) {
@@ -191,10 +191,10 @@ fun GeminiTheme(
     val view = LocalView.current
     if (!view.isInEditMode) {
         val activity = view.context as? Activity
-        if (activity != null && activity !is com.sonic.`super`.fast.ai.ui.bubble.FloatingChatActivity) {
+        if (activity != null && activity !is com.sonic.fast.ai.ui.bubble.FloatingChatActivity) {
             SideEffect {
                 val window = activity.window
-                val colorScheme = if (activity is com.sonic.`super`.fast.ai.MainActivity) chat.material else base.material
+                val colorScheme = if (activity is com.sonic.fast.ai.MainActivity) chat.material else base.material
                 // Transparent, not the theme colour: the app paints its own background behind the status bar
                 // (edge-to-edge), so the drawer and its scrim can extend over it. On targetSdk 28 an opaque colour
                 // is drawn on top of the app and hid the top of the drawer.
@@ -211,19 +211,19 @@ fun GeminiTheme(
 
     // the app language (Settings → Language, or language_mcp): a new value redraws every screen once in the new
     // language, keeping its state; the layout direction always follows the app language (never the phone's system RTL)
-    val languageVersion = com.sonic.`super`.fast.ai.i18n.LanguageManager.version
-    val rtl = com.sonic.`super`.fast.ai.i18n.LanguageManager.isRtl
+    val languageVersion = com.sonic.fast.ai.i18n.LanguageManager.version
+    val rtl = com.sonic.fast.ai.i18n.LanguageManager.isRtl
     if (!view.isInEditMode) {
-        SideEffect { com.sonic.`super`.fast.ai.i18n.syncViewLayoutDirection(view, rtl) }
+        SideEffect { com.sonic.fast.ai.i18n.syncViewLayoutDirection(view, rtl) }
     }
     // Compose's own copies (selected text, text fields) skip text too big for the clipboard instead of crashing
     val context = androidx.compose.ui.platform.LocalContext.current
     val platformClipboard = androidx.compose.ui.platform.LocalClipboard.current
     val safeClipboard = androidx.compose.runtime.remember(context, platformClipboard) {
-        if (platformClipboard is com.sonic.`super`.fast.ai.data.clipboard.SafeComposeClipboard) platformClipboard
-        else com.sonic.`super`.fast.ai.data.clipboard.SafeComposeClipboard(context, platformClipboard)
+        if (platformClipboard is com.sonic.fast.ai.data.clipboard.SafeComposeClipboard) platformClipboard
+        else com.sonic.fast.ai.data.clipboard.SafeComposeClipboard(context, platformClipboard)
     }
-    val layoutDirection = com.sonic.`super`.fast.ai.i18n.appLayoutDirection(rtl)
+    val layoutDirection = com.sonic.fast.ai.i18n.appLayoutDirection(rtl)
     val hapticFeedback = LocalHapticFeedback.current
     val uiHaptics = remember(hapticFeedback) { AndroidUiHaptics(hapticFeedback) }
     val reducedMotion = (rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f) <= 0f
@@ -248,7 +248,7 @@ fun GeminiTheme(
         LocalUiPopupDelegate provides AndroidUiPopupDelegate,
         LocalUiSelectionHost provides selectionHost,
         LocalAgentLogoPainter provides AndroidAgentLogoPainter,
-        com.sonic.`super`.fast.ai.i18n.LocalLanguageVersion provides languageVersion,
+        com.sonic.fast.ai.i18n.LocalLanguageVersion provides languageVersion,
         androidx.compose.ui.platform.LocalClipboard provides safeClipboard,
         androidx.compose.ui.platform.LocalLayoutDirection provides layoutDirection
     ) {

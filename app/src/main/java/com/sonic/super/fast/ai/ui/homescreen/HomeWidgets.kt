@@ -1,4 +1,4 @@
-package com.sonic.`super`.fast.ai.ui.homescreen
+package com.sonic.fast.ai.ui.homescreen
 
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -9,11 +9,11 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import com.sonic.`super`.fast.ai.BuildConfig
-import com.sonic.`super`.fast.ai.data.homescreen.HomeScripts
-import com.sonic.`super`.fast.ai.data.homescreen.HomeSnapshot
-import com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher
-import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.fast.ai.BuildConfig
+import com.sonic.fast.ai.data.homescreen.HomeScripts
+import com.sonic.fast.ai.data.homescreen.HomeSnapshot
+import com.sonic.fast.ai.data.voice.VoiceCallLauncher
+import com.sonic.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -22,7 +22,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.fast.ai.i18n.L
 
 /** Sonic's three home-screen widgets. */
 enum class WidgetKind(private val titleText: () -> String, private val descriptionText: () -> String, val receiver: Class<out GlanceAppWidgetReceiver>) {
