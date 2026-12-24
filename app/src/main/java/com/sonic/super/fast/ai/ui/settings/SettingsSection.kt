@@ -212,7 +212,7 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
     UPDATES({ L.settings.dialog.updates }, {
         if (BuildConfig.IS_ALPHA) L.settings.updateSettings.backgroundChecks else L.settings.dialog.betaUpdatesAndHowOftenSonic
     }),
-    /** Unlocked by tapping the version in About 7 times (com.sonic.`super`.fast.ai.data.debug.DeveloperOptions). */
+    /** Unlocked by tapping the version in About 7 times (com.sonic.fast.ai.data.debug.DeveloperOptions). */
     DEVELOPER({ L.settings.developer.title }, { L.settings.developer.subtitle }),
     DEV_LOGS({ L.settings.developer.logsTitle }, { L.settings.developer.logsSubtitle }),
     DEV_RUNTIME({ L.settings.developer.runtimeTitle }, { L.settings.developer.runtimeSubtitle }),

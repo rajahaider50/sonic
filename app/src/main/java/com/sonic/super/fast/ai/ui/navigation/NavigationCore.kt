@@ -75,7 +75,7 @@ internal object RouteCodec {
 }
 
 /**
- * Pure portable representation of `sonic://` deep links (mirrors Android [com.sonic.`super`.fast.ai.data.homescreen.HomeLinks]).
+ * Pure portable representation of `sonic://` deep links (mirrors Android [com.sonic.fast.ai.data.homescreen.HomeLinks]).
  */
 internal sealed interface AppDeepLink {
     data class Chat(val agent: AgentKind, val id: String) : AppDeepLink

@@ -34,7 +34,7 @@ import com.sonic.fast.ai.i18n.L
  * Nothing of EGM ships in the APK: Install downloads EGM's own release ZIP, unchanged (or, if the user picks it, the
  * main branch at one commit, cut down to what a release holds), into ~/.sonic/egm, where every agent on this phone
  * can read it. The app adds three slash commands (/egm, /egm-lite, /egm-review) that
- * [PromptExpansion][com.sonic.`super`.fast.ai.data.remote.PromptExpansion] turns into instructions when a message is sent:
+ * [PromptExpansion][com.sonic.fast.ai.data.remote.PromptExpansion] turns into instructions when a message is sent:
  *
  * - In a normal chat the agent is the Elephant and runs the Goldfish with its own subagent tool.
  * - In a Jarvis chat Jarvis manages the run and starts every Goldfish as a separate task chat. The Elephant is a

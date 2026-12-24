@@ -39,8 +39,8 @@ import com.sonic.fast.ai.i18n.L
  * Settings → X11 Desktop: sets up Termux:X11 (the app that shows the desktop, its companion
  * termux package with the `termux-x11` command, and a desktop such as XFCE) and starts/stops it.
  *
- * It uses Sonic's own Termux:X11 build (github.com/sonic/termux-x11), package com.sonic.`super`.fast.ai.x11, signed
- * with Sonic's key. That app joins Sonic's UID (sharedUserId com.sonic.`super`.fast.ai) and process, so Android keeps the
+ * It uses Sonic's own Termux:X11 build (github.com/sonic/termux-x11), package com.sonic.fast.ai.x11, signed
+ * with Sonic's key. That app joins Sonic's UID (sharedUserId com.sonic.fast.ai) and process, so Android keeps the
  * desktop at full speed while it is on screen. Its companion package is sonic-termux-x11 from the same
  * release; the official termux-x11-nightly's loader only starts the official Termux:X11, so it is replaced when
  * found. The fork keeps its Java names (com.termux.x11.*): its intent actions below are those.
@@ -337,7 +337,7 @@ object X11DesktopManager {
     }
 
     /**
-     * The X server's processes. `termux-x11` starts it with app_process --nice-name="termux-x11 com.sonic.`super`.fast.ai.x11 …",
+     * The X server's processes. `termux-x11` starts it with app_process --nice-name="termux-x11 com.sonic.fast.ai.x11 …",
      * and it runs under Sonic's UID (it is a child of the terminal), so /proc shows it to us.
      */
     private fun xServerPids(): List<Int> = File("/proc").listFiles().orEmpty().mapNotNull { dir ->
@@ -669,7 +669,7 @@ object X11DesktopManager {
         stopRequested = true
         try {
             runCatching {
-                // the fork's own action name (its Java code keeps com.termux.x11), sent to its package com.sonic.`super`.fast.ai.x11
+                // the fork's own action name (its Java code keeps com.termux.x11), sent to its package com.sonic.fast.ai.x11
                 context.sendBroadcast(Intent("com.termux.x11.ACTION_STOP").setPackage(X11_PACKAGE))
             }
             // SIGTERM (not SIGKILL) so the X server removes its lock file and socket

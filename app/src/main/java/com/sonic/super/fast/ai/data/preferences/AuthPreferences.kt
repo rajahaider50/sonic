@@ -274,7 +274,7 @@ class AuthPreferences(private val context: Context) {
         val currentFramedHeader: String
             get() = buildFramedHeader(currentSecurityToken)
 
-        // com.sonic.`super`.fast.ai uses other ports than the old com.termux build (see build.gradle.kts) so both can run together
+        // com.sonic.fast.ai uses other ports than the old com.termux build (see build.gradle.kts) so both can run together
         val DEFAULT_HUB_URL = "http://127.0.0.1:${com.sonic.fast.ai.BuildConfig.HUB_PORT}"
         val DEFAULT_BRIDGE_HTTP_URL = "http://127.0.0.1:${com.sonic.fast.ai.BuildConfig.BRIDGE_PORT}"
 

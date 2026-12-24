@@ -1750,7 +1750,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     /**
      * True (with a toast) for a file an Antigravity cloud chat can't take: the hub sends it files up to
-     * [com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.MAX_FILE_BYTES]. Always false in other chats, and when the size is unknown.
+     * [com.sonic.fast.ai.data.agent.agy.AgyCloud.MAX_FILE_BYTES]. Always false in other chats, and when the size is unknown.
      */
     private fun DraftFiles.tooLargeForCloud(fileName: String, size: Long): Boolean {
         if (size <= com.sonic.fast.ai.data.agent.agy.AgyCloud.MAX_FILE_BYTES || !cloud) return false
@@ -2136,7 +2136,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    /** Fold runs of agent steps into pills: see [com.sonic.`super`.fast.ai.ui.chat.StepGroups]. */
+    /** Fold runs of agent steps into pills: see [com.sonic.fast.ai.ui.chat.StepGroups]. */
     val groupAgentSteps: StateFlow<Boolean> = authPrefs.groupAgentSteps
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), authPrefs.getGroupAgentStepsSync())
 

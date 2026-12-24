@@ -206,7 +206,7 @@ object JarvisPreferences {
     val textChatAgent = pref("text_chat_agent", "")
     /** Jarvis chats in the chat list's other tabs too: "none" (only under Jarvis), "text" (the user's Jarvis chats) or "all". */
     val jarvisInAll = pref("jarvis_in_all", "none")
-    /** Quick switches shown in the Jarvis panel, in order (ids of [com.sonic.`super`.fast.ai.ui.jarvis.QuickSwitch]). */
+    /** Quick switches shown in the Jarvis panel, in order (ids of [com.sonic.fast.ai.ui.jarvis.QuickSwitch]). */
     val quickPins = pref("quick_pins", "handsfree,voice,send,pause,answers,screen")
 
     // ---- look

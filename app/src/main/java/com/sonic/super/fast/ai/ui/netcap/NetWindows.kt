@@ -36,7 +36,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * What the Interceptor window ([com.sonic.`super`.fast.ai.InterceptorActivity]) asks of the main app: the IDE, the chat and Settings
+ * What the Interceptor window ([com.sonic.fast.ai.InterceptorActivity]) asks of the main app: the IDE, the chat and Settings
  * live there. MainActivity takes the request when it is on screen.
  */
 object NetHandoff {

@@ -11,7 +11,7 @@ import com.sonic.fast.ai.i18n.L
 
 /**
  * Shown once after the settings file was found damaged and rebuilt
- * ([com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.rebuildSettings]): what happened, what came back, what to check.
+ * ([com.sonic.fast.ai.data.preferences.AuthPreferences.rebuildSettings]): what happened, what came back, what to check.
  */
 @Composable
 fun SettingsResetNoticeDialog(onDismiss: () -> Unit) {

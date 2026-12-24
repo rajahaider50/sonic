@@ -355,7 +355,7 @@ data class Routine(
     val id: String,
     val memberId: String,
     val title: String,
-    /** A [com.sonic.`super`.fast.ai.data.teams.timers.RoutineSchedule] spec: "daily 09:00", "weekdays 09:00", "weekly mon,thu 09:00", "every 3h", "once 2026-12-06 09:00". */
+    /** A [com.sonic.fast.ai.data.teams.timers.RoutineSchedule] spec: "daily 09:00", "weekdays 09:00", "weekly mon,thu 09:00", "every 3h", "once 2026-12-06 09:00". */
     val schedule: String,
     val instructions: String,
     /** The Teams chat its results go to. */

@@ -268,7 +268,7 @@ object ShizukuShell {
 
     private fun vscreenArgs() = userServiceArgs(com.sonic.fast.ai.data.vscreen.VScreenService::class.java.name, "vscreen")
 
-    /** Starts the virtual screen helper ([com.sonic.`super`.fast.ai.data.vscreen.VScreenService]) through Shizuku. */
+    /** Starts the virtual screen helper ([com.sonic.fast.ai.data.vscreen.VScreenService]) through Shizuku. */
     suspend fun bindVScreenHelper(): IBinder = vscreenLock.withLock {
         notReadyMessage()?.let { throw IllegalStateException(it) }
         vscreenService?.takeIf { it.pingBinder() }?.let { return it }
@@ -306,7 +306,7 @@ object ShizukuShell {
 
     /**
      * Checks whether this Shizuku service supports [IShizukuService.newProcess] and switches the current session to it.
-     * Used by [com.sonic.`super`.fast.ai.data.vscreen.VScreen] when Shizuku's UserService starter fails, so launching `VScreenMain`
+     * Used by [com.sonic.fast.ai.data.vscreen.VScreen] when Shizuku's UserService starter fails, so launching `VScreenMain`
      * over shell doesn't wait for a second UserService timeout.
      */
     internal suspend fun enableRemoteProcessIfSupported(): Boolean = withContext(Dispatchers.IO) {

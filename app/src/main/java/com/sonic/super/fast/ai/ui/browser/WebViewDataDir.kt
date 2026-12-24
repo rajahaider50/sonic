@@ -15,7 +15,7 @@ import java.io.RandomAccessFile
 /**
  * Picks the folder WebView keeps its data in (cookies, sign-ins, site storage) for this process before anything can
  * start WebView, so WebView never fails with "Using WebView from more than one process at once with the same data
- * directory is not supported ... lock owner com.sonic.`super`.fast.ai (pid …) is a zombie".
+ * directory is not supported ... lock owner com.sonic.fast.ai (pid …) is a zombie".
  *
  * WebView locks `app_webview/webview_data.lock` while a process uses the folder. When Android kills Sonic and starts
  * it again, the old process can still hold that lock: it is being shut down, but one of its threads is stuck in the

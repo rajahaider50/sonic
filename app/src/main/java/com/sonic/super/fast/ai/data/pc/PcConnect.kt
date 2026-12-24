@@ -354,7 +354,7 @@ object PcConnect {
         }
 
         progress.step(L.settings.connections.exchange)
-        // "app": which Sonic paired (release com.sonic.`super`.fast.ai, debug com.sonic.`super`.fast.ai can both be on one phone): the PC lists them apart
+        // "app": which Sonic paired (release com.sonic.fast.ai, debug com.sonic.fast.ai can both be on one phone): the PC lists them apart
         val box = PcPairingCrypto.seal(keys.phoneToPc, JSONObject()
             .put("phoneId", phoneId).put("phoneName", phoneName).put("publicKey", publicKey)
             .put("app", appContext?.packageName.orEmpty())

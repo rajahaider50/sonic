@@ -686,7 +686,7 @@ object AndroidDevManager {
     }
 
     /**
-     * The setup files are written for com.termux (/data/data/com.termux/files/…). In com.sonic.`super`.fast.ai (and the com.sonic.`super`.fast.ai
+     * The setup files are written for com.termux (/data/data/com.termux/files/…). In com.sonic.fast.ai (and the com.sonic.fast.ai
      * debug build) they are rewritten for this app's package, like Termux packages, else the scripts look for the
      * container and their tools in com.termux's folder. Runs before every step too, for files downloaded before.
      */

@@ -1014,7 +1014,7 @@ object PrivateSpace {
      * Copies a secret: marked sensitive (Android 13+ hides it in the copy preview and keyboards skip their history),
      * marked as Private Space's ([isPrivateClip]) and wiped from the clipboard after the chosen time, also when the app
      * is closed before then (WorkManager). False, after an error toast, when nothing was copied (too big for the
-     * clipboard, see [com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard]).
+     * clipboard, see [com.sonic.fast.ai.data.clipboard.SafeClipboard]).
      */
     fun copySecret(context: Context, value: String): Boolean {
         val app = context.applicationContext

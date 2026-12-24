@@ -22,7 +22,7 @@ import java.util.concurrent.ConcurrentHashMap
  */
 object HubMediaResolver {
     private const val TAG = "HubMediaResolver"
-    /** Cache folder of fetched images (trimmed by [com.sonic.`super`.fast.ai.data.files.CacheJanitor]). */
+    /** Cache folder of fetched images (trimmed by [com.sonic.fast.ai.data.files.CacheJanitor]). */
     const val HUB_MEDIA_DIR = "hub-media"
     /** normalized source → `file://` uri of its cached copy (or of the phone file it already is). */
     private val resolvedFiles = ConcurrentHashMap<String, String>()

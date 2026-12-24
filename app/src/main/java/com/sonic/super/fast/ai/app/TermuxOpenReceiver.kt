@@ -6,8 +6,8 @@ import android.content.Intent
 import com.sonic.fast.ai.data.receiver.TermuxOpenReceiver as CoreOpenReceiver
 
 /**
- * Direct com.sonic.`super`.fast.ai.app.TermuxOpenReceiver implementation for shell scripts
- * (e.g., xdg-open, termux-open) targeting explicit component com.sonic.`super`.fast.ai.app.TermuxOpenReceiver.
+ * Direct com.sonic.fast.ai.app.TermuxOpenReceiver implementation for shell scripts
+ * (e.g., xdg-open, termux-open) targeting explicit component com.sonic.fast.ai.app.TermuxOpenReceiver.
  */
 class TermuxOpenReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {

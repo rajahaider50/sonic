@@ -8,7 +8,7 @@ import kotlin.system.exitProcess
 
 /**
  * Entry point of the virtual screen helper in ADB and root mode, started by the app through `adb shell` or `su` as
- * `CLASSPATH=<this APK> app_process /system/bin com.sonic.`super`.fast.ai.data.vscreen.VScreenMain <authority> <token> <userId> <appUid>`.
+ * `CLASSPATH=<this APK> app_process /system/bin com.sonic.fast.ai.data.vscreen.VScreenMain <authority> <token> <userId> <appUid>`.
  * It creates a [VScreenService] and hands its binder to the app's [VScreenBinderProvider] (the way Shizuku hands its
  * binder to apps), then serves it until Sonic dies or stops it.
  */

@@ -44,7 +44,7 @@ enum class WidgetKind(private val titleText: () -> String, private val descripti
 }
 
 /**
- * Keeps the widgets up to date and lets the app place them. Widgets read [com.sonic.`super`.fast.ai.data.homescreen.HomeSnapshot];
+ * Keeps the widgets up to date and lets the app place them. Widgets read [com.sonic.fast.ai.data.homescreen.HomeSnapshot];
  * this redraws them when it changes, when the look in Settings changes, or when the theme does.
  */
 object HomeWidgets {

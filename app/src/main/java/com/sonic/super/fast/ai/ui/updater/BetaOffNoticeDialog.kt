@@ -12,7 +12,7 @@ import com.sonic.fast.ai.i18n.L
 
 /**
  * Shown once, on the first start of the stable version that turned beta updates off by itself
- * ([com.sonic.`super`.fast.ai.data.updater.BetaUpdates.offNoticeDue]): what happened, why, and how to get betas again.
+ * ([com.sonic.fast.ai.data.updater.BetaUpdates.offNoticeDue]): what happened, why, and how to get betas again.
  */
 @Composable
 fun BetaOffNoticeDialog(onDismiss: () -> Unit) {

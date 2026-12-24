@@ -384,7 +384,7 @@ fun ChatScreen(
     val isCodexChat = currentConv?.agent == com.sonic.fast.ai.domain.model.AgentKind.CODEX
     /** An on-device chat (the app runs the model itself: no server, tools or app context). */
     val isLocalChat = currentConv?.agent == com.sonic.fast.ai.domain.model.AgentKind.LOCAL
-    /** A DeepSeek Harness chat (inside the content lambdas use com.sonic.`super`.fast.ai.ui.dsh.isDshChatOnScreen(): capture limit). */
+    /** A DeepSeek Harness chat (inside the content lambdas use com.sonic.fast.ai.ui.dsh.isDshChatOnScreen(): capture limit). */
     val isDshChat = currentConv?.agent == com.sonic.fast.ai.domain.model.AgentKind.DSH
     /** The chat on screen is Antigravity's (its hub, bridge banners and sign-in apply). */
     val isAgyChat = !isClaudeChat && !isOpenCodeChat && !isCodexChat && !isLocalChat && !isDshChat

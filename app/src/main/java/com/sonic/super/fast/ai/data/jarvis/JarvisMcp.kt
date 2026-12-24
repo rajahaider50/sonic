@@ -1692,7 +1692,7 @@ object JarvisMcp {
 
     /** Null when GitHub works here; otherwise why not, and what the user should do. */
     private suspend fun githubProblem(context: Context): String? {
-        val gh = com.sonic.`super`.fast.ai.data.github.GitHubManager
+        val gh = com.sonic.fast.ai.data.github.GitHubManager
         val s = gh.statusNow(context)
         val where = when {
             gh.remote -> "on the server"
@@ -1709,7 +1709,7 @@ object JarvisMcp {
     }
 
     private suspend fun githubStatus(context: Context): JSONObject {
-        val gh = com.sonic.`super`.fast.ai.data.github.GitHubManager
+        val gh = com.sonic.fast.ai.data.github.GitHubManager
         val s = gh.statusNow(context)
         return json(JSONObject().apply {
             put("runs_on", when { gh.remote -> "server"; gh.chroot -> "ubuntu"; else -> "phone" })
@@ -1737,7 +1737,7 @@ object JarvisMcp {
         })
     }
 
-    private fun repoJson(r: com.sonic.`super`.fast.ai.data.github.GitHubManager.Repo) = JSONObject().apply {
+    private fun repoJson(r: com.sonic.fast.ai.data.github.GitHubManager.Repo) = JSONObject().apply {
         put("full_name", r.fullName)
         put("visibility", if (r.isPrivate) "private" else "public")
         if (r.isFork) put("fork", true)
@@ -1751,7 +1751,7 @@ object JarvisMcp {
 
     private suspend fun githubListRepos(context: Context, args: JSONObject): JSONObject {
         githubProblem(context)?.let { return error(it) }
-        val repos = com.sonic.`super`.fast.ai.data.github.GitHubManager.reposNow(args.optBoolean("reload"))
+        val repos = com.sonic.fast.ai.data.github.GitHubManager.reposNow(args.optBoolean("reload"))
             .getOrElse { return error(it.message ?: "Couldn't load repositories") }
         val q = args.optString("query").trim()
         val list = repos.filter {
@@ -1761,7 +1761,7 @@ object JarvisMcp {
     }
 
     /** "notes", "me/notes", "https://github.com/me/notes(.git)" → the repository (or just the URL for one not in the list). */
-    private fun findRepo(repos: List<com.sonic.`super`.fast.ai.data.github.GitHubManager.Repo>, wanted: String): Pair<String, com.sonic.`super`.fast.ai.data.github.GitHubManager.Repo?>? {
+    private fun findRepo(repos: List<com.sonic.fast.ai.data.github.GitHubManager.Repo>, wanted: String): Pair<String, com.sonic.fast.ai.data.github.GitHubManager.Repo?>? {
         val w = wanted.trim().removeSuffix("/").removeSuffix(".git")
         val name = w.removePrefix("https://").removePrefix("http://").removePrefix("github.com/")
         val hit = repos.firstOrNull { it.fullName.equals(name, true) }
@@ -1777,14 +1777,14 @@ object JarvisMcp {
         githubProblem(context)?.let { return error(it) }
         val wanted = args.optString("repo").trim()
         if (wanted.isEmpty()) return error("repo is required")
-        val repos = com.sonic.`super`.fast.ai.data.github.GitHubManager.reposNow().getOrDefault(emptyList())
+        val repos = com.sonic.fast.ai.data.github.GitHubManager.reposNow().getOrDefault(emptyList())
         val (url, repo) = findRepo(repos, wanted) ?: run {
             val close = repos.filter { it.name.contains(wanted.take(4), true) }.take(5).joinToString { it.fullName }
             return error("No repository matches \"$wanted\"." + (if (close.isNotEmpty()) " Close ones: $close." else "") + " Use jarvis_github_list_repos.")
         }
         val folder = args.optString("folder").trim().takeIf { it.isNotEmpty() }
         if (folder != null && !folder.matches(Regex("[A-Za-z0-9._-]+"))) return error("folder may only use letters, numbers, '.', '_' and '-'")
-        val path = com.sonic.`super`.fast.ai.data.github.GitHubManager.cloneNow(context, url, folder)
+        val path = com.sonic.fast.ai.data.github.GitHubManager.cloneNow(context, url, folder)
             .getOrElse { return error("Clone failed: ${it.message}") }
         val name = java.io.File(path).name
         if (args.optBoolean("open", true)) {
@@ -1810,7 +1810,7 @@ object JarvisMcp {
         }
         val remote = args.optString("remote").trim().ifEmpty { "origin" }
         if (!remote.matches(Regex("[A-Za-z0-9_.-]+"))) return error("remote may only use letters, numbers, '.', '_' and '-'")
-        val result = com.sonic.`super`.fast.ai.data.github.GitHubManager.createRepoNow(
+        val result = com.sonic.fast.ai.data.github.GitHubManager.createRepoNow(
             name = name,
             private = args.optBoolean("private", true),
             description = args.optString("description").trim().takeIf { it.isNotEmpty() },
@@ -1825,7 +1825,7 @@ object JarvisMcp {
 
     /** Null when GitLab works here; otherwise why not, and what the user should do. */
     private suspend fun gitlabProblem(context: Context): String? {
-        val gl = com.sonic.`super`.fast.ai.data.gitlab.GitLabManager
+        val gl = com.sonic.fast.ai.data.gitlab.GitLabManager
         val s = gl.statusNow(context)
         val where = when {
             gl.remote -> "on the server"
@@ -1842,7 +1842,7 @@ object JarvisMcp {
     }
 
     private suspend fun gitlabStatus(context: Context): JSONObject {
-        val gl = com.sonic.`super`.fast.ai.data.gitlab.GitLabManager
+        val gl = com.sonic.fast.ai.data.gitlab.GitLabManager
         val s = gl.statusNow(context)
         return json(JSONObject().apply {
             put("runs_on", when { gl.remote -> "server"; gl.chroot -> "ubuntu"; else -> "phone" })
@@ -1868,7 +1868,7 @@ object JarvisMcp {
         })
     }
 
-    private fun gitlabRepoJson(r: com.sonic.`super`.fast.ai.data.gitlab.GitLabManager.Repo) = JSONObject().apply {
+    private fun gitlabRepoJson(r: com.sonic.fast.ai.data.gitlab.GitLabManager.Repo) = JSONObject().apply {
         put("full_name", r.fullName)
         put("visibility", when { r.isPrivate -> "private"; r.isInternal -> "internal"; else -> "public" })
         if (r.isFork) put("fork", true)
@@ -1881,7 +1881,7 @@ object JarvisMcp {
 
     private suspend fun gitlabListRepos(context: Context, args: JSONObject): JSONObject {
         gitlabProblem(context)?.let { return error(it) }
-        val repos = com.sonic.`super`.fast.ai.data.gitlab.GitLabManager.reposNow(args.optBoolean("reload"))
+        val repos = com.sonic.fast.ai.data.gitlab.GitLabManager.reposNow(args.optBoolean("reload"))
             .getOrElse { return error(it.message ?: "Couldn't load repositories") }
         val q = args.optString("query").trim()
         val list = repos.filter {

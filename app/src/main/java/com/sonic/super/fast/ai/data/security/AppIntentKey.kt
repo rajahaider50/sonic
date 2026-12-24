@@ -31,7 +31,7 @@ object AppIntentKey {
 
     @Volatile private var cachedKey: String? = null
 
-    /** The raw key (only [com.sonic.`super`.fast.ai.data.homescreen.HomeLinks] needs it, to recognize links made before signatures). */
+    /** The raw key (only [com.sonic.fast.ai.data.homescreen.HomeLinks] needs it, to recognize links made before signatures). */
     @Synchronized
     internal fun key(context: Context): String {
         cachedKey?.let { return it }

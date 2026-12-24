@@ -91,7 +91,7 @@ private val DEFAULT_PORTS = listOf(5173, 3000, 8080, 8000, 4200, 5000)
 
 /**
  * Before a preview: which port, and where to show it (in the app, or in the system browser through
- * [com.sonic.`super`.fast.ai.data.agent.agy.CloudPreviewServer] on this phone).
+ * [com.sonic.fast.ai.data.agent.agy.CloudPreviewServer] on this phone).
  */
 @Composable
 fun CloudPreviewChooser(
