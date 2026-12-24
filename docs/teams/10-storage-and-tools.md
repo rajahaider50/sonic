@@ -102,7 +102,7 @@ the native backend. A screen DM keeps its own choices when the member's group co
 ## Code layout (app)
 
 ```
-ai.sonic.data.teams/
+com.sonic.super.fast.ai.data.teams/
   TeamCore.kt              start/stop, state flows, actions (the only entry for UI)
   store/                   TeamsDb (SQLite), MemberFiles, TeamFiles, migrations, redaction
   mail/                    Letters, Scheduler, priorities, coalescing
@@ -116,7 +116,7 @@ ai.sonic.data.teams/
   timers/                  routines, WorkManager / AlarmManager glue
   mcp/                     TeamMcp session checks, TeamTools and read-only TeamHistory
   safety/                  broker, outward rules, guards, budgets
-ai.sonic.ui.teams/       TeamsPage, TeamPage, MemberPage, TeamChatScreen, NeedsYouSheet, TaskPage, editors, OfficeStrip
+com.sonic.super.fast.ai.ui.teams/       TeamsPage, TeamPage, MemberPage, TeamChatScreen, NeedsYouSheet, TaskPage, editors, OfficeStrip
 ```
 
 Rule: no file above ~600 lines; every module has JVM unit tests with a fake engine (`app/src/test`, junit +

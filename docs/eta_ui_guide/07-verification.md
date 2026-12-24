@@ -16,7 +16,7 @@
 
 Use the [night train answer](../../app/src/androidTest/assets/eta-comparison.md) as literal assistant Markdown in both apps. Set the title to **Night train**, project or model subtitle to **Timetable** and draft to **Which stop comes next?** Preserve the combining accent in the second spelling of café. If the reference app cannot load this exact answer, mark wrapping and spacing untested. A generated paraphrase cannot establish parity.
 
-[ChatComparisonTest](../../app/src/androidTest/java/ai/sonic/ui/chat/ChatComparisonTest.kt) renders that file using the Sonic parser, keyed answer blocks, chat frame, header and composer. It uses the installed app’s appearance and effects preferences. Start with Monet off. Repeat with effects off and on. For optional PNGs on API 26+, pass the AndroidJUnitRunner argument `etaCaptures=true` for this class. The files are in the debug app’s private `cache/eta-comparison/`. Copy them out between runs because the same names are reused. Names include the requested light or dark case and the **actual** basic or glass path. A basic capture on an unsupported device gives no evidence for glass.
+[ChatComparisonTest](../../app/src/androidTest/java/com/sonic/super/fast/ai/ui/chat/ChatComparisonTest.kt) renders that file using the Sonic parser, keyed answer blocks, chat frame, header and composer. It uses the installed app’s appearance and effects preferences. Start with Monet off. Repeat with effects off and on. For optional PNGs on API 26+, pass the AndroidJUnitRunner argument `etaCaptures=true` for this class. The files are in the debug app’s private `cache/eta-comparison/`. Copy them out between runs because the same names are reused. Names include the requested light or dark case and the **actual** basic or glass path. A basic capture on an unsupported device gives no evidence for glass.
 
 | Frame | What to match |
 | --- | --- |
@@ -63,19 +63,19 @@ The app selects AndroidX’s JUnit runner for instrumentation. Run these cases w
 
 | Instrumentation source | Expected coverage |
 | --- | --- |
-| [ChatMenuTest](../../app/src/androidTest/java/ai/sonic/ui/components/ChatMenuTest.kt) and [resize](../../app/src/androidTest/java/ai/sonic/ui/components/ChatMenuResizeTest.kt) | Moving anchor, simulated keyboard inset, stale window size, one tap, final item reachable, outside dismissal, Escape and restored focus |
-| [ChatPickerSheetTest](../../app/src/androidTest/java/ai/sonic/ui/components/ChatPickerSheetTest.kt) | Real touches on short content and the final row of a long sheet |
-| [ModelPickerDropdownTest](../../app/src/androidTest/java/ai/sonic/ui/components/ModelPickerDropdownTest.kt) | 8, 9 and 100 models, selected row, pinned search, filtering, usage, single selection and draft focus |
-| [NewChatAgentPickerTest](../../app/src/androidTest/java/ai/sonic/ui/components/NewChatAgentPickerTest.kt) | Startup, offline and expanded input, 1/2/3/6/20 lines and independent Send and Stop at different text scales |
-| [HistoryOverlayTest](../../app/src/androidTest/java/ai/sonic/ui/drawer/HistoryOverlayTest.kt) | Swipes, RTL, immediate chat dismissal with the clock paused, explicit search activation and original list offset after filtering |
-| [EtaMigrationTest](../../app/src/androidTest/java/ai/sonic/theme/EtaMigrationTest.kt) | Two restores against a disposable preference file, checking version and preservation of dormant entries |
+| [ChatMenuTest](../../app/src/androidTest/java/com/sonic/super/fast/ai/ui/components/ChatMenuTest.kt) and [resize](../../app/src/androidTest/java/com/sonic/super/fast/ai/ui/components/ChatMenuResizeTest.kt) | Moving anchor, simulated keyboard inset, stale window size, one tap, final item reachable, outside dismissal, Escape and restored focus |
+| [ChatPickerSheetTest](../../app/src/androidTest/java/com/sonic/super/fast/ai/ui/components/ChatPickerSheetTest.kt) | Real touches on short content and the final row of a long sheet |
+| [ModelPickerDropdownTest](../../app/src/androidTest/java/com/sonic/super/fast/ai/ui/components/ModelPickerDropdownTest.kt) | 8, 9 and 100 models, selected row, pinned search, filtering, usage, single selection and draft focus |
+| [NewChatAgentPickerTest](../../app/src/androidTest/java/com/sonic/super/fast/ai/ui/components/NewChatAgentPickerTest.kt) | Startup, offline and expanded input, 1/2/3/6/20 lines and independent Send and Stop at different text scales |
+| [HistoryOverlayTest](../../app/src/androidTest/java/com/sonic/super/fast/ai/ui/drawer/HistoryOverlayTest.kt) | Swipes, RTL, immediate chat dismissal with the clock paused, explicit search activation and original list offset after filtering |
+| [EtaMigrationTest](../../app/src/androidTest/java/com/sonic/super/fast/ai/theme/EtaMigrationTest.kt) | Two restores against a disposable preference file, checking version and preservation of dormant entries |
 
-JVM cases cover [classic roles and migration](../../app/src/test/java/ai/sonic/theme/EtaAppearanceTest.kt), [90 palette and accent combinations](../../app/src/test/java/ai/sonic/theme/EtaPaletteTest.kt), [shader gating and independent scales](../../app/src/test/java/ai/sonic/theme/ChatRenderingTest.kt), [Markdown gaps](../../app/src/test/java/ai/sonic/ui/components/MarkdownGapTest.kt), [model height limits and grouping](../../app/src/test/java/ai/sonic/ui/models/ModelPickerTest.kt) and [history filtering](../../app/src/test/java/ai/sonic/ui/drawer/HistoryPaneTest.kt). Real shader initialization, dynamic colors, keyboard animation, visual clipping and TalkBack still require the device checks. Run the Settings index generator after appearance controls change. Include [the existing chat tests and memory soak](../chat_fixes/11-testing.md) for history and playback regressions.
+JVM cases cover [classic roles and migration](../../app/src/test/java/com/sonic/super/fast/ai/theme/EtaAppearanceTest.kt), [90 palette and accent combinations](../../app/src/test/java/com/sonic/super/fast/ai/theme/EtaPaletteTest.kt), [shader gating and independent scales](../../app/src/test/java/com/sonic/super/fast/ai/theme/ChatRenderingTest.kt), [Markdown gaps](../../app/src/test/java/com/sonic/super/fast/ai/ui/components/MarkdownGapTest.kt), [model height limits and grouping](../../app/src/test/java/com/sonic/super/fast/ai/ui/models/ModelPickerTest.kt) and [history filtering](../../app/src/test/java/com/sonic/super/fast/ai/ui/drawer/HistoryPaneTest.kt). Real shader initialization, dynamic colors, keyboard animation, visual clipping and TalkBack still require the device checks. Run the Settings index generator after appearance controls change. Include [the existing chat tests and memory soak](../chat_fixes/11-testing.md) for history and playback regressions.
 
 ## 5. Measure the cost and close the phase
 
 1. Repeat each Phase 0 run at least three times under comparable thermal conditions. Compare baseline, updated basic rendering and updated glass on the same phone. Separate cold opens from warm reopens.
-2. Use [ChatPerf](../../app/src/main/java/ai/sonic/ui/chat/ChatPerf.kt) for tap-to-first-rows, row parsing and memory. Use Android frame tracing for median and p95 frame times, missed frames and GPU work. Record the display deadline, for example 16.7 ms at 60 Hz or 8.3 ms at 120 Hz.
+2. Use [ChatPerf](../../app/src/main/java/com/sonic/super/fast/ai/ui/chat/ChatPerf.kt) for tap-to-first-rows, row parsing and memory. Use Android frame tracing for median and p95 frame times, missed frames and GPU work. Record the display deadline, for example 16.7 ms at 60 Hz or 8.3 ms at 120 Hz.
 3. Run a 30-second stream while typing and scrolling, three long flings, ten drawer open/close cycles and ten popup open/dismiss cycles. Check that layer allocations settle after idle. With blur off, require zero glass capture and blur work. With it on, history should never sample and dismissed overlays should stop sampling.
 4. Investigate repeatable regressions against the same-device baseline. Start with duplicate capture, layers hidden behind menus, full-feed recomposition and unnecessary remeasurement. Retain basic rendering as the fallback for an affected device. Never remove history limits or shorten responses to make an effect seem faster.
 5. Record the result per case. If a capability was unavailable, write “untested” and the device or fixture still needed. Keep failures open until corrected.
@@ -85,7 +85,7 @@ JVM cases cover [classic roles and migration](../../app/src/test/java/ai/sonic/t
 For each session record the device and build details in §1, the thermal state, the saved blur preference and whether a live backdrop was available. Keep each trial separate. The [measurement helper](../../scripts/eta-ui-probe/measure.py) example below assumes an observed 120 Hz refresh rate and an existing local output directory. Run only on explicit request.
 
 ```sh
-python3 scripts/eta-ui-probe/measure.py ai.antidev --seconds 30 --hz 120 \
+python3 scripts/eta-ui-probe/measure.py com.sonic.super.fast.ai --seconds 30 --hz 120 \
   --mode basic --workload stream --record output/eta-ui/basic-stream-1.json
 ```
 
@@ -95,7 +95,7 @@ Each new JSON file stores interval frame and optional GPU histograms as median a
 
 ### Results · 2026-12-16
 
-**Physical ADB run, 14:32–14:53 local time.** OnePlus CPH2487, Android 16 (API 36), portrait 1240 × 2772, 476 dpi override, 120 Hz reported, English (India), Gboard, gestures, system font 0.90, animator scale 0.5×. Thermal status 0 when sampled. Sonic Dev `ai.antidev` 2.0.9-beta.7 (168), installed 14:24:26, and Eta 4.0.1 (2026121301). Exact APK source revisions unknown. No separate test APK registered. All observations precede the two source fixes below.
+**Physical ADB run, 14:32–14:53 local time.** OnePlus CPH2487, Android 16 (API 36), portrait 1240 × 2772, 476 dpi override, 120 Hz reported, English (India), Gboard, gestures, system font 0.90, animator scale 0.5×. Thermal status 0 when sampled. Sonic Dev `com.sonic.super.fast.ai` 2.0.9-beta.7 (168), installed 14:24:26, and Eta 4.0.1 (2026121301). Exact APK source revisions unknown. No separate test APK registered. All observations precede the two source fixes below.
 
 | Case | Expected and observed | Result |
 | --- | --- | --- |

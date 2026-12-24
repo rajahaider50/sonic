@@ -35,8 +35,8 @@ func TestPathSizeExcludingAndSymlinks(t *testing.T) {
 }
 
 func TestDisplayPathAndIsUnder(t *testing.T) {
-	home := "/data/user/0/ai.antidev/files/home"
-	prefix := "/data/user/0/ai.antidev/files/usr"
+	home := "/data/user/0/com.sonic.super.fast.ai/files/home"
+	prefix := "/data/user/0/com.sonic.super.fast.ai/files/usr"
 	if got := DisplayPath(home, prefix, filepath.Join(home, ".codex")); got != "~/.codex" {
 		t.Fatalf("got %q", got)
 	}

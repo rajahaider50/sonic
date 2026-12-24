@@ -2,7 +2,7 @@
 
 ## Implemented backend
 
-[AgyCommands](../../app/src/main/java/ai/sonic/data/agent/agy/AgyCommands.kt) belongs to the chat backend and survives a trajectory engine reset. Foreground steps use absolute indices. While executing, a generic step can carry the command in `generic.args.CommandLine`. The step can acquire a task ID before the task list changes. Keep the original timer and row during that transition. Background task slots use their own indices and total length. A missing update leaves background state alone. An explicitly empty task list or fully idle frame clears it. Shell tasks are filtered by tool name or step type and replace their corresponding foreground command.
+[AgyCommands](../../app/src/main/java/com/sonic/super/fast/ai/data/agent/agy/AgyCommands.kt) belongs to the chat backend and survives a trajectory engine reset. Foreground steps use absolute indices. While executing, a generic step can carry the command in `generic.args.CommandLine`. The step can acquire a task ID before the task list changes. Keep the original timer and row during that transition. Background task slots use their own indices and total length. A missing update leaves background state alone. An explicitly empty task list or fully idle frame clears it. Shell tasks are filtered by tool name or step type and replace their corresponding foreground command.
 
 The full [service definition](../../proto_generator/protos/LanguageServerService.proto) includes `ListBackgroundTasks`. The Android schema and its filter now include this RPC. It takes an empty request and returns `RunningBackgroundTask(conversation_id, task)` entries. The chat service discards entries for other conversations. An initial frame without a complete task list or an incomplete indexed update can request a fresh list. A revision guard prevents a delayed response from undoing newer state.
 
@@ -14,7 +14,7 @@ The following evidence describes the code before command tracking was added. Fil
 
 ## 1. Protocol & Transport (Evidence)
 - **Wire protocol:** Typed gRPC over HTTP/2 via Square Wire (`GrpcLanguageServerServiceClient`), optionally tunneled over the hub WebSocket (`HubTransport.grpcClient`).
-  - `app/src/main/java/ai/sonic/data/remote/services/AgyLanguageService.kt:27-36`
+  - `app/src/main/java/com/sonic/super/fast/ai/data/remote/services/AgyLanguageService.kt:27-36`
 - **Service:** `/exa.language_server_pb.LanguageServerService/*` defined in `app/src/main/proto/LanguageServerService.proto`.
 - **Live stream:** Server-streaming RPC `StreamAgentStateUpdates` (`AgyChatService.kt:269-286`), returning `StreamAgentStateUpdatesResponse` with `AgentStateUpdate` (`LanguageServerService.proto:4270-4295`).
   - Note: requests `CLIENTTRAJECTORYVERBOSITY_CLIENT_TRAJECTORY_VERBOSITY_PROD_UI` (`AgyChatService.kt:279`), which omits some heavy step details (requiring `GET /api/agy/step?cascade=<id>&index=<n>` in `agy_ide_bridge/pkg/handlers/agy_step.go:30-81` on expand).
@@ -33,7 +33,7 @@ Proto `Step` (`LanguageServerService.proto:11360-11495`):
   - Output: `stdout (4)`, `stderr (5)`, `combined_output` / `combined_output_snapshot` (`RunCommandOutput`, lines `10816-10820`)
   - Result: `exit_code (6)`, `timed_out (37)`, `user_rejected (14)`
   - Async/ID fields: `blocking (11)`, `wait_ms_before_async (12)`, `command_id (13)`, `requested_terminal_id (17)`, `terminal_id (18)`, `used_ide_terminal (22)`, `run_persistent (28)`, `notification_timeout_seconds (30)`, `is_daemon (32)`
-- **Current parsing gap:** `TrajectoryProcessor.kt:1808-1823` maps `run_command` to `ToolCall` (`chat-models/src/main/java/ai/sonic/domain/model/ChatModels.kt:32-62`), which drops `command_id`, `task_id`, `started_at`, `is_daemon`, and `terminal_id`. `CortexTrajectoryDto.kt:242-246` (`RunCommandResultDto`) also omits those fields.
+- **Current parsing gap:** `TrajectoryProcessor.kt:1808-1823` maps `run_command` to `ToolCall` (`chat-models/src/main/java/com/sonic/super/fast/ai/domain/model/ChatModels.kt:32-62`), which drops `command_id`, `task_id`, `started_at`, `is_daemon`, and `terminal_id`. `CortexTrajectoryDto.kt:242-246` (`RunCommandResultDto`) also omits those fields.
 
 ## 3. Background Command Detection
 ### A. Live Push Channel in Proto (Best Source — Currently Ignored!)

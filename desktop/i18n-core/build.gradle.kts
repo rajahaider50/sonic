@@ -1,4 +1,4 @@
-import ai.sonic.build.GenerateStringsTask
+import com.sonic.super.fast.ai.build.GenerateStringsTask
 
 plugins {
     kotlin("jvm")
@@ -15,9 +15,9 @@ kotlin {
     sourceSets.named("main") {
         kotlin.srcDir(generateStrings.flatMap { it.outputDir })
         kotlin.srcDir("../../i18n-core/src/main/java")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/i18n")
-        kotlin.srcDir("../../buildSrc/src/main/kotlin/ai/sonic/build")
-        kotlin.include("ai/sonic/i18n/*.kt", "ProtectedTexts.kt", "StrictJson.kt")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/i18n")
+        kotlin.srcDir("../../buildSrc/src/main/kotlin/com/sonic/super/fast/ai/build")
+        kotlin.include("com/sonic/super/fast/ai/i18n/*.kt", "ProtectedTexts.kt", "StrictJson.kt")
     }
 }
 

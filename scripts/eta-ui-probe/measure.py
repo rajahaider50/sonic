@@ -78,7 +78,7 @@ def chat_metrics(since, until):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("package", choices=["ai.antidev", "ai.sonic", "ai.sonic.uiprobe", "io.github.mangi.eta"])
+    parser.add_argument("package", choices=["com.sonic.super.fast.ai", "com.sonic.super.fast.ai", "com.sonic.super.fast.ai.uiprobe", "io.github.mangi.eta"])
     parser.add_argument("--seconds", type=int, default=30)
     parser.add_argument("--record", type=Path, help="Save one numeric run as a new JSON file")
     parser.add_argument("--mode", choices=["baseline", "basic", "glass"])
@@ -95,7 +95,7 @@ def main():
         if args.record.exists() or not args.record.parent.is_dir():
             parser.error("Choose a new file in an existing directory")
     start, old_jank, before, old_gpu, old_memory = snapshot(args.package)
-    since = float(shell("date", "+%s.%N")) if args.package == "ai.antidev" else None
+    since = float(shell("date", "+%s.%N")) if args.package == "com.sonic.super.fast.ai" else None
     print(f"Perform the test on {args.package} for {args.seconds} seconds now.", flush=True)
     time.sleep(args.seconds)
     until = float(shell("date", "+%s.%N")) if since is not None else None

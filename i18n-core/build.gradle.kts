@@ -1,11 +1,11 @@
-import ai.sonic.build.GenerateStringsTask
+import com.sonic.super.fast.ai.build.GenerateStringsTask
 
 plugins {
     alias(libs.plugins.android.library)
 }
 
 android {
-    namespace = "ai.sonic.i18ncore"
+    namespace = "com.sonic.super.fast.ai.i18ncore"
     compileSdk = 37
     compileSdkMinor = 2
     defaultConfig {

@@ -324,7 +324,7 @@ New installations use the latest compatible official Termux APT bootstrap for th
 
 Compared Mangi-11’s [Eta at 0fbbd4b](https://github.com/Mangi-11/Eta/tree/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui) (GPLv3), including AgentAppShell.kt, TopBarBackdrop.kt, GlassBackdrop.kt, AgentModelPicker.kt, AgentChatBody.kt, AgentChatInputBar.kt and SettingsScreen.kt. Sonic keeps SetupPage’s scroll capture, glass action capsules, solid fallback and step indicator. The preview reads the existing emulator. Only the expanded dialog attaches the native terminal, using the same controls as REA. Download and extraction retain a read-only log.
 
-The Zsh profile and plugin revisions came from the requested read-only ADB access to ai.antidev. Package paths adapt to each build. Compilation, tests and installation were not requested. Next review covers both ABIs, incorrect confirmation, Ctrl+C during upgrade and install, manual recovery, rotation, restart, resuming through Settings, ZIP restore and glass disabled.
+The Zsh profile and plugin revisions came from the requested read-only ADB access to com.sonic.super.fast.ai. Package paths adapt to each build. Compilation, tests and installation were not requested. Next review covers both ABIs, incorrect confirmation, Ctrl+C during upgrade and install, manual recovery, rotation, restart, resuming through Settings, ZIP restore and glass disabled.
 
 ### 2026-12-20 · Percentage blur
 
@@ -399,7 +399,7 @@ The [baseline record](00-baseline.md) covers the existing header, composer, agen
 ### 2026-12-15 · Phase 0 status bar retest
 
 - **Fix.** In `ProbeActivity.kt`, let the scrolling layer and header fade reach the top of the window. Reserve the status bar inset for the header controls and the list’s initial padding. Keep side, keyboard and bottom insets.
-- **Checks.** Built, verified the APK signature, updated only `ai.sonic.uiprobe` on the physical Android 16 phone and launched it. Observed scrolled text soften behind the system icons in light and dark mode. Header controls stayed below the icons.
+- **Checks.** Built, verified the APK signature, updated only `com.sonic.super.fast.ai.uiprobe` on the physical Android 16 phone and launched it. Observed scrolled text soften behind the system icons in light and dark mode. Header controls stayed below the icons.
 - **Phone check.** Scroll a message behind the clock in both themes. Check for a continuous fade and legible system icons. Awaiting user confirmation.
 
 ### 2026-12-15 · Phase 1 appearance and type
@@ -1056,7 +1056,7 @@ Phone test N/A for this plan update. No Android code or translations changed. No
 
 ### 2026-12-16 · 8.0B physical navigation results
 
-User-authorized ADB run on OnePlus CPH2487, Android 16 (API 36), portrait 1240 × 2772, 476 dpi, gesture navigation, font scale 0.90 and animator scale 0.5×. Installed Sonic Dev `ai.antidev` 2.0.9-beta.7 (168), last updated 19:35:47 local time. Exact APK source revision unknown. Main window only. No build, install or source changes. These results update the earlier pending ledger.
+User-authorized ADB run on OnePlus CPH2487, Android 16 (API 36), portrait 1240 × 2772, 476 dpi, gesture navigation, font scale 0.90 and animator scale 0.5×. Installed Sonic Dev `com.sonic.super.fast.ai` 2.0.9-beta.7 (168), last updated 19:35:47 local time. Exact APK source revision unknown. Main window only. No build, install or source changes. These results update the earlier pending ledger.
 
 | Case | Observation |
 | --- | --- |
@@ -1105,7 +1105,7 @@ User-authorized ADB run on OnePlus CPH2487, Android 16 (API 36), portrait 1240 �
 
 ### 2026-12-16 · 8.1 · Settings home screenshots
 
-User-requested ADB screenshots on the physical OnePlus CPH2487, 1240 × 2772, dark theme, main window. Sonic Dev `ai.antidev` 2.0.9-beta.7 was already open to Settings. Last package update 20:41:51 local time. Exact source revision unknown.
+User-requested ADB screenshots on the physical OnePlus CPH2487, 1240 × 2772, dark theme, main window. Sonic Dev `com.sonic.super.fast.ai` 2.0.9-beta.7 was already open to Settings. Last package update 20:41:51 local time. Exact source revision unknown.
 
 - [Expanded](../../output/eta-ui/settings-qj9zne/expanded.png) and [scrolled](../../output/eta-ui/settings-qj9zne/scrolled.png) captures show the title moving from the start to the center. Content softens behind the pinned controls through the status area. Scrolling back restored the expanded header.
 - At rest the button circles are indistinct against black. The floating sparkle control overlaps the Themes chevron. Home still uses the pre-8.2 groups. No settings changed. These captures cover only home scroll, leaving the rest of the 8.1 checklist and N09 open.

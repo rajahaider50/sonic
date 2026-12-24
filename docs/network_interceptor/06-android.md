@@ -1,6 +1,6 @@
 # 06 · Android app side
 
-## New Kotlin files (`app/src/main/java/ai/sonic/data/netcap/`)
+## New Kotlin files (`app/src/main/java/com/sonic/super/fast/ai/data/netcap/`)
 
 | File | Job |
 |---|---|

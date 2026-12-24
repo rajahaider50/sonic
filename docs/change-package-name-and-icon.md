@@ -42,18 +42,18 @@ build commands.
 
 | Build | Package ID | Launcher name |
 |---|---|---|
-| Debug, arm64 | `ai.antidev` | Sonic Dev |
-| Debug, x86_64 | `ai.sonic` | Sonic Dev |
-| Stable release | `ai.sonic` | Sonic |
-| Beta release | `ai.sonic` | Sonic Beta |
-| Alpha release | `ai.antialp` | Alpha |
+| Debug, arm64 | `com.sonic.super.fast.ai` | Sonic Dev |
+| Debug, x86_64 | `com.sonic.super.fast.ai` | Sonic Dev |
+| Stable release | `com.sonic.super.fast.ai` | Sonic |
+| Beta release | `com.sonic.super.fast.ai` | Sonic Beta |
+| Alpha release | `com.sonic.super.fast.ai` | Alpha |
 
 The highest `version_code` in [version.json](../version.json) selects the release channel. Changing the ID
 or label leaves the channel unchanged. An Alpha release with a custom name still shows the tester notice
 on first launch and checks only for Alpha updates. Debug builds skip update checks.
 
-[ReleaseConfig.kt](../buildSrc/src/main/kotlin/ai/sonic/build/ReleaseConfig.kt) supplies the same ID to the
-app and its bundled `am.apk`. Keep the Kotlin namespace `ai.sonic`, manifest class names and source folders
+[ReleaseConfig.kt](../buildSrc/src/main/kotlin/com/sonic/super/fast/ai/build/ReleaseConfig.kt) supplies the same ID to the
+app and its bundled `am.apk`. Keep the Kotlin namespace `com.sonic.super.fast.ai`, manifest class names and source folders
 as they are. Keep the original package in `TermuxRelocation.kt` so restores can recognize stable backup paths.
 
 ### Release builds and GitHub Actions
@@ -143,7 +143,7 @@ The build selects local ports automatically. A custom release can run alongside 
 
 | Build | Bridge | Hub | Browser MCP |
 |---|---:|---:|---:|
-| Release with `ai.sonic` | 1236 | 1237 | 8767 |
+| Release with `com.sonic.super.fast.ai` | 1236 | 1237 | 8767 |
 | Any debug build | 1238 | 1239 | 8768 |
 | Alpha or any other release ID | 1240 | 1241 | 8769 |
 
@@ -155,7 +155,7 @@ On rooted phones, the Ubuntu chroot also uses the shared base directory `/data/l
 
 Before distributing your own build, review these separately.
 
-- **Updates.** [AppUpdateManager.kt](../app/src/main/java/ai/sonic/data/updater/AppUpdateManager.kt) still
+- **Updates.** [AppUpdateManager.kt](../app/src/main/java/com/sonic/super/fast/ai/data/updater/AppUpdateManager.kt) still
   reads Sonic’s version feed and downloads its APKs. For your own updates, point both the feed and APK URLs
   at releases signed with your key and built with your ID.
 - **Links.** The Alpha notice, About page and crash reporter still link to Sonic’s releases and issue tracker.
@@ -168,7 +168,7 @@ stable Sonic backups and the bundled backup, restore and Git helper scripts to t
 
 Some `termux-tools` scripts in a restored environment may still refer to the original app. Reinstalling
 `termux-tools` can refresh those scripts. Commands that explicitly target a class such as
-`io.mycoder.app.TermuxService` can still fail because the Android classes remain under `ai.sonic.app`.
+`io.mycoder.app.TermuxService` can still fail because the Android classes remain under `com.sonic.super.fast.ai.app`.
 
 ## 9. Check that it works
 

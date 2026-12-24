@@ -115,8 +115,8 @@ Under **Settings → Terminal & Shell**, you can configure whether the shell exe
 
 ### Why do terminal tools sometimes show two paths to the same file?
 
-On Android's primary profile, `/data/data/ai.sonic/files` and
-`/data/user/0/ai.sonic/files` are two names for the same app directory.
+On Android's primary profile, `/data/data/com.sonic.super.fast.ai/files` and
+`/data/user/0/com.sonic.super.fast.ai/files` are two names for the same app directory.
 New local Termux sessions use `/data/user/0` for app paths in `HOME`, `SHELL`,
 `PREFIX`, `PATH`, and `TMPDIR`. The package name can differ by build, and other
 Android profiles use the directory Android provides for that profile. Your own

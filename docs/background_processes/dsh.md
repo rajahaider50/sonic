@@ -2,7 +2,7 @@
 
 ## Implemented backend
 
-[DshCommands](../../app/src/main/java/ai/sonic/data/agent/dsh/DshCommands.kt) receives job registration and settlement from the existing WebSocket before transcript rendering. The bridge already relayed registration even though the visible event filter omitted it. Argument deltas do not start timers. The native job ID remains stable when the tool returns or the turn ends.
+[DshCommands](../../app/src/main/java/com/sonic/super/fast/ai/data/agent/dsh/DshCommands.kt) receives job registration and settlement from the existing WebSocket before transcript rendering. The bridge already relayed registration even though the visible event filter omitted it. Argument deltas do not start timers. The native job ID remains stable when the tool returns or the turn ends.
 
 `GET /api/dsh/jobs?session_id=ID` reads the control plugin's session-owned running and stopping jobs. It returns optional start and call IDs. The backend refreshes on attach, reconnect, foregrounding and job changes, coalescing bursts. A delayed list cannot supersede a newer event. A failed read is not an empty snapshot. Single-job Stop uses the existing `killJob(sessionId, jobId)` and requests a fresh list.
 

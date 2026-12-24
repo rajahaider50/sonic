@@ -10,7 +10,7 @@ kotlin {
         kotlin.exclude("**/InlineMediaStore.kt", "**/AndroidTrajectoryParser.kt")
     }
     sourceSets.named("test") {
-        kotlin.srcDir("../../app/src/test/java/ai/sonic/domain/power")
+        kotlin.srcDir("../../app/src/test/java/com/sonic/super/fast/ai/domain/power")
     }
 }
 

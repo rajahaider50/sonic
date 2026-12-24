@@ -10,7 +10,7 @@ The first linked service is a scoped project list in DL09. The first desktop cha
 
 ## One phase at a time
 
-1. Read [PROGRESS](PROGRESS.md), [scope](SCOPE.md), [architecture](ARCHITECTURE.md), [phone policy](ANDROID.md), the selected phase and the repository [instructions](../../AGENTS.md). Paths such as data/agent are relative to app/src/main/java/ai/sonic unless marked otherwise. The [source map](SOURCES.md) links the planning snapshot.
+1. Read [PROGRESS](PROGRESS.md), [scope](SCOPE.md), [architecture](ARCHITECTURE.md), [phone policy](ANDROID.md), the selected phase and the repository [instructions](../../AGENTS.md). Paths such as data/agent are relative to app/src/main/java/com/sonic/super/fast/ai unless marked otherwise. The [source map](SOURCES.md) links the planning snapshot.
 2. Start with 00. For a request such as “implement phase 05”, work on that phase only. The previous link gives the default order. Read prior handoffs and determine actual dependencies before changing code. Do not start the next phase automatically. Large phases have separately recordable steps. If asked for one step, stop at that step.
 3. Preserve existing work, uncommitted changes and known defects. Read [project notes](../../notes.md) and open guide logs. Keep diffs narrow. Make each move reversible without destructive repository operations. A path or name in the guide is a starting point. Re-read the live implementation before moving it.
 4. Follow the [verification permissions](#verification-permissions) below. Evidence checklists grant no additional permissions. Record actual results and mark missing evidence pending. Never claim a pass from inspection alone.

@@ -2,7 +2,7 @@
 
 [Progress](../PROGRESS.md) · [Coverage map](acceptance.md#coverage-map) · [Return cases](navigation.md#return-cases) · [Refactoring](architecture.md)
 
-Source baseline on 16 December 2026, before 8.0A. Read paths under [ai/sonic](../../../app/src/main/java/ai/sonic/). This ledger supplements the coverage map with the old entry and state contracts. Add the destination and any moved row IDs to that map as each feature migrates. Keep the enum names and storage keys stable.
+Source baseline on 16 December 2026, before 8.0A. Read paths under [com/sonic/super/fast/ai](../../../app/src/main/java/com/sonic/super/fast/ai/). This ledger supplements the coverage map with the old entry and state contracts. Add the destination and any moved row IDs to that map as each feature migrates. Keep the enum names and storage keys stable.
 
 ## How to follow a route
 

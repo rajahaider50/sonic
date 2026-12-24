@@ -52,7 +52,7 @@ The numbers illustrate layout. Use actual manager events. Preserve enough vertic
 
 ## 8.5b · REA
 
-Use [ReaScreen.kt](../../../app/src/main/java/ai/sonic/ui/settings/ReaScreen.kt), `ReaGroupsScreen.kt`, `ReaTerminalDialog.kt`, [ReaManager.kt](../../../app/src/main/java/ai/sonic/data/rea/ReaManager.kt), `ReaSetupTerminal.kt` and the agents’ REA preset callbacks. REA already opens a real setup shell for installs and removals. Its setup downloads, health check and tool refresh have different output paths. Show their real status in the common frame. Preserve the current per-job terminal opening rule and reattachment.
+Use [ReaScreen.kt](../../../app/src/main/java/com/sonic/super/fast/ai/ui/settings/ReaScreen.kt), `ReaGroupsScreen.kt`, `ReaTerminalDialog.kt`, [ReaManager.kt](../../../app/src/main/java/com/sonic/super/fast/ai/data/rea/ReaManager.kt), `ReaSetupTerminal.kt` and the agents’ REA preset callbacks. REA already opens a real setup shell for installs and removals. Its setup downloads, health check and tool refresh have different output paths. Show their real status in the common frame. Preserve the current per-job terminal opening rule and reattachment.
 
 ### Overview and guided setup
 

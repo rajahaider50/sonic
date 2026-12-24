@@ -30,13 +30,13 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-rootProject.name = "Gemini"
+rootProject.name = "Sonic"
 include(":app")
 include(":wire-proto")
 include(":i18n-core", ":chat-models", ":chat-engine", ":pet-engine")
 // Keep the upstream Termux source and Sonic's Gradle/NDK configuration in separate directories.
 include(":termux-terminal-emulator")
 project(":termux-terminal-emulator").projectDir = file("termux-terminal-emulator-build")
-// am.apk (the `am` command's Java code) from the termux-am submodule (termux/TermuxAm), built for ai.sonic
+// am.apk (the `am` command's Java code) from the termux-am submodule (termux/TermuxAm), built for com.sonic.super.fast.ai
 include(":termux-am")
 project(":termux-am").projectDir = file("termux-am-build")

@@ -1,6 +1,6 @@
 # OOM Crash Analysis & Fix Plan (`2.0.8 (161)`)
 
-Investigation notes from three release OOM crash reports on **Sonic `2.0.8 (161)`** (`ai.sonic` release, `isChrootEnabled: false`, `Open chat agent: AGY`), which **already includes** the prior chat memory fixes (`23776a9d` `InlineMediaStore`/caches and `8fe846fc` windowed chat loading + `toolPreviews`).
+Investigation notes from three release OOM crash reports on **Sonic `2.0.8 (161)`** (`com.sonic.super.fast.ai` release, `isChrootEnabled: false`, `Open chat agent: AGY`), which **already includes** the prior chat memory fixes (`23776a9d` `InlineMediaStore`/caches and `8fe846fc` windowed chat loading + `toolPreviews`).
 
 > **Key Android heap context:** All three crashes are on Android 9–16 (API 28–36), where `Bitmap` pixel buffers live in **native** memory. `Memory: used X MB of max 512 MB` in `CrashHandler.kt` (`Runtime.getRuntime().totalMemory() - freeMemory()`) and ART's `growth limit 536870912` measure **pure Java/Kotlin heap** (`ByteArray`, `ByteString`, `String`, Protobuf `Step`, `ByteArrayOutputStream`, `ChatMessage`, etc.).
 
@@ -76,8 +76,8 @@ Investigation notes from three release OOM crash reports on **Sonic `2.0.8 (161)
 ### Fix 1: Browser DevTools (CDP) Buffer Limits — *Fixes Crash 3*
 
 **Files:**
-- `app/src/main/java/ai/sonic/ui/browser/mcp/WebViewCdp.kt` (L55, L157–L203, L304, L409)
-- `app/src/main/java/ai/sonic/ui/browser/mcp/CdpBrowserMux.kt` (L77–L107, L182)
+- `app/src/main/java/com/sonic/super/fast/ai/ui/browser/mcp/WebViewCdp.kt` (L55, L157–L203, L304, L409)
+- `app/src/main/java/com/sonic/super/fast/ai/ui/browser/mcp/CdpBrowserMux.kt` (L77–L107, L182)
 
 **Root causes:**
 1. `WebViewCdp.MAX_FRAME` is `256L * 1024 * 1024` (256 MB) and `CdpBrowserMux.kt:182` uses `256L shl 20` (256 MB)—far too large for a 512 MB Java heap once converted to UTF-16 `String` + `JSONObject`.
@@ -110,12 +110,12 @@ Investigation notes from three release OOM crash reports on **Sonic `2.0.8 (161)
 ### Fix 2: Stop Main-Thread `Base64.decode` & Eliminate Duplicate Image Copies — *Fixes Crash 2*
 
 **Files:**
-- `app/src/main/java/ai/sonic/ui/components/MessageBubble.kt` (L1229–L1317, L1340–L1397)
-- `app/src/main/java/ai/sonic/ui/components/AgentToolCallCard.kt` (L434–L456)
-- `app/src/main/java/ai/sonic/ui/components/FullScreenImageDialog.kt` (L75–L90)
-- `app/src/main/java/ai/sonic/domain/chat/TrajectoryEngine.kt` (L392–L404, L2233–L2294)
-- `app/src/main/java/ai/sonic/data/agent/agy/AgyChatBackend.kt` (L2061, L2120–L2145)
-- `app/src/main/java/ai/sonic/data/remote/services/AgyProjectService.kt` (L98–L119)
+- `app/src/main/java/com/sonic/super/fast/ai/ui/components/MessageBubble.kt` (L1229–L1317, L1340–L1397)
+- `app/src/main/java/com/sonic/super/fast/ai/ui/components/AgentToolCallCard.kt` (L434–L456)
+- `app/src/main/java/com/sonic/super/fast/ai/ui/components/FullScreenImageDialog.kt` (L75–L90)
+- `app/src/main/java/com/sonic/super/fast/ai/domain/chat/TrajectoryEngine.kt` (L392–L404, L2233–L2294)
+- `app/src/main/java/com/sonic/super/fast/ai/data/agent/agy/AgyChatBackend.kt` (L2061, L2120–L2145)
+- `app/src/main/java/com/sonic/super/fast/ai/data/remote/services/AgyProjectService.kt` (L98–L119)
 
 **Root causes:**
 1. In `MessageBubble.kt:1259–1281` (`UserMessageImageItem`), `!attachment.base64.isNullOrBlank()` is checked **before** `finalUri.isNotBlank()`, so even when `localUri` (`content://` or `file://`) already exists, Compose synchronously calls `android.util.Base64.decode(...)` on the main thread during layout/measure and retains the decoded `ByteArray` in Compose's `remember` slot table. (Same main-thread `Base64.decode` anti-pattern exists in `AgentToolCallCard.kt:442` and `FullScreenImageDialog.kt:82`.)
@@ -155,14 +155,14 @@ Investigation notes from three release OOM crash reports on **Sonic `2.0.8 (161)
 
 #### 3a. `MemorySync` bypassing pagination and downloading FULL unpreviewed chats for **ALL 5 agents** (ON BY DEFAULT)
 - **Files:**
-  - `app/src/main/java/ai/sonic/data/memory/MemorySync.kt` (L58–L88, L118–L151)
-  - `app/src/main/java/ai/sonic/data/memory/AgentMemory.kt` (L31–L45)
+  - `app/src/main/java/com/sonic/super/fast/ai/data/memory/MemorySync.kt` (L58–L88, L118–L151)
+  - `app/src/main/java/com/sonic/super/fast/ai/data/memory/AgentMemory.kt` (L31–L45)
   - `agy_ide_bridge/pkg/memory/history.go` (L42–L94)
-  - `app/src/main/java/ai/sonic/data/remote/services/AgyConversationService.kt` (L296–L307)
-  - `app/src/main/java/ai/sonic/data/agent/claude/ClaudeChatBackend.kt` (L1025–L1031)
-  - `app/src/main/java/ai/sonic/data/agent/opencode/OpenCodeChatBackend.kt` (L1194–L1208)
-  - `app/src/main/java/ai/sonic/data/agent/codex/CodexChatBackend.kt` (L1260–L1268)
-  - `app/src/main/java/ai/sonic/data/agent/dsh/DshChatBackend.kt` (L1123–L1128)
+  - `app/src/main/java/com/sonic/super/fast/ai/data/remote/services/AgyConversationService.kt` (L296–L307)
+  - `app/src/main/java/com/sonic/super/fast/ai/data/agent/claude/ClaudeChatBackend.kt` (L1025–L1031)
+  - `app/src/main/java/com/sonic/super/fast/ai/data/agent/opencode/OpenCodeChatBackend.kt` (L1194–L1208)
+  - `app/src/main/java/com/sonic/super/fast/ai/data/agent/codex/CodexChatBackend.kt` (L1260–L1268)
+  - `app/src/main/java/com/sonic/super/fast/ai/data/agent/dsh/DshChatBackend.kt` (L1123–L1128)
 - **Why this bug happens (exact mechanism):**
   1. `AgentMemory` is **ON by default** for all agents (`AgentMemory.kt:31–34`), while `saveHistory` ("Save chat history") is **OFF by default** (`L42–L44`).
   2. In `agy_ide_bridge/pkg/memory/history.go:59–87`:
@@ -198,7 +198,7 @@ Investigation notes from three release OOM crash reports on **Sonic `2.0.8 (161)
   - With `saveHistory == true` using AGY `PROD_UI`, compaction checkpoint steps omit `session_summary` in `PROD_UI`, so saved history markdown files won't include compaction summary dividers (all user prompts and assistant replies remain intact).
 
 #### 3b. `getCheckpoint` downloading `stepIndex..end` at full verbosity
-- **Files:** `app/src/main/java/ai/sonic/data/remote/services/AgyConversationService.kt` (L281–L291)
+- **Files:** `app/src/main/java/com/sonic/super/fast/ai/data/remote/services/AgyConversationService.kt` (L281–L291)
 - **Root cause:** Unlike `getFullStepCandidates` right above it (`L246–L259`), `getCheckpoint` does not call `bridgeStepCandidates(cascadeId, stepIndex)` (`/api/agy/step`, which streams on the bridge and sends only that single step) and instead requests `GetCascadeTrajectorySteps(step_offset = stepIndex, verbosity = UNSPECIFIED)` with no end limit—downloading every step from `stepIndex` to the end of the chat for **every** checkpoint.
 - **Changes:** Try `bridgeStepCandidates(cascadeId, stepIndex)` first in `getCheckpoint`, falling back to the direct hub RPC only when the bridge doesn't answer.
 - **Pros:** Shrinks each checkpoint fetch from potentially 50–300 MB down to a few KB using the already-tested `/api/agy/step` bridge handler.
@@ -206,8 +206,8 @@ Investigation notes from three release OOM crash reports on **Sonic `2.0.8 (161)
 
 #### 3c. Cold-start pagination race + unpaged metadata + step-based `trimToNewest`
 - **Files:**
-  - `app/src/main/java/ai/sonic/data/agent/agy/AgyChatBackend.kt` (L854–L861, L1532–L1537, L3324–L3328)
-  - `app/src/main/java/ai/sonic/data/remote/services/AgyChatService.kt` (L257–L271)
+  - `app/src/main/java/com/sonic/super/fast/ai/data/agent/agy/AgyChatBackend.kt` (L854–L861, L1532–L1537, L3324–L3328)
+  - `app/src/main/java/com/sonic/super/fast/ai/data/remote/services/AgyChatService.kt` (L257–L271)
 - **Root causes:**
   1. On cold launch / reconnect (`L854–L861`), `startPersistentStream(curId)` runs before `syncAgyConversations` populates `_conversations`, so `stepCount` (`L1532`) is `0` -> `stepsPage = null` -> Chunk 0 downloads the **entire chat from step 0**.
   2. `StreamAgentStateUpdatesRequest` (`AgyChatService.kt:263–269`) sets `initial_steps_page_bounds` but leaves `initial_generator_metadatas_page_bounds` and `initial_executor_metadatas_page_bounds` unset, so all historical generator/executor metadatas still arrive whole in Chunk 0 (also noted in `docs/chat_fixes/PROGRESS.md` Probe P1).
@@ -226,7 +226,7 @@ Investigation notes from three release OOM crash reports on **Sonic `2.0.8 (161)
   - More active `trimToNewest()` means scrolling back up after sitting idle 20 s at the bottom re-fetches older pages.
 
 #### 3d. Finalize `TrajectoryEngine.activeStepsMap` on idle + cap `SystemNotice` / `taskResults`
-- **Files:** `app/src/main/java/ai/sonic/domain/chat/TrajectoryEngine.kt` (L122, L563–L579, L869–L893, L901–L946, L1017–L1044, L1438–L1457)
+- **Files:** `app/src/main/java/com/sonic/super/fast/ai/domain/chat/TrajectoryEngine.kt` (L122, L563–L579, L869–L893, L901–L946, L1017–L1044, L1438–L1457)
 - **Root causes:**
   1. `finalizeActiveTurn()` is only called on the *next* user prompt, never when `daemonIdle` becomes `true`. So `activeStepsMap` and `stepBlocksCache` retain every raw Wire protobuf `Step` of the last turn (uncut outputs, inline media `ByteString`s, unknown fields) indefinitely while idle.
   2. `SystemNotice` blocks and `taskResults` (subagent / background task outputs) bypass `previewLongOutputs()` and are appended full-length onto tool cards *after* previewing.
@@ -243,9 +243,9 @@ Investigation notes from three release OOM crash reports on **Sonic `2.0.8 (161)
 
 #### 3e. Long-uptime retainers (`ChatTails.written`, `IdeDaemonManager._logs`, `WebSocketGrpcClient`)
 - **Files:**
-  - `app/src/main/java/ai/sonic/ui/chat/ChatTails.kt` (L62, L265, L303, L336)
-  - `app/src/main/java/ai/sonic/data/daemon/IdeDaemonManager.kt` (L313–L317)
-  - `app/src/main/java/ai/sonic/data/remote/core/hubws/WebSocketGrpcClient.kt` (L207, L232)
+  - `app/src/main/java/com/sonic/super/fast/ai/ui/chat/ChatTails.kt` (L62, L265, L303, L336)
+  - `app/src/main/java/com/sonic/super/fast/ai/data/daemon/IdeDaemonManager.kt` (L313–L317)
+  - `app/src/main/java/com/sonic/super/fast/ai/data/remote/core/hubws/WebSocketGrpcClient.kt` (L207, L232)
 - **Root causes:**
   1. `ChatTails.written` keeps a strong reference to `msgs.last()` (a full `ChatMessage` with `toolCalls` & text) for **every chat ever opened/backgrounded**, never cleared by `trimMemory()` or `prune()`.
   2. `IdeDaemonManager._logs` appends indefinitely with no cap.

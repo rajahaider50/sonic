@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "ai.sonic.petengine"
+    namespace = "com.sonic.super.fast.ai.petengine"
     compileSdk = 37
     compileSdkMinor = 2
     defaultConfig {

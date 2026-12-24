@@ -1,12 +1,12 @@
-// Package relocate rewrites Termux .deb packages for an app with another package name of the same length
-// (com.termux -> ai.sonic), in one streaming pass per package and several packages at once. It is the bridge's
+// Package relocate rewrites Termux .deb packages for an app with another package name
+// (com.termux -> com.sonic.super.fast.ai), in one pass per package and several packages at once. It is the bridge's
 // `relocate-debs` command (see Main).
 //
 // Sonic's apt hook (libexec/sonic/relocate-debs, written by TermuxRelocation.kt) runs
 // `agy_ide_bridge relocate-debs` with the .deb paths on stdin, as apt's DPkg::Pre-Install-Pkgs gives them; the dpkg
 // wrapper runs it for .debs given by hand. Each package is decompressed once, every "from" in its file paths,
-// contents, symlinks and maintainer scripts becomes "to" while the bytes stream past (both names have the same
-// length, so no size changes: only the tar headers' checksums and the md5sums list are recomputed), and the result is
+// contents, symlinks and maintainer scripts becomes "to" while the bytes are rewritten (tar headers' checksums and the
+// md5sums list are recomputed), and the result is
 // written as a new .deb that replaces the old one. Packages without "from" are left untouched.
 package relocate
 
@@ -35,7 +35,7 @@ func Main(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("relocate-debs", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	from := fs.String("from", "com.termux", "the package name the .debs are built for")
-	to := fs.String("to", "", "the package name to rewrite them for (same length)")
+	to := fs.String("to", "", "the package name to rewrite them for")
 	var keep stringList
 	fs.Var(&keep, "keep", `"from" followed by this stays (Java names inside zips), repeatable`)
 	skipExt := fs.String("skip-ext", "apk,jar,zip,aar,whl,dex,jmod", "file extensions left as they are (zip-based: CRCs)")
@@ -49,8 +49,8 @@ func Main(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stdout, Capability)
 		return 0
 	}
-	if len(*to) == 0 || len(*to) != len(*from) {
-		fmt.Fprintf(stderr, "relocate-debs: --to must have the length of %q\n", *from)
+	if len(*to) == 0 {
+		fmt.Fprintln(stderr, "relocate-debs: --to must not be empty")
 		return 2
 	}
 	rw := newRewriter(*from, *to, keep, strings.Split(*skipExt, ","))

@@ -77,7 +77,7 @@ If setup stops, **Retry** opens a new shell and uses the existing bootstrap. Fin
 
 ### Other ways to install
 
-- **From a ZIP file** restores a backup or custom environment from your phone. Choose only archives you trust. Restoring a backup from an older `com.termux` build adapts paths to `ai.sonic` and keeps your shell configuration.
+- **From a ZIP file** restores a backup or custom environment from your phone. Choose only archives you trust. Restoring a backup from an older `com.termux` build adapts paths to `com.sonic.super.fast.ai` and keeps your shell configuration.
 - **Ubuntu chroot** opens its own setup for rooted devices.
 - **Use a server or PC** lets you continue with a remote connection.
 - **Skip for now** leaves local tools and agents unavailable. On 64-bit phones, type `iwillinstallmyselflater` exactly and confirm to skip. You can install Linux later in **Settings → Where agents run**. On 32-bit phones, skipping takes one tap.

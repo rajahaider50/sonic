@@ -19,7 +19,7 @@ Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability ph
 | Continuity | Offers, shared folders, rules, developer actions | One writer, no implicit agent authority |
 | Network | Manual address, fallback, relay policy, service version | No credential leakage or silent relay |
 
-## [SettingsSection](../../app/src/main/java/ai/sonic/ui/settings/SettingsSection.kt)
+## [SettingsSection](../../app/src/main/java/com/sonic/super/fast/ai/ui/settings/SettingsSection.kt)
 
 | ID | Feature owner | Android evidence | Desktop disposition and evidence |
 |---|---|---|---|
@@ -203,7 +203,7 @@ Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability ph
 | `CHANGELOG` | [38](38.md) | Pending | Pending |
 | `ABOUT` | [38](38.md) | Pending | Pending |
 
-## [ClaudeSettingsScreen](../../app/src/main/java/ai/sonic/ui/claude/ClaudeSettingsScreen.kt)
+## [ClaudeSettingsScreen](../../app/src/main/java/com/sonic/super/fast/ai/ui/claude/ClaudeSettingsScreen.kt)
 
 | ID | Feature owner | Android evidence | Desktop disposition and evidence |
 |---|---|---|---|
@@ -217,7 +217,7 @@ Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability ph
 | `MEMORY` | [17](17.md) | Pending | Pending |
 | `ADVANCED` | [17](17.md) | Pending | Pending |
 
-## [OpenCodeSettingsScreen](../../app/src/main/java/ai/sonic/ui/opencode/OpenCodeSettingsScreen.kt)
+## [OpenCodeSettingsScreen](../../app/src/main/java/com/sonic/super/fast/ai/ui/opencode/OpenCodeSettingsScreen.kt)
 
 | ID | Feature owner | Android evidence | Desktop disposition and evidence |
 |---|---|---|---|
@@ -227,7 +227,7 @@ Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability ph
 | `MCP` | [18](18.md) | Pending | Pending |
 | `SKILLS` | [18](18.md) | Pending | Pending |
 
-## [CodexSettingsScreen](../../app/src/main/java/ai/sonic/ui/codex/CodexSettingsScreen.kt)
+## [CodexSettingsScreen](../../app/src/main/java/com/sonic/super/fast/ai/ui/codex/CodexSettingsScreen.kt)
 
 | ID | Feature owner | Android evidence | Desktop disposition and evidence |
 |---|---|---|---|
@@ -239,7 +239,7 @@ Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability ph
 | `PLUGINS` | [10](10.md) | Pending | Pending |
 | `SKILLS` | [10](10.md) | Pending | Pending |
 
-## [DshSettingsScreen](../../app/src/main/java/ai/sonic/ui/dsh/DshSettingsScreen.kt)
+## [DshSettingsScreen](../../app/src/main/java/com/sonic/super/fast/ai/ui/dsh/DshSettingsScreen.kt)
 
 | ID | Feature owner | Android evidence | Desktop disposition and evidence |
 |---|---|---|---|

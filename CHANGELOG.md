@@ -86,7 +86,7 @@ documentation as one text file, for AI tools: [llms-full.txt](https://rajahaider
 
 ## 3.0.0-alpha.1 (alpha) · 2026-12-17
 
-1. First Sonic v3 alpha preview (installs side-by-side as Alpha / ai.antialp)
+1. First Sonic v3 alpha preview (installs side-by-side as Alpha / com.sonic.super.fast.ai)
 2. Improved chat screen,sidebar(setting is in partial pending)
 
 ## 2.0.9 · 2026-12-23
@@ -720,7 +720,7 @@ documentation as one text file, for AI tools: [llms-full.txt](https://rajahaider
 
 ## 2.0.0 · 2026-11-19
 
-1. New app package ai.sonic: Sonic now runs its own Linux environment, the separate com.termux build is no longer needed
+1. New app package com.sonic.super.fast.ai: Sonic now runs its own Linux environment, the separate com.termux build is no longer needed
 2. Added rootfs v2 (Nov 19) with a choice of GitHub or Hugging Face download, and a link to each page to download the zip by hand
 3. Added on-the-fly rewriting of Termux packages for Sonic, so pkg/apt installs work under the new package name
 4. Added Skills and Plugins management for Codex, OpenCode and Claude: install, update and remove from GitHub

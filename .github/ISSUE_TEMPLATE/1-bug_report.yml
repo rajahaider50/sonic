@@ -41,7 +41,7 @@ body:
       label: Build
       description: "Which Sonic app is installed."
       options:
-        - ai.sonic (the current app)
+        - com.sonic.super.fast.ai (the current app)
         - com.termux (the old build)
         - I built it from source myself
         - I don't know

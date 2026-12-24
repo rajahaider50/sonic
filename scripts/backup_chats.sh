@@ -1,10 +1,10 @@
-#!/data/data/ai.sonic/files/usr/bin/bash
+#!/data/data/com.sonic.super.fast.ai/files/usr/bin/bash
 # If invoked by a different shell or missing shebang interpreter, auto-detect and switch to bash
 if [ -z "${BASH_VERSION:-}" ]; then
     if [ -n "${PREFIX:-}" ] && [ -x "$PREFIX/bin/bash" ]; then
         exec "$PREFIX/bin/bash" "$0" "$@"
-    elif [ -x "/data/data/ai.sonic/files/usr/bin/bash" ]; then
-        exec "/data/data/ai.sonic/files/usr/bin/bash" "$0" "$@"
+    elif [ -x "/data/data/com.sonic.super.fast.ai/files/usr/bin/bash" ]; then
+        exec "/data/data/com.sonic.super.fast.ai/files/usr/bin/bash" "$0" "$@"
     elif command -v bash >/dev/null 2>&1; then
         exec bash "$0" "$@"
     fi
@@ -26,7 +26,7 @@ fi
 # ==============================================================================
 set -euo pipefail
 
-HOME_DIR="${HOME:-/data/data/ai.sonic/files/home}"
+HOME_DIR="${HOME:-/data/data/com.sonic.super.fast.ai/files/home}"
 BACKUP_DIR="/sdcard/Download/Sonic/backups"
 TIMESTAMP="$(date +"%Y-%m-%d-%H-%M-%S")"
 

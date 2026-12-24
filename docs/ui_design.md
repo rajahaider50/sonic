@@ -18,7 +18,7 @@ Open **Settings → Appearance → Modern UI tweaks**. Each preference is local 
 | Sidebar agent labels | Monochrome icons | Color icons, Short names, Titles only |
 | New chat artwork | On | Off. An active wallpaper also hides the artwork. |
 
-The [Android material](../app/src/main/java/ai/sonic/ui/components/ChatGlass.kt) uses a theme surface, a neutral rim and a narrow highlight. It never captures or warps the chat behind the controls. [ModernUi](../app/src/main/java/ai/sonic/theme/ModernUi.kt) keeps the same layout and choices on every supported device. Android versions below API 29 and devices reporting low RAM use fewer wave paths, a static highlight and no extra glass shadow.
+The [Android material](../app/src/main/java/com/sonic/super/fast/ai/ui/components/ChatGlass.kt) uses a theme surface, a neutral rim and a narrow highlight. It never captures or warps the chat behind the controls. [ModernUi](../app/src/main/java/com/sonic/super/fast/ai/theme/ModernUi.kt) keeps the same layout and choices on every supported device. Android versions below API 29 and devices reporting low RAM use fewer wave paths, a static highlight and no extra glass shadow.
 
 ## 1. How to make design decisions
 
@@ -73,7 +73,7 @@ For Compose, share the material drawing code across surfaces. Isolate decorative
 
 ## 3. Color, typography and geometry
 
-Use [AppColors and ThemeManager](../app/src/main/java/ai/sonic/theme/ThemeManager.kt) or `MaterialTheme.colorScheme`. The following dark colors are reference swatches for the prototype. Resolve actual colors from the active theme, including user-created themes.
+Use [AppColors and ThemeManager](../app/src/main/java/com/sonic/super/fast/ai/theme/ThemeManager.kt) or `MaterialTheme.colorScheme`. The following dark colors are reference swatches for the prototype. Resolve actual colors from the active theme, including user-created themes.
 
 | Role | Dark example | Usage |
 | --- | --- | --- |
@@ -87,8 +87,8 @@ Use [AppColors and ThemeManager](../app/src/main/java/ai/sonic/theme/ThemeManage
 | Code and diffs | Theme colors | `codeBg`, `codeText`, syntax roles and visible +/− markers |
 
 - Use one dominant accent per surface. Keep full-color logos in the agent chooser. Use quieter marks for repeated metadata. Reserve red for actual danger or failure. A permissive execution mode needs a clear name and explanation even when its existing theme color is green.
-- Respect [theme art and wallpaper preferences](../app/src/main/java/ai/sonic/theme/ThemeExtras.kt). If the user supplies a wallpaper, suppress competing art and add a protective tint where lettering overlaps it.
-- Use the app typeface, regular body text, medium control labels and semibold headings. Reserve monospace for code, commands, paths and aligned numeric data. Respect [app and Android text scaling](../app/src/main/java/ai/sonic/theme/AppFontScale.kt) and the independent chat text preference.
+- Respect [theme art and wallpaper preferences](../app/src/main/java/com/sonic/super/fast/ai/theme/ThemeExtras.kt). If the user supplies a wallpaper, suppress competing art and add a protective tint where lettering overlaps it.
+- Use the app typeface, regular body text, medium control labels and semibold headings. Reserve monospace for code, commands, paths and aligned numeric data. Respect [app and Android text scaling](../app/src/main/java/com/sonic/super/fast/ai/theme/AppFontScale.kt) and the independent chat text preference.
 - Start with 4 dp spacing increments. Use 4–8 dp within a group, 12–16 dp outside it and 16–24 dp between major sections. Prefer alignment and spacing over a card around each row.
 - Start with 10–14 dp corners on fields and selections, 14–18 dp on code and message surfaces, 24–26 dp on the composer and 24–28 dp on sheet tops. Reserve fully rounded ends for compact selectors and circular actions.
 - Use consistent outline icons, usually 16–20 dp, with an accessible action name. Keep the visible glyph smaller than its touch target.
@@ -169,7 +169,7 @@ Use a compact user bubble and a readable assistant column. Group tool steps into
 | Teams and accounts | Identity, scope and activity | Account or team switcher | Membership, access levels and destructive actions |
 | Dialogs and approvals | Consequence, scope and action | Dimmed backdrop and subtle outer edge | Command, target files, warnings, confirm and cancel |
 
-For new Settings controls, follow [SettingsSearchApi.kt](../app/src/main/java/ai/sonic/ui/settings/search/SettingsSearchApi.kt). Tag each eligible row at its definition with `SearchableSetting` or `Modifier.searchableSetting`, the correct literal section and the same plain `L.…` title shown on screen. Supply the subpage key where required. Skip user-data rows and navigation-only rows. Leave the index to `generateSettingsIndex`.
+For new Settings controls, follow [SettingsSearchApi.kt](../app/src/main/java/com/sonic/super/fast/ai/ui/settings/search/SettingsSearchApi.kt). Tag each eligible row at its definition with `SearchableSetting` or `Modifier.searchableSetting`, the correct literal section and the same plain `L.…` title shown on screen. Supply the subpage key where required. Skip user-data rows and navigation-only rows. Leave the index to `generateSettingsIndex`.
 
 ### Motion, layout and accessibility
 
@@ -177,21 +177,21 @@ For new Settings controls, follow [SettingsSearchApi.kt](../app/src/main/java/ai
 - At narrow widths, remove optional ornament first, shorten secondary metadata, then scroll related controls. Preserve essential values and the primary action. With the keyboard open, collapse art before reducing editing space. On wide screens, allow a persistent sidebar and a bounded reading column.
 - Localize visible strings and accessibility descriptions through the app's existing localization system. Use start/end alignment, test right-to-left layouts and keep code direction appropriate. Never rely on color alone for status.
 - Check contrast on the final composite above light, dark and busy backgrounds. Aim for [at least 4.5:1 for normal text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Strengthen the underlying surface before adding shadows to letters.
-- Reuse [Compose accessibility helpers](../app/src/main/java/ai/sonic/ui/components/A11y.kt). Announce expanded, selected, disabled and checked states. Offer visible alternatives for gestures, open sheets fully under TalkBack where supported, and return focus after dismissal.
+- Reuse [Compose accessibility helpers](../app/src/main/java/com/sonic/super/fast/ai/ui/components/A11y.kt). Announce expanded, selected, disabled and checked states. Offer visible alternatives for gestures, open sheets fully under TalkBack where supported, and return focus after dismissal.
 
 ## 6. Implementation map and review
 
 | Responsibility | Current starting point |
 | --- | --- |
-| Screen composition, empty state and active feed | [ChatScreen.kt](../app/src/main/java/ai/sonic/ui/chat/ChatScreen.kt) |
-| New chat agent choices | [AgentPicker.kt](../app/src/main/java/ai/sonic/ui/components/AgentPicker.kt) |
-| Input, audio, queued messages and attachments | [ChatInputBar.kt](../app/src/main/java/ai/sonic/ui/components/ChatInputBar.kt) |
-| Antigravity controls and permissions | [AgyChatControls.kt](../app/src/main/java/ai/sonic/ui/chat/AgyChatControls.kt) |
-| Model families, variants and quotas | [ModelSelectorBottomSheet.kt](../app/src/main/java/ai/sonic/ui/models/ModelSelectorBottomSheet.kt) and the provider-specific pickers |
-| Session rows, filtering and actions | [ChatHistoryDrawer.kt](../app/src/main/java/ai/sonic/ui/drawer/ChatHistoryDrawer.kt) |
-| Account access and provider profiles | [AccountsUi.kt](../app/src/main/java/ai/sonic/ui/agents/AccountsUi.kt) |
-| Menus and text selection | [ChatMenu.kt](../app/src/main/java/ai/sonic/ui/components/ChatMenu.kt) and [FeedSelectionLayer.kt](../app/src/main/java/ai/sonic/ui/components/feedselect/FeedSelectionLayer.kt) |
-| Floating navigation | [FloatingSwitcherWidget.kt](../app/src/main/java/ai/sonic/ui/components/FloatingSwitcherWidget.kt) |
+| Screen composition, empty state and active feed | [ChatScreen.kt](../app/src/main/java/com/sonic/super/fast/ai/ui/chat/ChatScreen.kt) |
+| New chat agent choices | [AgentPicker.kt](../app/src/main/java/com/sonic/super/fast/ai/ui/components/AgentPicker.kt) |
+| Input, audio, queued messages and attachments | [ChatInputBar.kt](../app/src/main/java/com/sonic/super/fast/ai/ui/components/ChatInputBar.kt) |
+| Antigravity controls and permissions | [AgyChatControls.kt](../app/src/main/java/com/sonic/super/fast/ai/ui/chat/AgyChatControls.kt) |
+| Model families, variants and quotas | [ModelSelectorBottomSheet.kt](../app/src/main/java/com/sonic/super/fast/ai/ui/models/ModelSelectorBottomSheet.kt) and the provider-specific pickers |
+| Session rows, filtering and actions | [ChatHistoryDrawer.kt](../app/src/main/java/com/sonic/super/fast/ai/ui/drawer/ChatHistoryDrawer.kt) |
+| Account access and provider profiles | [AccountsUi.kt](../app/src/main/java/com/sonic/super/fast/ai/ui/agents/AccountsUi.kt) |
+| Menus and text selection | [ChatMenu.kt](../app/src/main/java/com/sonic/super/fast/ai/ui/components/ChatMenu.kt) and [FeedSelectionLayer.kt](../app/src/main/java/com/sonic/super/fast/ai/ui/components/feedselect/FeedSelectionLayer.kt) |
+| Floating navigation | [FloatingSwitcherWidget.kt](../app/src/main/java/com/sonic/super/fast/ai/ui/components/FloatingSwitcherWidget.kt) |
 
 ### Before accepting a redesign
 

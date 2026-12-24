@@ -14,7 +14,7 @@ import (
 
 const chunkSize = 256 * 1024
 
-// rewriter replaces every old with new (same length) in bytes, except where old is followed by a kept suffix.
+// rewriter replaces every old with new in bytes, except where old is followed by a kept suffix.
 type rewriter struct {
 	old, new []byte
 	keep     [][]byte
@@ -90,52 +90,106 @@ func (rw *rewriter) rewriteAll(b []byte) bool {
 	return changed
 }
 
-// copyRewritten copies exactly n bytes from r to w, rewritten, feeding h (if not nil) with what is written.
-func (rw *rewriter) copyRewritten(w io.Writer, r io.Reader, n int64, h hash.Hash, buf []byte) (bool, error) {
-	look := len(rw.old) - 1 + rw.maxKeep
-	if len(buf) < chunkSize+look {
-		buf = make([]byte, chunkSize+look)
-	}
-	filled := 0
-	remaining := n
+func (rw *rewriter) rewriteBytes(data []byte) ([]byte, bool) {
+	out := make([]byte, 0, len(data))
 	changed := false
-	for {
-		for filled < len(buf) && remaining > 0 {
-			want := len(buf) - filled
-			if int64(want) > remaining {
-				want = int(remaining)
-			}
-			m, err := io.ReadFull(r, buf[filled:filled+want])
-			filled += m
-			remaining -= int64(m)
-			if err != nil {
-				return changed, err
-			}
+	for i := 0; i < len(data); {
+		j := bytes.Index(data[i:], rw.old)
+		if j < 0 {
+			out = append(out, data[i:]...)
+			break
 		}
-		eof := remaining == 0
-		limit := filled - len(rw.old)
-		if !eof {
-			limit -= rw.maxKeep
+		j += i
+		out = append(out, data[i:j]...)
+		if rw.keptAt(data, j+len(rw.old)) {
+			out = append(out, rw.old...)
+		} else {
+			out = append(out, rw.new...)
+			changed = true
 		}
-		done, c := rw.rewriteIn(buf, filled, limit)
-		changed = changed || c
-		if eof {
-			done = filled
-		}
-		if done > 0 {
-			if _, err := w.Write(buf[:done]); err != nil {
-				return changed, err
-			}
-			if h != nil {
-				h.Write(buf[:done])
-			}
-			copy(buf, buf[done:filled])
-			filled -= done
-		}
-		if eof && filled == 0 {
-			return changed, nil
-		}
+		i = j + len(rw.old)
 	}
+	return out, changed
+}
+
+func setTarSize(h []byte, size int64) {
+	field := fmt.Sprintf("%011o\x00", size)
+	copy(h[124:136], field)
+}
+
+func (rw *rewriter) rewriteHeader(h []byte) bool {
+	changed := false
+	for _, span := range [][2]int{{0, 100}, {157, 257}, {345, 500}} {
+		field := h[span[0]:span[1]]
+		end := bytes.IndexByte(field, 0)
+		if end < 0 {
+			end = len(field)
+		}
+		out, c := rw.rewriteBytes(field[:end])
+		if !c {
+			continue
+		}
+		if len(out) > len(field) {
+			continue
+		}
+		for i := range field {
+			field[i] = 0
+		}
+		copy(field, out)
+		changed = true
+	}
+	return changed
+}
+
+func (rw *rewriter) rewritePax(data []byte) ([]byte, bool) {
+	var out bytes.Buffer
+	changed := false
+	for len(data) > 0 {
+		space := bytes.IndexByte(data, ' ')
+		if space < 0 {
+			out.Write(data)
+			break
+		}
+		length, err := strconv.Atoi(string(data[:space]))
+		if err != nil || length <= space || length > len(data) {
+			out.Write(data)
+			break
+		}
+		record := data[:length]
+		body, c := rw.rewriteBytes(record[space+1:])
+		if !c {
+			out.Write(record)
+		} else {
+			changed = true
+			newLength := len(body) + space + 1
+			for {
+				candidate := append([]byte(strconv.Itoa(newLength)+" "), body...)
+				if len(candidate) == newLength {
+					out.Write(candidate)
+					break
+				}
+				newLength = len(candidate)
+			}
+		}
+		data = data[length:]
+	}
+	return out.Bytes(), changed
+}
+
+// copyRewritten copies n bytes from r to w, rewritten, feeding h (if not nil) with what is written.
+func (rw *rewriter) copyRewritten(w io.Writer, r io.Reader, n int64, h hash.Hash, buf []byte) (bool, error) {
+	data, err := io.ReadAll(io.LimitReader(r, n))
+	if err != nil {
+		return false, err
+	}
+	out, changed := rw.rewriteBytes(data)
+	if _, err := w.Write(out); err != nil {
+		return changed, err
+	}
+	if h != nil {
+		_, _ = h.Write(out)
+	}
+	return changed, nil
 }
 
 // ---------------------------------------------------------------------------------------------------------------- tar
@@ -206,7 +260,6 @@ func paxValue(content []byte, key string) string {
 func (rw *rewriter) rewriteTar(w io.Writer, r io.Reader, md5sums map[string]string) (tarResult, error) {
 	res := tarResult{md5s: map[string]string{}}
 	hdr := make([]byte, 512)
-	buf := make([]byte, chunkSize+len(rw.old)+rw.maxKeep)
 	longName := ""
 	paxName := ""
 	for {
@@ -223,12 +276,8 @@ func (rw *rewriter) rewriteTar(w io.Writer, r io.Reader, md5sums map[string]stri
 			_, err := io.Copy(w, r)
 			return res, err
 		}
-		if rw.rewriteAll(hdr) {
+		if rw.rewriteHeader(hdr) {
 			res.changed = true
-		}
-		setTarChecksum(hdr)
-		if _, err := w.Write(hdr); err != nil {
-			return res, err
 		}
 		size, err := parseTarNumber(hdr[124:136])
 		if err != nil {
@@ -259,16 +308,27 @@ func (rw *rewriter) rewriteTar(w io.Writer, r io.Reader, md5sums map[string]stri
 			if _, err := io.ReadFull(r, content); err != nil {
 				return res, err
 			}
-			if rw.rewriteAll(content[:size]) {
+			content, changed := rw.rewriteBytes(content[:size])
+			if typ == 'x' {
+				content, changed = rw.rewritePax(content[:size])
+			}
+			if changed {
 				res.changed = true
+			}
+			setTarSize(hdr, int64(len(content)))
+			setTarChecksum(hdr)
+			if _, err := w.Write(hdr); err != nil {
+				return res, err
 			}
 			switch typ {
 			case 'L':
-				longName = cString(content[:size])
+				longName = cString(content)
 			case 'x':
-				paxName = paxValue(content[:size], "path")
+				paxName = paxValue(content, "path")
 			}
-			if _, err := w.Write(content); err != nil {
+			paddedContent := make([]byte, (len(content)+511)/512*512)
+			copy(paddedContent, content)
+			if _, err := w.Write(paddedContent); err != nil {
 				return res, err
 			}
 			continue
@@ -284,28 +344,64 @@ func (rw *rewriter) rewriteTar(w io.Writer, r io.Reader, md5sums map[string]stri
 				if _, err := io.ReadFull(r, content); err != nil {
 					return res, err
 				}
-				if rw.rewriteAll(content) {
+				content, changed := rw.rewriteBytes(content)
+				if changed {
 					res.changed = true
 				}
 				replaceSums(content, md5sums)
-				w.Write(content)
+				setTarSize(hdr, int64(len(content)))
+				setTarChecksum(hdr)
+				if _, err := w.Write(hdr); err != nil {
+					return res, err
+				}
+				paddedContent := make([]byte, (len(content)+511)/512*512)
+				copy(paddedContent, content)
+				if _, err := w.Write(paddedContent); err != nil {
+					return res, err
+				}
 				h.Write(content)
+				if _, err := io.CopyN(io.Discard, r, padded-size); err != nil {
+					return res, err
+				}
 			} else if rw.skipExt[ext] {
+				setTarChecksum(hdr)
+				if _, err := w.Write(hdr); err != nil {
+					return res, err
+				}
 				if _, err := io.CopyN(io.MultiWriter(w, h), r, size); err != nil {
 					return res, err
 				}
+				if _, err := io.CopyN(w, r, padded-size); err != nil {
+					return res, err
+				}
 			} else {
-				changed, err := rw.copyRewritten(w, r, size, h, buf)
-				if err != nil {
+				content := make([]byte, size)
+				if _, err := io.ReadFull(r, content); err != nil {
+					return res, err
+				}
+				content, changed := rw.rewriteBytes(content)
+				setTarSize(hdr, int64(len(content)))
+				setTarChecksum(hdr)
+				if _, err := w.Write(hdr); err != nil {
+					return res, err
+				}
+				paddedContent := make([]byte, (len(content)+511)/512*512)
+				copy(paddedContent, content)
+				if _, err := w.Write(paddedContent); err != nil {
+					return res, err
+				}
+				h.Write(content)
+				if _, err := io.CopyN(io.Discard, r, padded-size); err != nil {
 					return res, err
 				}
 				res.changed = res.changed || changed
 			}
 			res.md5s[key] = hex.EncodeToString(h.Sum(nil))
-			if _, err := io.CopyN(w, r, padded-size); err != nil {
+		default: // directories, links, devices: no content normally; whatever there is, as it is
+			setTarChecksum(hdr)
+			if _, err := w.Write(hdr); err != nil {
 				return res, err
 			}
-		default: // directories, links, devices: no content normally; whatever there is, as it is
 			if _, err := io.CopyN(w, r, padded); err != nil {
 				return res, err
 			}

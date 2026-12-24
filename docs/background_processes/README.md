@@ -17,14 +17,14 @@ See the [live verification report](verification.md) for tested versions and limi
 
 ## Android chat
 
-[RunningCommandButton](../../app/src/main/java/ai/sonic/ui/chat/RunningCommandButton.kt) shows the count of confirmed processes that have reached five seconds. The circle uses the chat theme and sits above the composer on the right, switching sides when the jump button occupies the right edge. Tapping it opens a scrollable list directly above the circle when space allows. Each row shows foreground or background status and elapsed time. An approximate time is prefixed with ≈. The circle and list disappear together when the last entry clears.
+[RunningCommandButton](../../app/src/main/java/com/sonic/super/fast/ai/ui/chat/RunningCommandButton.kt) shows the count of confirmed processes that have reached five seconds. The circle uses the chat theme and sits above the composer on the right, switching sides when the jump button occupies the right edge. Tapping it opens a scrollable list directly above the circle when space allows. Each row shows foreground or background status and elapsed time. An approximate time is prefixed with ≈. The circle and list disappear together when the last entry clears.
 
 Stop actions inside the list ask for confirmation and distinguish a single command from a whole turn. The original tool cards and composer retain their existing Stop behavior.
 
 ## Backend contract
 
-- [RunningCommand.kt](../../app/src/main/java/ai/sonic/data/agent/RunningCommand.kt) carries the agent, conversation, native ID, command label, start time, foreground/background flag, state, stop scope and optional correlation IDs.
-- [AgentChatBackend](../../app/src/main/java/ai/sonic/data/agent/AgentChatBackend.kt) exposes an unfiltered `runningCommands` state flow. [ChatViewModel](../../app/src/main/java/ai/sonic/ui/chat/ChatViewModel.kt) selects by agent and conversation and exposes commands after five seconds. Collection starts on demand. The timer wakes at the next visibility threshold and never refreshes the feed.
+- [RunningCommand.kt](../../app/src/main/java/com/sonic/super/fast/ai/data/agent/RunningCommand.kt) carries the agent, conversation, native ID, command label, start time, foreground/background flag, state, stop scope and optional correlation IDs.
+- [AgentChatBackend](../../app/src/main/java/com/sonic/super/fast/ai/data/agent/AgentChatBackend.kt) exposes an unfiltered `runningCommands` state flow. [ChatViewModel](../../app/src/main/java/com/sonic/super/fast/ai/ui/chat/ChatViewModel.kt) selects by agent and conversation and exposes commands after five seconds. Collection starts on demand. The timer wakes at the next visibility threshold and never refreshes the feed.
 - `killRunningCommand` accepts the previously observed record. Recheck membership, ownership, read-only state and scope. For `TURN`, also check the exact active turn. Label this action **Stop turn**. A successful request does not confirm exit. A terminal event or fresh authoritative snapshot does.
 - `UNCONFIRMED` and `STOPPING` entries cannot be stopped. `NONE` means no supported action. Session shutdown, server restart and PIDs parsed from output are never substitutes for a single-command stop.
 

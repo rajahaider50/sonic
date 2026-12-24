@@ -4,7 +4,7 @@
 
 ## 8.10a · Jarvis
 
-Start in [JarvisSettingsScreen.kt](../../../app/src/main/java/ai/sonic/ui/jarvis/JarvisSettingsScreen.kt), `JarvisSettingsPage`, `SettingsSection.jarvisPage`, `JarvisPreferences`, `JarvisMcp` and `JarvisAppGuide`. Preserve the ten existing page mappings and the voice-controlled setting keys. Localize remaining hardcoded field labels as they move. Keep audio, microphone, overlay, external permission and agent behavior under their current owners.
+Start in [JarvisSettingsScreen.kt](../../../app/src/main/java/com/sonic/super/fast/ai/ui/jarvis/JarvisSettingsScreen.kt), `JarvisSettingsPage`, `SettingsSection.jarvisPage`, `JarvisPreferences`, `JarvisMcp` and `JarvisAppGuide`. Preserve the ten existing page mappings and the voice-controlled setting keys. Localize remaining hardcoded field labels as they move. Keep audio, microphone, overlay, external permission and agent behavior under their current owners.
 
 **Overview** (`JARVIS`). Start with an inert orb, no microphone access, and the current state in words. The master switch and floating voice button are distinct. Explain chat-only use when the floating button is off. Show Setup when applicable, with the next unfinished requirement. Move chat-list visibility to Jarvis chat. Group the destinations below. Give each child a direct link and a real search target even if it has just two settings.
 
@@ -35,7 +35,7 @@ Start in [JarvisSettingsScreen.kt](../../../app/src/main/java/ai/sonic/ui/jarvis
 
 ## 8.10b · Teams
 
-Use [TeamsSettings.kt](../../../app/src/main/java/ai/sonic/ui/teams/TeamsSettings.kt). Keep `TEAMS` as the entry. Start with a small illustration of two members and one task, **Open Teams** and a note that team membership is managed there. Follow with the real settings as independent destinations.
+Use [TeamsSettings.kt](../../../app/src/main/java/com/sonic/super/fast/ai/ui/teams/TeamsSettings.kt). Keep `TEAMS` as the entry. Start with a small illustration of two members and one task, **Open Teams** and a note that team membership is managed there. Follow with the real settings as independent destinations.
 
 | Destination | What belongs here |
 | --- | --- |

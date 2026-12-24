@@ -12,7 +12,7 @@ From the repository root with JDK 21 and the Android SDK platform `platforms;and
 ./gradlew -p scripts/eta-ui-probe assembleDebug lintDebug
 ```
 
-The output is `scripts/eta-ui-probe/build/outputs/apk/debug/EtaUiProbe-debug.apk`. The launcher name is **Sonic UI Probe** and its package is `ai.sonic.uiprobe`. It has no network permission, agent connection, account access or shared Sonic data. Use sample text only. The theme button is a test control in the future sidebar position. The options menu switches rendering and jumps through the sample. The arrow adds a note locally. This fixture does not implement an agent or the rest of the redesign.
+The output is `scripts/eta-ui-probe/build/outputs/apk/debug/EtaUiProbe-debug.apk`. The launcher name is **Sonic UI Probe** and its package is `com.sonic.super.fast.ai.uiprobe`. It has no network permission, agent connection, account access or shared Sonic data. Use sample text only. The theme button is a test control in the future sidebar position. The options menu switches rendering and jumps through the sample. The arrow adds a note locally. This fixture does not implement an agent or the rest of the redesign.
 
 | Test | Result |
 | --- | --- |
@@ -23,7 +23,7 @@ The output is `scripts/eta-ui-probe/build/outputs/apk/debug/EtaUiProbe-debug.apk
 
 **Additional Sonic check.** In a temporary source copy, changing only the catalog Kotlin version, compile SDK minor, five direct Miuix dependencies and the blur manifest override passed `:app:checkDebugAarMetadata`, `:app:processDebugMainManifest` and `:app:generateSettingsIndex`. The merged app manifest kept min 24 and target 28. This compile-only check excluded `:app:preBuild` and native asset packaging. I stopped `:app:compileDebugKotlin` during code generation after repeated full garbage collections left the 4 GiB Kotlin heap over 99% occupied. The full app build remains unverified. Before migrating production code, repeat the compile with more compiler memory on a suitable machine and check the complete debug build. The standalone APK cannot establish full-app compatibility.
 
-[Probe settings](../../scripts/eta-ui-probe/settings.gradle.kts) import the shared catalog and override Kotlin locally. [Probe build](../../scripts/eta-ui-probe/build.gradle.kts) disables release variants and mirrors the main app’s target 28 lint exception. Keep runtime API checks enabled. [ProbeActivity](../../scripts/eta-ui-probe/src/main/kotlin/ai/sonic/uiprobe/ProbeActivity.kt) uses original sample text and layout with public Miuix controls and the numerical measurements in this guide. See [Eta’s header](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/app/AgentAppShell.kt), [blur bands](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/TopBarBackdrop.kt) and [composer](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatInputBar.kt) for the reference behavior. No Eta assets or agent code were added.
+[Probe settings](../../scripts/eta-ui-probe/settings.gradle.kts) import the shared catalog and override Kotlin locally. [Probe build](../../scripts/eta-ui-probe/build.gradle.kts) disables release variants and mirrors the main app’s target 28 lint exception. Keep runtime API checks enabled. [ProbeActivity](../../scripts/eta-ui-probe/src/main/kotlin/com/sonic/super/fast/ai/uiprobe/ProbeActivity.kt) uses original sample text and layout with public Miuix controls and the numerical measurements in this guide. See [Eta’s header](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/app/AgentAppShell.kt), [blur bands](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/TopBarBackdrop.kt) and [composer](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatInputBar.kt) for the reference behavior. No Eta assets or agent code were added.
 
 ## Current geometry and behavior
 
@@ -31,12 +31,12 @@ The following are source measurements at the default settings. Pixel measurement
 
 | Surface | Current Android behavior to compare |
 | --- | --- |
-| [Chat frame](../../app/src/main/java/ai/sonic/ui/chat/ChatScreen.kt) | 52 dp Material header above a weighted feed, followed by a separate footer. List padding 8 dp top and 12 dp bottom. The header line fades over 180 ms. |
+| [Chat frame](../../app/src/main/java/com/sonic/super/fast/ai/ui/chat/ChatScreen.kt) | 52 dp Material header above a weighted feed, followed by a separate footer. List padding 8 dp top and 12 dp bottom. The header line fades over 180 ms. |
 | Title, project and shortcuts | Title aligned to start. Project capped at 150 dp. Segmented dot 8 or 10 dp within a 20 dp slot. Shortcut icons 19 dp inside 34 dp buttons. Unsaved header preference defaults to New chat. |
-| [Jump button](../../app/src/main/java/ai/sonic/data/preferences/JumpButtonSetting.kt) | 38 dp circle at end by default, 12 dp above the footer and 16 dp from the side. Preserve explicit offsets, side and opacity. |
-| [Composer](../../app/src/main/java/ai/sonic/ui/components/ChatInputBar.kt) | One-line **120 dp calculated minimum** excluding queue, agent strips, IME and outer margins. Material 3 1.5.0 field minimum 56 dp + 48 dp action row + 4 dp bottom pad + 6 dp inner padding on each vertical edge. Match or exceed the observed height at equal scale. |
+| [Jump button](../../app/src/main/java/com/sonic/super/fast/ai/data/preferences/JumpButtonSetting.kt) | 38 dp circle at end by default, 12 dp above the footer and 16 dp from the side. Preserve explicit offsets, side and opacity. |
+| [Composer](../../app/src/main/java/com/sonic/super/fast/ai/ui/components/ChatInputBar.kt) | One-line **120 dp calculated minimum** excluding queue, agent strips, IME and outer margins. Material 3 1.5.0 field minimum 56 dp + 48 dp action row + 4 dp bottom pad + 6 dp inner padding on each vertical edge. Match or exceed the observed height at equal scale. |
 | Composer detail | Radius 26 dp. Outer margins 12 dp horizontally, 2 dp above, 6 dp below. Current text 15/21 sp. Expand at line three, scroll after six. Actions 48 dp, or 40 dp below 380 dp width when TalkBack is off. |
-| [History](../../app/src/main/java/ai/sonic/ui/drawer/ChatHistoryDrawer.kt) | Modal drawer requesting 82% width, 24 dp end corners. Search and grouping at top, quick actions at bottom. Current chat, subagent and workspace expansion retained. |
+| [History](../../app/src/main/java/com/sonic/super/fast/ai/ui/drawer/ChatHistoryDrawer.kt) | Modal drawer requesting 82% width, 24 dp end corners. Search and grouping at top, quick actions at bottom. Current chat, subagent and workspace expansion retained. |
 
 ### Action inventory for later comparisons
 
@@ -55,12 +55,12 @@ The initial read-only check found no fresh `CHAT_PERF` first-frame or streaming 
 With a chat visible and one physical device connected, the AI can run the [read-only measurement helper](../../scripts/eta-ui-probe/measure.py) during a manual test. It subtracts frame histograms across the interval, reports heap and PSS, and extracts numeric debug counters without printing chat IDs or text. It does not launch apps or reset statistics. The histogram gives bucketed timings, not a GPU trace. Repeat for each workload and record which interaction was performed.
 
 ```sh
-python3 scripts/eta-ui-probe/measure.py ai.antidev --seconds 30
-python3 scripts/eta-ui-probe/measure.py ai.sonic.uiprobe --seconds 30
+python3 scripts/eta-ui-probe/measure.py com.sonic.super.fast.ai --seconds 30
+python3 scripts/eta-ui-probe/measure.py com.sonic.super.fast.ai.uiprobe --seconds 30
 ```
 
 1. Use a synthetic test thread with a long answer, a code block and enough rows to page. Capture the initial and customized header, one-line composer, mid-scroll, last row, keyboard, menu and history in both classic modes. Measure the capsule without the safe area and divide pixels by the effective density (476 / 160 on the observed configuration).
-2. On Sonic Dev, open the thread, reopen it, scroll up to fetch older rows and return to latest. Type three lines. Repeat while a reply streams for 30 seconds. Note the visible row before and after each interruption. Use [ChatPerf](../../app/src/main/java/ai/sonic/ui/chat/ChatPerf.kt) and [the existing measurement guide](../chat_fixes/11-testing.md) to record timing and memory. Keep identifiers out of shared notes.
+2. On Sonic Dev, open the thread, reopen it, scroll up to fetch older rows and return to latest. Type three lines. Repeat while a reply streams for 30 seconds. Note the visible row before and after each interruption. Use [ChatPerf](../../app/src/main/java/com/sonic/super/fast/ai/ui/chat/ChatPerf.kt) and [the existing measurement guide](../chat_fixes/11-testing.md) to record timing and memory. Keep identifiers out of shared notes.
 3. Compare against [Phase 7](07-verification.md) on the same hardware and thermal conditions. A sample-app frame time cannot stand in for Sonic’s real history load.
 
 | Measurement | Sonic Dev | Eta or probe where applicable |

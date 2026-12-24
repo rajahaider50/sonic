@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "ai.sonic.netcaptest"
+    namespace = "com.sonic.super.fast.ai.netcaptest"
     compileSdk = 37
     compileSdkMinor = 1
     defaultConfig {
-        applicationId = "ai.sonic.netcaptest"
+        applicationId = "com.sonic.super.fast.ai.netcaptest"
         minSdk = 24
         targetSdk = 35
         versionCode = 1

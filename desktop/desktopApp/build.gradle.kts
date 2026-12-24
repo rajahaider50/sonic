@@ -1,4 +1,4 @@
-import ai.sonic.build.bridgeVersion
+import com.sonic.super.fast.ai.build.bridgeVersion
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 
 plugins {
@@ -31,22 +31,22 @@ configurations.configureEach {
 kotlin {
     jvmToolchain(21)
     sourceSets.named("main") {
-        kotlin.srcDir("../../app/src/main/java/ai/sonic")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/data/remote/core")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/data/remote")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/data/render")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/data/memory")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/data/teams")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/ui/agents")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/data/agent")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/data/devicelink")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/theme")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/i18n")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/ui/foundation")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/ui/components")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/ui/chat")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/ui/drawer")
-        kotlin.srcDir("../../app/src/main/java/ai/sonic/ui/navigation")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/data/remote/core")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/data/remote")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/data/render")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/data/memory")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/data/teams")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/ui/agents")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/data/agent")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/data/devicelink")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/theme")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/i18n")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/ui/foundation")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/ui/components")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/ui/chat")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/ui/drawer")
+        kotlin.srcDir("../../app/src/main/java/com/sonic/super/fast/ai/ui/navigation")
         kotlin.include(
             "AppViewMode.kt",
             "LinkWire.kt", "LinkOwner.kt", "Pairing.kt", "PairingReview.kt", "Nearby.kt", "PeerChannels.kt",
@@ -80,17 +80,17 @@ kotlin {
     }
     sourceSets.named("test") {
         resources.srcDir("../../app/src/test/resources")
-        val hub = "ai/sonic/data/remote/core/hubws"
+        val hub = "com/sonic/super/fast/ai/data/remote/core/hubws"
         kotlin.srcDir("../../app/src/test/java/$hub")
-        kotlin.srcDir("../../app/src/test/java/ai/sonic/domain/model")
-        kotlin.srcDir("../../app/src/test/java/ai/sonic/domain/chat")
-        kotlin.srcDir("../../app/src/test/java/ai/sonic/data/agent/queue")
-        kotlin.srcDir("../../app/src/test/java/ai/sonic/data/devicelink")
-        kotlin.srcDir("../../app/src/test/java/ai/sonic/theme")
-        kotlin.srcDir("../../app/src/test/java/ai/sonic/ui/components")
-        kotlin.srcDir("../../app/src/test/java/ai/sonic/ui/chat")
-        kotlin.srcDir("../../app/src/test/java/ai/sonic/ui/drawer")
-        kotlin.srcDir("../../app/src/test/java/ai/sonic/ui/navigation")
+        kotlin.srcDir("../../app/src/test/java/com/sonic/super/fast/ai/domain/model")
+        kotlin.srcDir("../../app/src/test/java/com/sonic/super/fast/ai/domain/chat")
+        kotlin.srcDir("../../app/src/test/java/com/sonic/super/fast/ai/data/agent/queue")
+        kotlin.srcDir("../../app/src/test/java/com/sonic/super/fast/ai/data/devicelink")
+        kotlin.srcDir("../../app/src/test/java/com/sonic/super/fast/ai/theme")
+        kotlin.srcDir("../../app/src/test/java/com/sonic/super/fast/ai/ui/components")
+        kotlin.srcDir("../../app/src/test/java/com/sonic/super/fast/ai/ui/chat")
+        kotlin.srcDir("../../app/src/test/java/com/sonic/super/fast/ai/ui/drawer")
+        kotlin.srcDir("../../app/src/test/java/com/sonic/super/fast/ai/ui/navigation")
         kotlin.include(
             "LinkWireTest.kt", "PairingTest.kt", "NearbyTest.kt", "PeerChannelsTest.kt", "LinkedServicesTest.kt", "HostPermissionsTest.kt",
             "MessageQueueManagerTest.kt", "QueueFilesTest.kt",
@@ -170,14 +170,14 @@ tasks.test {
 
 compose.desktop {
     application {
-        mainClass = "ai.sonic.desktop.MainKt"
+        mainClass = "com.sonic.super.fast.ai.desktop.MainKt"
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "Sonic"
             // Development packaging only. Desktop releases will have their own version policy.
             packageVersion = "1.0.0"
             macOS {
-                bundleID = "ai.sonic.desktop"
+                bundleID = "com.sonic.super.fast.ai.desktop"
             }
         }
     }

@@ -8,7 +8,7 @@ One compact **Running on** card names the active phone environment, remote serve
 
 ### Where agents run
 
-Start in [ServersSettingsScreen.kt](../../../app/src/main/java/ai/sonic/ui/settings/ServersSettingsScreen.kt) and `SettingsDialog.leave`. Preserve `SERVERS` requests and the `PcServersNotice` takeover. When a PC controls the runtime, show the PC’s name and a route to manage it. Never let a disabled local form appear to change the PC.
+Start in [ServersSettingsScreen.kt](../../../app/src/main/java/com/sonic/super/fast/ai/ui/settings/ServersSettingsScreen.kt) and `SettingsDialog.leave`. Preserve `SERVERS` requests and the `PcServersNotice` takeover. When a PC controls the runtime, show the PC’s name and a route to manage it. Never let a disabled local form appear to change the PC.
 
 - **Location** — a single choice between this phone’s available environments and a remote server. Each row has an icon, plain reason to choose it and a status. Mark **In use** separately from an unsaved selection. Display which agent tools, projects and terminal defaults are affected. Keep the current Apply and restart/reopen behavior.
 - **Profiles** — saved local and server configurations, active/draft badge, load into draft, Save as, Update and Delete. Make secret inclusion an explicit opt-in with the existing warning. Preserve overwrite confirmation. Loading a profile must not silently commit it.

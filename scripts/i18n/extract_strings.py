@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Moves hardcoded UI texts of the Android app into app/src/main/assets/i18n/en.json and replaces them with the
-generated accessors (ai.sonic.i18n.L, see GenerateStringsTask in i18n-core/build.gradle.kts):
+generated accessors (com.sonic.super.fast.ai.i18n.L, see GenerateStringsTask in i18n-core/build.gradle.kts):
 
     Text("Delete \"${entry.title}\"?")   ->   Text(L.settings.globalContext.deleteTitle(entry.title))
 
@@ -35,7 +35,7 @@ import sys
 from collections import OrderedDict, defaultdict
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SOURCE_ROOTS = [os.path.join(ROOT, module, 'src/main/java/ai/sonic')
+SOURCE_ROOTS = [os.path.join(ROOT, module, 'src/main/java/com/sonic/super/fast/ai')
                 for module in ('app', 'i18n-core', 'chat-models', 'chat-engine', 'pet-engine')]
 EN_JSON = os.path.join(ROOT, 'app/src/main/assets/i18n/en.json')
 LEFTOVERS = '/tmp/i18n_leftovers.txt'
@@ -915,8 +915,8 @@ def prune():
         for chain in re.findall(r'\bL\.([a-z][A-Za-z0-9]*(?:\.[a-z][A-Za-z0-9]*)+)', src):
             segs = chain.split('.')
             used |= {'.'.join(segs[:n]) for n in range(2, len(segs) + 1)}
-        if 'import ai.sonic.i18n.L\n' in src and not re.search(r'\bL\.[a-z]', src.replace('import ai.sonic.i18n.L\n', '')):
-            open(p, 'w', encoding='utf-8').write(src.replace('import ai.sonic.i18n.L\n', ''))
+        if 'import com.sonic.super.fast.ai.i18n.L\n' in src and not re.search(r'\bL\.[a-z]', src.replace('import com.sonic.super.fast.ai.i18n.L\n', '')):
+            open(p, 'w', encoding='utf-8').write(src.replace('import com.sonic.super.fast.ai.i18n.L\n', ''))
             print('unused import removed: %s' % os.path.relpath(p, ROOT))
     en = json.load(open(EN_JSON, encoding='utf-8'), object_pairs_hook=OrderedDict)
     keep = OrderedDict((k, v) for k, v in en['strings'].items() if k in used or any(u.startswith(k + '.') for u in ()) )
@@ -1037,15 +1037,15 @@ def main():
             if c.args:
                 call += '(%s)' % ', '.join(e.strip() for _, e in c.args)
             src = src[:c.start] + call + src[c.end:]
-        if 'import ai.sonic.i18n.L\n' not in src and not re.match(r'\s*package ai\.sonic\.i18n\b', src):
+        if 'import com.sonic.super.fast.ai.i18n.L\n' not in src and not re.match(r'\s*package ai\.sonic\.i18n\b', src):
             imports = list(re.finditer(r'^import [^\n]+\n', src, re.M))
             if imports:
                 at = imports[-1].end()
-                src = src[:at] + 'import ai.sonic.i18n.L\n' + src[at:]
+                src = src[:at] + 'import com.sonic.super.fast.ai.i18n.L\n' + src[at:]
             else:
                 m = re.search(r'^package [^\n]+\n', src, re.M)
                 at = m.end() if m else 0
-                src = src[:at] + '\nimport ai.sonic.i18n.L\n' + src[at:]
+                src = src[:at] + '\nimport com.sonic.super.fast.ai.i18n.L\n' + src[at:]
         with open(p, 'w', encoding='utf-8') as f:
             f.write(src)
         changed += 1

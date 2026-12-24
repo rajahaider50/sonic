@@ -67,7 +67,7 @@ DL02 capability 3 operation 1 adds local `probe` and accepts the DL03 `Revision`
 
 ## Named reads on v1.1
 
-[Dispatcher](../../agy_ide_bridge/pkg/devicelink/dispatch.go) · [Registry](../../agy_ide_bridge/pkg/devicelink/services.go) · [Kotlin codec](../../app/src/main/java/ai/sonic/data/devicelink/LinkedServices.kt)
+[Dispatcher](../../agy_ide_bridge/pkg/devicelink/dispatch.go) · [Registry](../../agy_ide_bridge/pkg/devicelink/services.go) · [Kotlin codec](../../app/src/main/java/com/sonic/super/fast/ai/data/devicelink/LinkedServices.kt)
 
 Use the reliable chat lane in the requesting direction, except for unsubscribe which uses the reserved control stop slot. Both directions work independently. Older readers reject the extension. Never retry on a different route. The private IPC v1 capability 4 operation 1 carries the local installation, pinned peer, pin revision and connection generation as four 32-byte values before the record. Validate against the active enrollment, profile and live connection. Only the 84-byte record crosses the peer link. The receiver derives the requesting device actor, profile, installation and generation from the authenticated session. No actor override, custom headers, path, endpoint or embedded RPC.
 
@@ -97,7 +97,7 @@ Errors carry the request ID when the envelope is recognized. The local adapter r
 
 ## Borrowed desktop reader
 
-[Phase 09](../multiplatform_guide/09.md#source-handoff) · [Owner](../../agy_ide_bridge/pkg/devicelink/desktop.go) · [Client](../../desktop/desktopApp/src/main/kotlin/ai/sonic/desktop/transport/PeerReader.kt)
+[Phase 09](../multiplatform_guide/09.md#source-handoff) · [Owner](../../agy_ide_bridge/pkg/devicelink/desktop.go) · [Client](../../desktop/desktopApp/src/main/kotlin/com/sonic/super/fast/ai/desktop/transport/PeerReader.kt)
 
 This is local DL02 IPC only. The v1.1 peer protocol and host authorization are unchanged. An existing desktop pairing owner may explicitly lend one active permanent peer generation. No launch, promotion, redial, listener on startup, TCP fallback, Android activation or headless operator access.
 

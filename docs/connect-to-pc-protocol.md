@@ -83,7 +83,7 @@ Request:
 ```
 
 - `publicKey` is a single OpenSSH line: `ecdsa-sha2-nistp256 AAAA… sonic-phone:<phoneId>`.
-- `app` (optional, added 2026-12-07) is the app's package name: `ai.sonic` (release) or `ai.antidev` (debug). One phone
+- `app` (optional, added 2026-12-07) is the app's package name: `com.sonic.super.fast.ai` (release) or `com.sonic.super.fast.ai` (debug). One phone
   can pair both, each with its own `phoneId`; the PC lists them as "<phoneName> · Sonic" / "· Sonic Dev".
 - The PC checks `confirm` (in constant time) and that `box.phoneId` equals the `phoneId` sent in `start`.
 

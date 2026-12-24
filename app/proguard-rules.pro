@@ -92,10 +92,10 @@
 -keep class * extends androidx.room.RoomDatabase { <init>(); }
 
 # Shizuku starts this class by name (from this APK) in a process of its own
--keep class ai.sonic.data.adb.DeviceShellService { <init>(...); }
+-keep class com.sonic.super.fast.ai.data.adb.DeviceShellService { <init>(...); }
 # The virtual screen helper: Shizuku starts the service by name, app_process the main class (docs/vscreen)
--keep class ai.sonic.data.vscreen.VScreenService { <init>(...); }
--keep class ai.sonic.data.vscreen.VScreenMain { public static void main(java.lang.String[]); }
+-keep class com.sonic.super.fast.ai.data.vscreen.VScreenService { <init>(...); }
+-keep class com.sonic.super.fast.ai.data.vscreen.VScreenMain { public static void main(java.lang.String[]); }
 
 # Keep CREATOR on every Parcelable, so view states saved by library or system views
 # (e.g. androidx ViewPager$SavedState) can be read back when the activity is recreated

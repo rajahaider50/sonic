@@ -9,7 +9,7 @@
 ### Keep the built-in /sonic guide current
 - The Android build packages `skills/sonic/SKILL.md` and its references from `generateSettingsIndex`. Settings labels, hints, keywords and paths come from the existing search tags and page enums. Keep those accurate. Never edit generated assets.
 - When adding or changing a user-facing workflow, shortcut, prerequisite or troubleshooting step that the settings index cannot describe, update `app/src/main/guide/app.md` in the same change. Use a short topic heading and concrete steps with the labels users see. Leave out credentials, account data, project paths and personal settings.
-- When changing how Settings pages or parents are declared, keep `buildSrc/src/main/kotlin/ai/sonic/guide/GuideWriter.kt` aligned with the search breadcrumbs.
+- When changing how Settings pages or parents are declared, keep `buildSrc/src/main/kotlin/com/sonic/super/fast/ai/guide/GuideWriter.kt` aligned with the search breadcrumbs.
 
 ### Eta chat UI reference
 - For Eta visual or interaction work, read `docs/eta_ui_guide/PROGRESS.md` and the relevant phase. Compare against the actual [pinned Eta source](https://github.com/Mangi-11/Eta/tree/0fbbd4b0b1a3559815bbc3f2cb830db529775e95) in `.references/Eta/` before choosing measurements, materials, icons or motion. This local checkout is ignored by Git and is for reference only.
@@ -22,7 +22,7 @@
 - Put every option, checkbox, switch, choice, slider, reorder item, action and subsection in a grouped card, including single rows. Use theme roles for controls and actions. Keep previews small, clearly labeled, local to the choice and free of real side effects. Preserve necessary warnings, accessibility, search targets and caller history.
 
 ### Settings search: tag every new Settings row
-Settings has a search (`app/src/main/java/ai/sonic/ui/settings/search/`). Pages are found automatically (the
+Settings has a search (`app/src/main/java/com/sonic/super/fast/ai/ui/settings/search/`). Pages are found automatically (the
 `SettingsSection` enum and the agents' sub-page enums); a single row is found only when it is tagged.
 When you add a row to any Settings page (switch, slider, choice, text field, action button, card title), tag it where
 it is written, with the same `L.…` title text the row shows:
