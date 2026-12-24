@@ -45,8 +45,13 @@ jobs:
           test -n "$APK"
           if command -v apkanalyzer >/dev/null 2>&1; then
             apkanalyzer manifest application-id "$APK" | grep -Fx 'com.sonic.super.fast.ai'
+          elif AAPT2=$(find "${ANDROID_HOME:?}/build-tools" -type f -name aapt2 -print -quit) && [ -x "$AAPT2" ]; then
+            "$AAPT2" dump badging "$APK" | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | grep -Fx 'com.sonic.super.fast.ai'
+          elif AAPT=$(find "${ANDROID_HOME:?}/build-tools" -type f -name aapt -print -quit) && [ -x "$AAPT" ]; then
+            "$AAPT" dump badging "$APK" | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | grep -Fx 'com.sonic.super.fast.ai'
           else
-            unzip -p "$APK" AndroidManifest.xml | strings | grep -F 'com.sonic.super.fast.ai' >/dev/null
+            echo "No Android manifest parser (apkanalyzer/aapt2/aapt) is available" >&2
+            exit 1
           fi
 
       - name: Upload debug APK
