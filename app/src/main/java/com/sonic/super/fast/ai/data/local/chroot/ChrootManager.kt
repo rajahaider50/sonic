@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.local.chroot
+package com.sonic.`super`.fast.ai.data.local.chroot
 
-import com.sonic.super.fast.ai.data.local.waitForCompat
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.local.waitForCompat
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Uri
@@ -22,7 +22,7 @@ import java.io.IOException
 import java.io.OutputStream
 import java.util.Collections
 import java.util.concurrent.TimeUnit
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * The rooted Ubuntu chroot runtime (the third way to run the bridge and the agents, next to Termux and a server).
@@ -112,7 +112,7 @@ object ChrootManager {
         _installs.value = list
         prefs(context).edit().putString(KEY_INSTALLS, ChrootInstall.listToJson(list)).apply()
         // the file picker's "Sonic Ubuntu" location follows the installs
-        com.sonic.super.fast.ai.data.files.SonicDocumentsProvider.notifyRootsChanged(context)
+        com.sonic.`super`.fast.ai.data.files.SonicDocumentsProvider.notifyRootsChanged(context)
     }
 
     // ------------------------------------------------------------------ the active runtime
@@ -139,7 +139,7 @@ object ChrootManager {
         if (_installs.value.none { it.path == install.path }) saveInstalls(context, _installs.value + install)
         _activePath.value = install.path
         prefs(context).edit().putString(KEY_ACTIVE, install.path).apply()
-        com.sonic.super.fast.ai.data.files.SonicDocumentsProvider.notifyRootsChanged(context)
+        com.sonic.`super`.fast.ai.data.files.SonicDocumentsProvider.notifyRootsChanged(context)
         val auth = AuthPreferences(context)
         auth.setEnvironmentType(ENV_CHROOT)
         auth.applyLocalRuntimeUrls(chroot = true)
@@ -163,7 +163,7 @@ object ChrootManager {
      * the chroot build is installed again.
      */
     fun leaveIfNotInThisBuild(context: Context) {
-        if (com.sonic.super.fast.ai.BuildConfig.HAS_CHROOT || !AuthPreferences(context).isChrootModeSync()) return
+        if (com.sonic.`super`.fast.ai.BuildConfig.HAS_CHROOT || !AuthPreferences(context).isChrootModeSync()) return
         Log.i(TAG, "this build has no Ubuntu chroot: the phone runs on Sonic's environment again")
         runBlocking { useTermux(context) }
     }
@@ -173,7 +173,7 @@ object ChrootManager {
         if (_installs.value.any { it.path == path }) {
             _activePath.value = path
             prefs(context).edit().putString(KEY_ACTIVE, path).apply()
-            com.sonic.super.fast.ai.data.files.SonicDocumentsProvider.notifyRootsChanged(context)
+            com.sonic.`super`.fast.ai.data.files.SonicDocumentsProvider.notifyRootsChanged(context)
         }
     }
 
@@ -184,7 +184,7 @@ object ChrootManager {
         if (_activePath.value == path) {
             _activePath.value = _installs.value.firstOrNull()?.path
             prefs(context).edit().putString(KEY_ACTIVE, _activePath.value).apply()
-            com.sonic.super.fast.ai.data.files.SonicDocumentsProvider.notifyRootsChanged(context)
+            com.sonic.`super`.fast.ai.data.files.SonicDocumentsProvider.notifyRootsChanged(context)
         }
     }
 
@@ -248,7 +248,7 @@ object ChrootManager {
             path.startsWith("/data/data/$pkg/") || Regex("^/data/user/\\d+/${Regex.escape(pkg)}/").containsMatchIn(path)
     }
 
-    fun defaultArch(): String = if (com.sonic.super.fast.ai.BuildConfig.TARGET_ABI == "x86_64") "x86_64" else "aarch64"
+    fun defaultArch(): String = if (com.sonic.`super`.fast.ai.BuildConfig.TARGET_ABI == "x86_64") "x86_64" else "aarch64"
 
     // ------------------------------------------------------------------ root
 
@@ -550,7 +550,7 @@ object ChrootManager {
         tzArg()?.let { args += listOf("--tz", it) }
         if (withBridge) {
             val bridge = linuxBridgeFile(context) ?: return StartResult(false,
-                if (com.sonic.super.fast.ai.BuildConfig.HAS_CHROOT) L.local.chrootManager.thisAppHasNoLinuxBridge
+                if (com.sonic.`super`.fast.ai.BuildConfig.HAS_CHROOT) L.local.chrootManager.thisAppHasNoLinuxBridge
                 else L.local.chrootManager.thisIsTheNormalBuildOf, false, null)
             args += listOf("--bridge", bridge.absolutePath)
         }
@@ -642,7 +642,7 @@ object ChrootManager {
             if (AuthPreferences(context).isChrootModeSync() && activeInstall(context) == null) {
                 useTermux(context)
                 // the chroot marked the phone's environment as installed: without Sonic's own one it is not
-                if (!com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(context)) AuthPreferences(context).setLocalToolsInstalled(false)
+                if (!com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.isTermuxInstalled(context)) AuthPreferences(context).setLocalToolsInstalled(false)
             }
             _status.value = null
             _usage.value = null
@@ -657,7 +657,7 @@ object ChrootManager {
     fun reopenApp(context: Context) {
         prefs(context).edit().commit()
         AuthPreferences(context).flushSync()
-        com.sonic.super.fast.ai.data.pc.PcConnect.reopen(context)
+        com.sonic.`super`.fast.ai.data.pc.PcConnect.reopen(context)
     }
 
     suspend fun writeMeta(context: Context, root: String, name: String, content: String): SuResult =
@@ -721,7 +721,7 @@ object ChrootManager {
         val stamp = try {
             context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime.toString()
         } catch (_: Exception) {
-            com.sonic.super.fast.ai.BuildConfig.VERSION_NAME
+            com.sonic.`super`.fast.ai.BuildConfig.VERSION_NAME
         }
         val p = prefs(context)
         if (file.exists() && p.getString(KEY_BRIDGE_UNPACKED, null) == stamp) return file

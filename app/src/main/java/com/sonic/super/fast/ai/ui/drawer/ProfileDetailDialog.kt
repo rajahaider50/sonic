@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.drawer
+package com.sonic.`super`.fast.ai.ui.drawer
 
 import android.content.Intent
 import android.net.Uri
@@ -36,13 +36,13 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import coil.compose.SubcomposeAsyncImage
 import coil.request.ImageRequest
-import com.sonic.super.fast.ai.data.remote.AgyHubClient
-import com.sonic.super.fast.ai.ui.components.label
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
+import com.sonic.`super`.fast.ai.ui.components.label
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
 
 /**
  * Safely parses base64 data URIs ("data:image/jpeg;base64,...") into ByteArray for Coil,
@@ -71,8 +71,8 @@ fun ProfileDetailDialog(
     val context = LocalContext.current
     var confirmSignOut by remember { mutableStateOf(false) }
     if (confirmSignOut) {
-        com.sonic.super.fast.ai.ui.agents.ConfirmSignOutDialog(
-            agentName = com.sonic.super.fast.ai.domain.model.AgentKind.AGY.label(),
+        com.sonic.`super`.fast.ai.ui.agents.ConfirmSignOutDialog(
+            agentName = com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY.label(),
             account = authInfo.email,
             onConfirm = {
                 onLogout()

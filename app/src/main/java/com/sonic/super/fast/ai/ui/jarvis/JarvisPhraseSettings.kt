@@ -1,22 +1,22 @@
-package com.sonic.super.fast.ai.ui.jarvis
+package com.sonic.`super`.fast.ai.ui.jarvis
 
-import com.sonic.super.fast.ai.data.jarvis.JarvisPreferences as P
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences as P
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
-import com.sonic.super.fast.ai.data.jarvis.JarvisController
-import com.sonic.super.fast.ai.data.jarvis.JarvisPhrases as J
-import com.sonic.super.fast.ai.ui.settings.search.searchDependency
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisController
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisPhrases as J
+import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import android.widget.Toast
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -71,7 +71,7 @@ internal fun WakeJarvis(open: (SettingsSection) -> Unit) {
         JarvisInset {
             TextButton(modifier = Modifier.searchableSetting(SettingsSection.JARVIS_WAKE, L.common.addToHomeScreen,
                 keywords = "shortcut launcher icon"), onClick = {
-                com.sonic.super.fast.ai.data.jarvis.JarvisLauncher.askPin(context) {
+                com.sonic.`super`.fast.ai.data.jarvis.JarvisLauncher.askPin(context) {
                     Toast.makeText(it, L.jarvis.settings.thisLauncherCantAddShortcutsLong, Toast.LENGTH_LONG).show()
                 }
             }) { Text(L.common.addToHomeScreen) }

@@ -1,7 +1,7 @@
 // Based on Mangi-11/Eta 0fbbd4b, AgentAppRoot.kt, RootOpaqueSlideTransition (GPL-3.0).
-package com.sonic.super.fast.ai.ui.settings.components
+package com.sonic.`super`.fast.ai.ui.settings.components
 
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsVisit
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsVisit
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.tween

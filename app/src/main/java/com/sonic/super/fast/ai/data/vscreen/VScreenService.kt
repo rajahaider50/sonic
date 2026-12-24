@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.vscreen
+package com.sonic.`super`.fast.ai.data.vscreen
 
 import android.content.Context
 import android.content.Intent
@@ -19,7 +19,7 @@ import kotlin.system.exitProcess
 
 /**
  * The virtual screen helper: runs as the shell user or root, in a process of its own, started by Shizuku (a user
- * service, like [com.sonic.super.fast.ai.data.adb.DeviceShellService]) or by `app_process` through ADB / su ([VScreenMain]).
+ * service, like [com.sonic.`super`.fast.ai.data.adb.DeviceShellService]) or by `app_process` through ADB / su ([VScreenMain]).
  * It owns the virtual display and does what only shell or root may: launch apps on it, inject touches and keys there,
  * move tasks between screens. Frames go straight to the app's ImageReader surface; they never pass through here.
  *

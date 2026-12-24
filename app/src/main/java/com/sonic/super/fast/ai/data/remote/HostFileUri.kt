@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.remote
+package com.sonic.`super`.fast.ai.data.remote
 
 /**
  * Project folders as `file:` links for the AGY hub, and back. A bridge on Windows (the VS Code extension's) reports

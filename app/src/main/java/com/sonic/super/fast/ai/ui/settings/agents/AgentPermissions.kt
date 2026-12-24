@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.ui.settings.agents
+package com.sonic.`super`.fast.ai.ui.settings.agents
 
-import com.sonic.super.fast.ai.data.remote.AgyHubClient
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsReady
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.Icons
@@ -118,7 +118,7 @@ private fun ReviewPolicy(
     val selected = options.find { it.command == current.autoExecutionPolicy && it.files == current.nonWorkspaceFileAccessPolicy }
     var expanded by rememberSaveable { mutableStateOf(false) }
     val custom = expanded || selected == null
-    val target = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target
+    val target = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target
     LaunchedEffect(target?.token) {
         if (target?.row in listOf("settings.dialog.terminalCommandExecution", "settings.dialog.filesOutsideWorkspace")) expanded = true
     }

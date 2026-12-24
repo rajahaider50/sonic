@@ -1,29 +1,29 @@
-package com.sonic.super.fast.ai.data.agent.codex
+package com.sonic.`super`.fast.ai.data.agent.codex
 
-import com.sonic.super.fast.ai.data.agent.AttachedFileBlocks
-import com.sonic.super.fast.ai.data.agent.RunningCommand
-import com.sonic.super.fast.ai.data.agent.RunningCommandKillScope
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.data.agent.opencode.a
-import com.sonic.super.fast.ai.data.agent.opencode.long
-import com.sonic.super.fast.ai.data.agent.opencode.o
-import com.sonic.super.fast.ai.data.agent.opencode.obj
-import com.sonic.super.fast.ai.data.agent.opencode.str
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.ChoiceOption
-import com.sonic.super.fast.ai.domain.model.ChoiceQuestion
-import com.sonic.super.fast.ai.domain.model.ChoiceQuestionnaire
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.TokenUsage
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.data.agent.AttachedFileBlocks
+import com.sonic.`super`.fast.ai.data.agent.RunningCommand
+import com.sonic.`super`.fast.ai.data.agent.RunningCommandKillScope
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.data.agent.opencode.a
+import com.sonic.`super`.fast.ai.data.agent.opencode.long
+import com.sonic.`super`.fast.ai.data.agent.opencode.o
+import com.sonic.`super`.fast.ai.data.agent.opencode.obj
+import com.sonic.`super`.fast.ai.data.agent.opencode.str
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.ChoiceOption
+import com.sonic.`super`.fast.ai.domain.model.ChoiceQuestion
+import com.sonic.`super`.fast.ai.domain.model.ChoiceQuestionnaire
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.TokenUsage
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.domain.model.ToolType
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Platform-owned media cache, file URL and MIME hooks for [CodexTranscript]. */
 interface CodexTranscriptHost {
@@ -91,7 +91,7 @@ class CodexTranscript(
     class LocalPrompt(
         val clientId: String, val text: String, val attachmentNames: List<String>, val created: Long,
         /** Images sent with it, shown as previews until Codex confirms the message. */
-        val images: List<com.sonic.super.fast.ai.domain.model.ChatAttachment> = emptyList()
+        val images: List<com.sonic.`super`.fast.ai.domain.model.ChatAttachment> = emptyList()
     )
 
     /** A question Codex asked (`item/tool/requestUserInput`), answered in the chat's question card. */
@@ -349,7 +349,7 @@ class CodexTranscript(
     /** The prompt was sent from the app: shown at once (its user message replaces it, matched by [clientId]). */
     fun addLocalPrompt(
         clientId: String, text: String, attachmentNames: List<String>, startsTurn: Boolean,
-        images: List<com.sonic.super.fast.ai.domain.model.ChatAttachment> = emptyList()
+        images: List<com.sonic.`super`.fast.ai.domain.model.ChatAttachment> = emptyList()
     ) {
         localPrompts[clientId] = LocalPrompt(clientId, text, attachmentNames, System.currentTimeMillis(), images)
         if (startsTurn) awaitingStart = true
@@ -696,7 +696,7 @@ class CodexTranscript(
         val images = parts.mapIndexedNotNull { i, p ->
             when (p.str("type")) {
                 "localImage" -> p.str("path")?.takeIf { it.isNotBlank() }?.let { path ->
-                    com.sonic.super.fast.ai.domain.model.ChatAttachment(
+                    com.sonic.`super`.fast.ai.domain.model.ChatAttachment(
                         id = "${item.id}_img_$i", name = path.substringAfterLast('/'), path = path, isImage = true,
                         url = host.rawFileUrl(path).ifBlank { null },
                         mimeType = host.mimeOf(path)
@@ -704,11 +704,11 @@ class CodexTranscript(
                 }
                 "image" -> p.str(STORED_IMAGE_KEY)?.let { file ->
                     // kept as a file when the message came in (see withStoredImages)
-                    com.sonic.super.fast.ai.domain.model.ChatAttachment(
+                    com.sonic.`super`.fast.ai.domain.model.ChatAttachment(
                         id = "${item.id}_img_$i", name = "image", path = "", isImage = true, localUri = file, mimeType = p.str("mime")
                     )
                 } ?: p.str("url")?.takeIf { it.startsWith("data:") && it.contains(";base64,") }?.let { url ->
-                    com.sonic.super.fast.ai.domain.model.ChatAttachment(
+                    com.sonic.`super`.fast.ai.domain.model.ChatAttachment(
                         id = "${item.id}_img_$i", name = "image", path = "", isImage = true,
                         mimeType = url.substringAfter("data:").substringBefore(';'), base64 = url.substringAfter(";base64,")
                     )

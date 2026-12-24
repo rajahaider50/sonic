@@ -1,26 +1,26 @@
-package com.sonic.super.fast.ai.data.agent.opencode
+package com.sonic.`super`.fast.ai.data.agent.opencode
 
 import android.app.Application
 import android.util.Log
-import com.sonic.super.fast.ai.data.agent.queue.QueueDelivery
-import com.sonic.super.fast.ai.data.agent.queue.PendingMessage
-import com.sonic.super.fast.ai.data.agent.queue.QueueTurn
-import com.sonic.super.fast.ai.data.agent.AgentChatBackend
-import com.sonic.super.fast.ai.data.agent.RunningCommand
-import com.sonic.super.fast.ai.data.agent.RunningCommandKillScope
-import com.sonic.super.fast.ai.data.agent.bridgeCommands
-import com.sonic.super.fast.ai.data.agent.canStop
-import com.sonic.super.fast.ai.data.agent.ChatSessionStore
-import com.sonic.super.fast.ai.data.memory.MAX_CHAT_PAGE_BYTES
-import com.sonic.super.fast.ai.data.memory.MemoryPageTooLarge
-import com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.data.agent.claude.isBridgeUnreachable
+import com.sonic.`super`.fast.ai.data.agent.queue.QueueDelivery
+import com.sonic.`super`.fast.ai.data.agent.queue.PendingMessage
+import com.sonic.`super`.fast.ai.data.agent.queue.QueueTurn
+import com.sonic.`super`.fast.ai.data.agent.AgentChatBackend
+import com.sonic.`super`.fast.ai.data.agent.RunningCommand
+import com.sonic.`super`.fast.ai.data.agent.RunningCommandKillScope
+import com.sonic.`super`.fast.ai.data.agent.bridgeCommands
+import com.sonic.`super`.fast.ai.data.agent.canStop
+import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
+import com.sonic.`super`.fast.ai.data.memory.MAX_CHAT_PAGE_BYTES
+import com.sonic.`super`.fast.ai.data.memory.MemoryPageTooLarge
+import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.data.agent.claude.isBridgeUnreachable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.Dispatchers
@@ -47,7 +47,7 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import java.security.SecureRandom
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Whether OpenCode can be used, as the chat screen and the settings show it. */
 enum class OpenCodeState(private val labelText: () -> String) {
@@ -290,9 +290,9 @@ class OpenCodeChatBackend(
 
     // ------------------------------------------------------------------ "/" menu: OpenCode's commands and skills
 
-    private val _slashCommands = MutableStateFlow<List<com.sonic.super.fast.ai.data.remote.SlashCommandItem>>(emptyList())
+    private val _slashCommands = MutableStateFlow<List<com.sonic.`super`.fast.ai.data.remote.SlashCommandItem>>(emptyList())
     /** OpenCode's commands (/init, /review…) and skills for the "/" menu, of the open chat's folder. */
-    val slashCommands: StateFlow<List<com.sonic.super.fast.ai.data.remote.SlashCommandItem>> = _slashCommands.asStateFlow()
+    val slashCommands: StateFlow<List<com.sonic.`super`.fast.ai.data.remote.SlashCommandItem>> = _slashCommands.asStateFlow()
     @Volatile private var commandNames: Set<String> = emptySet()
     @Volatile private var skillIds: Set<String> = emptySet()
     private var slashJob: Job? = null
@@ -327,12 +327,12 @@ class OpenCodeChatBackend(
                 }
                 val cmdItems = commands.mapNotNull { c ->
                     val n = c.str("name") ?: return@mapNotNull null
-                    com.sonic.super.fast.ai.data.remote.SlashCommandItem(n, "/$n", c.str("description").orEmpty(), type = "command")
+                    com.sonic.`super`.fast.ai.data.remote.SlashCommandItem(n, "/$n", c.str("description").orEmpty(), type = "command")
                 }
                 val skillItems = skills.mapNotNull { sk ->
                     val id = sk.str("id") ?: return@mapNotNull null
                     if (cmdItems.any { it.name == id }) return@mapNotNull null
-                    com.sonic.super.fast.ai.data.remote.SlashCommandItem(
+                    com.sonic.`super`.fast.ai.data.remote.SlashCommandItem(
                         id, "/$id",
                         (sk.str("description").orEmpty()).lines().firstOrNull { it.isNotBlank() }.orEmpty(),
                         type = "skill", argumentHint = L.agent.openCodeChatBackend.whatToDo
@@ -442,7 +442,7 @@ class OpenCodeChatBackend(
     }
 
     override fun checkpointKey(message: ChatMessage): String? =
-        message.id.takeIf { message.role == com.sonic.super.fast.ai.domain.model.MessageRole.USER && it.isNotBlank() }
+        message.id.takeIf { message.role == com.sonic.`super`.fast.ai.domain.model.MessageRole.USER && it.isNotBlank() }
 
     override fun onAppForegrounded() {
         backendScope.launch {
@@ -464,13 +464,13 @@ class OpenCodeChatBackend(
         if (showProgress && _state.value != OpenCodeState.READY) _state.value = OpenCodeState.CHECKING
         var result = client.status()
         while (result.exceptionOrNull()?.isBridgeUnreachable() == true &&
-            com.sonic.super.fast.ai.data.agent.claude.BridgeStartup.isStartingUp()
+            com.sonic.`super`.fast.ai.data.agent.claude.BridgeStartup.isStartingUp()
         ) {
             if (_state.value != OpenCodeState.READY) _state.value = OpenCodeState.CHECKING
             delay(2_000)
             result = client.status()
         }
-        if (result.isSuccess) com.sonic.super.fast.ai.data.agent.claude.BridgeStartup.markReached()
+        if (result.isSuccess) com.sonic.`super`.fast.ai.data.agent.claude.BridgeStartup.markReached()
         result
             .onSuccess { st ->
                 _status.value = st
@@ -487,7 +487,7 @@ class OpenCodeChatBackend(
             }
     }
 
-    suspend fun uninstallInfo(): Result<com.sonic.super.fast.ai.ui.agents.AgentUninstallInfo> = client.uninstallInfo()
+    suspend fun uninstallInfo(): Result<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo> = client.uninstallInfo()
 
     /** Installs ("install"), updates ("update"), or uninstalls ("uninstall") OpenCode on the server and follows the job's log. */
     fun startCliJob(action: String, deleteData: Boolean = false) {
@@ -512,7 +512,7 @@ class OpenCodeChatBackend(
                             refreshStatus()
                             if (ok) {
                                 // syncs or removes `$PREFIX/bin/opencode` right away, not only after the next restart
-                                com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.ensureOpenCodeWrapper(application)
+                                com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.ensureOpenCodeWrapper(application)
                                 if (action == "uninstall") {
                                     _allModels.value = emptyList()
                                     _availableModels.value = emptyList()
@@ -739,7 +739,7 @@ class OpenCodeChatBackend(
         val dir = s.o("location").str("directory").orEmpty()
         return Conversation(
             id = id,
-            title = s.str("title")?.let { com.sonic.super.fast.ai.data.remote.PromptExpansion.cleanTitle(it) }?.takeIf { it.isNotBlank() } ?: "New Chat",
+            title = s.str("title")?.let { com.sonic.`super`.fast.ai.data.remote.PromptExpansion.cleanTitle(it) }?.takeIf { it.isNotBlank() } ?: "New Chat",
             modelId = OpenCodeTranscript.modelRef(s.o("model")).orEmpty(),
             sessionId = id,
             createdAt = s.o("time").long("created") ?: 0L,
@@ -920,7 +920,7 @@ class OpenCodeChatBackend(
             transcript.loadHistory(items, active, preserveLiveCompacting)
             if (olderLeft) olderNotLoaded.add(id) else olderNotLoaded.remove(id)
         }
-        com.sonic.super.fast.ai.ui.chat.ChatPerf.mark("history applied", "items=${items.size} pages=$pages merge=$merge", id)
+        com.sonic.`super`.fast.ai.ui.chat.ChatPerf.mark("history applied", "items=${items.size} pages=$pages merge=$merge", id)
         transcript.pendingPermissions.clear()
         transcript.pendingForms.clear()
         for (p in perms) permissionOf(p)?.let { transcript.addPermission(it) }
@@ -1005,7 +1005,7 @@ class OpenCodeChatBackend(
         if (delivery == null) store.attachments.value = emptyList()
         val text = content.trim()
         val title = if (conv.title == "New Chat" || conv.title.isBlank()) {
-            val first = com.sonic.super.fast.ai.data.remote.PromptExpansion.collapse(text.ifBlank { L.agent.openCodeChatBackend.attachment }).lines().firstOrNull { it.isNotBlank() } ?: L.agent.openCodeChatBackend.chat
+            val first = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.collapse(text.ifBlank { L.agent.openCodeChatBackend.attachment }).lines().firstOrNull { it.isNotBlank() } ?: L.agent.openCodeChatBackend.chat
             first.take(40) + if (first.length > 40) "..." else ""
         } else conv.title
         val updated = conv.copy(title = title, updatedAt = System.currentTimeMillis(), modelId = _selectedModelId.value)
@@ -1089,8 +1089,8 @@ class OpenCodeChatBackend(
                 }
             }
             // project checkpoint (when on): the files right before OpenCode gets the message
-            if (busy || delivery?.immediate == true) com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurnInBackground(AgentKind.OPENCODE, conv.id, updated.workspaceUri, msgId, text)
-            else com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurn(AgentKind.OPENCODE, conv.id, updated.workspaceUri, msgId, text)
+            if (busy || delivery?.immediate == true) com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurnInBackground(AgentKind.OPENCODE, conv.id, updated.workspaceUri, msgId, text)
+            else com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurn(AgentKind.OPENCODE, conv.id, updated.workspaceUri, msgId, text)
             val files = mutableListOf<JsonObject>()
             val notes = mutableListOf<String>()
             for (a in atts) attachmentPart(a, files, notes)
@@ -1103,7 +1103,7 @@ class OpenCodeChatBackend(
             val promptText = (listOf(text) + notes).filter { it.isNotBlank() }.joinToString("\n\n")
             // "/name …" picked from the "/" menu: one of OpenCode's commands runs through its command call (OpenCode
             // stores the command's own prompt as the message, so the typed one is dropped); a skill is attached
-            val typed = com.sonic.super.fast.ai.data.remote.PromptExpansion.collapse(text).trim()
+            val typed = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.collapse(text).trim()
             val slashName = Regex("^/([A-Za-z0-9_.:-]+)(\\s|$)").find(typed)?.groupValues?.get(1)
             if (slashName != null && slashName in commandNames) {
                 val args = typed.removePrefix("/$slashName").trim()
@@ -1133,7 +1133,7 @@ class OpenCodeChatBackend(
 
     private fun attachmentPart(a: ChatAttachment, files: MutableList<JsonObject>, notes: MutableList<String>) {
         // its own data, or (a picture shown from a saved file) the file's
-        val b64 = com.sonic.super.fast.ai.data.media.InlineMediaStore.base64Of(a)
+        val b64 = com.sonic.`super`.fast.ai.data.media.InlineMediaStore.base64Of(a)
         // a file by path is already listed in the message's text; only an image's shrunk copy is sent itself
         if (a.reference && b64.isNullOrBlank()) return
         val mime = a.mimeType ?: if (a.isImage) "image/png" else "application/octet-stream"
@@ -1254,8 +1254,8 @@ class OpenCodeChatBackend(
         val prompts = transcript.userPrompts()
         if (prompts.size != 1 || !titleChecked.add(sessionId)) return
         val raw = prompts.first()
-        val typed = com.sonic.super.fast.ai.data.remote.PromptExpansion.cleanTitle(raw).trim()
-        val files = com.sonic.super.fast.ai.data.files.AttachedFiles.parse(raw).map { it.path.substringAfterLast('/') }
+        val typed = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.cleanTitle(raw).trim()
+        val files = com.sonic.`super`.fast.ai.data.files.AttachedFiles.parse(raw).map { it.path.substringAfterLast('/') }
         val subject = listOfNotNull(
             typed.takeIf { it.isNotBlank() },
             files.takeIf { it.isNotEmpty() }?.let { "Attached files: " + it.joinToString(", ") }
@@ -1274,7 +1274,7 @@ class OpenCodeChatBackend(
                     "First message:\n$subject")
                 model?.let { put("model", it) }
             }).getOrNull().obj().o("data").str("text") ?: return@launch
-            val title = com.sonic.super.fast.ai.data.remote.PromptExpansion.cleanTitle(text).lines().firstOrNull { it.isNotBlank() }
+            val title = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.cleanTitle(text).lines().firstOrNull { it.isNotBlank() }
                 ?.trim()?.trim('"', '\'', '`')?.removeSuffix(".")?.take(60)?.takeIf { it.isNotBlank() } ?: return@launch
             client.api("PATCH", "/session/$sessionId", buildJsonObject { put("title", title) })
                 .onSuccess { backendScope.launch(worker) { applyTitle(sessionId, title) } }
@@ -1751,7 +1751,7 @@ class OpenCodeChatBackend(
                     if (running.remove(it)) publishConversations()
                 }
             "session.renamed" -> {
-                val title = d.str("title")?.let { com.sonic.super.fast.ai.data.remote.PromptExpansion.cleanTitle(it) }?.takeIf { it.isNotBlank() }
+                val title = d.str("title")?.let { com.sonic.`super`.fast.ai.data.remote.PromptExpansion.cleanTitle(it) }?.takeIf { it.isNotBlank() }
                 if (sid != null && title != null) applyTitle(sid, title)
             }
         }
@@ -1828,7 +1828,7 @@ class OpenCodeChatBackend(
 
     private fun emitNow() {
         val id = attachedId ?: return
-        val messages = com.sonic.super.fast.ai.ui.chat.ChatPerf.emit { transcript.toChatMessages(id) }
+        val messages = com.sonic.`super`.fast.ai.ui.chat.ChatPerf.emit { transcript.toChatMessages(id) }
         if (store.currentConversation.value?.id != id) return
         _messages.value = messages
         _pendingPermissions.value = transcript.pendingPermissions.values.toList()
@@ -1855,7 +1855,7 @@ class OpenCodeChatBackend(
     }
 
     private fun defaultWorkspaceUri(): String {
-        val path = com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path.orEmpty()
+        val path = com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path.orEmpty()
         return if (path.isBlank()) "" else if (path.startsWith("file://")) path else "file://$path"
     }
 

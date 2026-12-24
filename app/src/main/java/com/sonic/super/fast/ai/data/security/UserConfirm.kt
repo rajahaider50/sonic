@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.security
+package com.sonic.`super`.fast.ai.data.security
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -8,9 +8,9 @@ import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.sonic.super.fast.ai.MainActivity
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.MainActivity
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.i18n.L
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Asks the user on screen before an agent, Jarvis or a mini app does something only the user should decide (looser
- * approval modes, the AI reply language…). [ask] waits for a tap on [com.sonic.super.fast.ai.ui.components.UserConfirmHost] (shown
+ * approval modes, the AI reply language…). [ask] waits for a tap on [com.sonic.`super`.fast.ai.ui.components.UserConfirmHost] (shown
  * over the app and over mini apps); nothing answered in time counts as "no". When no Sonic screen is in front, a
  * notification opens the app, where the question waits.
  */

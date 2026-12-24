@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.updater
+package com.sonic.`super`.fast.ai.data.updater
 
 import android.content.Context
 import android.content.Intent
@@ -7,8 +7,8 @@ import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import androidx.core.content.FileProvider
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.data.local.StorageSpace
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.data.local.StorageSpace
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -16,7 +16,7 @@ import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.TimeUnit
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 private const val TAG = "AppUpdateManager"
 private const val DEFAULT_VERSION_URL = "https://raw.githubusercontent.com/rajahaider50/sonic/main/version.json"
@@ -41,7 +41,7 @@ object BetaUpdates {
     fun isEnabled(context: Context): Boolean =
         !BuildConfig.IS_ALPHA && (BuildConfig.IS_BETA ||
             prefs(context).getInt(KEY_BETA_ON_AT, -1) == BuildConfig.VERSION_CODE ||
-            com.sonic.super.fast.ai.data.debug.DeveloperOptions.alwaysBeta(context))
+            com.sonic.`super`.fast.ai.data.debug.DeveloperOptions.alwaysBeta(context))
 
     /** Only on a stable build (on a beta the switch is locked on). */
     fun setEnabled(context: Context, enabled: Boolean) {
@@ -54,7 +54,7 @@ object BetaUpdates {
     /** Beta updates were on for an older version and turned off by themselves when this stable version was installed. */
     fun turnedOffByStable(context: Context): Boolean {
         // Developer options → Always get beta updates: nothing turns them off
-        if (BuildConfig.IS_ALPHA || BuildConfig.IS_BETA || com.sonic.super.fast.ai.data.debug.DeveloperOptions.alwaysBeta(context)) return false
+        if (BuildConfig.IS_ALPHA || BuildConfig.IS_BETA || com.sonic.`super`.fast.ai.data.debug.DeveloperOptions.alwaysBeta(context)) return false
         val prefs = prefs(context)
         return prefs.contains(KEY_BETA_ON_AT) && prefs.getInt(KEY_BETA_ON_AT, -1) != BuildConfig.VERSION_CODE
     }
@@ -114,7 +114,7 @@ class AppUpdateManager(private val context: Context) {
         versionJsonUrl: String = DEFAULT_VERSION_URL,
         forceCheck: Boolean = false
     ): Result<AppUpdateInfo?> = withContext(Dispatchers.IO) {
-        // a debug build is its own app (com.sonic.super.fast.ai, debug key): a release APK can't install over it, so it never checks
+        // a debug build is its own app (com.sonic.`super`.fast.ai, debug key): a release APK can't install over it, so it never checks
         if (BuildConfig.DEBUG) return@withContext Result.failure(Exception("Update checks are off in debug builds."))
         try {
             val request = Request.Builder()

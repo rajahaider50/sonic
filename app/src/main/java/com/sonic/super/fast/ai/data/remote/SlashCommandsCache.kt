@@ -1,16 +1,16 @@
-package com.sonic.super.fast.ai.data.remote
+package com.sonic.`super`.fast.ai.data.remote
 
 import android.util.Log
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.services.AgyChatService
-import com.sonic.super.fast.ai.data.remote.services.AgyProjectService
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.services.AgyChatService
+import com.sonic.`super`.fast.ai.data.remote.services.AgyProjectService
 import exa.language_server_pb.SlashCommandInfo
 import exa.language_server_pb.SlashCommandType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Antigravity's "/" menu: the commands and skills the hub lists for the open chat (GetSlashCommands, the list the agy

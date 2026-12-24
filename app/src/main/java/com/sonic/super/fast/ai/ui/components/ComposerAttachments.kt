@@ -1,10 +1,10 @@
 // Attachment entrance adapted from Mangi-11/Eta 0fbbd4b, AgentChatFileAttachments.kt, 2026-12-16, GPL-3.0.
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.ChatType
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.ChatType
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -263,7 +263,7 @@ internal fun ComposerAttachments(
                                 )
                             } else if (att.reference && att.size > 0) {
                                 Text(
-                                    text = com.sonic.super.fast.ai.data.files.FileKinds.formatSize(att.size),
+                                    text = com.sonic.`super`.fast.ai.data.files.FileKinds.formatSize(att.size),
                                     fontSize = 10.5.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1

@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.components.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -10,8 +10,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.window.Dialog
@@ -37,7 +37,7 @@ internal fun ScriptExecutionDialog(info: ScriptExecutionInfo, onDismiss: () -> U
     val run = remember(info) { android.os.SystemClock.elapsedRealtime() }
     var job by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var stopping by remember { mutableStateOf(false) }
-    com.sonic.super.fast.ai.ui.components.KeepScreenOn(isRunning)
+    com.sonic.`super`.fast.ai.ui.components.KeepScreenOn(isRunning)
 
     LaunchedEffect(info) {
         job = coroutineContext[kotlinx.coroutines.Job]

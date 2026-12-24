@@ -1,9 +1,9 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, ConversationPaneChrome.kt, GPL-3.0.
-package com.sonic.super.fast.ai.ui.settings.search
+package com.sonic.`super`.fast.ai.ui.settings.search
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.talkBackFocusMark
-import com.sonic.super.fast.ai.ui.settings.components.settingsMotionEnabled
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.talkBackFocusMark
+import com.sonic.`super`.fast.ai.ui.settings.components.settingsMotionEnabled
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background

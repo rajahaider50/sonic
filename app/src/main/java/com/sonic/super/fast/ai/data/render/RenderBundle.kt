@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.render
+package com.sonic.`super`.fast.ai.data.render
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -118,7 +118,7 @@ object RenderBundle {
         _active.value = _enabled.value.filter { !it.fromBundle || _installed.value }.toSet()
     }
 
-    private fun root(): File = File(filesDir ?: File("/data/data/${com.sonic.super.fast.ai.BuildConfig.APPLICATION_ID}/files"), "render-bundle")
+    private fun root(): File = File(filesDir ?: File("/data/data/${com.sonic.`super`.fast.ai.BuildConfig.APPLICATION_ID}/files"), "render-bundle")
     /** Where the current bundle is extracted. */
     fun bundleDir(): File = File(root(), BUNDLE_TAG)
     /** Compiled TikZ pictures (SVG), kept across bundle updates until cleared. */
@@ -298,7 +298,7 @@ object RenderBundle {
 
         // the renderer died (crash, or killed for memory): drop this view instead of letting the app crash
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
-            com.sonic.super.fast.ai.ui.components.ChatWebViewCache.onRendererGone(view)
+            com.sonic.`super`.fast.ai.ui.components.ChatWebViewCache.onRendererGone(view)
             return true
         }
     }

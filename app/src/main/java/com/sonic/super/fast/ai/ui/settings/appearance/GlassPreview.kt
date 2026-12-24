@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.settings.appearance
+package com.sonic.`super`.fast.ai.ui.settings.appearance
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.LocalUiSurfaceConfig
-import com.sonic.super.fast.ai.ui.components.uiGlassPanel
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.LocalUiSurfaceConfig
+import com.sonic.`super`.fast.ai.ui.components.uiGlassPanel
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape

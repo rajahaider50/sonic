@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.data.teams
+package com.sonic.`super`.fast.ai.data.teams
 
-import com.sonic.super.fast.ai.data.teams.chats.MemberWork
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.data.teams.chats.MemberWork
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

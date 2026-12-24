@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -18,13 +18,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import android.content.Intent
 import android.net.Uri
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.browser.BrowserExtension
-import com.sonic.super.fast.ai.ui.browser.PluginBridge
-import com.sonic.super.fast.ai.ui.browser.PluginRepo
-import com.sonic.super.fast.ai.ui.browser.PluginVersions
-import com.sonic.super.fast.ai.ui.browser.RepoPlugin
-import com.sonic.super.fast.ai.ui.browser.RepoPluginDetails
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.browser.BrowserExtension
+import com.sonic.`super`.fast.ai.ui.browser.PluginBridge
+import com.sonic.`super`.fast.ai.ui.browser.PluginRepo
+import com.sonic.`super`.fast.ai.ui.browser.PluginVersions
+import com.sonic.`super`.fast.ai.ui.browser.RepoPlugin
+import com.sonic.`super`.fast.ai.ui.browser.RepoPluginDetails
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -55,7 +55,7 @@ private fun isHost(p: String) = p.contains("://") || p == "<all_urls>"
 /** What an installed plugin asks for now (permissions, hosts, content-script pages), to show what an update adds. */
 internal fun installedAsks(extension: BrowserExtension): Set<String> {
     val asks = extension.permissions.toMutableSet()
-    if (extension.dirPath.isBlank() || com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) return asks
+    if (extension.dirPath.isBlank() || com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) return asks
     runCatching {
         val manifest = JSONObject(File(extension.dirPath, "manifest.json").readText())
         manifest.optJSONArray("host_permissions")?.let { a -> (0 until a.length()).forEach { asks += a.optString(it) } }
@@ -280,7 +280,7 @@ internal fun InstalledPluginDetails(plugin: BrowserExtension, close: () -> Unit)
     val info by produceState<RepoPluginDetails?>(null, plugin) {
         value = withContext(Dispatchers.IO) {
             val root = File(plugin.dirPath)
-            val manifest = if (plugin.dirPath.isBlank() || com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) null
+            val manifest = if (plugin.dirPath.isBlank() || com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) null
                 else runCatching { JSONObject(File(root, "manifest.json").readText()) }.getOrNull()
             val data = (manifest ?: JSONObject()).pluginInfo(plugin)
             if (manifest == null) data else {

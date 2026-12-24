@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.browser
+package com.sonic.`super`.fast.ai.ui.browser
 
 import android.content.Context
 import android.net.Uri
@@ -6,7 +6,7 @@ import android.webkit.WebSettings
 import androidx.webkit.UserAgentMetadata
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * How the in-app browser presents itself to websites.

@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.ui.settings.appearance
+package com.sonic.`super`.fast.ai.ui.settings.appearance
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.GlassStrength
-import com.sonic.super.fast.ai.theme.LiquidGlass
-import com.sonic.super.fast.ai.theme.LocalUiSurfaceConfig
-import com.sonic.super.fast.ai.theme.ModernUi
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsPresented
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchDependency
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.GlassStrength
+import com.sonic.`super`.fast.ai.theme.LiquidGlass
+import com.sonic.`super`.fast.ai.theme.LocalUiSurfaceConfig
+import com.sonic.`super`.fast.ai.theme.ModernUi
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions

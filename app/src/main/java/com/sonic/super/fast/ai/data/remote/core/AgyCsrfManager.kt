@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.remote.core
+package com.sonic.`super`.fast.ai.data.remote.core
 
 import android.util.Log
 import kotlinx.coroutines.flow.MutableSharedFlow

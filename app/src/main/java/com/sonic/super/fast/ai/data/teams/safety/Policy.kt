@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.teams.safety
+package com.sonic.`super`.fast.ai.data.teams.safety
 
-import com.sonic.super.fast.ai.data.teams.Access
+import com.sonic.`super`.fast.ai.data.teams.Access
 
 /**
  * What a member may do without asking (docs/teams/09-safety.md § The approval broker). Pure code, unit-tested

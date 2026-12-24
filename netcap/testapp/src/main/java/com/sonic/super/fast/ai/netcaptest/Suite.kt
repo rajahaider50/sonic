@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.netcaptest
+package com.sonic.`super`.fast.ai.netcaptest
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.jarvis
+package com.sonic.`super`.fast.ai.data.jarvis
 
 import android.app.Activity
 import android.content.Context
@@ -8,9 +8,9 @@ import android.util.Log
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
-import com.sonic.super.fast.ai.MainActivity
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.data.voice.VoiceCallLauncher
+import com.sonic.`super`.fast.ai.MainActivity
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Talking to Jarvis from outside the app: the Jarvis Quick Settings tile, the "Jarvis" app shortcut and the floating
@@ -150,7 +150,7 @@ object JarvisLauncher {
         val intent = Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         extras?.extras?.let { intent.putExtras(it) }
         if (intent.getBooleanExtra(JarvisTileService.EXTRA_TALK, false)) {
-            com.sonic.super.fast.ai.data.security.AppIntentKey.sign(context, intent, com.sonic.super.fast.ai.data.security.AppIntentKey.JARVIS_TALK)
+            com.sonic.`super`.fast.ai.data.security.AppIntentKey.sign(context, intent, com.sonic.`super`.fast.ai.data.security.AppIntentKey.JARVIS_TALK)
         }
         runCatching { context.startActivity(intent) }.onFailure { Log.w(TAG, "open app: ${it.message}") }
     }
@@ -159,7 +159,7 @@ object JarvisLauncher {
         ShortcutInfoCompat.Builder(context, SHORTCUT_ID)
             .setShortLabel("Jarvis")
             .setLongLabel(L.jarvis.launcher.talkToJarvis)
-            .setIcon(com.sonic.super.fast.ai.data.homescreen.ShortcutIcons.icon(context, SHORTCUT_ID) ?: IconCompat.createWithResource(context, R.drawable.ic_shortcut_jarvis))
+            .setIcon(com.sonic.`super`.fast.ai.data.homescreen.ShortcutIcons.icon(context, SHORTCUT_ID) ?: IconCompat.createWithResource(context, R.drawable.ic_shortcut_jarvis))
             .setIntent(Intent(context, JarvisTalkActivity::class.java).setAction(ACTION_TALK))
             .build()
 
@@ -176,9 +176,9 @@ object JarvisLauncher {
 
     /** "Add to home screen": the icon dialog first, then [pinShortcut]; [onFail] when the launcher can't add it. */
     fun askPin(context: Context, onFail: (Context) -> Unit) {
-        com.sonic.super.fast.ai.data.homescreen.ShortcutIconPicker.ask(
+        com.sonic.`super`.fast.ai.data.homescreen.ShortcutIconPicker.ask(
             context,
-            com.sonic.super.fast.ai.data.homescreen.ShortcutIconPicker.Request(
+            com.sonic.`super`.fast.ai.data.homescreen.ShortcutIconPicker.Request(
                 SHORTCUT_ID, "Jarvis", { IconCompat.createWithResource(it, R.drawable.ic_shortcut_jarvis) }
             ) { c -> if (!pinShortcut(c)) onFail(c) }
         )

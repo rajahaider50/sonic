@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.teams.mcp
+package com.sonic.`super`.fast.ai.data.teams.mcp
 
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.TeamSecret
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.TeamSecret
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -75,7 +75,7 @@ object TeamMcp {
         args.optString("me").takeIf { it.isNotBlank() }?.let { me -> TeamSecret.verify(me)?.let { return it } }
         val ocSession = meta?.optString("ai.opencode/sessionID")?.takeIf { it.isNotBlank() } ?: return null
         val session = TeamCore.sessionIdOfNative(ocSession) ?: return null
-        return session.takeIf { TeamCore.sessionRow(it)?.agent == com.sonic.super.fast.ai.domain.model.AgentKind.OPENCODE }
+        return session.takeIf { TeamCore.sessionRow(it)?.agent == com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE }
     }
 
     private fun ok(id: Any?, result: JSONObject) = JSONObject().put("jsonrpc", "2.0").put("id", id ?: JSONObject.NULL).put("result", result)

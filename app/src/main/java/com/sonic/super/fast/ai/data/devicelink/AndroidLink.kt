@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.devicelink
+package com.sonic.`super`.fast.ai.data.devicelink
 
-import com.sonic.super.fast.ai.SonicApplication
-import com.sonic.super.fast.ai.crash.CrashHandler
-import com.sonic.super.fast.ai.data.local.LocalServerManager
+import com.sonic.`super`.fast.ai.SonicApplication
+import com.sonic.`super`.fast.ai.crash.CrashHandler
+import com.sonic.`super`.fast.ai.data.local.LocalServerManager
 import android.content.ContentResolver
 import android.net.Uri
 import android.os.CancellationSignal

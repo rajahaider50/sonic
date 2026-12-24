@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.donate
+package com.sonic.`super`.fast.ai.ui.donate
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -22,7 +22,7 @@ object Donate {
     private const val LINK_VERIFIED = true
 
     /** Whether the Donate page and the ask exist in this build. */
-    val enabled: Boolean = LINK_VERIFIED || com.sonic.super.fast.ai.BuildConfig.DEBUG
+    val enabled: Boolean = LINK_VERIFIED || com.sonic.`super`.fast.ai.BuildConfig.DEBUG
 
     class Link(val emoji: String, val name: () -> String, val note: String, val url: String)
 

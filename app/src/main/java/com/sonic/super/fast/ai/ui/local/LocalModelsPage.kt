@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.local
+package com.sonic.`super`.fast.ai.ui.local
 
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,20 +48,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.localllm.LocalLlmBridgeClient
-import com.sonic.super.fast.ai.data.localllm.LocalLlmEngine
-import com.sonic.super.fast.ai.data.localllm.LocalLlmModel
-import com.sonic.super.fast.ai.data.localllm.LocalLlm
-import com.sonic.super.fast.ai.data.localllm.LocalLlmStatus
-import com.sonic.super.fast.ai.ui.claude.ClaudeCard
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlmBridgeClient
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlmEngine
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlmModel
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlm
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlmStatus
+import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsReady
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.material3.AlertDialog
 
 private fun localToast(msg: String, ok: Boolean = true) =
@@ -151,7 +151,7 @@ internal fun LocalModelsPage(runtime: Boolean, open: (SettingsSection) -> Unit, 
         return
     }
     if (runtime) {
-        com.sonic.super.fast.ai.ui.settings.search.searchDependency(s.runtime.installed || !s.runtime.supported, "local.modelsPage.runtime", L.local.modelsPage.runtime) {
+        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(s.runtime.installed || !s.runtime.supported, "local.modelsPage.runtime", L.local.modelsPage.runtime) {
             it == "local.modelsPage.downloadRuntime"
         }
         ClaudeCard(Modifier.searchableSetting(SettingsSection.LOCAL_RUNTIME, L.local.modelsPage.runtime)) {
@@ -215,21 +215,21 @@ internal fun LocalModelsPage(runtime: Boolean, open: (SettingsSection) -> Unit, 
             }
         }
 
-        if (s.runtime.installed) com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks(
+        if (s.runtime.installed) com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks(
             SettingsSection.LOCAL_MODELS to Icons.Outlined.Download, open = open)
         return
     }
     var token by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     var url by remember { mutableStateOf("") }
-    com.sonic.super.fast.ai.ui.settings.agents.AgentEditGuard(token.isNotEmpty() || name.isNotBlank() || url.isNotBlank()) {
+    com.sonic.`super`.fast.ai.ui.settings.agents.AgentEditGuard(token.isNotEmpty() || name.isNotBlank() || url.isNotBlank()) {
         token = ""
         name = ""
         url = ""
     }
     if (!s.runtime.installed) {
         ClaudeCard { Text(L.local.modelsPage.downloadTheRuntimeFirst) }
-        com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks(SettingsSection.LOCAL_RUNTIME to Icons.Outlined.Memory, open = open)
+        com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks(SettingsSection.LOCAL_RUNTIME to Icons.Outlined.Memory, open = open)
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         ClaudeCard(Modifier.searchableSetting(SettingsSection.LOCAL_MODELS, L.local.modelsPage.models)) {

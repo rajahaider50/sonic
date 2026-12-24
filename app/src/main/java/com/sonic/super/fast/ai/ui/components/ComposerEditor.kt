@@ -1,9 +1,9 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentChatInputBar.kt, 2026-12-16, GPL-3.0.
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.AppViewMode
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.ChatType
+import com.sonic.`super`.fast.ai.AppViewMode
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.ChatType
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween

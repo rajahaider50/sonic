@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.ui.settings.components.settingsScroll
-import com.sonic.super.fast.ai.ui.settings.search.searchTarget
+import com.sonic.`super`.fast.ai.ui.settings.components.settingsScroll
+import com.sonic.`super`.fast.ai.ui.settings.search.searchTarget
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -37,12 +37,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.context.GlobalContext
-import com.sonic.super.fast.ai.ui.components.bouncyVerticalScroll
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.data.context.GlobalContext
+import com.sonic.`super`.fast.ai.ui.components.bouncyVerticalScroll
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.ui.semantics.contentDescription
 
 /**
@@ -60,14 +60,14 @@ fun GlobalContextScreen() {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
 
     Column(Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(16.dp)) {
-        com.sonic.super.fast.ai.ui.settings.agents.AgentCard {
+        com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard {
             var expanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
             Text(L.settings.globalContext.addedHiddenInFrontOfYour, style = MaterialTheme.typography.bodySmall)
             TextButton(onClick = { expanded = !expanded }, modifier = Modifier.searchableSetting(
                 SettingsSection.GLOBAL_CONTEXT, L.settings.alpha.preview, keywords = "prompt first every message"
             )) { Text(L.settings.alpha.preview) }
             if (expanded) {
-                if (com.sonic.super.fast.ai.data.context.PromptVariables.config.collectAsState().value.enabled) {
+                if (com.sonic.`super`.fast.ai.data.context.PromptVariables.config.collectAsState().value.enabled) {
                     Text(L.settings.contextVariables.previewHint, style = MaterialTheme.typography.bodySmall, color = muted)
                 }
                 val first = remember(entries, builtInOn, place) { GlobalContext.firstMessageBody() }
@@ -86,7 +86,7 @@ fun GlobalContextScreen() {
         Spacer(Modifier.height(12.dp))
 
         // ----- built-in -----
-        Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
                 Row(Modifier.searchableSetting(
                     SettingsSection.GLOBAL_CONTEXT, L.settings.globalContext.builtInContext, hint = L.settings.globalContext.bySonicReadOnlyFirstMessage, keywords = "system prompt environment"
@@ -137,7 +137,7 @@ fun GlobalContextScreen() {
 
         // ----- the user's own -----
         Spacer(Modifier.height(12.dp))
-        com.sonic.super.fast.ai.ui.settings.agents.AgentCard {
+        com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard {
             Row(Modifier.searchableSetting(SettingsSection.GLOBAL_CONTEXT, L.settings.globalContext.yourContext, hint = L.settings.globalContext.yourOwnInstructionsForEveryChat, keywords = "instructions prompt rules add"),
                 verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -187,7 +187,7 @@ private fun EntryCard(e: GlobalContext.Entry, onToggle: (Boolean) -> Unit, onCli
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
-        color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(),
+        color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(Modifier.padding(start = 14.dp, end = 8.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -236,7 +236,7 @@ private fun EntryEditor(
     var confirmDelete by remember { mutableStateOf(false) }
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
 
-    val closeEditor = com.sonic.super.fast.ai.ui.settings.agents.rememberEditorClose(
+    val closeEditor = com.sonic.`super`.fast.ai.ui.settings.agents.rememberEditorClose(
         title.text != entry.title || text.text != entry.text || everyMessage != entry.everyMessage || forJarvis != entry.forJarvis,
         false, onDismiss
     )

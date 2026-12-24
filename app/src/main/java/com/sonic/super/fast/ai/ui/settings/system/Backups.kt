@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.connections.ConnectionCard
-import com.sonic.super.fast.ai.ui.settings.connections.ConnectionColumn
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard
+import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionColumn
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -15,10 +15,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import com.sonic.super.fast.ai.data.local.*
-import com.sonic.super.fast.ai.ui.components.rememberFilePickerLauncher
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.data.local.*
+import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -64,8 +64,8 @@ private const val KEY_ENV_BACKUP_DIR = "env_backup_dir"
 @Composable
 internal fun BackupsSubScreen(openSetup: () -> Unit, onStopServer: () -> Unit) {
     val context = LocalContext.current
-    val systemConnectionState by com.sonic.super.fast.ai.data.remote.AgyBridgeService.instance.systemConnectionState.collectAsState()
-    val isAnyServerRunning = systemConnectionState !is com.sonic.super.fast.ai.data.remote.SystemConnectionState.Offline
+    val systemConnectionState by com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.systemConnectionState.collectAsState()
+    val isAnyServerRunning = systemConnectionState !is com.sonic.`super`.fast.ai.data.remote.SystemConnectionState.Offline
 
     var activeScriptExecution by remember { mutableStateOf<ScriptExecutionInfo?>(null) }
     var showServerRunningAlert by remember { mutableStateOf<String?>(null) }
@@ -130,7 +130,7 @@ internal fun BackupsSubScreen(openSetup: () -> Unit, onStopServer: () -> Unit) {
     }
     val t = L.settings.dialog
     fun stopped(action: String, proceed: () -> Unit) {
-        if (com.sonic.super.fast.ai.data.remote.AgyBridgeService.instance.systemConnectionState.value !is com.sonic.super.fast.ai.data.remote.SystemConnectionState.Offline) {
+        if (com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.systemConnectionState.value !is com.sonic.`super`.fast.ai.data.remote.SystemConnectionState.Offline) {
             showServerRunningAlert = action
         } else proceed()
     }
@@ -155,7 +155,7 @@ internal fun BackupsSubScreen(openSetup: () -> Unit, onStopServer: () -> Unit) {
         ConnectionCard {
             Text(t.agentChats, Modifier.searchableSetting(SettingsSection.BACKUPS, L.settings.dialog.agentChats), style = MaterialTheme.typography.titleMedium)
             Text(t.chatsSettingsSkillsPluginsAndSign)
-            Text(com.sonic.super.fast.ai.data.local.ChatBackups.Agent.entries.joinToString { it.label })
+            Text(com.sonic.`super`.fast.ai.data.local.ChatBackups.Agent.entries.joinToString { it.label })
             TextButton(onClick = { stopped(t.backupChats) { showChatsBackupDialog = true } },
                 modifier = Modifier.searchableSetting(SettingsSection.BACKUPS, L.settings.dialog.backUpChats,
                     hint = L.settings.dialog.antigravityClaudeCodeCodexAndOpencode, keywords = "agent history export save zip")) { Text(t.backUpChats) }
@@ -261,7 +261,7 @@ internal fun BackupsSubScreen(openSetup: () -> Unit, onStopServer: () -> Unit) {
                             Text(L.common.change, color = MaterialTheme.colorScheme.primary)
                         }
                     }
-                    envBackupDirError?.let { Text(it, fontSize = 12.sp, color = com.sonic.super.fast.ai.theme.AppColors.danger) }
+                    envBackupDirError?.let { Text(it, fontSize = 12.sp, color = com.sonic.`super`.fast.ai.theme.AppColors.danger) }
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -364,7 +364,7 @@ internal fun BackupNote(text: String, icon: ImageVector = Icons.Outlined.Lock) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = com.sonic.super.fast.ai.theme.AppColors.warning,
+            tint = com.sonic.`super`.fast.ai.theme.AppColors.warning,
             modifier = Modifier.size(15.dp).padding(top = 1.dp)
         )
         Text(

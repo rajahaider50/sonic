@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.drawer
+package com.sonic.`super`.fast.ai.ui.drawer
 
-import com.sonic.super.fast.ai.data.teams.ChatKind
-import com.sonic.super.fast.ai.data.teams.TeamChat
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.data.teams.ChatKind
+import com.sonic.`super`.fast.ai.data.teams.TeamChat
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.Conversation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember

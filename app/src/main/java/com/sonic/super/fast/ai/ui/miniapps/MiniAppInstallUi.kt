@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.miniapps
+package com.sonic.`super`.fast.ai.ui.miniapps
 
 import android.content.Context
 import android.content.Intent
@@ -39,12 +39,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
-import com.sonic.super.fast.ai.data.miniapps.MiniApp
-import com.sonic.super.fast.ai.data.miniapps.MiniAppError
-import com.sonic.super.fast.ai.data.miniapps.MiniAppInstaller
-import com.sonic.super.fast.ai.data.miniapps.MiniAppPermissions
-import com.sonic.super.fast.ai.data.miniapps.MiniAppSigning
-import com.sonic.super.fast.ai.data.miniapps.MiniApps
+import com.sonic.`super`.fast.ai.data.miniapps.MiniApp
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppError
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppInstaller
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppPermissions
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning
+import com.sonic.`super`.fast.ai.data.miniapps.MiniApps
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -54,7 +54,7 @@ import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.TimeUnit
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** A package being installed: the verified package and what installing it would do (or why it can't). */
 class PendingInstall(val file: File, val plan: MiniAppInstaller.Plan)
@@ -103,7 +103,7 @@ object MiniAppPackages {
     /** Downloads a package from an https:// link (a release page, a server, a cloud drive's direct link) and verifies it. */
     suspend fun download(context: Context, link: String, onProgress: (Int) -> Unit): PendingInstall = withContext(Dispatchers.IO) {
         val url = link.trim().toHttpUrlOrNull() ?: throw MiniAppError("TypeError", "That isn't a link")
-        if (!url.isHttps && !com.sonic.super.fast.ai.data.miniapps.MiniAppStore.allowed(url)) throw MiniAppError("SecurityError", "Only https:// links: a package from an http:// link could be swapped on the way")
+        if (!url.isHttps && !com.sonic.`super`.fast.ai.data.miniapps.MiniAppStore.allowed(url)) throw MiniAppError("SecurityError", "Only https:// links: a package from an http:// link could be swapped on the way")
         val file = File(cache(context), "pkg-${System.nanoTime()}.agapp")
         val call = OkHttpClient.Builder().connectTimeout(20, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build()
             .newCall(Request.Builder().url(url).header("Accept", "${MiniAppSigning.MIME}, application/octet-stream;q=0.9, */*;q=0.5").build())
@@ -124,7 +124,7 @@ object MiniAppPackages {
     }
 
     /** A package from the "Get apps" catalog: downloaded, then it must be exactly the one the catalog lists. */
-    suspend fun downloadFromStore(context: Context, e: com.sonic.super.fast.ai.data.miniapps.MiniAppStore.Entry, onProgress: (Int) -> Unit): PendingInstall {
+    suspend fun downloadFromStore(context: Context, e: com.sonic.`super`.fast.ai.data.miniapps.MiniAppStore.Entry, onProgress: (Int) -> Unit): PendingInstall {
         val p = download(context, e.packageUrl, onProgress)
         try {
             val sha = withContext(Dispatchers.IO) { p.file.inputStream().use { MiniAppSigning.sha256Hex(it) } }
@@ -153,7 +153,7 @@ object MiniAppPackages {
 sealed class InstallSource {
     class FromUri(val uri: Uri) : InstallSource()
     class FromLink(val url: String) : InstallSource()
-    class FromStore(val entry: com.sonic.super.fast.ai.data.miniapps.MiniAppStore.Entry) : InstallSource()
+    class FromStore(val entry: com.sonic.`super`.fast.ai.data.miniapps.MiniAppStore.Entry) : InstallSource()
 }
 
 private sealed class InstallStage {
@@ -363,7 +363,7 @@ fun DeveloperKeyDialog(onDismiss: () -> Unit, pickKeyFile: (onPicked: (Uri?) -> 
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var info by remember { mutableStateOf(MiniAppSigning.keyInfo(context)) }
-    var backup by remember { mutableStateOf(com.sonic.super.fast.ai.data.miniapps.MiniAppKeyBackup.info(context)) }
+    var backup by remember { mutableStateOf(com.sonic.`super`.fast.ai.data.miniapps.MiniAppKeyBackup.info(context)) }
     // "create" | "backup" | "backup-new" | "import"
     var step by remember { mutableStateOf(if (startWith == "backup" && info != null) "backup" else null) }
     var importUri by remember { mutableStateOf<Uri?>(null) }
@@ -381,9 +381,9 @@ fun DeveloperKeyDialog(onDismiss: () -> Unit, pickKeyFile: (onPicked: (Uri?) -> 
             step = null
             if (pw == null) { if (backup == null) toast(L.miniapps.miniAppInstallUi.notBackedUpYetMiniApps); return@BackupKeyDialog }
             scope.launch {
-                withContext(Dispatchers.IO) { runCatching { com.sonic.super.fast.ai.data.miniapps.MiniAppKeyBackup.save(context, pw) } }
+                withContext(Dispatchers.IO) { runCatching { com.sonic.`super`.fast.ai.data.miniapps.MiniAppKeyBackup.save(context, pw) } }
                     .onSuccess { (shown, copy) ->
-                        backup = com.sonic.super.fast.ai.data.miniapps.MiniAppKeyBackup.info(context)
+                        backup = com.sonic.`super`.fast.ai.data.miniapps.MiniAppKeyBackup.info(context)
                         toast(L.miniapps.miniAppInstallUi.savedToShownKeepASecond(shown))
                         MiniAppPackages.share(context, copy, "application/octet-stream")
                     }
@@ -398,9 +398,9 @@ fun DeveloperKeyDialog(onDismiss: () -> Unit, pickKeyFile: (onPicked: (Uri?) -> 
                 withContext(Dispatchers.IO) {
                     runCatching {
                         MiniAppSigning.importKey(context, JSONObject(context.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }), pw)
-                        com.sonic.super.fast.ai.data.miniapps.MiniAppKeyBackup.markImported(context)
+                        com.sonic.`super`.fast.ai.data.miniapps.MiniAppKeyBackup.markImported(context)
                     }
-                }.onSuccess { info = MiniAppSigning.keyInfo(context); backup = com.sonic.super.fast.ai.data.miniapps.MiniAppKeyBackup.info(context); toast(L.miniapps.miniAppInstallUi.keyImported) }
+                }.onSuccess { info = MiniAppSigning.keyInfo(context); backup = com.sonic.`super`.fast.ai.data.miniapps.MiniAppKeyBackup.info(context); toast(L.miniapps.miniAppInstallUi.keyImported) }
                     .onFailure { toast(it.message ?: L.common.failed) }
             }
         }

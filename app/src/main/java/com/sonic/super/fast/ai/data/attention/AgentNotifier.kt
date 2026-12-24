@@ -1,16 +1,16 @@
-package com.sonic.super.fast.ai.data.attention
+package com.sonic.`super`.fast.ai.data.attention
 
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.data.attention.AttentionHub.ChatState
-import com.sonic.super.fast.ai.data.attention.AttentionHub.Item
-import com.sonic.super.fast.ai.data.homescreen.HomeIcons
-import com.sonic.super.fast.ai.data.homescreen.HomeLinks
-import com.sonic.super.fast.ai.data.jarvis.JarvisController
-import com.sonic.super.fast.ai.data.jarvis.JarvisManagers
-import com.sonic.super.fast.ai.data.jarvis.JarvisPreferences
-import com.sonic.super.fast.ai.data.jarvis.JarvisTasks
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.data.attention.AttentionHub.ChatState
+import com.sonic.`super`.fast.ai.data.attention.AttentionHub.Item
+import com.sonic.`super`.fast.ai.data.homescreen.HomeIcons
+import com.sonic.`super`.fast.ai.data.homescreen.HomeLinks
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisController
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisManagers
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisTasks
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -122,7 +122,7 @@ object AgentNotifier {
 
     data class Banner(
         val chatId: String,
-        val agent: com.sonic.super.fast.ai.domain.model.AgentKind,
+        val agent: com.sonic.`super`.fast.ai.domain.model.AgentKind,
         val title: String,
         val kind: BannerKind,
         val text: String,
@@ -179,7 +179,7 @@ object AgentNotifier {
      * The chat a double-tap on the pet opens: the one waiting for the user the longest, else the one working that
      * started last; null: none (open the app on the chat it shows).
      */
-    fun bestChatToOpen(): Pair<String, com.sonic.super.fast.ai.domain.model.AgentKind>? {
+    fun bestChatToOpen(): Pair<String, com.sonic.`super`.fast.ai.domain.model.AgentKind>? {
         if (!started) return null
         val chats = AttentionHub.chats.value.values.filter { eligible(it) }
         val best = chats.filter { it.isWaiting }.minByOrNull { c -> c.waiting.minOf { it.since } }
@@ -347,7 +347,7 @@ object AgentNotifier {
     private fun eligible(c: ChatState): Boolean {
         if (JarvisPreferences.isJarvisChat(c.id) || JarvisTasks.isTask(c.id) || JarvisManagers.isTextManager(c.id)) return false
         // a Teams member's chat: Teams tells the user itself (docs/teams/06-notifications.md)
-        if (com.sonic.super.fast.ai.data.agent.HiddenChats.isQuiet(c.id)) return false
+        if (com.sonic.`super`.fast.ai.data.agent.HiddenChats.isQuiet(c.id)) return false
         return titleOf(c) != null
     }
 
@@ -525,7 +525,7 @@ object AgentNotifier {
     }
 
     /** After a reply from the notification: says it was sent (or why not), quietly. */
-    fun showReplyResult(chatId: String, agent: com.sonic.super.fast.ai.domain.model.AgentKind, error: String?) {
+    fun showReplyResult(chatId: String, agent: com.sonic.`super`.fast.ai.domain.model.AgentKind, error: String?) {
         if (!canPost()) return
         if (error == null) {
             cancel(TAG_DONE + chatId)
@@ -551,7 +551,7 @@ object AgentNotifier {
 
     private fun openIntent(c: ChatState) = openIntent(c.id, c.agent)
 
-    private fun openIntent(chatId: String, agent: com.sonic.super.fast.ai.domain.model.AgentKind): PendingIntent =
+    private fun openIntent(chatId: String, agent: com.sonic.`super`.fast.ai.domain.model.AgentKind): PendingIntent =
         PendingIntent.getActivity(
             app, ("open|$chatId").hashCode(),
             HomeLinks.intent(app, HomeLinks.Target.Chat(agent, chatId)),

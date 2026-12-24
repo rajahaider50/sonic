@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.browser.mcp
+package com.sonic.`super`.fast.ai.ui.browser.mcp
 
 import android.net.LocalSocket
 import android.net.LocalSocketAddress
@@ -7,9 +7,9 @@ import android.os.Looper
 import android.os.Process
 import android.util.Base64
 import android.util.Log
-import com.sonic.super.fast.ai.ui.browser.BrowserIdentity
-import com.sonic.super.fast.ai.ui.browser.BrowserSessionManager
-import com.sonic.super.fast.ai.ui.browser.BrowserTabSession
+import com.sonic.`super`.fast.ai.ui.browser.BrowserIdentity
+import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.`super`.fast.ai.ui.browser.BrowserTabSession
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -319,7 +319,7 @@ object BrowserCdp {
             sessions[tab.id]?.takeIf { !it.closed }?.let { return@withLock it }
             val opened = runCatching { connect(tab) }.onFailure { Log.w(TAG, "DevTools unavailable for tab ${tab.id}: ${it.message}") }.getOrNull()
             if (opened == null) failedAt[tab.id] = System.currentTimeMillis() else failedAt.remove(tab.id)
-            if (opened == null && sessions.isEmpty()) com.sonic.super.fast.ai.ui.browser.WebDebug.drop("cdp")
+            if (opened == null && sessions.isEmpty()) com.sonic.`super`.fast.ai.ui.browser.WebDebug.drop("cdp")
             opened
         }
     }
@@ -327,7 +327,7 @@ object BrowserCdp {
     private suspend fun connect(tab: BrowserTabSession): CdpSession? {
         val manager = BrowserSessionManager.instance
         // DevTools on before the socket is asked for (off again once no tab has a session: drop below)
-        withContext(Dispatchers.Main) { com.sonic.super.fast.ai.ui.browser.WebDebug.hold("cdp") }
+        withContext(Dispatchers.Main) { com.sonic.`super`.fast.ai.ui.browser.WebDebug.hold("cdp") }
         repeat(2) {
             // The same tag the extension host uses to tell WebViews apart; a navigation can wipe it, hence the retry
             manager.evaluateJs(tab.id, "window.__sonicTabId=${JSONObject.quote(tab.id)};true").getOrElse { return null }
@@ -362,7 +362,7 @@ object BrowserCdp {
         session.onEvent = { method, params -> if (method.startsWith("Network.")) log.onEvent(method, params) }
         session.onClosed = {
             sessions.remove(tabId, session)
-            if (sessions.isEmpty()) com.sonic.super.fast.ai.ui.browser.WebDebug.drop("cdp")
+            if (sessions.isEmpty()) com.sonic.`super`.fast.ai.ui.browser.WebDebug.drop("cdp")
         }
         sessions[tabId] = session
         runCatching { session.send("Network.enable", JSONObject()

@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ThinkingPreference
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ThinkingPreference
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberScrollState

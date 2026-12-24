@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.data.egm
+package com.sonic.`super`.fast.ai.data.egm
 
 import android.content.Context
 import android.util.Log
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.remote.SlashCommandItem
-import com.sonic.super.fast.ai.ui.browser.PluginVersions
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.remote.SlashCommandItem
+import com.sonic.`super`.fast.ai.ui.browser.PluginVersions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -24,7 +24,7 @@ import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 import java.util.zip.ZipInputStream
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Settings → Agents → EGM: Google's Elephant-Goldfish Model (github.com/google/elephant-goldfish-model, Apache-2.0).
@@ -34,7 +34,7 @@ import com.sonic.super.fast.ai.i18n.L
  * Nothing of EGM ships in the APK: Install downloads EGM's own release ZIP, unchanged (or, if the user picks it, the
  * main branch at one commit, cut down to what a release holds), into ~/.sonic/egm, where every agent on this phone
  * can read it. The app adds three slash commands (/egm, /egm-lite, /egm-review) that
- * [PromptExpansion][com.sonic.super.fast.ai.data.remote.PromptExpansion] turns into instructions when a message is sent:
+ * [PromptExpansion][com.sonic.`super`.fast.ai.data.remote.PromptExpansion] turns into instructions when a message is sent:
  *
  * - In a normal chat the agent is the Elephant and runs the Goldfish with its own subagent tool.
  * - In a Jarvis chat Jarvis manages the run and starts every Goldfish as a separate task chat. The Elephant is a

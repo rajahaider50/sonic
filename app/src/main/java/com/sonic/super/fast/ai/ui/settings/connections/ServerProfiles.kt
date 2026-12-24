@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.ui.settings.connections
+package com.sonic.`super`.fast.ai.ui.settings.connections
 
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.navigation.*
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.navigation.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.runtime.*
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,12 +42,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 @Composable
 internal fun ServerDraft.Profiles() {

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -19,7 +19,7 @@ import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.semantics
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /*
  * Android-specific TalkBack helpers. Shared focus/semantics modifiers live in UiA11y.kt.

@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.navigation
+package com.sonic.`super`.fast.ai.ui.navigation
 
-import com.sonic.super.fast.ai.AppViewMode
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.AppViewMode
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -75,7 +75,7 @@ internal object RouteCodec {
 }
 
 /**
- * Pure portable representation of `sonic://` deep links (mirrors Android [com.sonic.super.fast.ai.data.homescreen.HomeLinks]).
+ * Pure portable representation of `sonic://` deep links (mirrors Android [com.sonic.`super`.fast.ai.data.homescreen.HomeLinks]).
  */
 internal sealed interface AppDeepLink {
     data class Chat(val agent: AgentKind, val id: String) : AppDeepLink

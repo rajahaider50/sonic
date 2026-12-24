@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.codex
+package com.sonic.`super`.fast.ai.ui.codex
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -42,22 +42,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.agent.codex.CodexChatBackend
-import com.sonic.super.fast.ai.data.agent.opencode.a
-import com.sonic.super.fast.ai.data.agent.opencode.bool
-import com.sonic.super.fast.ai.data.agent.opencode.o
-import com.sonic.super.fast.ai.data.agent.opencode.str
-import com.sonic.super.fast.ai.ui.claude.ClaudeCard
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend
+import com.sonic.`super`.fast.ai.data.agent.opencode.a
+import com.sonic.`super`.fast.ai.data.agent.opencode.bool
+import com.sonic.`super`.fast.ai.data.agent.opencode.o
+import com.sonic.`super`.fast.ai.data.agent.opencode.str
+import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 
@@ -131,10 +131,10 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
     var data by remember { mutableStateOf<CxPluginData?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var loading by remember { mutableStateOf(false) }
-    val target = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target
-    var pending by remember { mutableStateOf<com.sonic.super.fast.ai.ui.settings.PluginRemoval?>(null) }
+    val target = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target
+    var pending by remember { mutableStateOf<com.sonic.`super`.fast.ai.ui.settings.PluginRemoval?>(null) }
     pending?.let { request ->
-        com.sonic.super.fast.ai.ui.settings.ConfirmToolRemoval(request.name, request.warning, { pending = null }) {
+        com.sonic.`super`.fast.ai.ui.settings.ConfirmToolRemoval(request.name, request.warning, { pending = null }) {
             pending = null
             request.remove()
         }
@@ -148,7 +148,7 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
     }
     var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     var marketSource by remember { mutableStateOf("") }
-    com.sonic.super.fast.ai.ui.settings.agents.AgentEditGuard(marketSource.isNotBlank()) { marketSource = "" }
+    com.sonic.`super`.fast.ai.ui.settings.agents.AgentEditGuard(marketSource.isNotBlank()) { marketSource = "" }
     var addingMarket by remember { mutableStateOf(false) }
     val ops = remember { mutableStateMapOf<String, String>() } // plugin id / marketplace name → running action
     // Marketplaces tab: the marketplace whose plugins are shown under it, and the filter of that list
@@ -166,7 +166,7 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
             .onFailure { error = friendly(it) }
         loading = false
     }
-    if (com.sonic.super.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
+    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
 
     fun run(key: String, action: String, method: String, params: JsonObject, done: (JsonElement) -> String) {
         ops[key] = action
@@ -192,9 +192,9 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
     }
 
     val tabs: @Composable () -> Unit = {
-        com.sonic.super.fast.ai.ui.settings.agents.AgentCard {
-            com.sonic.super.fast.ai.ui.settings.ToolTarget(com.sonic.super.fast.ai.domain.model.AgentKind.CODEX, project = null)
-            com.sonic.super.fast.ai.ui.settings.PluginChoices(tab, { tab = it },
+        com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard {
+            com.sonic.`super`.fast.ai.ui.settings.ToolTarget(com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX, project = null)
+            com.sonic.`super`.fast.ai.ui.settings.PluginChoices(tab, { tab = it },
                 listOf(L.common.installed, L.codex.plugins.discover, L.codex.plugins.marketplaces),
                 listOf(
                     Modifier.searchableSetting(SettingsSection.CODEX_PAGE, L.common.installed, page = "PLUGINS"),
@@ -207,9 +207,9 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
     Column(Modifier.fillMaxSize()) {
         val d = data
         if (d == null) {
-            com.sonic.super.fast.ai.ui.settings.agents.AgentColumn {
+            com.sonic.`super`.fast.ai.ui.settings.agents.AgentColumn {
                 tabs()
-                com.sonic.super.fast.ai.ui.settings.components.SettingsCardRow {
+                com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow {
                     Column(Modifier.padding(16.dp)) {
                         if (error != null) {
                             Text(error!!, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.error)
@@ -237,7 +237,7 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
             if (tab == 2 && i >= 0) listState.animateScrollToItem((if (error != null) 1 else 0) + d.loadErrors.size + 3 + i)
             scrollToMarket = null
         }
-        com.sonic.super.fast.ai.ui.settings.search.SearchList(
+        com.sonic.`super`.fast.ai.ui.settings.search.SearchList(
             state = listState, spacing = 12.dp,
             keyFor = { if (it.row == "codex.plugins.addAMarketplace") "add" else "tabs" }
         ) {
@@ -264,13 +264,13 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
                             }
                         }) {
                             OutlinedButton(onClick = {
-                                pending = com.sonic.super.fast.ai.ui.settings.PluginRemoval(p.title, L.settings.extensions.removeAgentPlugin(p.title)) { run(p.id, "uninstall", "plugin/uninstall", buildJsonObject { put("pluginId", p.id) }) { L.settings.targets.uninstalled(p.title) } }
+                                pending = com.sonic.`super`.fast.ai.ui.settings.PluginRemoval(p.title, L.settings.extensions.removeAgentPlugin(p.title)) { run(p.id, "uninstall", "plugin/uninstall", buildJsonObject { put("pluginId", p.id) }) { L.settings.targets.uninstalled(p.title) } }
                             }, enabled = ops[p.id] == null) { Text(L.common.uninstall, fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
                         }
                     }
                 }
                 1 -> {
-                    item(key = "search") { com.sonic.super.fast.ai.ui.settings.agents.AgentCard {
+                    item(key = "search") { com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard {
                         OutlinedTextField(query, { query = it }, singleLine = true, placeholder = { Text(L.codex.plugins.searchAvailablecountPlugins(available.size)) }, modifier = Modifier.fillMaxWidth())
                     } }
                     item(key = "count") { Hint(L.settings.targets.plugins(results.size)) }
@@ -295,7 +295,7 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
                             Text(L.codex.plugins.addAMarketplace, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                             Hint(L.codex.plugins.githubOwnerRepoOwnerRepoBranch)
                             lastFailed?.let { failed ->
-                                com.sonic.super.fast.ai.ui.settings.SetupWithAiLink(MaterialTheme.colorScheme.primary) { aiSetup = failed }
+                                com.sonic.`super`.fast.ai.ui.settings.SetupWithAiLink(MaterialTheme.colorScheme.primary) { aiSetup = failed }
                             }
                             Spacer(Modifier.height(6.dp))
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -357,7 +357,7 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
                                             }
                                         }) { Icon(Icons.Outlined.Refresh, L.codex.plugins.updateCatalog) }
                                         if (!builtIn) IconButton(onClick = {
-                                            pending = com.sonic.super.fast.ai.ui.settings.PluginRemoval(m.title, L.settings.extensions.removeMarket(m.title)) { run("m:" + m.name, "remove", "marketplace/remove", buildJsonObject { put("marketplaceName", m.name) }) { L.settings.targets.removed(m.title) } }
+                                            pending = com.sonic.`super`.fast.ai.ui.settings.PluginRemoval(m.title, L.settings.extensions.removeMarket(m.title)) { run("m:" + m.name, "remove", "marketplace/remove", buildJsonObject { put("marketplaceName", m.name) }) { L.settings.targets.removed(m.title) } }
                                         }) { Icon(Icons.Outlined.Delete, L.common.remove, tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f)) }
                                     }
                                 }
@@ -393,7 +393,7 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
         }
     }
     aiSetup?.let { (src, why) ->
-        com.sonic.super.fast.ai.ui.settings.SetupWithAiDialog(src, com.sonic.super.fast.ai.domain.model.AgentKind.CODEX, why, com.sonic.super.fast.ai.ui.settings.RepoSetupKind.PLUGINS) { aiSetup = null }
+        com.sonic.`super`.fast.ai.ui.settings.SetupWithAiDialog(src, com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX, why, com.sonic.`super`.fast.ai.ui.settings.RepoSetupKind.PLUGINS) { aiSetup = null }
     }
 }
 

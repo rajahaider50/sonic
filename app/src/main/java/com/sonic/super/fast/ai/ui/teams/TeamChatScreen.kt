@@ -1,22 +1,22 @@
-package com.sonic.super.fast.ai.ui.teams
+package com.sonic.`super`.fast.ai.ui.teams
 
-import com.sonic.super.fast.ai.data.audio.ChatReadAloud
-import com.sonic.super.fast.ai.theme.ChatType
-import com.sonic.super.fast.ai.theme.LocalChatType
-import com.sonic.super.fast.ai.ui.chat.ChatFrame
-import com.sonic.super.fast.ai.ui.chat.ChatJumpButton
-import com.sonic.super.fast.ai.ui.components.ChatMenuDivider
-import com.sonic.super.fast.ai.ui.components.ChatMenuRow
-import com.sonic.super.fast.ai.ui.components.ChatPickerSheet
-import com.sonic.super.fast.ai.ui.components.ChatReadAloudBar
-import com.sonic.super.fast.ai.ui.components.ComposerAction
-import com.sonic.super.fast.ai.ui.components.ComposerButton
-import com.sonic.super.fast.ai.ui.components.ComposerEditor
-import com.sonic.super.fast.ai.ui.components.ComposerPanel
-import com.sonic.super.fast.ai.ui.components.embeddedTabHeight
-import com.sonic.super.fast.ai.ui.components.LocalChatPage
-import com.sonic.super.fast.ai.ui.components.MessageReadAloudControls
-import com.sonic.super.fast.ai.ui.components.rememberBouncyLazyScroll
+import com.sonic.`super`.fast.ai.data.audio.ChatReadAloud
+import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.`super`.fast.ai.theme.LocalChatType
+import com.sonic.`super`.fast.ai.ui.chat.ChatFrame
+import com.sonic.`super`.fast.ai.ui.chat.ChatJumpButton
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuDivider
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
+import com.sonic.`super`.fast.ai.ui.components.ChatPickerSheet
+import com.sonic.`super`.fast.ai.ui.components.ChatReadAloudBar
+import com.sonic.`super`.fast.ai.ui.components.ComposerAction
+import com.sonic.`super`.fast.ai.ui.components.ComposerButton
+import com.sonic.`super`.fast.ai.ui.components.ComposerEditor
+import com.sonic.`super`.fast.ai.ui.components.ComposerPanel
+import com.sonic.`super`.fast.ai.ui.components.embeddedTabHeight
+import com.sonic.`super`.fast.ai.ui.components.LocalChatPage
+import com.sonic.`super`.fast.ai.ui.components.MessageReadAloudControls
+import com.sonic.`super`.fast.ai.ui.components.rememberBouncyLazyScroll
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -32,7 +32,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.launch
 
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -69,7 +69,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.produceState
-import com.sonic.super.fast.ai.data.teams.chats.MemberWork
+import com.sonic.`super`.fast.ai.data.teams.chats.MemberWork
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -125,19 +125,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.teams.ChatKind
-import com.sonic.super.fast.ai.data.teams.ChatLine
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.TeamChat
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.chats.ChatEngine
-import com.sonic.super.fast.ai.data.teams.health.MemberHealth
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.ui.components.accent
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.data.teams.ChatKind
+import com.sonic.`super`.fast.ai.data.teams.ChatLine
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.TeamChat
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.chats.ChatEngine
+import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.ui.components.accent
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 
 /** The drawer and Teams use the same conversation, with different navigation actions. */
 @Composable
@@ -548,7 +548,7 @@ internal fun TeamChatContent(
     LaunchedEffect(newest, isVisible, latest) {
         if (isVisible && latest) {
             TeamCore.markRead(chatId)
-            com.sonic.super.fast.ai.data.teams.attention.TeamNotifier.clear(chatId)
+            com.sonic.`super`.fast.ai.data.teams.attention.TeamNotifier.clear(chatId)
         }
     }
     // Sample the old viewport before the new rows are measured. A full history
@@ -1128,8 +1128,8 @@ private fun LineRow(l: ChatLine, all: List<ChatLine>, grouped: Boolean, onWork: 
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     SmallActionIcon(Icons.Outlined.ContentCopy, L.teams.teamChat.copy) {
-                        if (com.sonic.super.fast.ai.data.clipboard.SafeClipboard.copy(context, L.teams.teamChat.teamChat, l.text)) {
-                            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.teams.teamChat.copied, com.sonic.super.fast.ai.ui.components.ChatToastType.INFO)
+                        if (com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(context, L.teams.teamChat.teamChat, l.text)) {
+                            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.teams.teamChat.copied, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
                         }
                         showActions = false
                     }
@@ -1162,8 +1162,8 @@ private fun LineRow(l: ChatLine, all: List<ChatLine>, grouped: Boolean, onWork: 
                                 '\n' in body || body.startsWith("#") || body.startsWith("> ") ||
                                     body.startsWith("- ") || "```" in body || "![" in body || "<" in body || "://" in body
                             }
-                            if (block) com.sonic.super.fast.ai.ui.components.MarkdownContent(content = body)
-                            else com.sonic.super.fast.ai.ui.components.FormattedInlineText(text = body, style = ChatType.answer.body)
+                            if (block) com.sonic.`super`.fast.ai.ui.components.MarkdownContent(content = body)
+                            else com.sonic.`super`.fast.ai.ui.components.FormattedInlineText(text = body, style = ChatType.answer.body)
                         }
                         FlowRow(
                             modifier = Modifier.padding(start = 4.dp),
@@ -1226,13 +1226,13 @@ private fun LineRow(l: ChatLine, all: List<ChatLine>, grouped: Boolean, onWork: 
                                     onReply()
                                 }
                                 SmallActionIcon(Icons.Outlined.ContentCopy, L.teams.teamChat.copy) {
-                                    if (com.sonic.super.fast.ai.data.clipboard.SafeClipboard.copy(context, L.teams.teamChat.teamChat, l.text)) {
-                                        com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.teams.teamChat.copied, com.sonic.super.fast.ai.ui.components.ChatToastType.INFO)
+                                    if (com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(context, L.teams.teamChat.teamChat, l.text)) {
+                                        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.teams.teamChat.copied, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
                                     }
                                     showActions = false
                                 }
                                 if (m != null) {
-                                    val g = com.sonic.super.fast.ai.data.teams.growth.Growth
+                                    val g = com.sonic.`super`.fast.ai.data.teams.growth.Growth
                                     SmallActionIcon(
                                         Icons.Outlined.ThumbUp,
                                         L.teams.teamChat.good,
@@ -1264,10 +1264,10 @@ private fun LineRow(l: ChatLine, all: List<ChatLine>, grouped: Boolean, onWork: 
             if (tellWrong && m != null) {
                 TellWrongDialog(m.name, onDismiss = { tellWrong = false }) { feedback ->
                     tellWrong = false
-                    com.sonic.super.fast.ai.data.teams.growth.Growth.tellWrong(l.seq, feedback)
-                    com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
+                    com.sonic.`super`.fast.ai.data.teams.growth.Growth.tellWrong(l.seq, feedback)
+                    com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
                         L.teams.teamChat.nameGetsThisInTheNext(m.name),
-                        com.sonic.super.fast.ai.ui.components.ChatToastType.INFO
+                        com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO
                     )
                 }
             }
@@ -1327,7 +1327,7 @@ private fun TellWrongDialog(name: String, onDismiss: () -> Unit, onSend: (String
 private fun LineMenu(open: Boolean, l: ChatLine, onDismiss: () -> Unit, onReply: () -> Unit, onTellWrong: () -> Unit, context: android.content.Context) {
     AppDropdownMenu(expanded = open, onDismissRequest = onDismiss, shape = RoundedCornerShape(12.dp)) {
         TeamCore.member(l.speaker)?.let { m ->
-            val g = com.sonic.super.fast.ai.data.teams.growth.Growth
+            val g = com.sonic.`super`.fast.ai.data.teams.growth.Growth
             if (l.reactions != "up") DropdownMenuItem(text = { Text(L.teams.teamChat.good) }, onClick = { onDismiss(); g.react(l.seq, "up") })
             if (l.reactions != "down") DropdownMenuItem(text = { Text(L.teams.teamChat.notGood) }, onClick = { onDismiss(); g.react(l.seq, "down") })
             if (l.reactions != null) DropdownMenuItem(text = { Text(L.teams.teamChat.removeReaction) }, onClick = { onDismiss(); g.react(l.seq, null) })
@@ -1336,8 +1336,8 @@ private fun LineMenu(open: Boolean, l: ChatLine, onDismiss: () -> Unit, onReply:
         if (l.speaker != "user") DropdownMenuItem(text = { Text(L.teams.teamChat.reply) }, onClick = { onDismiss(); onReply() })
         DropdownMenuItem(text = { Text(L.teams.teamChat.copy) }, onClick = {
             onDismiss()
-            if (com.sonic.super.fast.ai.data.clipboard.SafeClipboard.copy(context, L.teams.teamChat.teamChat, l.text)) {
-                com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.teams.teamChat.copied, com.sonic.super.fast.ai.ui.components.ChatToastType.INFO)
+            if (com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(context, L.teams.teamChat.teamChat, l.text)) {
+                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.teams.teamChat.copied, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
             }
         })
     }

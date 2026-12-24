@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.files
+package com.sonic.`super`.fast.ai.data.files
 
 import android.content.ActivityNotFoundException
 import android.content.ClipData
@@ -7,7 +7,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.core.content.FileProvider
 import java.io.File
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Hands files to other apps (video players, galleries, PDF readers, installers, share targets).
@@ -58,7 +58,7 @@ object FileOpener {
             clipData = ClipData.newRawUri(name, uri)
             // a mini app package: straight to Sonic's own installer, the way a file manager hands an .apk to Android's
             // (signed: the installer opens Sonic's own files only for Sonic)
-            if (mime == com.sonic.super.fast.ai.data.miniapps.MiniAppSigning.MIME && !forceChooser) {
+            if (mime == com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning.MIME && !forceChooser) {
                 setClassName(context, "com.sonic.super.fast.ai.ui.miniapps.MiniAppInstallActivity")
                 IncomingUriGuard.signOwn(context, this)
             }

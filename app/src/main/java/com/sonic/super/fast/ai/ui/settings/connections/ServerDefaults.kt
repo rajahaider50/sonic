@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.ui.settings.connections
+package com.sonic.`super`.fast.ai.ui.settings.connections
 
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.RemoteServerManager
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.RemoteServerManager
 
 /** One in-memory seed, loaded before accepting edits. Never save tokens or keys in a Bundle. */
 internal class ServerDefaults(private val authPrefs: AuthPreferences) {

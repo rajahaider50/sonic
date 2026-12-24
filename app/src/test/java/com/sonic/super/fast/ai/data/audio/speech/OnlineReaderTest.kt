@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.audio.speech
+package com.sonic.`super`.fast.ai.data.audio.speech
 
-import com.sonic.super.fast.ai.data.audio.SpeechSegment
+import com.sonic.`super`.fast.ai.data.audio.SpeechSegment
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation

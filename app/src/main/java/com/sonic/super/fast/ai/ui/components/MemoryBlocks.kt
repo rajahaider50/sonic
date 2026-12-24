@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 /** Agent memory: the ```sonic-memory blocks agents write in their replies (the bridge saves them, the chat shows a chip). */
 object MemoryBlocks {

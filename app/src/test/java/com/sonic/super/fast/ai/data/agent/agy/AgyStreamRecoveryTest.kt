@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.agent.agy
+package com.sonic.`super`.fast.ai.data.agent.agy
 
-import com.sonic.super.fast.ai.data.remote.services.AgyRpcError
+import com.sonic.`super`.fast.ai.data.remote.services.AgyRpcError
 import com.squareup.wire.GrpcStatus
 import exa.language_server_pb.ExecutorMetadatasUpdate
 import exa.language_server_pb.Slice

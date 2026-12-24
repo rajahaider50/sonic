@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.teams
+package com.sonic.`super`.fast.ai.ui.teams
 
-import com.sonic.super.fast.ai.ui.components.ChatMenuDivider
-import com.sonic.super.fast.ai.ui.components.ChatMenuRow
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuDivider
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.outlined.DeleteOutline
@@ -48,19 +48,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.sonic.super.fast.ai.data.teams.ChatKind
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.chats.ChatEngine
-import com.sonic.super.fast.ai.data.teams.health.MemberHealth
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.ui.components.PetPreview
-import com.sonic.super.fast.ai.ui.components.pet.PetKind
-import com.sonic.super.fast.ai.ui.components.pet.PetLook
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.teams.ChatKind
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.chats.ChatEngine
+import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.ui.components.PetPreview
+import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
+import com.sonic.`super`.fast.ai.ui.components.pet.PetLook
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
 
 /** Keep the office in each scrollable tab so it can move clear of the editor. */
 @Composable
@@ -69,10 +69,10 @@ fun TeamPage(vm: ChatViewModel, teamId: String, isVisible: Boolean, onBack: () -
     val version by TeamCore.version.collectAsState()
     val team = teams.firstOrNull { it.id == teamId }
     if (team == null) {
-        val active = com.sonic.super.fast.ai.ui.navigation.LocalBranchActive.current
+        val active = com.sonic.`super`.fast.ai.ui.navigation.LocalBranchActive.current
         LaunchedEffect(active) {
             if (active) {
-                com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.teams.screen.targetUnavailable)
+                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.teams.screen.targetUnavailable)
                 onBack()
             }
         }
@@ -181,7 +181,7 @@ private fun OfficeStrip(vm: ChatViewModel, members: List<Member>, lead: String?,
 private fun TeamNotes(teamId: String, version: Long, bars: PaddingValues, office: @Composable () -> Unit) {
     var text by remember(teamId, version) { mutableStateOf(TeamCore.files.readTeamNotes(teamId)) }
     var dirty by remember(teamId) { mutableStateOf(false) }
-    val needs by com.sonic.super.fast.ai.data.teams.safety.TeamNeeds.items.collectAsState()
+    val needs by com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds.items.collectAsState()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bars).padding(16.dp)) {
         office()
         // the lead's rule suggestions for this team (Accept puts them in the notes, docs/teams/05-growth.md)
@@ -198,7 +198,7 @@ private fun TeamNotes(teamId: String, version: Long, bars: PaddingValues, office
 /** New team / edit team: name, purpose, lead, members. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TeamDialog(existing: com.sonic.super.fast.ai.data.teams.Team?, onDismiss: () -> Unit, onCreated: (String) -> Unit = {}) {
+fun TeamDialog(existing: com.sonic.`super`.fast.ai.data.teams.Team?, onDismiss: () -> Unit, onCreated: (String) -> Unit = {}) {
     val members by TeamCore.members.collectAsState()
     var name by remember { mutableStateOf(existing?.name.orEmpty()) }
     var purpose by remember { mutableStateOf(existing?.purpose.orEmpty()) }

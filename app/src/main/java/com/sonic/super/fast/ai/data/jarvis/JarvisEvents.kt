@@ -1,14 +1,14 @@
-package com.sonic.super.fast.ai.data.jarvis
+package com.sonic.`super`.fast.ai.data.jarvis
 
 import android.util.Log
-import com.sonic.super.fast.ai.data.remote.PromptExpansion
-import com.sonic.super.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.data.remote.PromptExpansion
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * News for the Jarvis managers: a task finished, failed, got stuck, wants an approval or asks something, or the
@@ -282,7 +282,7 @@ object JarvisEvents {
             JarvisDriver.ensure(owner)
             busy = busy || JarvisDriver.isBusy(owner)
             val offScreen = JarvisController.vm.currentConversation.value?.id != owner
-            if (busy && offScreen && JarvisDriver.agentOf(owner) == com.sonic.super.fast.ai.domain.model.AgentKind.AGY) JarvisTasks.refreshAgyPending(owner, 4000)
+            if (busy && offScreen && JarvisDriver.agentOf(owner) == com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY) JarvisTasks.refreshAgyPending(owner, 4000)
         }
 
         // ---- turn edges (text managers: read the reply out when voice replies are on)
@@ -373,7 +373,7 @@ object JarvisEvents {
         val mode = JarvisPreferences.waitGuard.value
         if (mode == "off") return
         val voice = owner == JarvisManagers.VOICE
-        val agy = (if (voice) JarvisPreferences.currentChatAgent.value else JarvisDriver.agentOf(owner).name) == com.sonic.super.fast.ai.domain.model.AgentKind.AGY.name
+        val agy = (if (voice) JarvisPreferences.currentChatAgent.value else JarvisDriver.agentOf(owner).name) == com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY.name
         // Antigravity's steps come from the server: look at most every 15 s
         if (agy && now - (agyCheckedAt[owner] ?: 0L) < 15_000) return
         if (agy) agyCheckedAt[owner] = now

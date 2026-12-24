@@ -1,16 +1,16 @@
-package com.sonic.super.fast.ai.data.homescreen
+package com.sonic.`super`.fast.ai.data.homescreen
 
 import android.app.Application
 import android.content.Context
 import android.util.Log
 import androidx.compose.runtime.snapshotFlow
-import com.sonic.super.fast.ai.data.agent.ChatCompletionMonitor
-import com.sonic.super.fast.ai.data.preferences.PinnedChats
-import com.sonic.super.fast.ai.data.voice.VoiceCallLauncher
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.ui.homescreen.HomeWidgets
+import com.sonic.`super`.fast.ai.data.agent.ChatCompletionMonitor
+import com.sonic.`super`.fast.ai.data.preferences.PinnedChats
+import com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.ui.homescreen.HomeWidgets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -31,7 +31,7 @@ import kotlinx.serialization.json.Json
 import java.io.File
 import java.net.URLDecoder
 import java.util.concurrent.ConcurrentHashMap
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** One chat as the home screen shows it. */
 @Serializable
@@ -180,7 +180,7 @@ object HomeSnapshot {
         // the theme changed: the widgets take the new colors
         scope.launch {
             combine(
-                snapshotFlow { com.sonic.super.fast.ai.theme.ThemeManager.all() },
+                snapshotFlow { com.sonic.`super`.fast.ai.theme.ThemeManager.all() },
                 vm.themeMode
             ) { a, b -> a to b }
                 .distinctUntilChanged()

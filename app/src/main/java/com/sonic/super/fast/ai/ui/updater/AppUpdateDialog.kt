@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.updater
+package com.sonic.`super`.fast.ai.ui.updater
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -31,23 +31,23 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.updater.AppUpdateInfo
-import com.sonic.super.fast.ai.data.updater.AppUpdateManager
-import com.sonic.super.fast.ai.data.updater.DownloadState
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.theme.QuotaRed
+import com.sonic.`super`.fast.ai.data.updater.AppUpdateInfo
+import com.sonic.`super`.fast.ai.data.updater.AppUpdateManager
+import com.sonic.`super`.fast.ai.data.updater.DownloadState
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.theme.QuotaRed
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import com.sonic.super.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
 
 @Composable
 fun AppUpdateDialog(

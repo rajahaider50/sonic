@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.browser
+package com.sonic.`super`.fast.ai.ui.browser
 
 import android.content.Context
 import androidx.compose.runtime.mutableStateListOf
@@ -15,7 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.json.JSONArray
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** A public GitHub repository holding plugin folders; [ref] is a branch or tag, blank for the default branch. */
 data class PluginRepo(val owner: String, val name: String, val ref: String = "") {

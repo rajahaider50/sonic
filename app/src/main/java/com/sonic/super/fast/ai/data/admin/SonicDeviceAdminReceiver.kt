@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.admin
+package com.sonic.`super`.fast.ai.data.admin
 
 import android.app.admin.DeviceAdminReceiver
 import android.app.admin.DevicePolicyManager

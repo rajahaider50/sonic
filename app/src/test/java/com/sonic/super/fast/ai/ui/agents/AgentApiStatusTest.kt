@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.agents
+package com.sonic.`super`.fast.ai.ui.agents
 
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeStatus
-import com.sonic.super.fast.ai.data.agent.codex.CodexAccount
-import com.sonic.super.fast.ai.data.agent.codex.CodexState
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexAccount
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexState
+import com.sonic.`super`.fast.ai.i18n.L
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

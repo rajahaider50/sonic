@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.data.agent.codex
+package com.sonic.`super`.fast.ai.data.agent.codex
 
-import com.sonic.super.fast.ai.data.agent.opencode.obj
-import com.sonic.super.fast.ai.data.agent.opencode.str
-import com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.data.agent.opencode.obj
+import com.sonic.`super`.fast.ai.data.agent.opencode.str
+import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject

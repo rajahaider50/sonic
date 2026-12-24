@@ -1,27 +1,27 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.pet.PetArt
-import com.sonic.super.fast.ai.ui.components.pet.PetKind
-import com.sonic.super.fast.ai.ui.components.pet.PetLines
-import com.sonic.super.fast.ai.ui.components.pet.PetLook
-import com.sonic.super.fast.ai.ui.components.pet.PetAttentionEffects
-import com.sonic.super.fast.ai.ui.components.pet.PetHandover
-import com.sonic.super.fast.ai.ui.components.pet.PetSettings
-import com.sonic.super.fast.ai.ui.components.pet.PetSim
-import com.sonic.super.fast.ai.ui.components.pet.PetTuning
-import com.sonic.super.fast.ai.ui.components.pet.Trick
-import com.sonic.super.fast.ai.ui.components.pet.createArtFor
-import com.sonic.super.fast.ai.ui.components.pet.createPackArt
-import com.sonic.super.fast.ai.ui.components.pet.createPetArt
-import com.sonic.super.fast.ai.ui.components.pet.linesFor
-import com.sonic.super.fast.ai.ui.components.pet.menuLabelsFor
-import com.sonic.super.fast.ai.ui.components.pet.packLines
-import com.sonic.super.fast.ai.ui.components.pet.PetMenuLabels
-import com.sonic.super.fast.ai.ui.components.pet.pack.PackLook
-import com.sonic.super.fast.ai.ui.components.pet.pack.PetPacks
-import com.sonic.super.fast.ai.ui.components.pet.drawPet
-import com.sonic.super.fast.ai.ui.components.pet.runPetLoop
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.pet.PetArt
+import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
+import com.sonic.`super`.fast.ai.ui.components.pet.PetLines
+import com.sonic.`super`.fast.ai.ui.components.pet.PetLook
+import com.sonic.`super`.fast.ai.ui.components.pet.PetAttentionEffects
+import com.sonic.`super`.fast.ai.ui.components.pet.PetHandover
+import com.sonic.`super`.fast.ai.ui.components.pet.PetSettings
+import com.sonic.`super`.fast.ai.ui.components.pet.PetSim
+import com.sonic.`super`.fast.ai.ui.components.pet.PetTuning
+import com.sonic.`super`.fast.ai.ui.components.pet.Trick
+import com.sonic.`super`.fast.ai.ui.components.pet.createArtFor
+import com.sonic.`super`.fast.ai.ui.components.pet.createPackArt
+import com.sonic.`super`.fast.ai.ui.components.pet.createPetArt
+import com.sonic.`super`.fast.ai.ui.components.pet.linesFor
+import com.sonic.`super`.fast.ai.ui.components.pet.menuLabelsFor
+import com.sonic.`super`.fast.ai.ui.components.pet.packLines
+import com.sonic.`super`.fast.ai.ui.components.pet.PetMenuLabels
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PackLook
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks
+import com.sonic.`super`.fast.ai.ui.components.pet.drawPet
+import com.sonic.`super`.fast.ai.ui.components.pet.runPetLoop
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -119,7 +119,7 @@ object PetSession {
  */
 @Composable
 fun PetOverlay(
-    prefs: com.sonic.super.fast.ai.data.preferences.AuthPreferences,
+    prefs: com.sonic.`super`.fast.ai.data.preferences.AuthPreferences,
     agentWorking: StateFlow<Boolean>,
     onOpenSettings: () -> Unit
 ) {
@@ -356,7 +356,7 @@ fun PetPreview(
     live: Boolean = true,
     /** Waits this long before it starts moving (a page sliding in stays smooth). */
     startDelayMs: Long = 0L,
-    previewSettings: com.sonic.super.fast.ai.ui.components.pet.PetSettings? = null
+    previewSettings: com.sonic.`super`.fast.ai.ui.components.pet.PetSettings? = null
 ) {
     val density = LocalDensity.current.density
     val sim = remember(density) {

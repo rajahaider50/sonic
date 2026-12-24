@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.files
+package com.sonic.`super`.fast.ai.ui.files
 
-import com.sonic.super.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,12 +34,12 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.daemon.ProjectItem
-import com.sonic.super.fast.ai.data.files.*
+import com.sonic.`super`.fast.ai.data.daemon.ProjectItem
+import com.sonic.`super`.fast.ai.data.files.*
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -672,7 +672,7 @@ internal fun ArchiveSheet(entry: ExplorerEntry, onExtractHere: () -> Unit, onExt
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun ViewOptionsSheet(settings: ExplorerSettings, onChange: ((ExplorerSettings) -> ExplorerSettings) -> Unit, onForgetChoices: () -> Unit, rememberedCount: Int, onDismiss: () -> Unit) {
-    AppModalBottomSheet(onDismissRequest = onDismiss, sheetState = com.sonic.super.fast.ai.ui.components.rememberSheetStateFullUnderTalkBack()) {
+    AppModalBottomSheet(onDismissRequest = onDismiss, sheetState = com.sonic.`super`.fast.ai.ui.components.rememberSheetStateFullUnderTalkBack()) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(L.files.explorerDialogs.sortView, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
             Text(L.files.explorerDialogs.sortBy, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))

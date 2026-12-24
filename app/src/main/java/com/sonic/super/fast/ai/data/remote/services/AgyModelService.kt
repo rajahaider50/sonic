@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.data.remote.services
+package com.sonic.`super`.fast.ai.data.remote.services
 
 import android.util.Log
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ModelFamily
-import com.sonic.super.fast.ai.domain.model.ModelQuotaGroup
-import com.sonic.super.fast.ai.domain.model.QuotaSummaryResponse
-import com.sonic.super.fast.ai.domain.model.QuotaWindowInfo
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ModelFamily
+import com.sonic.`super`.fast.ai.domain.model.ModelQuotaGroup
+import com.sonic.`super`.fast.ai.domain.model.QuotaSummaryResponse
+import com.sonic.`super`.fast.ai.domain.model.QuotaWindowInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -157,7 +157,7 @@ class AgyModelService {
         hubUrl: String = AuthPreferences.currentHubUrl
     ): Result<List<AiModel>> = withContext(Dispatchers.IO) {
         try {
-            val gemini = com.sonic.super.fast.ai.data.agent.agy.AgyProvider.enabled()
+            val gemini = com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider.enabled()
             val req = GetAvailableModelsRequest(force_refresh = forceRefresh)
             val res = AgyLanguageService.GetAvailableModels().executeSafely(req)
             if (!res.isSuccess) {

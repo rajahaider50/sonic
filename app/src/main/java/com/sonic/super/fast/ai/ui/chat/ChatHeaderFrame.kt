@@ -1,8 +1,8 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentAppShell.kt and AgentModelPicker.kt,
 // 2026-12-15, GPL-3.0. Keeps the centered title + project/agent-status slot balanced on both sides.
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
-import com.sonic.super.fast.ai.ui.components.ChatTitleGap
+import com.sonic.`super`.fast.ai.ui.components.ChatTitleGap
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier

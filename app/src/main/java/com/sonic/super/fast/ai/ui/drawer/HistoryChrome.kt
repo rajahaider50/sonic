@@ -1,11 +1,11 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, ConversationPaneChrome.kt and
 // ConversationPanePanel.kt, 2026-12-16, GPL-3.0. Solid controls in both themes.
-package com.sonic.super.fast.ai.ui.drawer
+package com.sonic.`super`.fast.ai.ui.drawer
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.ChatType
-import com.sonic.super.fast.ai.ui.chat.floatingBarInsets
-import com.sonic.super.fast.ai.ui.components.*
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.`super`.fast.ai.ui.chat.floatingBarInsets
+import com.sonic.`super`.fast.ai.ui.components.*
 import android.content.Intent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -123,7 +123,7 @@ internal fun HistoryShortcuts(onAccounts: (() -> Unit)?, pcButton: (@Composable 
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth().squircleSurface(color = historyCardColor(), cornerRadius = 16.dp)) {
         HistoryShortcut(MiuixIcons.Symbol.GridView, L.drawer.chatHistoryDrawer.miniApps) {
-            context.startActivity(Intent(context, com.sonic.super.fast.ai.ui.miniapps.MiniAppsActivity::class.java))
+            context.startActivity(Intent(context, com.sonic.`super`.fast.ai.ui.miniapps.MiniAppsActivity::class.java))
         }
         if (onAccounts != null) {
             ShortcutDivider()

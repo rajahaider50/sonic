@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.notes
+package com.sonic.`super`.fast.ai.data.notes
 
 import android.content.Context
 import android.util.Log

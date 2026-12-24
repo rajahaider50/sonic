@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.audio.speech
+package com.sonic.`super`.fast.ai.data.audio.speech
 
-import com.sonic.super.fast.ai.data.audio.SpeechSegment
+import com.sonic.`super`.fast.ai.data.audio.SpeechSegment
 
 /**
  * A short first request bounds the cost of a quick listen. Later blocks favor paragraph

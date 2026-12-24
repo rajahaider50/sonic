@@ -1,17 +1,17 @@
-package com.sonic.super.fast.ai.ui.settings.connections
+package com.sonic.`super`.fast.ai.ui.settings.connections
 
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.RemoteServerManager
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.RemoteServerManager
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.runtime.*
 import kotlinx.coroutines.flow.first
 
 /** Per activity, then per Settings session and editor root. Never serialized. */
 internal class RuntimeEditors : androidx.lifecycle.ViewModel() {
-    val teamRules = mutableMapOf<Long, MutableMap<Long, com.sonic.super.fast.ai.ui.teams.TeamRuleDraft>>()
-    val terminals = mutableMapOf<Long, MutableMap<Long, com.sonic.super.fast.ai.ui.settings.terminal.TerminalDraft>>()
+    val teamRules = mutableMapOf<Long, MutableMap<Long, com.sonic.`super`.fast.ai.ui.teams.TeamRuleDraft>>()
+    val terminals = mutableMapOf<Long, MutableMap<Long, com.sonic.`super`.fast.ai.ui.settings.terminal.TerminalDraft>>()
     val sessions = mutableMapOf<Long, MutableMap<Long, ServerDraft>>()
 }
 
@@ -283,7 +283,7 @@ internal class ServerDraft(
             if (selected != null) ChrootManager.activate(context, selected) else ChrootManager.useTermux(context)
         }
         // the chroot's bridge outlives the app: stop it when the agents no longer run there
-        if (wasChroot && (remote || !phoneChroot)) com.sonic.super.fast.ai.data.local.chroot.ChrootManager.stopBridge(context)
+        if (wasChroot && (remote || !phoneChroot)) com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.stopBridge(context)
         if (remote) {
             authPrefs.saveSshSettings(sshHost.trim(), sshPort.toIntOrNull() ?: 22, sshUser.trim(), sshPass)
             authPrefs.saveSshKeySync(sshKey, sshPassphrase)

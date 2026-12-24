@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.vscreen
+package com.sonic.`super`.fast.ai.data.vscreen
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,8 +7,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.core.app.NotificationCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -42,7 +42,7 @@ object VScreenNotice {
             })
         }
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        val watch = PendingIntent.getActivity(context, 41, Intent(context, com.sonic.super.fast.ai.ui.vscreen.VScreenActivity::class.java)
+        val watch = PendingIntent.getActivity(context, 41, Intent(context, com.sonic.`super`.fast.ai.ui.vscreen.VScreenActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags)
         val stop = PendingIntent.getBroadcast(context, 42, Intent(context, VScreenStopReceiver::class.java).setAction(ACTION_STOP), flags)
         val text = app?.let { appLabel(context, it) }?.let { L.vscreen.notice.inFront(it) } ?: L.vscreen.notice.noApp

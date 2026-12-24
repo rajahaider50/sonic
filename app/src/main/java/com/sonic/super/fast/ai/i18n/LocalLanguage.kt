@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.i18n
+package com.sonic.`super`.fast.ai.i18n
 
 import android.view.View
 import androidx.compose.runtime.Composable

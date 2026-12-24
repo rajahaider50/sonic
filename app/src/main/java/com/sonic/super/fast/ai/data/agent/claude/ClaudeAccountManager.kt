@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.agent.claude
+package com.sonic.`super`.fast.ai.data.agent.claude
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Claude Code account: CLI/auth status, plan usage, OAuth sign-in and sign-out (all through the bridge). */
 class ClaudeAccountManager(

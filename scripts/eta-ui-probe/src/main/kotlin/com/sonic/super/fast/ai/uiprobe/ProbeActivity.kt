@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.uiprobe
+package com.sonic.`super`.fast.ai.uiprobe
 
 import android.app.ActivityManager
 import android.os.Build

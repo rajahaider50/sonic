@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.ide
+package com.sonic.`super`.fast.ai.ui.ide
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -20,9 +20,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.viewinterop.AndroidView
-import com.sonic.super.fast.ai.ui.components.BlockSite
-import com.sonic.super.fast.ai.ui.components.DiskSite
-import com.sonic.super.fast.ai.ui.components.siteError
+import com.sonic.`super`.fast.ai.ui.components.BlockSite
+import com.sonic.`super`.fast.ai.ui.components.DiskSite
+import com.sonic.`super`.fast.ai.ui.components.siteError
 import java.io.ByteArrayInputStream
 
 /** The files the IDE's eye button shows as a web page. */

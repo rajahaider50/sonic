@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.ui.components.pet.pack
+package com.sonic.`super`.fast.ai.ui.components.pet.pack
 
-import com.sonic.super.fast.ai.ui.components.pet.FaceSpec
-import com.sonic.super.fast.ai.ui.components.pet.Mood
-import com.sonic.super.fast.ai.ui.components.pet.P_HEART
-import com.sonic.super.fast.ai.ui.components.pet.P_SPARKLE
-import com.sonic.super.fast.ai.ui.components.pet.P_Z
-import com.sonic.super.fast.ai.ui.components.pet.PetArt
-import com.sonic.super.fast.ai.ui.components.pet.PetSim
-import com.sonic.super.fast.ai.ui.components.pet.Trick
+import com.sonic.`super`.fast.ai.ui.components.pet.FaceSpec
+import com.sonic.`super`.fast.ai.ui.components.pet.Mood
+import com.sonic.`super`.fast.ai.ui.components.pet.P_HEART
+import com.sonic.`super`.fast.ai.ui.components.pet.P_SPARKLE
+import com.sonic.`super`.fast.ai.ui.components.pet.P_Z
+import com.sonic.`super`.fast.ai.ui.components.pet.PetArt
+import com.sonic.`super`.fast.ai.ui.components.pet.PetSim
+import com.sonic.`super`.fast.ai.ui.components.pet.Trick
 import android.os.SystemClock
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode

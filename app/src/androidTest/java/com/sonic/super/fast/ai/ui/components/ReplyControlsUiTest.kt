@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.audio.ReadAloudState
-import com.sonic.super.fast.ai.data.audio.SpeechSegment
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.ApiCallUsage
-import com.sonic.super.fast.ai.domain.model.TokenUsage
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.audio.ReadAloudState
+import com.sonic.`super`.fast.ai.data.audio.SpeechSegment
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.ApiCallUsage
+import com.sonic.`super`.fast.ai.domain.model.TokenUsage
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.*

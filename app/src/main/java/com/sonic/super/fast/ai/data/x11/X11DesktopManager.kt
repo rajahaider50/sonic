@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.x11
+package com.sonic.`super`.fast.ai.data.x11
 
 import android.content.Context
 import android.content.Intent
@@ -8,14 +8,14 @@ import android.os.Process
 import android.system.Os
 import android.system.OsConstants
 import android.util.Log
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.data.local.LocalCommandResult
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.local.StorageSpace
-import com.sonic.super.fast.ai.data.local.chroot.ChrootInstall
-import com.sonic.super.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.super.fast.ai.data.local.chroot.ChrootSetup
-import com.sonic.super.fast.ai.data.updater.AppUpdateManager
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.data.local.LocalCommandResult
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.local.StorageSpace
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstall
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootSetup
+import com.sonic.`super`.fast.ai.data.updater.AppUpdateManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -33,14 +33,14 @@ import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.TimeUnit
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Settings → X11 Desktop: sets up Termux:X11 (the app that shows the desktop, its companion
  * termux package with the `termux-x11` command, and a desktop such as XFCE) and starts/stops it.
  *
- * It uses Sonic's own Termux:X11 build (github.com/sonic/termux-x11), package com.sonic.super.fast.ai.x11, signed
- * with Sonic's key. That app joins Sonic's UID (sharedUserId com.sonic.super.fast.ai) and process, so Android keeps the
+ * It uses Sonic's own Termux:X11 build (github.com/sonic/termux-x11), package com.sonic.`super`.fast.ai.x11, signed
+ * with Sonic's key. That app joins Sonic's UID (sharedUserId com.sonic.`super`.fast.ai) and process, so Android keeps the
  * desktop at full speed while it is on screen. Its companion package is sonic-termux-x11 from the same
  * release; the official termux-x11-nightly's loader only starts the official Termux:X11, so it is replaced when
  * found. The fork keeps its Java names (com.termux.x11.*): its intent actions below are those.
@@ -337,7 +337,7 @@ object X11DesktopManager {
     }
 
     /**
-     * The X server's processes. `termux-x11` starts it with app_process --nice-name="termux-x11 com.sonic.super.fast.ai.x11 …",
+     * The X server's processes. `termux-x11` starts it with app_process --nice-name="termux-x11 com.sonic.`super`.fast.ai.x11 …",
      * and it runs under Sonic's UID (it is a child of the terminal), so /proc shows it to us.
      */
     private fun xServerPids(): List<Int> = File("/proc").listFiles().orEmpty().mapNotNull { dir ->
@@ -669,7 +669,7 @@ object X11DesktopManager {
         stopRequested = true
         try {
             runCatching {
-                // the fork's own action name (its Java code keeps com.termux.x11), sent to its package com.sonic.super.fast.ai.x11
+                // the fork's own action name (its Java code keeps com.termux.x11), sent to its package com.sonic.`super`.fast.ai.x11
                 context.sendBroadcast(Intent("com.termux.x11.ACTION_STOP").setPackage(X11_PACKAGE))
             }
             // SIGTERM (not SIGKILL) so the X server removes its lock file and socket
@@ -698,7 +698,7 @@ object X11DesktopManager {
     private fun runTask(task: Task, block: suspend () -> Unit) {
         if (job?.isActive == true) return
         if (task in setOf(Task.COMPANION, Task.DESKTOP, Task.BROWSER) && !_state.value.chroot &&
-            com.sonic.super.fast.ai.data.local.TermuxSystemUpdate.state.value.running) {
+            com.sonic.`super`.fast.ai.data.local.TermuxSystemUpdate.state.value.running) {
             report(L.settings.terminal.updateBusy, isError = true)
             return
         }

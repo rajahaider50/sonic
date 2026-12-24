@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.*
@@ -30,7 +30,7 @@ private fun canFitChoices(): () -> Boolean {
 }
 
 internal class ComposerChoices(val model: ChatAnchor, val attach: ChatAnchor, val controls: ChatAnchor) {
-    val prompts = com.sonic.super.fast.ai.ui.chat.PromptNav()
+    val prompts = com.sonic.`super`.fast.ai.ui.chat.PromptNav()
     var controlsOpen by mutableStateOf(false)
     var controlsButton by mutableStateOf<ControlsButtonState?>(null)
     var attachOpen by mutableStateOf(false)
@@ -83,7 +83,7 @@ internal fun rememberChatCopy(): (String, CharSequence) -> Boolean {
     val feedback = if (LocalChatOverlays.current != null) LocalHapticFeedback.current else null
     return remember(context, feedback) {
         { label, text ->
-            com.sonic.super.fast.ai.data.clipboard.SafeClipboard.copy(context, label, text).also { copied ->
+            com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(context, label, text).also { copied ->
                 if (copied) feedback?.performHapticFeedback(HapticFeedbackType.Confirm)
             }
         }

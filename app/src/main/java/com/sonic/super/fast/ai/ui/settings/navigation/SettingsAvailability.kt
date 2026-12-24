@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.settings.navigation
+package com.sonic.`super`.fast.ai.ui.settings.navigation
 
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.donate.Donate
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.donate.Donate
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
 
 /** Immutable inputs so background indexing and foreground navigation apply the same page gates.
  * The chat adapter supplies only enabled agents with bindings in this window. */
@@ -47,15 +47,15 @@ internal data class SettingsAvailability(
 /** Jarvis lists only destinations that have a complete, public, section-only
  * address. Typed agent pages are still available to the existing launch adapters. */
 internal fun jarvisSettingsPages(includeDefaults: Boolean = false): List<SettingsSection> {
-    val controller = com.sonic.super.fast.ai.data.jarvis.JarvisController
+    val controller = com.sonic.`super`.fast.ai.data.jarvis.JarvisController
     if (!controller.isAttached) return emptyList()
-    val prefs = com.sonic.super.fast.ai.data.jarvis.JarvisPreferences
-    val remote = com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
+    val prefs = com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences
+    val remote = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
     val access = SettingsAvailability(
-        controller.vm.enabledAgents.value, com.sonic.super.fast.ai.data.debug.DeveloperOptions.enabled,
-        remote, !remote && com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.isInstalled(controller.app),
+        controller.vm.enabledAgents.value, com.sonic.`super`.fast.ai.data.debug.DeveloperOptions.enabled,
+        remote, !remote && com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.isInstalled(controller.app),
         prefs.enabled.state.value, prefs.voiceAssistant.state.value,
-        com.sonic.super.fast.ai.data.pc.PcConnect.active() != null
+        com.sonic.`super`.fast.ai.data.pc.PcConnect.active() != null
     )
     val parameterized = setOf(
         SettingsSection.CLAUDE_PAGE, SettingsSection.OPENCODE_PAGE, SettingsSection.CODEX_PAGE,

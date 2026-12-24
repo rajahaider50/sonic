@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.netcaptest
+package com.sonic.`super`.fast.ai.netcaptest
 
 import android.app.Activity
 import android.content.Intent
@@ -18,8 +18,8 @@ import java.io.File
 
 /**
  * Runs the traffic tests. From adb:
- *   am start -n com.sonic.super.fast.ai.netcaptest/.MainActivity --es server 192.168.1.71 --es tests all [--ei rps 20 --ei seconds 15]
- * Each result goes to logcat (tag NCT) and all of them to files/results.json (run-as com.sonic.super.fast.ai.netcaptest cat …).
+ *   am start -n com.sonic.`super`.fast.ai.netcaptest/.MainActivity --es server 192.168.1.71 --es tests all [--ei rps 20 --ei seconds 15]
+ * Each result goes to logcat (tag NCT) and all of them to files/results.json (run-as com.sonic.`super`.fast.ai.netcaptest cat …).
  */
 class MainActivity : Activity() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)

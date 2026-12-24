@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.settings.agents
+package com.sonic.`super`.fast.ai.ui.settings.agents
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*

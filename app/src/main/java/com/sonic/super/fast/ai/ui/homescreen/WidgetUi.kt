@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.homescreen
+package com.sonic.`super`.fast.ai.ui.homescreen
 
 import android.content.Context
 import android.content.res.Configuration
@@ -33,12 +33,12 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.data.homescreen.HomeChat
-import com.sonic.super.fast.ai.data.homescreen.HomeIcons
-import com.sonic.super.fast.ai.data.homescreen.HomeLinks
-import com.sonic.super.fast.ai.data.homescreen.HomePrefs
-import com.sonic.super.fast.ai.theme.ThemeManager
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.data.homescreen.HomeChat
+import com.sonic.`super`.fast.ai.data.homescreen.HomeIcons
+import com.sonic.`super`.fast.ai.data.homescreen.HomeLinks
+import com.sonic.`super`.fast.ai.data.homescreen.HomePrefs
+import com.sonic.`super`.fast.ai.theme.ThemeManager
 
 /**
  * The widgets' colors: the Sonic theme's light and dark side (following the phone, or the app's fixed light / dark
@@ -62,8 +62,8 @@ fun HomeWidgetTheme(content: @Composable () -> Unit) {
         androidx.compose.ui.platform.LocalContext provides ctx,
         androidx.compose.ui.platform.LocalConfiguration provides ctx.resources.configuration
     ) {
-        val light = com.sonic.super.fast.ai.theme.baseScheme(appearance, false, false).material
-        val dark = com.sonic.super.fast.ai.theme.baseScheme(appearance, true, false).material
+        val light = com.sonic.`super`.fast.ai.theme.baseScheme(appearance, false, false).material
+        val dark = com.sonic.`super`.fast.ai.theme.baseScheme(appearance, true, false).material
         val colors = when (HomeWidgets.themeMode(ctx)) {
             "DARK" -> ColorProviders(dark)
             "LIGHT" -> ColorProviders(light)

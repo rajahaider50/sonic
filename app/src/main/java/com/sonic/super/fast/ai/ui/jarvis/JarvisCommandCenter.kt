@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.jarvis
+package com.sonic.`super`.fast.ai.ui.jarvis
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -57,13 +57,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.jarvis.JarvisEvents
-import com.sonic.super.fast.ai.data.jarvis.JarvisManagers
-import com.sonic.super.fast.ai.data.jarvis.JarvisTasks
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisEvents
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisManagers
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisTasks
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
 
 private fun agentLabel(name: String) = when (name.uppercase()) {
     "AGY" -> L.common.antigravity
@@ -88,7 +88,7 @@ fun JarvisCommandStrip(chatId: String, onOpenChat: (String) -> Unit, toolsMissin
     val managers by JarvisManagers.managers.collectAsState()
     val statuses by JarvisManagers.status.collectAsState()
     val tasks by JarvisTasks.tasks.collectAsState()
-    val voiceSide by com.sonic.super.fast.ai.data.jarvis.JarvisPreferences.voiceAssistant.state.collectAsState()
+    val voiceSide by com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences.voiceAssistant.state.collectAsState()
     val key = remember(chatId, managers) { JarvisManagers.keyForChat(chatId) } ?: return
     val m = managers[key] ?: JarvisManagers.Manager(key)
     val voice = key == JarvisManagers.VOICE
@@ -176,7 +176,7 @@ fun JarvisCommandStrip(chatId: String, onOpenChat: (String) -> Unit, toolsMissin
             Row(
                 Modifier.fillMaxWidth().padding(start = 12.dp, end = 10.dp, bottom = 8.dp)
                     .clip(RoundedCornerShape(10.dp)).background(Amber.copy(alpha = 0.12f))
-                    .clickable(role = Role.Button) { com.sonic.super.fast.ai.data.jarvis.JarvisController.requestSettings("JARVIS_SETUP") }
+                    .clickable(role = Role.Button) { com.sonic.`super`.fast.ai.data.jarvis.JarvisController.requestSettings("JARVIS_SETUP") }
                     .padding(horizontal = 10.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {

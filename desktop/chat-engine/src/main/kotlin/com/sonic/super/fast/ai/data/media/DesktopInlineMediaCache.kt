@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.media
+package com.sonic.`super`.fast.ai.data.media
 
 import okio.ByteString
 import java.io.File

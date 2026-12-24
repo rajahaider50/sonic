@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.files
+package com.sonic.`super`.fast.ai.data.files
 
 import android.content.Context
-import com.sonic.super.fast.ai.data.remote.PromptExpansion
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.data.remote.PromptExpansion
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
 
 /**
  * Files attached to a chat message by path, the same way for every agent. The agent never receives the file itself: the
@@ -55,13 +55,13 @@ object AttachedFiles {
     }
 
     /** Every file listed in [text]. */
-    fun parse(text: String): List<Ref> = com.sonic.super.fast.ai.data.agent.AttachedFileBlocks.parse(text).map {
+    fun parse(text: String): List<Ref> = com.sonic.`super`.fast.ai.data.agent.AttachedFileBlocks.parse(text).map {
         Ref(it.path, it.mimeType, it.size, it.originalOfImage)
     }
 
     /** [text] without its file lists, and the files to show as cards (an image's original is already shown as the image). */
     fun extract(text: String, idPrefix: String): Pair<String, List<ChatAttachment>> =
-        com.sonic.super.fast.ai.data.agent.AttachedFileBlocks.extract(text, idPrefix, FileExplorerApi::rawUrl)
+        com.sonic.`super`.fast.ai.data.agent.AttachedFileBlocks.extract(text, idPrefix, FileExplorerApi::rawUrl)
 
     fun toChatAttachment(ref: Ref, id: String) = ChatAttachment(
         id = id,

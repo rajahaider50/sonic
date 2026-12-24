@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.jarvis
+package com.sonic.`super`.fast.ai.ui.jarvis
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -67,13 +67,13 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import com.sonic.super.fast.ai.data.jarvis.JarvisController
-import com.sonic.super.fast.ai.data.jarvis.JarvisController.Phase
-import com.sonic.super.fast.ai.data.jarvis.JarvisLauncher
-import com.sonic.super.fast.ai.data.jarvis.JarvisPreferences
-import com.sonic.super.fast.ai.data.jarvis.JarvisTasks
-import com.sonic.super.fast.ai.data.voice.AgyVoiceCall
-import com.sonic.super.fast.ai.data.voice.VoiceCallLauncher
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisController
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisController.Phase
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisLauncher
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisTasks
+import com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall
+import com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -85,7 +85,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlin.math.hypot
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Floating Jarvis (Settings → Jarvis → Screen & look → Float over other apps, off by default): outside Sonic the
@@ -268,7 +268,7 @@ object JarvisFloating : LifecycleOwner, SavedStateRegistryOwner, OnBackPressedDi
         root.setViewTreeOnBackPressedDispatcherOwner(this)
         root.addView(
             ComposeView(root.context).apply {
-                setContent { com.sonic.super.fast.ai.i18n.ProvideAppLanguageDirection(content) }
+                setContent { com.sonic.`super`.fast.ai.i18n.ProvideAppLanguageDirection(content) }
             },
             FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         )

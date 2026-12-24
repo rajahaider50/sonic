@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.jarvis
+package com.sonic.`super`.fast.ai.data.jarvis
 
-import com.sonic.super.fast.ai.data.audio.speech.*
+import com.sonic.`super`.fast.ai.data.audio.speech.*
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
@@ -25,7 +25,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.abs
 import kotlin.math.sin
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Jarvis' voice: queues what is to be said and plays it with the device's text-to-speech or an online voice

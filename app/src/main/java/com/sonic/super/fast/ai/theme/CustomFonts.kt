@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.theme
+package com.sonic.`super`.fast.ai.theme
 
-import com.sonic.super.fast.ai.R
+import com.sonic.`super`.fast.ai.R
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Typeface

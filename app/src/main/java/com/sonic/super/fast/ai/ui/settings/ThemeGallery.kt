@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.Accent
-import com.sonic.super.fast.ai.theme.Palette
-import com.sonic.super.fast.ai.theme.ThemeManager
-import com.sonic.super.fast.ai.theme.label
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchDependency
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.Accent
+import com.sonic.`super`.fast.ai.theme.Palette
+import com.sonic.`super`.fast.ai.theme.ThemeManager
+import com.sonic.`super`.fast.ai.theme.label
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*

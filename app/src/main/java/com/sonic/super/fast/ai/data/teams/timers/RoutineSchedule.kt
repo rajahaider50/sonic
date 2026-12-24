@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.teams.timers
+package com.sonic.`super`.fast.ai.data.teams.timers
 
 import java.util.Calendar
 import java.util.Locale

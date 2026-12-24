@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
 import android.view.KeyEvent
 import android.view.MotionEvent
 import androidx.compose.foundation.BorderStroke
@@ -30,15 +30,15 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.local.LocalServerManager
-import com.sonic.super.fast.ai.data.local.LocalServerStatus
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.theme.*
+import com.sonic.`super`.fast.ai.data.local.LocalServerManager
+import com.sonic.`super`.fast.ai.data.local.LocalServerStatus
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.theme.*
 import com.termux.terminal.TerminalSession
 import com.termux.view.TerminalView
 import com.termux.view.TerminalViewClient
 import kotlin.math.roundToInt
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 @Composable
 fun LocalServerOutputDialog(
@@ -84,10 +84,10 @@ fun LocalServerOutputDialog(
         }
     }
 
-    val dialogBg = com.sonic.super.fast.ai.theme.AppColors.editorBg
-    val dialogBorder = BorderStroke(1.dp, com.sonic.super.fast.ai.theme.AppColors.editorBorder)
-    val consoleBg = com.sonic.super.fast.ai.theme.ThemeTerminal.bg
-    val textPrimary = com.sonic.super.fast.ai.theme.AppColors.editorText
+    val dialogBg = com.sonic.`super`.fast.ai.theme.AppColors.editorBg
+    val dialogBorder = BorderStroke(1.dp, com.sonic.`super`.fast.ai.theme.AppColors.editorBorder)
+    val consoleBg = com.sonic.`super`.fast.ai.theme.ThemeTerminal.bg
+    val textPrimary = com.sonic.`super`.fast.ai.theme.AppColors.editorText
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -125,12 +125,12 @@ fun LocalServerOutputDialog(
                     ) {
                         // Static Status Dot (no animation/blinking)
                         val dotColor = when (status) {
-                            is LocalServerStatus.Running -> com.sonic.super.fast.ai.theme.AppColors.success
-                            is LocalServerStatus.Starting -> com.sonic.super.fast.ai.theme.AppColors.warning
-                            is LocalServerStatus.Stopping -> com.sonic.super.fast.ai.theme.AppColors.warning
-                            is LocalServerStatus.Stopped -> com.sonic.super.fast.ai.theme.AppColors.editorMuted
-                            is LocalServerStatus.Error -> com.sonic.super.fast.ai.theme.AppColors.danger
-                            is LocalServerStatus.Idle -> com.sonic.super.fast.ai.theme.AppColors.editorMuted
+                            is LocalServerStatus.Running -> com.sonic.`super`.fast.ai.theme.AppColors.success
+                            is LocalServerStatus.Starting -> com.sonic.`super`.fast.ai.theme.AppColors.warning
+                            is LocalServerStatus.Stopping -> com.sonic.`super`.fast.ai.theme.AppColors.warning
+                            is LocalServerStatus.Stopped -> com.sonic.`super`.fast.ai.theme.AppColors.editorMuted
+                            is LocalServerStatus.Error -> com.sonic.`super`.fast.ai.theme.AppColors.danger
+                            is LocalServerStatus.Idle -> com.sonic.`super`.fast.ai.theme.AppColors.editorMuted
                         }
 
                         Box(
@@ -177,7 +177,7 @@ fun LocalServerOutputDialog(
                                 val text = if (session != null) {
                                     session.terminalSession.emulator?.screen?.getTranscriptText() ?: ""
                                 } else {
-                                    com.sonic.super.fast.ai.data.remote.RemoteServerManager.log.value
+                                    com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.log.value
                                 }
                                 if (text.isBlank()) {
                                     AppToastHelper.showToast(L.components.localServerOutput.theLogIsEmpty, ChatToastType.INFO)
@@ -220,7 +220,7 @@ fun LocalServerOutputDialog(
                                 Icon(
                                     imageVector = Icons.Default.Stop,
                                     contentDescription = L.components.localServerOutput.stopServer,
-                                    tint = com.sonic.super.fast.ai.theme.AppColors.danger,
+                                    tint = com.sonic.`super`.fast.ai.theme.AppColors.danger,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -250,7 +250,7 @@ fun LocalServerOutputDialog(
                         .weight(1f)
                         .clip(RoundedCornerShape(12.dp)),
                     color = consoleBg,
-                    border = BorderStroke(1.dp, com.sonic.super.fast.ai.theme.AppColors.editorBorder)
+                    border = BorderStroke(1.dp, com.sonic.`super`.fast.ai.theme.AppColors.editorBorder)
                 ) {
                     val currentSession = serverSession
                     if (currentSession != null) {
@@ -335,11 +335,11 @@ fun LocalServerOutputDialog(
                         )
                     } else if (AuthPreferences.currentRemoteMode) {
                         // the bridge runs on the server: show its log, read over SSH
-                        val remoteLog by com.sonic.super.fast.ai.data.remote.RemoteServerManager.log.collectAsState()
-                        val sshState by com.sonic.super.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
+                        val remoteLog by com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.log.collectAsState()
+                        val sshState by com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.sshState.collectAsState()
                         LaunchedEffect(Unit) {
                             while (true) {
-                                com.sonic.super.fast.ai.data.remote.RemoteServerManager.refreshLog(context)
+                                com.sonic.`super`.fast.ai.data.remote.RemoteServerManager.refreshLog(context)
                                 kotlinx.coroutines.delay(3000)
                             }
                         }
@@ -355,7 +355,7 @@ fun LocalServerOutputDialog(
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 10.sp,
                                 lineHeight = 13.sp,
-                                color = com.sonic.super.fast.ai.theme.ThemeTerminal.on(com.sonic.super.fast.ai.theme.AppColors.editorText)
+                                color = com.sonic.`super`.fast.ai.theme.ThemeTerminal.on(com.sonic.`super`.fast.ai.theme.AppColors.editorText)
                             )
                         }
                     } else {
@@ -370,7 +370,7 @@ fun LocalServerOutputDialog(
                                 text = L.components.localServerOutput.noBridgeProcessRunningTapRestart,
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 12.sp,
-                                color = com.sonic.super.fast.ai.theme.ThemeTerminal.on(com.sonic.super.fast.ai.theme.AppColors.editorMuted, 0.6f),
+                                color = com.sonic.`super`.fast.ai.theme.ThemeTerminal.on(com.sonic.`super`.fast.ai.theme.AppColors.editorMuted, 0.6f),
                                 lineHeight = 18.sp
                             )
                         }

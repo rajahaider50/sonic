@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.jarvis
+package com.sonic.`super`.fast.ai.data.jarvis
 
 /**
  * Spoken commands that end a capture: send phrases ("send it", "send kar do") send what was said before them at once,

@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.jarvis
+package com.sonic.`super`.fast.ai.data.jarvis
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

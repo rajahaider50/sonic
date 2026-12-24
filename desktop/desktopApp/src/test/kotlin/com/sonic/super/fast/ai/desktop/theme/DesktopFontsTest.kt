@@ -1,14 +1,14 @@
-package com.sonic.super.fast.ai.desktop.theme
+package com.sonic.`super`.fast.ai.desktop.theme
 
-import com.sonic.super.fast.ai.desktop.profile.DesktopAppearancePrefs
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.theme.ChatMono
-import com.sonic.super.fast.ai.theme.ChatType
-import com.sonic.super.fast.ai.theme.FontOption
-import com.sonic.super.fast.ai.theme.MAX_FONT_BYTES
-import com.sonic.super.fast.ai.theme.ThemeFonts
-import com.sonic.super.fast.ai.theme.hasValidFontHeader
-import com.sonic.super.fast.ai.theme.hasValidFontSize
+import com.sonic.`super`.fast.ai.desktop.profile.DesktopAppearancePrefs
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.theme.ChatMono
+import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.`super`.fast.ai.theme.FontOption
+import com.sonic.`super`.fast.ai.theme.MAX_FONT_BYTES
+import com.sonic.`super`.fast.ai.theme.ThemeFonts
+import com.sonic.`super`.fast.ai.theme.hasValidFontHeader
+import com.sonic.`super`.fast.ai.theme.hasValidFontSize
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily

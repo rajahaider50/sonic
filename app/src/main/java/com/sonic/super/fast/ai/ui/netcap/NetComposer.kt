@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.netcap
+package com.sonic.`super`.fast.ai.ui.netcap
 
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -28,15 +28,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.sonic.super.fast.ai.data.netcap.NetFlow
-import com.sonic.super.fast.ai.data.netcap.NetRow
-import com.sonic.super.fast.ai.data.netcap.NetStore
-import com.sonic.super.fast.ai.data.netcap.NetcapApi
-import com.sonic.super.fast.ai.data.netcap.headersJson
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.ui.ide.CodeEditorView
-import com.sonic.super.fast.ai.ui.ide.EditorThemeColors
+import com.sonic.`super`.fast.ai.data.netcap.NetFlow
+import com.sonic.`super`.fast.ai.data.netcap.NetRow
+import com.sonic.`super`.fast.ai.data.netcap.NetStore
+import com.sonic.`super`.fast.ai.data.netcap.NetcapApi
+import com.sonic.`super`.fast.ai.data.netcap.headersJson
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.ui.ide.CodeEditorView
+import com.sonic.`super`.fast.ai.ui.ide.EditorThemeColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
@@ -103,7 +103,7 @@ internal fun extFor(type: String, contentType: String): String = when {
  * Loads a stored body into [d]: text into the editor when it is text and small enough, else a copy of the body file
  * (edited in the IDE) or the original bytes as they are.
  */
-internal suspend fun loadBody(d: EditDraft, flowId: Long, side: String, info: com.sonic.super.fast.ai.data.netcap.NetBodyInfo) {
+internal suspend fun loadBody(d: EditDraft, flowId: Long, side: String, info: com.sonic.`super`.fast.ai.data.netcap.NetBodyInfo) {
     if (!info.present) { d.source = BodySource.NONE; return }
     d.originalSize = info.decodedSize
     d.originalType = info.contentType.ifEmpty { info.type }
@@ -411,8 +411,8 @@ internal fun BodyEditor(d: EditDraft, flowId: Long?, side: String) {
                     Hint(L.netcap.ui.tooBigForEditor(fmtSize(d.originalSize), fmtSize(EDITOR_MAX)), color = AppColors.warning)
                 }
                 // the IDE opens text up to its own limit: bigger bodies only as they are, or from a file
-                val ideFits = d.originalSize in 0..com.sonic.super.fast.ai.data.files.IdeFileLauncher.MAX_TEXT_BYTES
-                if (!ideFits) Hint(L.netcap.ui.tooBigForIde(fmtSize(com.sonic.super.fast.ai.data.files.IdeFileLauncher.MAX_TEXT_BYTES)))
+                val ideFits = d.originalSize in 0..com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.MAX_TEXT_BYTES
+                if (!ideFits) Hint(L.netcap.ui.tooBigForIde(fmtSize(com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.MAX_TEXT_BYTES)))
                 if (flowId != null && ideFits) OutlinedButton(onClick = {
                     scope.launch {
                         netTry {

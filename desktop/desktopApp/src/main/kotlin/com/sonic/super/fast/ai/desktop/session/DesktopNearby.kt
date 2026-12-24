@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.desktop.session
+package com.sonic.`super`.fast.ai.desktop.session
 
-import com.sonic.super.fast.ai.data.devicelink.*
+import com.sonic.`super`.fast.ai.data.devicelink.*
 import java.awt.Desktop
 import java.awt.desktop.SystemSleepEvent
 import java.awt.desktop.SystemSleepListener

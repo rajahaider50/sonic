@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.ui.codex
+package com.sonic.`super`.fast.ai.ui.codex
 
-import com.sonic.super.fast.ai.ui.components.AgentControlMenu
+import com.sonic.`super`.fast.ai.ui.components.AgentControlMenu
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import com.sonic.super.fast.ai.ui.models.ModelPickerPanel
-import com.sonic.super.fast.ai.ui.models.ModelResults
-import com.sonic.super.fast.ai.ui.models.selectedModelRow
-import com.sonic.super.fast.ai.ui.models.NoModelMatches
+import com.sonic.`super`.fast.ai.ui.models.ModelPickerPanel
+import com.sonic.`super`.fast.ai.ui.models.ModelResults
+import com.sonic.`super`.fast.ai.ui.models.selectedModelRow
+import com.sonic.`super`.fast.ai.ui.models.NoModelMatches
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.selection.selectable
@@ -59,22 +59,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.agent.codex.CodexChatBackend
-import com.sonic.super.fast.ai.data.agent.codex.CodexPending
-import com.sonic.super.fast.ai.data.agent.codex.CodexPreferences
-import com.sonic.super.fast.ai.data.agent.codex.CodexTranscript
-import com.sonic.super.fast.ai.data.agent.opencode.a
-import com.sonic.super.fast.ai.data.agent.opencode.o
-import com.sonic.super.fast.ai.data.agent.opencode.str
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.ui.agents.ApprovalChoice
-import com.sonic.super.fast.ai.ui.agents.ApprovalItem
-import com.sonic.super.fast.ai.ui.components.CodexAccent
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexPending
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexPreferences
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexTranscript
+import com.sonic.`super`.fast.ai.data.agent.opencode.a
+import com.sonic.`super`.fast.ai.data.agent.opencode.o
+import com.sonic.`super`.fast.ai.data.agent.opencode.str
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.ui.agents.ApprovalChoice
+import com.sonic.`super`.fast.ai.ui.agents.ApprovalItem
+import com.sonic.`super`.fast.ai.ui.components.CodexAccent
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Codex's approval requests as approval-panel items: allow once, allow for the rest of the session (or always allow
@@ -184,8 +184,8 @@ fun codexModeDescription(mode: String): String = when (mode) {
 
 @Composable
 fun codexModeColor(mode: String): androidx.compose.ui.graphics.Color = when (mode) {
-    CodexPreferences.MODE_FULL -> com.sonic.super.fast.ai.theme.AppColors.warning
-    CodexPreferences.MODE_READ_ONLY -> com.sonic.super.fast.ai.theme.AppColors.accentTeal
+    CodexPreferences.MODE_FULL -> com.sonic.`super`.fast.ai.theme.AppColors.warning
+    CodexPreferences.MODE_READ_ONLY -> com.sonic.`super`.fast.ai.theme.AppColors.accentTeal
     else -> CodexAccent
 }
 
@@ -215,14 +215,14 @@ fun CodexControlsStrip(backend: CodexChatBackend) {
         AgentKind.CODEX,
         indicator = when {
             mode == CodexPreferences.MODE_FULL -> codexModeColor(mode)
-            plan -> com.sonic.super.fast.ai.theme.AppColors.accentTeal
+            plan -> com.sonic.`super`.fast.ai.theme.AppColors.accentTeal
             else -> null
         },
         status = if (plan) "${L.codex.chatUi.planMode}, ${codexModeLabel(mode)}" else codexModeLabel(mode)
     ) {
         Toggle(L.codex.chatUi.planMode, Icons.Outlined.Lightbulb, plan) { backend.setPlanMode(it) }
         if (plan && lastPlan != null && !running) {
-            Action(L.codex.chatUi.implementPlan, Icons.Outlined.PlayArrow, tint = com.sonic.super.fast.ai.theme.AppColors.success) {
+            Action(L.codex.chatUi.implementPlan, Icons.Outlined.PlayArrow, tint = com.sonic.`super`.fast.ai.theme.AppColors.success) {
                 backend.implementPlan()
             }
         }
@@ -263,7 +263,7 @@ fun CodexProviderSwitchDialog(backend: CodexChatBackend) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(L.codex.providers.thisChatRunsOnFromMovingIt(pending.fromLabel, pending.toLabel), fontSize = 13.5.sp)
                 Text(L.codex.providers.codexKeepsAChatOnOneProvider, fontSize = 13.sp, color = muted)
-                Text(L.codex.providers.theWholeConversationIsSentAgain, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = com.sonic.super.fast.ai.theme.QuotaRed)
+                Text(L.codex.providers.theWholeConversationIsSentAgain, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = com.sonic.`super`.fast.ai.theme.QuotaRed)
                 Text(L.codex.providers.startingANewChatIsUsuallyBetter, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
             }
         },
@@ -277,7 +277,7 @@ fun CodexProviderSwitchDialog(backend: CodexChatBackend) {
                 TextButton(onClick = { backend.confirmProviderSwitch() }, enabled = wait == 0) {
                     Text(
                         L.codex.providers.moveThisChat + if (wait > 0) " ($wait)" else "",
-                        color = if (wait == 0) com.sonic.super.fast.ai.theme.QuotaRed else com.sonic.super.fast.ai.theme.QuotaRed.copy(alpha = 0.4f),
+                        color = if (wait == 0) com.sonic.`super`.fast.ai.theme.QuotaRed else com.sonic.`super`.fast.ai.theme.QuotaRed.copy(alpha = 0.4f),
                         fontSize = 12.5.sp
                     )
                 }
@@ -287,7 +287,7 @@ fun CodexProviderSwitchDialog(backend: CodexChatBackend) {
 }
 
 /** Codex's plan limits as quota meters ("5h ▬▬▭ 72% · 2h 4m"): the primary window, then the secondary one. */
-fun codexQuotaWindows(limits: com.sonic.super.fast.ai.data.agent.codex.CodexRateLimits?): List<com.sonic.super.fast.ai.domain.model.QuotaWindowUi> =
+fun codexQuotaWindows(limits: com.sonic.`super`.fast.ai.data.agent.codex.CodexRateLimits?): List<com.sonic.`super`.fast.ai.domain.model.QuotaWindowUi> =
     listOfNotNull(limits?.primary, limits?.secondary).map { w ->
         val label = w.windowMinutes?.let { m ->
             when {
@@ -296,7 +296,7 @@ fun codexQuotaWindows(limits: com.sonic.super.fast.ai.data.agent.codex.CodexRate
                 else -> "${m}m"
             }
         } ?: L.codex.chatUi.limit
-        com.sonic.super.fast.ai.domain.model.QuotaWindowUi(
+        com.sonic.`super`.fast.ai.domain.model.QuotaWindowUi(
             label = label,
             remaining = (1f - (w.usedPercent / 100.0).toFloat()).coerceIn(0f, 1f),
             resetIso = w.resetsAt?.let { secs ->
@@ -310,10 +310,10 @@ fun codexQuotaWindows(limits: com.sonic.super.fast.ai.data.agent.codex.CodexRate
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CodexModelPicker(backend: CodexChatBackend, apiModelsOnly: Boolean, onDismiss: () -> Unit) {
-    val confirmChoice = com.sonic.super.fast.ai.ui.components.rememberChatConfirmation()
+    val confirmChoice = com.sonic.`super`.fast.ai.ui.components.rememberChatConfirmation()
     val availableModels by backend.availableModels.collectAsState()
     val models = remember(availableModels, apiModelsOnly) {
-        if (apiModelsOnly) availableModels.filter { com.sonic.super.fast.ai.data.agent.codex.codexProviderOf(it.id).isNotEmpty() } else availableModels
+        if (apiModelsOnly) availableModels.filter { com.sonic.`super`.fast.ai.data.agent.codex.codexProviderOf(it.id).isNotEmpty() } else availableModels
     }
     val selected by backend.selectedModelId.collectAsState()
     val isRunning by backend.isCurrentChatActivelyRunning.collectAsState()
@@ -344,22 +344,22 @@ fun CodexModelPicker(backend: CodexChatBackend, apiModelsOnly: Boolean, onDismis
         }
     ) {
         // Codex's own models (under the plan's limits) and one group per custom provider ("@provider/model")
-        val own = remember(models) { models.filter { com.sonic.super.fast.ai.data.agent.codex.codexProviderOf(it.id).isEmpty() } }
-        val byProvider = remember(models) { models.filter { com.sonic.super.fast.ai.data.agent.codex.codexProviderOf(it.id).isNotEmpty() }.groupBy { com.sonic.super.fast.ai.data.agent.codex.codexProviderOf(it.id) } }
+        val own = remember(models) { models.filter { com.sonic.`super`.fast.ai.data.agent.codex.codexProviderOf(it.id).isEmpty() } }
+        val byProvider = remember(models) { models.filter { com.sonic.`super`.fast.ai.data.agent.codex.codexProviderOf(it.id).isNotEmpty() }.groupBy { com.sonic.`super`.fast.ai.data.agent.codex.codexProviderOf(it.id) } }
         // one chip per group, shown once there are two: a provider's models are a tap away instead of a long scroll
         val chips = if (byProvider.size + (if (own.isNotEmpty()) 1 else 0) < 2) emptyList() else {
-            listOf(com.sonic.super.fast.ai.ui.models.ProviderChip("", L.models.providerFilter.all, models.size)) +
-                (if (own.isNotEmpty()) listOf(com.sonic.super.fast.ai.ui.models.ProviderChip(OWN_MODELS, L.codex.providers.chatgpt, own.size, own.any { it.id == selected })) else emptyList()) +
-                byProvider.map { (id, list) -> com.sonic.super.fast.ai.ui.models.ProviderChip(id, list.first().baseName.ifBlank { id }, list.size, list.any { it.id == selected }) }
+            listOf(com.sonic.`super`.fast.ai.ui.models.ProviderChip("", L.models.providerFilter.all, models.size)) +
+                (if (own.isNotEmpty()) listOf(com.sonic.`super`.fast.ai.ui.models.ProviderChip(OWN_MODELS, L.codex.providers.chatgpt, own.size, own.any { it.id == selected })) else emptyList()) +
+                byProvider.map { (id, list) -> com.sonic.`super`.fast.ai.ui.models.ProviderChip(id, list.first().baseName.ifBlank { id }, list.size, list.any { it.id == selected }) }
         }
         val shownProvider = filter.takeIf { f -> chips.any { it.key == f } }.orEmpty()
-        fun matches(m: com.sonic.super.fast.ai.domain.model.AiModel) =
+        fun matches(m: com.sonic.`super`.fast.ai.domain.model.AiModel) =
             query.isBlank() || m.displayName.contains(query, true) || m.id.contains(query, true) || m.description.contains(query, true)
         val ownShown = if (shownProvider.isEmpty() || shownProvider == OWN_MODELS) own.filter(::matches) else emptyList()
         val custom = byProvider.filterKeys { shownProvider.isEmpty() || it == shownProvider }
             .mapValues { (_, list) -> list.filter(::matches) }.filterValues { it.isNotEmpty() }
         val filters: (@Composable () -> Unit)? = if (chips.isEmpty()) null else ({
-            com.sonic.super.fast.ai.ui.models.ProviderFilterRow(chips, shownProvider, CodexAccent) {
+            com.sonic.`super`.fast.ai.ui.models.ProviderFilterRow(chips, shownProvider, CodexAccent) {
                 filter = it
                 backend.prefs.setPickerProvider(it)
             }
@@ -380,7 +380,7 @@ fun CodexModelPicker(backend: CodexChatBackend, apiModelsOnly: Boolean, onDismis
         }
         val showPlan = !apiModelsOnly && (own.isNotEmpty() || models.isEmpty()) &&
             (shownProvider.isEmpty() || shownProvider == OWN_MODELS)
-        val usage = if (showPlan) com.sonic.super.fast.ai.ui.models.ModelUsage(L.codex.providers.chatgpt, windows) else null
+        val usage = if (showPlan) com.sonic.`super`.fast.ai.ui.models.ModelUsage(L.codex.providers.chatgpt, windows) else null
         val planHeader = if (chips.isNotEmpty() && ownShown.isNotEmpty()) 1 else 0
         val ownIndex = ownShown.indexOfFirst { it.id == selected }
         val selectedRow = if (ownIndex >= 0) planHeader + ownIndex else
@@ -395,14 +395,14 @@ fun CodexModelPicker(backend: CodexChatBackend, apiModelsOnly: Boolean, onDismis
             }
             if (query.isNotBlank() && ownShown.isEmpty() && custom.isEmpty()) item { NoModelMatches() }
             if (planHeader == 1) {
-                item { com.sonic.super.fast.ai.ui.models.QuotaGroupHeader(L.codex.providers.chatgpt, CodexAccent, ownShown.size, emptyList()) }
+                item { com.sonic.`super`.fast.ai.ui.models.QuotaGroupHeader(L.codex.providers.chatgpt, CodexAccent, ownShown.size, emptyList()) }
             }
             items(ownShown, key = { it.id }) { m ->
                 CodexModelRow(m, m.id == selected) { onPickModel(m.id) }
             }
             custom.forEach { (_, list) ->
                 val providerName = list.first().baseName
-                item(key = "provider:" + com.sonic.super.fast.ai.data.agent.codex.codexProviderOf(list.first().id)) {
+                item(key = "provider:" + com.sonic.`super`.fast.ai.data.agent.codex.codexProviderOf(list.first().id)) {
                     Text(
                         L.codex.providers.providerNameCountModels(providerName, list.size),
                         fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = CodexAccent,
@@ -422,7 +422,7 @@ private const val OWN_MODELS = "_own"
 
 /** One model of the picker; [onPick] selects it. */
 @Composable
-private fun CodexModelRow(m: com.sonic.super.fast.ai.domain.model.AiModel, isOn: Boolean, onPick: () -> Unit) {
+private fun CodexModelRow(m: com.sonic.`super`.fast.ai.domain.model.AiModel, isOn: Boolean, onPick: () -> Unit) {
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = if (isOn) CodexAccent.copy(alpha = .11f) else Color.Transparent,

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.files
+package com.sonic.`super`.fast.ai.ui.files
 
 import android.content.Context
 import androidx.compose.foundation.layout.*
@@ -15,25 +15,25 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
-import com.sonic.super.fast.ai.data.files.ExplorerEntry
-import com.sonic.super.fast.ai.data.files.ExplorerPrefs
-import com.sonic.super.fast.ai.data.files.FileExplorerApi
-import com.sonic.super.fast.ai.data.files.FileKind
-import com.sonic.super.fast.ai.data.files.FileKinds
-import com.sonic.super.fast.ai.data.files.FileOpener
-import com.sonic.super.fast.ai.data.files.FileProbe
-import com.sonic.super.fast.ai.data.files.IdeFileLauncher
-import com.sonic.super.fast.ai.data.files.OpenChoice
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
-import com.sonic.super.fast.ai.ui.components.FullscreenVideo
+import com.sonic.`super`.fast.ai.data.files.ExplorerEntry
+import com.sonic.`super`.fast.ai.data.files.ExplorerPrefs
+import com.sonic.`super`.fast.ai.data.files.FileExplorerApi
+import com.sonic.`super`.fast.ai.data.files.FileKind
+import com.sonic.`super`.fast.ai.data.files.FileKinds
+import com.sonic.`super`.fast.ai.data.files.FileOpener
+import com.sonic.`super`.fast.ai.data.files.FileProbe
+import com.sonic.`super`.fast.ai.data.files.IdeFileLauncher
+import com.sonic.`super`.fast.ai.data.files.OpenChoice
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.ui.components.FullscreenVideo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Opens file paths tapped outside the Files screen (chat messages, tool output, artifacts). Text opens straight in the
@@ -97,7 +97,7 @@ class FileLinkOpener internal constructor(private val context: Context, private 
         if (clean.split('/').dropLast(1).any { it.startsWith(".") && it != "." && it != ".." }) return true
         if (clean.substringAfterLast('/').startsWith(".")) return true
         val data = runCatching { File(context.applicationInfo.dataDir).canonicalPath }.getOrNull() ?: return false
-        val home = runCatching { com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context).canonicalPath }.getOrNull() ?: return false
+        val home = runCatching { com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context).canonicalPath }.getOrNull() ?: return false
         val canon = runCatching { File(clean).canonicalPath }.getOrDefault(clean)
         return (canon == data || canon.startsWith("$data/")) && !(canon == home || canon.startsWith("$home/"))
     }
@@ -245,7 +245,7 @@ fun FileLinkOpenerHost(opener: FileLinkOpener) {
     }
 
     opener.image?.let { f ->
-        com.sonic.super.fast.ai.ui.components.FullScreenImageDialog(imageUrl = f.path, title = f.name, onDismiss = { opener.image = null })
+        com.sonic.`super`.fast.ai.ui.components.FullScreenImageDialog(imageUrl = f.path, title = f.name, onDismiss = { opener.image = null })
     }
 
     opener.extractTo?.let { f ->

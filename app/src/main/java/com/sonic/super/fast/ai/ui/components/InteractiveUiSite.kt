@@ -1,12 +1,12 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import android.net.Uri
 import android.webkit.MimeTypeMap
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
-import com.sonic.super.fast.ai.data.http.HttpReason
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.AgyBridgeService
+import com.sonic.`super`.fast.ai.data.http.HttpReason
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.AgyBridgeService
 import java.io.ByteArrayInputStream
 import java.net.URLEncoder
 

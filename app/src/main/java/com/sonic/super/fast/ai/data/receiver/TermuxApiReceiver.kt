@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.receiver
+package com.sonic.`super`.fast.ai.data.receiver
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -26,12 +26,12 @@ import android.view.Gravity
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
-import com.sonic.super.fast.ai.R
+import com.sonic.`super`.fast.ai.R
 import java.io.File
 import java.io.FileOutputStream
 import java.net.Socket
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 class TermuxApiReceiver : BroadcastReceiver() {
 
@@ -140,9 +140,9 @@ class TermuxApiReceiver : BroadcastReceiver() {
         val text = intent.getStringExtra("text") ?: intent.getStringExtra("clip") ?: return
         Handler(Looper.getMainLooper()).post {
             try {
-                val targetContext = com.sonic.super.fast.ai.MainActivity.currentInstance ?: context
+                val targetContext = com.sonic.`super`.fast.ai.MainActivity.currentInstance ?: context
                 // too big for the clipboard: SafeClipboard shows the error and nothing is copied
-                com.sonic.super.fast.ai.data.clipboard.SafeClipboard.copy(targetContext, "Termux Clipboard", text)
+                com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(targetContext, "Termux Clipboard", text)
             } catch (e: Exception) {
                 Log.w(TAG, "Failed setting clipboard: ${e.message}")
             }
@@ -152,11 +152,11 @@ class TermuxApiReceiver : BroadcastReceiver() {
     private fun handleClipboardGet(context: Context, intent: Intent) {
         Handler(Looper.getMainLooper()).post {
             try {
-                val targetContext = com.sonic.super.fast.ai.MainActivity.currentInstance ?: context
+                val targetContext = com.sonic.`super`.fast.ai.MainActivity.currentInstance ?: context
                 val clipboard = targetContext.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                 val clip = clipboard?.primaryClip
                 // a secret copied from Private Space: the terminal (and any agent in it) gets nothing
-                val text = if (com.sonic.super.fast.ai.data.privatespace.PrivateSpace.isPrivateClip(clip?.description)) {
+                val text = if (com.sonic.`super`.fast.ai.data.privatespace.PrivateSpace.isPrivateClip(clip?.description)) {
                     ""
                 } else if (clip != null && clip.itemCount > 0) {
                     clip.getItemAt(0)?.coerceToText(targetContext)?.toString() ?: ""

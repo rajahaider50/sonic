@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.security
+package com.sonic.`super`.fast.ai.data.security
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
 import android.content.ClipData
 import android.content.Context
 import android.os.PersistableBundle

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.receiver
+package com.sonic.`super`.fast.ai.data.receiver
 
 import android.app.ActivityOptions
 import android.app.NotificationChannel
@@ -15,9 +15,9 @@ import android.webkit.MimeTypeMap
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.content.FileProvider
-import com.sonic.super.fast.ai.R
+import com.sonic.`super`.fast.ai.R
 import java.io.File
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 open class TermuxOpenReceiver : BroadcastReceiver() {
 
@@ -116,7 +116,7 @@ open class TermuxOpenReceiver : BroadcastReceiver() {
 
             val finalIntent = if (useChooser) {
                 // Sonic's own screens would refuse its own file from a chooser: they are left out
-                com.sonic.super.fast.ai.data.files.IncomingUriGuard.chooser(context, openIntent, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.chooser(context, openIntent, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             } else {
                 openIntent
             }
@@ -126,7 +126,7 @@ open class TermuxOpenReceiver : BroadcastReceiver() {
 
         private fun launchSafely(context: Context, intent: Intent, title: String, description: String) {
             // Priority 1: If user is actively inside the app, launch directly from foreground Activity to bypass BAL
-            val foregroundActivity = com.sonic.super.fast.ai.MainActivity.currentInstance
+            val foregroundActivity = com.sonic.`super`.fast.ai.MainActivity.currentInstance
             if (foregroundActivity != null) {
                 try {
                     foregroundActivity.startActivity(intent)

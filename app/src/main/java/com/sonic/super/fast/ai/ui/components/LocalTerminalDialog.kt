@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.theme.terminalWallpaper
+import com.sonic.`super`.fast.ai.theme.terminalWallpaper
 import android.content.Context
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -52,12 +52,12 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.PopupProperties
-import com.sonic.super.fast.ai.data.local.ExtraKeySpec
-import com.sonic.super.fast.ai.data.local.LocalPtySession
-import com.sonic.super.fast.ai.data.local.LocalTerminalManager
-import com.sonic.super.fast.ai.data.local.TerminalExtraKeys
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.theme.*
+import com.sonic.`super`.fast.ai.data.local.ExtraKeySpec
+import com.sonic.`super`.fast.ai.data.local.LocalPtySession
+import com.sonic.`super`.fast.ai.data.local.LocalTerminalManager
+import com.sonic.`super`.fast.ai.data.local.TerminalExtraKeys
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.theme.*
 import com.termux.terminal.KeyHandler
 import com.termux.terminal.TerminalSession
 import com.termux.view.TerminalView
@@ -70,7 +70,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardReturn
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 enum class ModifierState {
     OFF,
@@ -144,8 +144,8 @@ private fun BoxScope.DraggableSessionPill(content: @Composable () -> Unit) {
                     }
                 },
             shape = RoundedCornerShape(20.dp),
-            color = com.sonic.super.fast.ai.theme.AppColors.editorPanel.copy(alpha = 0.95f),
-            border = BorderStroke(1.dp, com.sonic.super.fast.ai.theme.AppColors.editorText.copy(alpha = 0.22f)),
+            color = com.sonic.`super`.fast.ai.theme.AppColors.editorPanel.copy(alpha = 0.95f),
+            border = BorderStroke(1.dp, com.sonic.`super`.fast.ai.theme.AppColors.editorText.copy(alpha = 0.22f)),
             shadowElevation = 8.dp,
             content = content
         )
@@ -158,7 +158,7 @@ fun LocalTerminalContent(
     onClose: () -> Unit,
     customSession: LocalPtySession? = null,
     showFloatingPill: Boolean = true,
-    backgroundColor: Color = com.sonic.super.fast.ai.theme.ThemeTerminal.bg,
+    backgroundColor: Color = com.sonic.`super`.fast.ai.theme.ThemeTerminal.bg,
     isMaximized: Boolean = true,
     onToggleMaximize: (() -> Unit)? = null,
     onDragDelta: ((Float) -> Unit)? = null,
@@ -166,7 +166,7 @@ fun LocalTerminalContent(
     /** The title / retry / close bar above a [customSession]; off where the screen shows its own (the Run screen). */
     showSessionHeader: Boolean = true,
     /** The screen whose keyboard focus this terminal takes; null = none (the Run screen's terminal). */
-    focusScreenMode: com.sonic.super.fast.ai.AppViewMode? = com.sonic.super.fast.ai.AppViewMode.TERMINAL,
+    focusScreenMode: com.sonic.`super`.fast.ai.AppViewMode? = com.sonic.`super`.fast.ai.AppViewMode.TERMINAL,
     /** Focus the terminal and open the keyboard when it appears; off for the Run screen (a build log, maybe off screen). */
     showKeyboardOnOpen: Boolean = true,
     /** Whether this terminal is the screen shown now (hidden screens stay composed): a hidden one closes its sessions drawer. */
@@ -252,7 +252,7 @@ fun LocalTerminalContent(
                 )
                 Text(
                     text = L.components.localTerminal.restoringActiveTerminalSessions,
-                    color = com.sonic.super.fast.ai.theme.ThemeTerminal.on(Color.LightGray, 0.7f),
+                    color = com.sonic.`super`.fast.ai.theme.ThemeTerminal.on(Color.LightGray, 0.7f),
                     fontSize = 13.sp
                 )
             }
@@ -264,7 +264,7 @@ fun LocalTerminalContent(
 
     val isDialog = (view.parent as? androidx.compose.ui.window.DialogWindowProvider) != null
     // the bars' icons: white on a dark terminal, dark on a light one
-    val terminalIsLight = com.sonic.super.fast.ai.theme.ThemeTerminal.isLight
+    val terminalIsLight = com.sonic.`super`.fast.ai.theme.ThemeTerminal.isLight
     DisposableEffect(terminalIsLight) {
         val window = (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window
             ?: (view.context as? android.app.Activity)?.window
@@ -295,17 +295,17 @@ fun LocalTerminalContent(
     }
 
     // a theme change repaints the terminal in its new colors
-    val terminalThemeVersion = com.sonic.super.fast.ai.theme.ThemeTerminal.version
+    val terminalThemeVersion = com.sonic.`super`.fast.ai.theme.ThemeTerminal.version
     LaunchedEffect(terminalThemeVersion) { currentTerminalView?.onScreenUpdated() }
     // custom font (~/.termux/font.ttf) for interactive Termux terminals (Term mode & TerminalActivity)
-    val terminalTypeface = if (customSession == null) com.sonic.super.fast.ai.theme.CustomFonts.terminalFace else android.graphics.Typeface.MONOSPACE
+    val terminalTypeface = if (customSession == null) com.sonic.`super`.fast.ai.theme.CustomFonts.terminalFace else android.graphics.Typeface.MONOSPACE
     LaunchedEffect(terminalTypeface) { currentTerminalView?.setTypeface(terminalTypeface) }
     val terminalLifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     DisposableEffect(terminalLifecycleOwner, isVisible, customSession) {
         if (!isVisible || customSession != null) return@DisposableEffect onDispose {}
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
-                com.sonic.super.fast.ai.theme.ThemeTerminal.refreshIfChangedAsync(context)
+                com.sonic.`super`.fast.ai.theme.ThemeTerminal.refreshIfChangedAsync(context)
             }
         }
         terminalLifecycleOwner.lifecycle.addObserver(observer)
@@ -622,7 +622,7 @@ fun LocalTerminalContent(
                                         .width(36.dp)
                                         .height(4.dp)
                                         .clip(RoundedCornerShape(2.dp))
-                                        .background(com.sonic.super.fast.ai.theme.ThemeTerminal.on(Color.White.copy(alpha = 0.35f)))
+                                        .background(com.sonic.`super`.fast.ai.theme.ThemeTerminal.on(Color.White.copy(alpha = 0.35f)))
                                 )
                             }
                         }
@@ -638,14 +638,14 @@ fun LocalTerminalContent(
                                 modifier = Modifier
                                     .size(8.dp)
                                     .clip(CircleShape)
-                                    .background(if (isSessExited) com.sonic.super.fast.ai.theme.AppColors.danger else com.sonic.super.fast.ai.theme.AppColors.success)
+                                    .background(if (isSessExited) com.sonic.`super`.fast.ai.theme.AppColors.danger else com.sonic.`super`.fast.ai.theme.AppColors.success)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = activeTitle,
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = com.sonic.super.fast.ai.theme.ThemeTerminal.on(Color.White),
+                                color = com.sonic.`super`.fast.ai.theme.ThemeTerminal.on(Color.White),
                                 maxLines = 1,
                                 modifier = Modifier.weight(1f)
                             )
@@ -658,7 +658,7 @@ fun LocalTerminalContent(
                                     Icon(
                                         imageVector = if (isMaximized) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
                                         contentDescription = if (isMaximized) L.components.localTerminal.minimizeRestore else L.components.localTerminal.maximize,
-                                        tint = com.sonic.super.fast.ai.theme.ThemeTerminal.on(Color.LightGray, 0.7f),
+                                        tint = com.sonic.`super`.fast.ai.theme.ThemeTerminal.on(Color.LightGray, 0.7f),
                                         modifier = Modifier.size(20.dp)
                                     )
                                 }
@@ -673,7 +673,7 @@ fun LocalTerminalContent(
                                     Icon(
                                         imageVector = Icons.Default.Refresh,
                                         contentDescription = L.common.retry,
-                                        tint = com.sonic.super.fast.ai.theme.AppColors.success,
+                                        tint = com.sonic.`super`.fast.ai.theme.AppColors.success,
                                         modifier = Modifier.size(18.dp)
                                     )
                                 }
@@ -687,14 +687,14 @@ fun LocalTerminalContent(
                                 Icon(
                                     imageVector = Icons.Default.Close,
                                     contentDescription = L.common.close,
-                                    tint = com.sonic.super.fast.ai.theme.ThemeTerminal.on(Color.White),
+                                    tint = com.sonic.`super`.fast.ai.theme.ThemeTerminal.on(Color.White),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
                         }
                     }
                 }
-                HorizontalDivider(color = if (com.sonic.super.fast.ai.theme.ThemeTerminal.useAppTheme) com.sonic.super.fast.ai.theme.ThemeTerminal.on(com.sonic.super.fast.ai.theme.AppColors.editorText.copy(alpha = 0.1f)) else Color.White.copy(alpha = 0.1f), thickness = 0.5.dp)
+                HorizontalDivider(color = if (com.sonic.`super`.fast.ai.theme.ThemeTerminal.useAppTheme) com.sonic.`super`.fast.ai.theme.ThemeTerminal.on(com.sonic.`super`.fast.ai.theme.AppColors.editorText.copy(alpha = 0.1f)) else Color.White.copy(alpha = 0.1f), thickness = 0.5.dp)
             }
 
             // NATIVE TERMUX TERMINAL VIEW (Full Screen, spans from the very top pixel)
@@ -711,7 +711,7 @@ fun LocalTerminalContent(
                     .clipToBounds()
                     // the theme's wallpaper (or the user's picture) behind the terminal's text, more faded than in the
                     // chat; plain for a run's terminal and when Settings → Terminal turns it off (TEST, see ThemeExtras)
-                    .then(if (customSession == null && com.sonic.super.fast.ai.theme.ThemeTerminal.useAppTheme) Modifier.terminalWallpaper(backgroundColor) else Modifier.background(backgroundColor))
+                    .then(if (customSession == null && com.sonic.`super`.fast.ai.theme.ThemeTerminal.useAppTheme) Modifier.terminalWallpaper(backgroundColor) else Modifier.background(backgroundColor))
                     .padding(horizontal = 4.dp)
             ) {
                 key(activeSession.id) {
@@ -1023,9 +1023,9 @@ fun LocalTerminalContent(
                     .align(Alignment.TopCenter)
                     .background(
                         Brush.verticalGradient(
-                            0.0f to com.sonic.super.fast.ai.theme.ThemeTerminal.bg.copy(alpha = 0.85f),
-                            0.7f to com.sonic.super.fast.ai.theme.ThemeTerminal.bg.copy(alpha = 0.53f),
-                            1.0f to com.sonic.super.fast.ai.theme.ThemeTerminal.bg.copy(alpha = 0f)
+                            0.0f to com.sonic.`super`.fast.ai.theme.ThemeTerminal.bg.copy(alpha = 0.85f),
+                            0.7f to com.sonic.`super`.fast.ai.theme.ThemeTerminal.bg.copy(alpha = 0.53f),
+                            1.0f to com.sonic.`super`.fast.ai.theme.ThemeTerminal.bg.copy(alpha = 0f)
                         )
                     )
             )
@@ -1071,7 +1071,7 @@ fun LocalTerminalContent(
                             dismissOnClickOutside = true,
                             dismissOnBackPress = true
                         ),
-                        modifier = Modifier.background(com.sonic.super.fast.ai.theme.AppColors.editorPanel)
+                        modifier = Modifier.background(com.sonic.`super`.fast.ai.theme.AppColors.editorPanel)
                     ) {
                         sessions.forEach { sess ->
                             val isSelected = sess.id == activeSession.id
@@ -1087,7 +1087,7 @@ fun LocalTerminalContent(
                                             modifier = Modifier
                                                 .size(6.dp)
                                                 .clip(CircleShape)
-                                                .background(if (sessExited) com.sonic.super.fast.ai.theme.AppColors.danger else QuotaGreen)
+                                                .background(if (sessExited) com.sonic.`super`.fast.ai.theme.AppColors.danger else QuotaGreen)
                                         )
                                         Spacer(modifier = Modifier.width(8.dp))
                                         Text(
@@ -1120,7 +1120,7 @@ fun LocalTerminalContent(
                             )
                         }
 
-                        HorizontalDivider(thickness = 0.5.dp, color = com.sonic.super.fast.ai.theme.AppColors.editorText.copy(alpha = 0.2f))
+                        HorizontalDivider(thickness = 0.5.dp, color = com.sonic.`super`.fast.ai.theme.AppColors.editorText.copy(alpha = 0.2f))
 
                         Surface(
                             color = Color.Transparent,
@@ -1157,7 +1157,7 @@ fun LocalTerminalContent(
                                     )
                                     Text(
                                         text = L.components.localTerminal.longPressToForceBashShell,
-                                        color = com.sonic.super.fast.ai.theme.AppColors.editorText.copy(alpha = 0.53f),
+                                        color = com.sonic.`super`.fast.ai.theme.AppColors.editorText.copy(alpha = 0.53f),
                                         fontSize = 10.sp
                                     )
                                 }
@@ -1225,20 +1225,20 @@ fun LocalTerminalContent(
             AlertDialog(
                 onDismissRequest = { sessionToClose = null },
                 shape = RoundedCornerShape(18.dp),
-                containerColor = com.sonic.super.fast.ai.theme.AppColors.editorBg,
+                containerColor = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
                             modifier = Modifier
                                 .size(32.dp)
                                 .clip(CircleShape)
-                                .background(com.sonic.super.fast.ai.theme.AppColors.danger.copy(alpha = 0.13f)),
+                                .background(com.sonic.`super`.fast.ai.theme.AppColors.danger.copy(alpha = 0.13f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
                                 contentDescription = null,
-                                tint = com.sonic.super.fast.ai.theme.AppColors.danger,
+                                tint = com.sonic.`super`.fast.ai.theme.AppColors.danger,
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -1255,7 +1255,7 @@ fun LocalTerminalContent(
                     Text(
                         text = L.components.localTerminal.areYouSureYouWantTo(sessTitle),
                         fontSize = 13.sp,
-                        color = com.sonic.super.fast.ai.theme.AppColors.editorText,
+                        color = com.sonic.`super`.fast.ai.theme.AppColors.editorText,
                         lineHeight = 18.sp
                     )
                 },
@@ -1266,7 +1266,7 @@ fun LocalTerminalContent(
                             sessionToClose = null
                             LocalTerminalManager.closeSession(idToClose)
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = com.sonic.super.fast.ai.theme.AppColors.danger),
+                        colors = ButtonDefaults.buttonColors(containerColor = com.sonic.`super`.fast.ai.theme.AppColors.danger),
                         shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
                     ) {
@@ -1399,7 +1399,7 @@ internal fun ExtraKey(
 
     val backgroundColor = when {
         showingPopup -> ClaudeTerracotta.copy(alpha = 0.45f)
-        isPressed -> com.sonic.super.fast.ai.theme.AppColors.editorLine
+        isPressed -> com.sonic.`super`.fast.ai.theme.AppColors.editorLine
         isLocked -> ClaudeTerracotta.copy(alpha = 0.5f)
         isActive -> ClaudeTerracotta.copy(alpha = 0.25f)
         else -> Color.Transparent
@@ -1410,7 +1410,7 @@ internal fun ExtraKey(
         isLocked -> Color.White
         isActive -> ClaudeTerracotta
         // Termux: white keys on its black bar; a light terminal: the terminal's own (dark) text color
-        else -> com.sonic.super.fast.ai.theme.ThemeTerminal.on(Color.White)
+        else -> com.sonic.`super`.fast.ai.theme.ThemeTerminal.on(Color.White)
     }
 
     val border = when {
@@ -1489,8 +1489,8 @@ private fun TerminalTextInputBox(
         modifier = Modifier
             .fillMaxSize()
             .clip(shape)
-            .background(com.sonic.super.fast.ai.theme.AppColors.editorPanel)
-            .border(1.dp, com.sonic.super.fast.ai.theme.AppColors.editorText.copy(alpha = 0.18f), shape)
+            .background(com.sonic.`super`.fast.ai.theme.AppColors.editorPanel)
+            .border(1.dp, com.sonic.`super`.fast.ai.theme.AppColors.editorText.copy(alpha = 0.18f), shape)
             .padding(start = 12.dp, end = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -1498,7 +1498,7 @@ private fun TerminalTextInputBox(
             if (value.text.isEmpty()) {
                 Text(
                     text = L.components.localTerminal.typeHereEnterPutsItIn,
-                    color = com.sonic.super.fast.ai.theme.AppColors.editorText.copy(alpha = 0.45f),
+                    color = com.sonic.`super`.fast.ai.theme.AppColors.editorText.copy(alpha = 0.45f),
                     fontSize = 13.sp,
                     maxLines = 1
                 )

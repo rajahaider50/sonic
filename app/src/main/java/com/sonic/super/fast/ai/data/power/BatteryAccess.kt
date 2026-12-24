@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.power
+package com.sonic.`super`.fast.ai.data.power
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context

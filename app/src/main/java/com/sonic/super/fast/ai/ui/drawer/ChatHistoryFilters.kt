@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.ui.drawer
+package com.sonic.`super`.fast.ai.ui.drawer
 
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.ModernUi
-import com.sonic.super.fast.ai.ui.components.*
-import com.sonic.super.fast.ai.ui.jarvis.JarvisBotIcon
-import com.sonic.super.fast.ai.ui.teams.TeamsEmblemIcon
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.ModernUi
+import com.sonic.`super`.fast.ai.ui.components.*
+import com.sonic.`super`.fast.ai.ui.jarvis.JarvisBotIcon
+import com.sonic.`super`.fast.ai.ui.teams.TeamsEmblemIcon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -83,12 +83,12 @@ internal fun ChatHistoryFilters(
             }
             if (jarvisEnabled) {
                 FilterOption(L.common.jarvis, source == HistorySource.Jarvis, { select(HistorySource.Jarvis) }) {
-                    JarvisBotIcon(20.dp, if (mono) ink else com.sonic.super.fast.ai.ui.jarvis.Cyan, jarvisTint(mono))
+                    JarvisBotIcon(20.dp, if (mono) ink else com.sonic.`super`.fast.ai.ui.jarvis.Cyan, jarvisTint(mono))
                 }
             }
             if (teamsEnabled) {
                 FilterOption(L.common.teams, source == HistorySource.Teams, { select(HistorySource.Teams) }) {
-                    TeamsEmblemIcon(20.dp, if (mono) ink else com.sonic.super.fast.ai.ui.teams.TeamsAccent)
+                    TeamsEmblemIcon(20.dp, if (mono) ink else com.sonic.`super`.fast.ai.ui.teams.TeamsAccent)
                 }
             }
             ChatMenuDivider()
@@ -153,7 +153,7 @@ private fun FilterTitle(
             fontWeight = FontWeight.Medium, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis
         )
         Icon(rememberSymbolPainter(MiuixIcons.Symbol.ExpandList), null, Modifier.padding(start = 4.dp).size(16.dp), tint = color)
-        if (unread) Spacer(Modifier.size(6.dp).background(com.sonic.super.fast.ai.ui.teams.TeamsAccent, CircleShape))
+        if (unread) Spacer(Modifier.size(6.dp).background(com.sonic.`super`.fast.ai.ui.teams.TeamsAccent, CircleShape))
     }
     ChatDropdownMenu(
         anchor = anchor, expanded = open, kind = ChatMenuKind.History,

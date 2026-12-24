@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.remote.inspector
+package com.sonic.`super`.fast.ai.data.remote.inspector
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

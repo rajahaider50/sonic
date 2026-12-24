@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.vscreen
+package com.sonic.`super`.fast.ai.ui.vscreen
 
 import android.content.Intent
 import android.os.Build
@@ -27,15 +27,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.vscreen.VScreen
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.ui.settings.Amber
-import com.sonic.super.fast.ai.ui.settings.Hint
-import com.sonic.super.fast.ai.ui.settings.StepCard
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchDependency
+import com.sonic.`super`.fast.ai.data.vscreen.VScreen
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.ui.settings.Amber
+import com.sonic.`super`.fast.ai.ui.settings.Hint
+import com.sonic.`super`.fast.ai.ui.settings.StepCard
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
 

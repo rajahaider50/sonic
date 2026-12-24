@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.ide
+package com.sonic.`super`.fast.ai.ui.ide
 
 import android.util.Log
 import io.github.rosemoe.sora.lang.EmptyLanguage

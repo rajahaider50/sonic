@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
-import com.sonic.super.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
 import androidx.compose.foundation.OverscrollEffect
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer

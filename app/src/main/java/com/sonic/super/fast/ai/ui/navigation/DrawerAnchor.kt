@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.navigation
+package com.sonic.`super`.fast.ai.ui.navigation
 
-import com.sonic.super.fast.ai.ui.drawer.HistoryPaneState
+import com.sonic.`super`.fast.ai.ui.drawer.HistoryPaneState
 
 /** In-memory position only. Do not keep list snapshots or save history search text in the Bundle. */
 internal class DrawerAnchor(pane: HistoryPaneState) {

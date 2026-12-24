@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.data.teams.health
+package com.sonic.`super`.fast.ai.data.teams.health
 
-import com.sonic.super.fast.ai.data.agent.codex.CodexState
-import com.sonic.super.fast.ai.data.agent.codex.codexProviderOf
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexState
+import com.sonic.`super`.fast.ai.data.agent.codex.codexProviderOf
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
 
 /**
  * Can this member work right now? (docs/teams/02-runtime.md § Health). Read from the agents' own states, so it costs
@@ -33,12 +33,12 @@ object MemberHealth {
         val name = agentName(agent)
         if (agent == AgentKind.LOCAL) return Status(false, "On-device chats can't be team members", Fix.NONE)
         if (agent !in vm.enabledAgents.value) return Status(false, "$name is turned off", Fix.TURN_ON_AGENT)
-        if (!dm) com.sonic.super.fast.ai.data.teams.TeamCore.blockedReason(m.id)?.let { why -> return Status(false, why, Fix.PICK_MODEL) }
+        if (!dm) com.sonic.`super`.fast.ai.data.teams.TeamCore.blockedReason(m.id)?.let { why -> return Status(false, why, Fix.PICK_MODEL) }
         when (agent) {
             AgentKind.CLAUDE -> {
                 val st = vm.claudeAccount.state.value
-                if (st.isBlocking) return Status(false, st.label, if (st == com.sonic.super.fast.ai.data.agent.claude.ClaudeStatus.NOT_INSTALLED) Fix.INSTALL else Fix.OPEN_TROUBLESHOOT)
-                if (st == com.sonic.super.fast.ai.data.agent.claude.ClaudeStatus.SIGNED_OUT) return Status(false, "Signed out of Claude", Fix.SIGN_IN)
+                if (st.isBlocking) return Status(false, st.label, if (st == com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus.NOT_INSTALLED) Fix.INSTALL else Fix.OPEN_TROUBLESHOOT)
+                if (st == com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus.SIGNED_OUT) return Status(false, "Signed out of Claude", Fix.SIGN_IN)
             }
             // signed out of ChatGPT is checked below, once the model is known (a custom provider's model still works)
             AgentKind.CODEX -> vm.codexBackend.state.value.let { if (it.isBlocking && it != CodexState.SIGNED_OUT) return Status(false, "Codex: ${it.label}", fixOf(it.label)) }

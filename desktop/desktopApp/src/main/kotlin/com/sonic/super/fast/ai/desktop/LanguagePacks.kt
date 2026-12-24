@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.desktop
+package com.sonic.`super`.fast.ai.desktop
 
-import com.sonic.super.fast.ai.build.StrictJson
-import com.sonic.super.fast.ai.desktop.profile.DesktopRoots
-import com.sonic.super.fast.ai.i18n.I18n
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.i18n.ProtectedTexts
+import com.sonic.`super`.fast.ai.build.StrictJson
+import com.sonic.`super`.fast.ai.desktop.profile.DesktopRoots
+import com.sonic.`super`.fast.ai.i18n.I18n
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.ProtectedTexts
 import com.ibm.icu.text.PluralRules
 import com.ibm.icu.util.ULocale
 import java.io.InputStream

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.agents
+package com.sonic.`super`.fast.ai.ui.agents
 
 import kotlinx.serialization.Serializable
 import org.json.JSONObject

@@ -1,16 +1,16 @@
-package com.sonic.super.fast.ai.ui.settings.connections
+package com.sonic.`super`.fast.ai.ui.settings.connections
 
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.navigation.*
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.navigation.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.runtime.*
-import com.sonic.super.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
 import android.content.Context
 import android.widget.Toast
-import com.sonic.super.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.runtime.mutableIntStateOf
@@ -49,13 +49,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.RemoteServerManager
-import com.sonic.super.fast.ai.data.ssh.SshSessionFactory
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.RemoteServerManager
+import com.sonic.`super`.fast.ai.data.ssh.SshSessionFactory
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.isActive
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 @Composable
 internal fun ServerDraft.Ssh() {
@@ -64,7 +64,7 @@ internal fun ServerDraft.Ssh() {
     var pinVersion by remember { mutableIntStateOf(0) }
     var forget by remember { mutableStateOf(false) }
     val subtle = MaterialTheme.colorScheme.onSurfaceVariant
-    com.sonic.super.fast.ai.ui.settings.search.searchDependency(sshKey.isBlank(), "settings.serversSettings.privateKeyRecommended",
+    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(sshKey.isBlank(), "settings.serversSettings.privateKeyRecommended",
         L.settings.serversSettings.privateKeyRecommended) { it == "settings.serversSettings.keyPassphraseIfItHasOne" }
     val keyPicker = rememberFilePickerLauncher(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -276,7 +276,7 @@ internal fun ServerDraft.Addresses(isBridgeOnline: Boolean, isServerOnline: Bool
             modifier = Modifier.searchableSetting(SettingsSection.SERVER_ADDRESSES, L.settings.serversSettings.ideBridgeAddress).invalidField("bridgeText").fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri)
         )
-        if (!dirty) com.sonic.super.fast.ai.ui.agents.BridgeVersionLine(Modifier)
+        if (!dirty) com.sonic.`super`.fast.ai.ui.agents.BridgeVersionLine(Modifier)
         StatusLine(if (isTestingBridge) null else if (bridgeTestStatus != null) bridgeSucceeded else if (!dirty) isBridgeOnline else null, L.settings.serversSettings.bridge, AuthPreferences.normalizeServerUrl(bridgeText, BuildConfig.BRIDGE_PORT) ?: L.settings.serversSettings.invalidAddress)
         bridgeTestStatus?.let { Text(it, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = if (bridgeSucceeded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 4.dp)) }
         OutlinedButton(

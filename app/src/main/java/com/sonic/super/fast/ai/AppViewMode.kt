@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai
+package com.sonic.`super`.fast.ai
 
 /**
  * Top-level window pane destinations.

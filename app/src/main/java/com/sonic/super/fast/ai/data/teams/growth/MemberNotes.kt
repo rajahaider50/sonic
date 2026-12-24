@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.teams.growth
+package com.sonic.`super`.fast.ai.data.teams.growth
 
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.mcp.TeamTools
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.mcp.TeamTools
 import org.json.JSONObject
 import java.io.File
 

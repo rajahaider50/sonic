@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.desktop.render
+package com.sonic.`super`.fast.ai.desktop.render
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.theme.ChatMono
-import com.sonic.super.fast.ai.ui.components.FileLinkHandler
-import com.sonic.super.fast.ai.ui.components.SafeLinkPolicy
-import com.sonic.super.fast.ai.ui.components.ScopedFileLinkRouter
-import com.sonic.super.fast.ai.ui.components.ScopedFileRoute
-import com.sonic.super.fast.ai.ui.foundation.LocalUiSelectionHost
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.theme.ChatMono
+import com.sonic.`super`.fast.ai.ui.components.FileLinkHandler
+import com.sonic.`super`.fast.ai.ui.components.SafeLinkPolicy
+import com.sonic.`super`.fast.ai.ui.components.ScopedFileLinkRouter
+import com.sonic.`super`.fast.ai.ui.components.ScopedFileRoute
+import com.sonic.`super`.fast.ai.ui.foundation.LocalUiSelectionHost
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*

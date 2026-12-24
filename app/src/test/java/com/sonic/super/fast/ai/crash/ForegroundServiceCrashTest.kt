@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.crash
+package com.sonic.`super`.fast.ai.crash
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

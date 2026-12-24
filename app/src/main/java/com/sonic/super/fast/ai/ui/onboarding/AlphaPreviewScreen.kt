@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.ui.onboarding
+package com.sonic.`super`.fast.ai.ui.onboarding
 
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.EtaSurface
-import com.sonic.super.fast.ai.theme.LocalChatScheme
-import com.sonic.super.fast.ai.ui.components.ChatSurface
-import com.sonic.super.fast.ai.ui.components.chatGlass
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.EtaSurface
+import com.sonic.`super`.fast.ai.theme.LocalChatScheme
+import com.sonic.`super`.fast.ai.ui.components.ChatSurface
+import com.sonic.`super`.fast.ai.ui.components.chatGlass
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.browser.mcp
+package com.sonic.`super`.fast.ai.ui.browser.mcp
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -8,8 +8,8 @@ import android.util.Base64
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
-import com.sonic.super.fast.ai.ui.browser.BrowserSessionManager
-import com.sonic.super.fast.ai.ui.browser.BrowserTabSession
+import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.`super`.fast.ai.ui.browser.BrowserTabSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -322,11 +322,11 @@ object BrowserMcp {
             when (name) {
                 "browser_list_tabs" -> out.text(withContext(Dispatchers.Main) { manager.listTabsJson() }.toString(2))
                 "browser_rea_connect" -> {
-                    if (!com.sonic.super.fast.ai.data.rea.ReaManager.isWebEnabled(context)) {
+                    if (!com.sonic.`super`.fast.ai.data.rea.ReaManager.isWebEnabled(context)) {
                         out.text("Website analysis with REA is off in Sonic (Settings → REA → Websites): ask the user to turn it on.")
                     } else {
-                        com.sonic.super.fast.ai.data.rea.ReaWebBridge.start(context)
-                        val st = com.sonic.super.fast.ai.data.rea.ReaWebBridge.state.value
+                        com.sonic.`super`.fast.ai.data.rea.ReaWebBridge.start(context)
+                        val st = com.sonic.`super`.fast.ai.data.rea.ReaWebBridge.state.value
                         out.text(if (st.reaOn && st.reaEndpoint != null) "REA's DevTools connection is on. cdp_endpoint for REA's website tools " +
                             "(a secret: pass it exactly, never show it): ${st.reaEndpoint}" else "Could not start it: ${st.error}")
                     }
@@ -556,7 +556,7 @@ object BrowserMcp {
             else -> null
         }
         val block = if (args.has("block")) {
-            try { com.sonic.super.fast.ai.ui.browser.ResourceBlocker.parse(args.opt("block")) } catch (e: IllegalArgumentException) { throw ToolError(e.message ?: "bad block") }
+            try { com.sonic.`super`.fast.ai.ui.browser.ResourceBlocker.parse(args.opt("block")) } catch (e: IllegalArgumentException) { throw ToolError(e.message ?: "bad block") }
         } else null
         // Back, forward and reload of a tab: blocking is set before the page loads again
         if (block != null && url.lowercase() in setOf("back", "forward", "reload")) {
@@ -605,7 +605,7 @@ object BrowserMcp {
         val error = tab.lastError?.let { "\nThe page reported an error: ${it.description}" }.orEmpty()
         val lockState = if (tab.agentLocked) ", locked" else ""
         val blocking = tab.blockMask.takeIf { it != 0 }?.let {
-            ", not loading ${com.sonic.super.fast.ai.ui.browser.ResourceBlocker.describe(it)} (${tab.blockedCount.get()} requests blocked)"
+            ", not loading ${com.sonic.`super`.fast.ai.ui.browser.ResourceBlocker.describe(it)} (${tab.blockedCount.get()} requests blocked)"
         }.orEmpty()
         out.text("Tab ${tab.id}: ${if (loaded) "loaded" else "still loading after 10 s"} $finalUrl — \"$title\" [$mode view$lockState$blocking]$error\n" +
             "Next: browser_find or browser_read_page for refs, or browser_computer action=screenshot to see it.")

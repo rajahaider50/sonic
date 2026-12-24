@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.jarvis
+package com.sonic.`super`.fast.ai.ui.jarvis
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -53,11 +53,11 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.jarvis.JarvisController
-import com.sonic.super.fast.ai.data.jarvis.JarvisPreferences
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisController
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
 
 /** The switches that can sit in the Jarvis panel's quick row (pinned in the quick settings sheet). */
 enum class QuickSwitch(val id: String, private val titleText: () -> String) {

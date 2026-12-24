@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.agent
+package com.sonic.`super`.fast.ai.data.agent
 
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -15,10 +15,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.local.LocalPtySession
-import com.sonic.super.fast.ai.data.rea.ReaManager
-import com.sonic.super.fast.ai.ui.components.LocalTerminalContent
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.local.LocalPtySession
+import com.sonic.`super`.fast.ai.data.rea.ReaManager
+import com.sonic.`super`.fast.ai.ui.components.LocalTerminalContent
+import com.sonic.`super`.fast.ai.i18n.L
 
 // The terminal emulator can own only one view at a time, including across Settings windows.
 private var terminalOwner by mutableStateOf<Any?>(null)
@@ -33,7 +33,7 @@ fun ReaTerminalDialog(session: LocalPtySession, state: ReaManager.State, onDismi
     var valid by remember(session) { mutableStateOf(true) }
     LaunchedEffect(session) {
         while (true) {
-            if (!com.sonic.super.fast.ai.data.rea.ReaSetupTerminal.matchesRuntime(session)) {
+            if (!com.sonic.`super`.fast.ai.data.rea.ReaSetupTerminal.matchesRuntime(session)) {
                 valid = false
                 onDismiss()
                 break

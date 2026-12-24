@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.teams.mcp
+package com.sonic.`super`.fast.ai.data.teams.mcp
 
-import com.sonic.super.fast.ai.data.teams.Access
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.data.teams.Access
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -132,25 +132,25 @@ object TeamAdminTools {
             }
             "team_admin_task_create" -> {
                 val chat = a.optString("chat").takeIf { it.isNotBlank() }?.let { chatOf(it)?.id }
-                com.sonic.super.fast.ai.data.teams.tasks.TaskEngine.create(com.sonic.super.fast.ai.data.teams.tasks.TaskEngine.NewTask(requester = "user", requesterSession = null,
+                com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine.create(com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine.NewTask(requester = "user", requesterSession = null,
                     to = a.optString("to"), title = a.optString("title"), brief = a.optString("brief"),
                     doneWhen = a.optString("done_when").takeIf { it.isNotBlank() }, reviewer = a.optString("reviewer").takeIf { it.isNotBlank() },
                     cardChat = chat, userWords = a.optString("brief")))
-                    .fold({ TeamTools.text("Task #${it.num} (${it.id}) given to ${com.sonic.super.fast.ai.data.teams.tasks.TaskEngine.nameOf(it.owner)}.") },
+                    .fold({ TeamTools.text("Task #${it.num} (${it.id}) given to ${com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine.nameOf(it.owner)}.") },
                         { TeamTools.refuse(it.message ?: "failed") })
             }
             "team_admin_tasks" -> TeamTools.text(JSONArray().apply {
                 TeamCore.db.tasks().sortedBy { it.num }.forEach { t ->
-                    put(JSONObject().put("num", t.num).put("title", t.title).put("owner", com.sonic.super.fast.ai.data.teams.tasks.TaskEngine.nameOf(t.owner))
-                        .put("requester", com.sonic.super.fast.ai.data.teams.tasks.TaskEngine.nameOf(t.requester)).put("parent", t.parent?.let { p -> TeamCore.db.task(p)?.num } ?: JSONObject.NULL)
-                        .put("needs", JSONArray(t.needs.mapNotNull { TeamCore.db.task(it)?.num })).put("reviewer", t.reviewer?.let { com.sonic.super.fast.ai.data.teams.tasks.TaskEngine.nameOf(it) } ?: JSONObject.NULL)
+                    put(JSONObject().put("num", t.num).put("title", t.title).put("owner", com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine.nameOf(t.owner))
+                        .put("requester", com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine.nameOf(t.requester)).put("parent", t.parent?.let { p -> TeamCore.db.task(p)?.num } ?: JSONObject.NULL)
+                        .put("needs", JSONArray(t.needs.mapNotNull { TeamCore.db.task(it)?.num })).put("reviewer", t.reviewer?.let { com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine.nameOf(it) } ?: JSONObject.NULL)
                         .put("status", t.status).put("note", t.note).put("attempts", t.attempts).put("rework", t.rework)
                         .put("evidence", t.evidence).put("result", t.result.take(300)))
                 }
             }.toString(2))
             "team_admin_task_do" -> {
                 val t = a.optString("task").removePrefix("#").toIntOrNull()?.let { TeamCore.db.taskByNum(it) } ?: return TeamTools.refuse("No task")
-                val e = com.sonic.super.fast.ai.data.teams.tasks.TaskEngine
+                val e = com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine
                 when (a.optString("action")) {
                     "answer" -> e.answer(t, a.optString("text"), "user")
                     "cancel" -> e.cancel(t.id)
@@ -173,14 +173,14 @@ object TeamAdminTools {
             }.toString(2))
             "team_admin_chat_post" -> {
                 val ch = chatOf(a.optString("chat")) ?: return TeamTools.refuse("No chat ${a.optString("chat")}")
-                com.sonic.super.fast.ai.data.teams.chats.ChatEngine.postUser(ch.id, a.optString("text"))
+                com.sonic.`super`.fast.ai.data.teams.chats.ChatEngine.postUser(ch.id, a.optString("text"))
                 TeamTools.text("Posted in ${ch.title}.")
             }
             "team_admin_chat_read" -> {
                 val ch = chatOf(a.optString("chat")) ?: return TeamTools.refuse("No chat ${a.optString("chat")}")
                 val after = a.optLong("after", 0)
-                TeamTools.text(JSONObject().put("speaking", TeamCore.member(com.sonic.super.fast.ai.data.teams.chats.ChatEngine.speaking.value[ch.id])?.name ?: JSONObject.NULL)
-                    .put("queued", JSONArray(com.sonic.super.fast.ai.data.teams.chats.ChatEngine.queued.value[ch.id].orEmpty()))
+                TeamTools.text(JSONObject().put("speaking", TeamCore.member(com.sonic.`super`.fast.ai.data.teams.chats.ChatEngine.speaking.value[ch.id])?.name ?: JSONObject.NULL)
+                    .put("queued", JSONArray(com.sonic.`super`.fast.ai.data.teams.chats.ChatEngine.queued.value[ch.id].orEmpty()))
                     .put("lines", JSONArray().apply {
                         TeamCore.lines(ch.id).filter { it.seq > after }.forEach { l ->
                             put(JSONObject().put("seq", l.seq).put("who", when (l.speaker) { "user", "core" -> l.speaker; else -> TeamCore.member(l.speaker)?.name ?: l.speaker })
@@ -196,66 +196,66 @@ object TeamAdminTools {
             }
             "team_admin_react" -> {
                 val v = a.optString("value").takeIf { it == "up" || it == "down" }
-                com.sonic.super.fast.ai.data.teams.growth.Growth.react(a.optLong("seq"), v)
+                com.sonic.`super`.fast.ai.data.teams.growth.Growth.react(a.optLong("seq"), v)
                 TeamTools.text("OK")
             }
-            "team_admin_tell_wrong" -> { com.sonic.super.fast.ai.data.teams.growth.Growth.tellWrong(a.optLong("seq"), a.optString("text")); TeamTools.text("OK") }
+            "team_admin_tell_wrong" -> { com.sonic.`super`.fast.ai.data.teams.growth.Growth.tellWrong(a.optLong("seq"), a.optString("text")); TeamTools.text("OK") }
             "team_admin_praise" -> {
                 val m = find(a.optString("member")) ?: return TeamTools.refuse("No member ${a.optString("member")}")
-                com.sonic.super.fast.ai.data.teams.growth.Growth.praise(m.id)
+                com.sonic.`super`.fast.ai.data.teams.growth.Growth.praise(m.id)
                 TeamTools.text("OK")
             }
             "team_admin_feedback" -> {
                 val m = find(a.optString("member")) ?: return TeamTools.refuse("No member ${a.optString("member")}")
-                TeamTools.text(com.sonic.super.fast.ai.data.teams.growth.Growth.pendingFeedback(m.id).joinToString("\n").ifBlank { "(none)" })
+                TeamTools.text(com.sonic.`super`.fast.ai.data.teams.growth.Growth.pendingFeedback(m.id).joinToString("\n").ifBlank { "(none)" })
             }
             "team_admin_growth" -> {
                 val m = find(a.optString("member")) ?: return TeamTools.refuse("No member ${a.optString("member")}")
                 TeamTools.text(JSONObject()
                     .put("history", JSONArray().apply {
-                        com.sonic.super.fast.ai.data.teams.growth.Growth.history(m.id).forEach { g ->
+                        com.sonic.`super`.fast.ai.data.teams.growth.Growth.history(m.id).forEach { g ->
                             put(JSONObject().put("id", g.id).put("file", g.file).put("op", g.op).put("before", g.before ?: JSONObject.NULL)
                                 .put("after", g.after ?: JSONObject.NULL).put("because", g.because ?: JSONObject.NULL).put("undone", g.undoneAt != null))
                         }
                     })
-                    .put("grew", com.sonic.super.fast.ai.data.teams.growth.Growth.grew(m.id))
+                    .put("grew", com.sonic.`super`.fast.ai.data.teams.growth.Growth.grew(m.id))
                     .put("SELF", TeamCore.readFile(m.id, "SELF.md")).put("PEOPLE", TeamCore.readFile(m.id, "PEOPLE.md"))
                     .put("MEMORY", TeamCore.readFile(m.id, "MEMORY.md")).toString(2))
             }
-            "team_admin_undo" -> com.sonic.super.fast.ai.data.teams.growth.Growth.undo(a.optLong("id"))
+            "team_admin_undo" -> com.sonic.`super`.fast.ai.data.teams.growth.Growth.undo(a.optLong("id"))
                 .fold({ TeamTools.text("Undone.") }, { TeamTools.refuse(it.message ?: "failed") })
             "team_admin_reset_growth" -> {
                 val m = find(a.optString("member")) ?: return TeamTools.refuse("No member ${a.optString("member")}")
-                com.sonic.super.fast.ai.data.teams.growth.Growth.resetGrowth(m.id)
+                com.sonic.`super`.fast.ai.data.teams.growth.Growth.resetGrowth(m.id)
                 TeamTools.text("OK")
             }
             "team_admin_needs" -> TeamTools.text(JSONArray().apply {
-                com.sonic.super.fast.ai.data.teams.safety.TeamNeeds.items.value.forEach { n ->
+                com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds.items.value.forEach { n ->
                     put(JSONObject().put("id", n.id).put("kind", n.kind).put("member", TeamCore.member(n.memberId)?.name ?: JSONObject.NULL)
                         .put("text", n.text).put("why", n.why))
                 }
             }.toString(2))
             "team_admin_need_do" -> {
-                val n = com.sonic.super.fast.ai.data.teams.safety.TeamNeeds.items.value.firstOrNull { it.id == a.optString("id") } ?: return TeamTools.refuse("No item")
-                com.sonic.super.fast.ai.data.teams.safety.TeamNeeds.answer(n, a.optString("action"), a.optString("text").takeIf { it.isNotBlank() })
+                val n = com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds.items.value.firstOrNull { it.id == a.optString("id") } ?: return TeamTools.refuse("No item")
+                com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds.answer(n, a.optString("action"), a.optString("text").takeIf { it.isNotBlank() })
                 TeamTools.text("OK")
             }
-            "team_admin_import_memory" -> com.sonic.super.fast.ai.data.teams.growth.Growth.importAgentMemory()
+            "team_admin_import_memory" -> com.sonic.`super`.fast.ai.data.teams.growth.Growth.importAgentMemory()
                 .fold({ TeamTools.text("Imported $it.\n" + TeamCore.files.readYou()) }, { TeamTools.refuse(it.message ?: "failed") })
-            "team_admin_jarvis_teams" -> TeamTools.text(com.sonic.super.fast.ai.data.teams.JarvisTeams.overview())
-            "team_admin_jarvis_send" -> com.sonic.super.fast.ai.data.teams.JarvisTeams.send(a.optString("to"), a.optString("text"),
+            "team_admin_jarvis_teams" -> TeamTools.text(com.sonic.`super`.fast.ai.data.teams.JarvisTeams.overview())
+            "team_admin_jarvis_send" -> com.sonic.`super`.fast.ai.data.teams.JarvisTeams.send(a.optString("to"), a.optString("text"),
                 a.optString("as").ifBlank { "task" } != "message", a.optString("title").ifBlank { null })
                 .fold({ TeamTools.text(it) }, { TeamTools.refuse(it.message ?: "failed") })
             "team_admin_routine_create" -> {
                 val m = find(a.optString("member")) ?: return TeamTools.refuse("No member ${a.optString("member")}")
-                val spec = com.sonic.super.fast.ai.data.teams.timers.RoutineSchedule.fromWords(a.optString("when")) ?: return TeamTools.refuse("Can't read when")
-                com.sonic.super.fast.ai.data.teams.timers.Routines.create(com.sonic.super.fast.ai.data.teams.timers.Routines.Draft(m.id, a.optString("title"), spec,
+                val spec = com.sonic.`super`.fast.ai.data.teams.timers.RoutineSchedule.fromWords(a.optString("when")) ?: return TeamTools.refuse("Can't read when")
+                com.sonic.`super`.fast.ai.data.teams.timers.Routines.create(com.sonic.`super`.fast.ai.data.teams.timers.Routines.Draft(m.id, a.optString("title"), spec,
                     a.optString("instructions"), a.optString("post_to").takeIf { it.isNotBlank() }?.let { chatOf(it)?.id },
                     a.optBoolean("notify"), a.optBoolean("also_at_night")))
                     .fold({ TeamTools.text("Routine ${it.id} \"${it.title}\" ${it.schedule}, next ${java.util.Date(it.nextRunAt)}") }, { TeamTools.refuse(it.message ?: "failed") })
             }
             "team_admin_routines" -> TeamTools.text(JSONArray().apply {
-                com.sonic.super.fast.ai.data.teams.timers.Routines.list().forEach { r ->
+                com.sonic.`super`.fast.ai.data.teams.timers.Routines.list().forEach { r ->
                     put(JSONObject().put("id", r.id).put("title", r.title).put("member", TeamCore.member(r.memberId)?.name).put("schedule", r.schedule)
                         .put("paused", r.paused).put("next", if (r.nextRunAt > 0) java.util.Date(r.nextRunAt).toString() else "none")
                         .put("lastRunAt", if (r.lastRunAt > 0) java.util.Date(r.lastRunAt).toString() else "never")
@@ -264,7 +264,7 @@ object TeamAdminTools {
             }.toString(2))
             "team_admin_routine_do" -> {
                 val id = a.optString("id")
-                val rt = com.sonic.super.fast.ai.data.teams.timers.Routines
+                val rt = com.sonic.`super`.fast.ai.data.teams.timers.Routines
                 when (a.optString("action")) {
                     "run" -> rt.runNow(id).onFailure { return TeamTools.refuse(it.message ?: "failed") }
                     "pause" -> rt.setPaused(id, true)
@@ -275,18 +275,18 @@ object TeamAdminTools {
                 TeamTools.text("OK")
             }
             "team_admin_routine_tick" -> {
-                com.sonic.super.fast.ai.data.teams.timers.Routines.tick(com.sonic.super.fast.ai.data.teams.mail.Scheduler.startedAt)
+                com.sonic.`super`.fast.ai.data.teams.timers.Routines.tick(com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.startedAt)
                 TeamTools.text("OK")
             }
             "team_admin_held" -> {
-                val h = com.sonic.super.fast.ai.data.teams.mail.Scheduler.held.value
+                val h = com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.held.value
                 TeamTools.text(JSONObject().put("count", h.count).put("places", JSONArray(h.places))
-                    .put("startedAt", java.util.Date(com.sonic.super.fast.ai.data.teams.mail.Scheduler.startedAt).toString()).toString(2))
+                    .put("startedAt", java.util.Date(com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.startedAt).toString()).toString(2))
             }
             "team_admin_held_do" -> {
                 when (a.optString("action")) {
-                    "continue" -> com.sonic.super.fast.ai.data.teams.mail.Scheduler.continueHeld()
-                    "drop" -> com.sonic.super.fast.ai.data.teams.mail.Scheduler.dropHeld()
+                    "continue" -> com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.continueHeld()
+                    "drop" -> com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.dropHeld()
                     else -> return TeamTools.refuse("action: continue, drop")
                 }
                 TeamTools.text("OK")
@@ -299,7 +299,7 @@ object TeamAdminTools {
                 if (a.has("morning_at")) co = co.copy(morning = co.morning.copy(at = a.optString("morning_at")))
                 if (a.has("working_at_once")) co = co.copy(workingAtOnce = a.optInt("working_at_once").coerceIn(1, 4))
                 TeamCore.saveCompany(co)
-                TeamTools.text(com.sonic.super.fast.ai.data.teams.TeamJson.encodeToString(com.sonic.super.fast.ai.data.teams.CompanySettings.serializer(), TeamCore.files.readCompany()))
+                TeamTools.text(com.sonic.`super`.fast.ai.data.teams.TeamJson.encodeToString(com.sonic.`super`.fast.ai.data.teams.CompanySettings.serializer(), TeamCore.files.readCompany()))
             }
             else -> TeamTools.refuse("Unknown tool $name")
         }

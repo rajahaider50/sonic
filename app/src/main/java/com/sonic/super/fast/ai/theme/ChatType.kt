@@ -1,6 +1,6 @@
 // Metrics adapted from Mangi-11/Eta 0fbbd4b, MarkdownStyle.kt and EtaFonts.kt,
 // 2026-12-15, GPL-3.0. JetBrains Mono NL is distributed under the SIL OFL.
-package com.sonic.super.fast.ai.theme
+package com.sonic.`super`.fast.ai.theme
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.derivedStateOf

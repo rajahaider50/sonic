@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
-import com.sonic.super.fast.ai.theme.ChatMono
-import com.sonic.super.fast.ai.ui.components.ChatMenuDivider
-import com.sonic.super.fast.ai.ui.components.LocalChatOverlays
-import com.sonic.super.fast.ai.ui.components.LocalChatPage
-import com.sonic.super.fast.ai.ui.components.PickerHeading
-import com.sonic.super.fast.ai.ui.components.rememberChatConfirmation
+import com.sonic.`super`.fast.ai.theme.ChatMono
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuDivider
+import com.sonic.`super`.fast.ai.ui.components.LocalChatOverlays
+import com.sonic.`super`.fast.ai.ui.components.LocalChatPage
+import com.sonic.`super`.fast.ai.ui.components.PickerHeading
+import com.sonic.`super`.fast.ai.ui.components.rememberChatConfirmation
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -64,12 +64,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.remote.SlashCommandItem
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.ui.components.AgyAccent
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.appGlassPanel
+import com.sonic.`super`.fast.ai.data.remote.SlashCommandItem
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.ui.components.AgyAccent
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.appGlassPanel
 
 private data class SlashGroup(val title: String, val icon: ImageVector, val color: Color)
 
@@ -202,7 +202,7 @@ private fun SlashRow(item: SlashCommandItem, group: SlashGroup, query: String, r
             contentAlignment = Alignment.Center
         ) {
             // Custom Sonic plugins carry their icon file in path
-            if (item.type == "plugin" && item.path.isNotBlank()) com.sonic.super.fast.ai.ui.settings.PluginIcon(item.path, 34.dp)
+            if (item.type == "plugin" && item.path.isNotBlank()) com.sonic.`super`.fast.ai.ui.settings.PluginIcon(item.path, 34.dp)
             else Icon(if (item.type == "skill" && item.pluginName == null) Icons.Outlined.AutoAwesome else group.icon, null, tint = group.color, modifier = Modifier.size(18.dp))
         }
         Spacer(Modifier.width(10.dp))

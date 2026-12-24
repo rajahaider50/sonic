@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.codex
+package com.sonic.`super`.fast.ai.ui.codex
 
-import com.sonic.super.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -55,18 +55,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.agent.codex.CodexChatBackend
-import com.sonic.super.fast.ai.data.agent.codex.CodexLimitWindow
-import com.sonic.super.fast.ai.data.agent.codex.CodexPreferences
-import com.sonic.super.fast.ai.data.agent.codex.CodexState
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.components.label
-import com.sonic.super.fast.ai.ui.claude.ClaudeCard
-import com.sonic.super.fast.ai.ui.components.CodexAccent
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexLimitWindow
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexPreferences
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexState
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.components.label
+import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
+import com.sonic.`super`.fast.ai.ui.components.CodexAccent
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 /** The pages of Settings → Codex (each opens from the Codex row list). */
 enum class CodexSettingsPage(private val titleText: () -> String, private val subtitleText: () -> String) {
@@ -107,7 +107,7 @@ fun CodexSettingsScreen(
             Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            com.sonic.super.fast.ai.ui.settings.AgentSkillsPanel(com.sonic.super.fast.ai.domain.model.AgentKind.CODEX)
+            com.sonic.`super`.fast.ai.ui.settings.AgentSkillsPanel(com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX)
         }
         return
     }
@@ -124,18 +124,18 @@ fun CodexSettingsScreen(
     val jobRunning = job?.running == true
     var loading by remember { mutableStateOf(false) }
     var restarting by remember { mutableStateOf(false) }
-    val remote = com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
+    val remote = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
 
     suspend fun reload() {
         loading = true
         backend.refreshStatus()
         loading = false
     }
-    if (page == CodexSettingsPage.ACCOUNT && com.sonic.super.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
+    if (page == CodexSettingsPage.ACCOUNT && com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
         backend.refreshCliJob()
         reload()
     }
-    if (page == CodexSettingsPage.ACCOUNT && com.sonic.super.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(jobRunning) { if (!jobRunning && job != null) reload() }
+    if (page == CodexSettingsPage.ACCOUNT && com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(jobRunning) { if (!jobRunning && job != null) reload() }
 
     fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
 
@@ -143,7 +143,7 @@ fun CodexSettingsScreen(
         Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        if (page == CodexSettingsPage.ACCOUNT) com.sonic.super.fast.ai.ui.settings.agents.AgentTarget(L.common.codex)
+        if (page == CodexSettingsPage.ACCOUNT) com.sonic.`super`.fast.ai.ui.settings.agents.AgentTarget(L.common.codex)
         // ---- CLI (install, update, restart)
         if (page == CodexSettingsPage.ACCOUNT) ClaudeCard(Modifier.searchableSetting(
             SettingsSection.CODEX_PAGE, L.codex.settings.codexCli, hint = L.codex.settings.restartingEndsRepliesThatAreRunning,
@@ -186,9 +186,9 @@ fun CodexSettingsScreen(
                             restarting = true
                             backend.restartServer { err ->
                                 restarting = false
-                                com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
+                                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
                                     err?.let { L.codex.settings.restartFailedValue(it) } ?: L.codex.settings.codexRestarted,
-                                    if (err == null) com.sonic.super.fast.ai.ui.components.ChatToastType.SUCCESS else com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR
+                                    if (err == null) com.sonic.`super`.fast.ai.ui.components.ChatToastType.SUCCESS else com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
                                 )
                             }
                         },
@@ -201,7 +201,7 @@ fun CodexSettingsScreen(
                     CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = CodexAccent)
                 }
             }
-            job?.let { j -> com.sonic.super.fast.ai.ui.settings.agents.AgentJob(j.kind, j.running, j.exit_code, j.log) }
+            job?.let { j -> com.sonic.`super`.fast.ai.ui.settings.agents.AgentJob(j.kind, j.running, j.exit_code, j.log) }
             Text(
                 L.codex.settings.restartingEndsRepliesThatAreRunning,
                 fontSize = 11.sp, lineHeight = 15.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), modifier = Modifier.padding(top = 8.dp)
@@ -217,7 +217,7 @@ fun CodexSettingsScreen(
             val apiKeyAuth = account?.isApiKey == true
             val usingCustomApi = account == null && state.isReadyViaApi(null, providers.any { it.models.isNotEmpty() })
             Row(verticalAlignment = Alignment.CenterVertically) {
-                com.sonic.super.fast.ai.ui.agents.AgentMark(AgentKind.CODEX, size = 40.dp)
+                com.sonic.`super`.fast.ai.ui.agents.AgentMark(AgentKind.CODEX, size = 40.dp)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(L.common.codex, fontWeight = FontWeight.Bold, fontSize = 15.sp)
@@ -301,7 +301,7 @@ fun CodexSettingsScreen(
                 var confirmSignOut by remember { mutableStateOf(false) }
                 OutlinedButton(onClick = { confirmSignOut = true }, shape = RoundedCornerShape(12.dp)) { Text(L.common.signOut) }
                 if (confirmSignOut) {
-                    com.sonic.super.fast.ai.ui.agents.ConfirmSignOutDialog(
+                    com.sonic.`super`.fast.ai.ui.agents.ConfirmSignOutDialog(
                         AgentKind.CODEX.label(), account?.email,
                         onConfirm = { backend.logout() }, onDismiss = { confirmSignOut = false }
                     )
@@ -309,7 +309,7 @@ fun CodexSettingsScreen(
             }
         }
         if (page == CodexSettingsPage.ACCOUNT && status?.installed == true) {
-            com.sonic.super.fast.ai.ui.agents.AgentUninstallCard(
+            com.sonic.`super`.fast.ai.ui.agents.AgentUninstallCard(
                 agentName = L.common.codex,
                 jobRunning = jobRunning,
                 uninstalling = jobRunning && job?.kind == "uninstall",
@@ -326,7 +326,7 @@ fun CodexSettingsScreen(
 
         // ---- usage
         if (page == CodexSettingsPage.USAGE) {
-            if (page == CodexSettingsPage.ACCOUNT && com.sonic.super.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { backend.refreshRateLimits() }
+            if (page == CodexSettingsPage.ACCOUNT && com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { backend.refreshRateLimits() }
             ClaudeCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
@@ -364,7 +364,7 @@ fun CodexSettingsScreen(
                 fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
             Spacer(Modifier.height(8.dp))
             CodexPreferences.MODES.forEach { m ->
-                com.sonic.super.fast.ai.ui.claude.PickerOption(
+                com.sonic.`super`.fast.ai.ui.claude.PickerOption(
                     title = codexModeLabel(m),
                     description = codexModeDescription(m),
                     color = codexModeColor(m),

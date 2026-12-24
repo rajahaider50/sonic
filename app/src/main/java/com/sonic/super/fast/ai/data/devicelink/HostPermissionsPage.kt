@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.devicelink
+package com.sonic.`super`.fast.ai.data.devicelink
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicText

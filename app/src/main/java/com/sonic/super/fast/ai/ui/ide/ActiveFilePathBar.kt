@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.ide
+package com.sonic.`super`.fast.ai.ui.ide
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -34,13 +34,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.daemon.OpenTab
-import com.sonic.super.fast.ai.data.files.FileExplorerApi
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
-import com.sonic.super.fast.ai.ui.components.rememberTalkBackOn
+import com.sonic.`super`.fast.ai.data.daemon.OpenTab
+import com.sonic.`super`.fast.ai.data.files.FileExplorerApi
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

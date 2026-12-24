@@ -1,10 +1,10 @@
 // Paging and bottom sentinel compared with Mangi-11/Eta 0fbbd4b, AgentChatBody.kt
 // and ChatHistoryPaging.kt (GPL-3.0). Desktop keeps native wheel and selection handling.
-package com.sonic.super.fast.ai.desktop.shell
+package com.sonic.`super`.fast.ai.desktop.shell
 
-import com.sonic.super.fast.ai.desktop.render.DesktopBlockUiState
-import com.sonic.super.fast.ai.ui.chat.*
-import com.sonic.super.fast.ai.ui.foundation.LocalUiSelectionHost
+import com.sonic.`super`.fast.ai.desktop.render.DesktopBlockUiState
+import com.sonic.`super`.fast.ai.ui.chat.*
+import com.sonic.`super`.fast.ai.ui.foundation.LocalUiSelectionHost
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.*

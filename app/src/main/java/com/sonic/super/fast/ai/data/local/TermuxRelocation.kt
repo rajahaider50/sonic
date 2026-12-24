@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.local
+package com.sonic.`super`.fast.ai.data.local
 
 import android.content.Context
 import android.system.Os
@@ -12,7 +12,7 @@ import java.io.ByteArrayOutputStream
  * Runs Termux packages in the Native system without proot and without rebuilding them. Termux packages are built
  * for /data/data/com.termux; this app rewrites package paths and text content to its own package name.
  * Binary archives are skipped, while ordinary files are rewritten with a length-independent transform. Termux scripts then
- * call this app's components by the rewritten names (com.sonic.super.fast.ai/com.sonic.super.fast.ai.app.TermuxService, ...), which the
+ * call this app's components by the rewritten names (com.sonic.`super`.fast.ai/com.sonic.`super`.fast.ai.app.TermuxService, ...), which the
  * manifest declares.
  *
  * - The bootstrap, a rootfs or a restored backup: [relocateTree] after it is extracted. In the home folder only paths
@@ -27,8 +27,8 @@ object TermuxRelocation {
     const val TERMUX_PACKAGE = "com.termux"
 
     /**
-     * The release app's package name. A rootfs or backup made by it holds /data/data/com.sonic.super.fast.ai paths instead of
-     * com.termux ones; a debug install (com.sonic.super.fast.ai) rewrites those paths too ([relocateTree] with releasePaths).
+     * The release app's package name. A rootfs or backup made by it holds /data/data/com.sonic.`super`.fast.ai paths instead of
+     * com.termux ones; a debug install (com.sonic.`super`.fast.ai) rewrites those paths too ([relocateTree] with releasePaths).
      */
     private const val RELEASE_PACKAGE = "com.sonic.super.fast.ai"
 
@@ -39,7 +39,7 @@ object TermuxRelocation {
      * "com.termux" followed by one of these stays: names inside Java code (in skipped zip files) that keep their Java
      * package. termux-am's `am` script starts com.termux.termuxam.Am from am.apk. termux-x11's scripts start
      * com.termux.x11.Loader from loader.apk and send its app actions (com.termux.x11.CHANGE_PREFERENCE): Sonic's
-     * Termux:X11 (com.sonic.super.fast.ai.x11) keeps those Java names. "com.termux.x11" as the app's package name (followed by
+     * Termux:X11 (com.sonic.`super`.fast.ai.x11) keeps those Java names. "com.termux.x11" as the app's package name (followed by
      * anything else) is still rewritten.
      */
     private val KEPT_SUFFIXES: List<ByteArray> = listOf(".termuxam", ".x11.").map { it.toByteArray(Charsets.US_ASCII) }
@@ -64,9 +64,9 @@ object TermuxRelocation {
     /**
      * Rewrites every file and symlink under [root]. With [pathsOnly], only a "com.termux" right after a "/" is rewritten
      * (/data/data/com.termux/…, /data/user/0/com.termux/…), for folders of the user's own files.
-     * With [releasePaths], when [newPackage] isn't the release one, an "com.sonic.super.fast.ai" right after a "/" is rewritten too, in
+     * With [releasePaths], when [newPackage] isn't the release one, an "com.sonic.`super`.fast.ai" right after a "/" is rewritten too, in
      * the same pass (a rootfs or backup made by the release app, installed in debug). Only paths: Java names
-     * (com.sonic.super.fast.ai.app.TermuxService, ...) stay.
+     * (com.sonic.`super`.fast.ai.app.TermuxService, ...) stay.
      */
     fun relocateTree(
         root: File,
@@ -138,7 +138,7 @@ object TermuxRelocation {
     /**
      * [bytes] with every "com.termux" replaced by [newPackage], except those followed by a [KEPT_SUFFIXES] entry and,
      * with [pathsOnly], those not right after a "/". With [releasePaths] (and [newPackage] not the release one), every
-     * "com.sonic.super.fast.ai" right after a "/" too.
+     * "com.sonic.`super`.fast.ai" right after a "/" too.
      */
     internal fun rewrite(bytes: ByteArray, newPackage: String, pathsOnly: Boolean = false, releasePaths: Boolean = false): ByteArray {
         val old = TERMUX_PACKAGE.toByteArray(Charsets.US_ASCII)
@@ -179,7 +179,7 @@ object TermuxRelocation {
     /**
      * Offsets of every [pattern] in [file] that is to be rewritten (not followed by a [KEPT_SUFFIXES] entry), read in
      * chunks; "com.termux" cannot overlap itself, so matches never do. [pathPattern] (as long as [pattern], and not
-     * overlapping it either: "com.sonic.super.fast.ai"), when given, is found in the same pass, only right after a "/".
+     * overlapping it either: "com.sonic.`super`.fast.ai"), when given, is found in the same pass, only right after a "/".
      */
     internal fun findAll(file: File, pattern: ByteArray, pathsOnly: Boolean = false, pathPattern: ByteArray? = null): List<Long> {
         val result = ArrayList<Long>()

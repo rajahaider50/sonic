@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.crash
+package com.sonic.`super`.fast.ai.crash
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -29,7 +29,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min

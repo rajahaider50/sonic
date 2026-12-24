@@ -1,19 +1,19 @@
-package com.sonic.super.fast.ai.ui.settings.language
+package com.sonic.`super`.fast.ai.ui.settings.language
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.i18n.LanguageManager
-import com.sonic.super.fast.ai.ui.components.ChatDropdownMenu
-import com.sonic.super.fast.ai.ui.components.ChatMenuRow
-import com.sonic.super.fast.ai.ui.components.chatAnchor
-import com.sonic.super.fast.ai.ui.components.rememberChatAnchor
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsPresented
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsReady
-import com.sonic.super.fast.ai.ui.settings.SmallChip
-import com.sonic.super.fast.ai.ui.settings.components.SettingsCardRow
-import com.sonic.super.fast.ai.ui.settings.components.SettingsCorner
-import com.sonic.super.fast.ai.ui.settings.components.SettingsGap
-import com.sonic.super.fast.ai.ui.settings.components.SettingsList
-import com.sonic.super.fast.ai.ui.settings.components.settingsCardColor
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.LanguageManager
+import com.sonic.`super`.fast.ai.ui.components.ChatDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
+import com.sonic.`super`.fast.ai.ui.components.chatAnchor
+import com.sonic.`super`.fast.ai.ui.components.rememberChatAnchor
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady
+import com.sonic.`super`.fast.ai.ui.settings.SmallChip
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsCorner
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsGap
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsList
+import com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
@@ -268,8 +268,8 @@ private fun TextRow(
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val status = LanguageManager.status(lang, s, i)
     val statusColor = when (status) {
-        LanguageManager.Status.TRANSLATED -> com.sonic.super.fast.ai.ui.settings.home.homeAccents()[1]
-        LanguageManager.Status.OUTDATED -> com.sonic.super.fast.ai.ui.settings.home.homeAccents()[2]
+        LanguageManager.Status.TRANSLATED -> com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[1]
+        LanguageManager.Status.OUTDATED -> com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[2]
         LanguageManager.Status.MISSING -> muted.copy(alpha = 0.5f)
     }
     val plural = s.isPlural(i)
@@ -352,7 +352,7 @@ private fun Problem(s: LanguageManager.Source, i: Int, value: Any) {
         )
         missing.isNotEmpty() -> Text(
             L.settings.languageTexts.leavesOut(missing.joinToString(" ") { "{$it}" }),
-            fontSize = 11.5.sp, color = com.sonic.super.fast.ai.ui.settings.home.homeAccents()[2]
+            fontSize = 11.5.sp, color = com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[2]
         )
     }
 }

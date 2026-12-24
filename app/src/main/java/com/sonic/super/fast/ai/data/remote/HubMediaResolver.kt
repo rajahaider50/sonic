@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.remote
+package com.sonic.`super`.fast.ai.data.remote
 
 import android.content.Context
 import android.util.Base64
@@ -22,7 +22,7 @@ import java.util.concurrent.ConcurrentHashMap
  */
 object HubMediaResolver {
     private const val TAG = "HubMediaResolver"
-    /** Cache folder of fetched images (trimmed by [com.sonic.super.fast.ai.data.files.CacheJanitor]). */
+    /** Cache folder of fetched images (trimmed by [com.sonic.`super`.fast.ai.data.files.CacheJanitor]). */
     const val HUB_MEDIA_DIR = "hub-media"
     /** normalized source → `file://` uri of its cached copy (or of the phone file it already is). */
     private val resolvedFiles = ConcurrentHashMap<String, String>()
@@ -95,7 +95,7 @@ object HubMediaResolver {
             }
             val uri = "file://${target.absolutePath}"
             resolvedFiles[key] = uri
-            com.sonic.super.fast.ai.data.files.CacheJanitor.trimAll(context)
+            com.sonic.`super`.fast.ai.data.files.CacheJanitor.trimAll(context)
             uri
         } catch (e: Exception) {
             Log.w(TAG, "Cannot cache media for $key: ${e.message}")
@@ -105,7 +105,7 @@ object HubMediaResolver {
 
     /** A file served by the IDE bridge (Claude chat attachments): needs the bridge's auth header, so Coil cannot load it. */
     fun isBridgeFileUrl(uri: String): Boolean =
-        uri.startsWith(com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl.trimEnd('/') + "/api/claude/attachments/")
+        uri.startsWith(com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl.trimEnd('/') + "/api/claude/attachments/")
 
     /** Downloads a bridge file with the authenticated client (null when it is gone or the bridge is offline). */
     suspend fun fetchBridgeFile(url: String): ByteArray? = withContext(Dispatchers.IO) {
@@ -121,7 +121,7 @@ object HubMediaResolver {
         val dir = File(context.cacheDir, "claude-attachments").apply { mkdirs() }
         val target = File(dir, name.substringAfterLast('/').ifBlank { "attachment" })
         if (streamToFile(url, target) { }) {
-            com.sonic.super.fast.ai.data.files.CacheJanitor.trimAll(context)
+            com.sonic.`super`.fast.ai.data.files.CacheJanitor.trimAll(context)
             target
         } else null
     }
@@ -131,12 +131,12 @@ object HubMediaResolver {
 
     /** The security headers every bridge request needs (also for players that fetch the stream themselves). */
     fun bridgeHeaders(): Map<String, String> = buildMap {
-        put(com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentFramedHeader, "true")
-        com.sonic.super.fast.ai.data.preferences.AuthPreferences.edgeHeader()?.let { (n, v) -> put(n, v) }
+        put(com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentFramedHeader, "true")
+        com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.edgeHeader()?.let { (n, v) -> put(n, v) }
     }
 
     private fun bridgeRawUrl(path: String): String =
-        com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl.trimEnd('/') +
+        com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl.trimEnd('/') +
             "/api/fs/raw?path=" + java.net.URLEncoder.encode(path, "UTF-8")
 
     private fun localPathOf(source: String): String =
@@ -151,8 +151,8 @@ object HubMediaResolver {
     fun mediaStreamFor(source: String): MediaStream {
         val s = source.trim()
         if (s.startsWith("http://") || s.startsWith("https://")) {
-            val fixed = com.sonic.super.fast.ai.data.preferences.AuthPreferences.rebaseBridgeUrl(s)
-            if (!com.sonic.super.fast.ai.data.preferences.AuthPreferences.isBridgeUrl(fixed)) return MediaStream(android.net.Uri.parse(s), emptyMap(), false)
+            val fixed = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.rebaseBridgeUrl(s)
+            if (!com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.isBridgeUrl(fixed)) return MediaStream(android.net.Uri.parse(s), emptyMap(), false)
             // /api/file/read loads the whole file into the bridge's memory; /api/fs/raw streams it
             val u = android.net.Uri.parse(fixed)
             val streamed = if (u.path?.endsWith("/api/file/read") == true) u.getQueryParameter("path")?.let(::bridgeRawUrl) else null
@@ -178,7 +178,7 @@ object HubMediaResolver {
     private suspend fun streamToFile(url: String, target: File, onProgress: (Float?) -> Unit): Boolean {
         val part = File(target.parentFile, target.name + ".part")
         try {
-            val client = com.sonic.super.fast.ai.data.files.FileExplorerApi.transferClient
+            val client = com.sonic.`super`.fast.ai.data.files.FileExplorerApi.transferClient
             client.newCall(okhttp3.Request.Builder().url(url).get().build()).execute().use { resp ->
                 if (!resp.isSuccessful) return false
                 val body = resp.body ?: return false
@@ -225,15 +225,15 @@ object HubMediaResolver {
         val s = source.trim()
         if (s.isEmpty()) return null
         if (s.startsWith("http://") || s.startsWith("https://")) {
-            val fixed = com.sonic.super.fast.ai.data.preferences.AuthPreferences.rebaseBridgeUrl(s)
-            return fixed.takeIf { com.sonic.super.fast.ai.data.preferences.AuthPreferences.isBridgeUrl(it) }
+            val fixed = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.rebaseBridgeUrl(s)
+            return fixed.takeIf { com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.isBridgeUrl(it) }
         }
         if (s.startsWith("content://")) return null
-        if (!com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) return null
+        if (!com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) return null
         val path = localPathOf(s)
         // a file that exists on this phone (for example a video you attached) is always used directly
         if (runCatching { File(path).canRead() }.getOrDefault(false)) return null
-        val base = com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl.trimEnd('/')
+        val base = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl.trimEnd('/')
         return "$base/api/file/read?path=" + java.net.URLEncoder.encode(path, "UTF-8")
     }
 
@@ -247,7 +247,7 @@ object HubMediaResolver {
 
     /** The file if this bridge media was downloaded before (null otherwise). */
     fun cachedBridgeMedia(context: Context, url: String): File? =
-        mediaCacheFile(context, url).takeIf { it.exists() && it.length() > 0 }?.also { com.sonic.super.fast.ai.data.files.CacheJanitor.touch(it) }
+        mediaCacheFile(context, url).takeIf { it.exists() && it.length() > 0 }?.also { com.sonic.`super`.fast.ai.data.files.CacheJanitor.touch(it) }
 
     /**
      * Copies a bridge file (video) into the app cache, chunk by chunk, trying [url] then each of [alternatives] (an older
@@ -264,7 +264,7 @@ object HubMediaResolver {
             cachedBridgeMedia(context, url)?.let { return@withLock it }
             val target = mediaCacheFile(context, url)
             val ok = (listOf(url) + alternatives).distinct().any { streamToFile(it, target, onProgress) }
-            com.sonic.super.fast.ai.data.files.CacheJanitor.trimAll(context, force = true)
+            com.sonic.`super`.fast.ai.data.files.CacheJanitor.trimAll(context, force = true)
             target.takeIf { ok && it.exists() }
         }
     }
@@ -328,7 +328,7 @@ object HubMediaResolver {
         context: Context,
         rawUri: String,
         agyHubClient: AgyHubClient = AgyHubClient(),
-        hubUrl: String = com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentHubUrl
+        hubUrl: String = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentHubUrl
     ): String = withContext(Dispatchers.IO) {
         if (rawUri.isBlank()) return@withContext ""
         if (isBridgeFileUrl(rawUri)) {
@@ -358,7 +358,7 @@ object HubMediaResolver {
 
             // a file on the server / PC (Server mode, Connect to PC): the bridge reads it for every agent, while the AGY
             // hub may not run there at all (only Antigravity uses it)
-            if (com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) {
+            if (com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) {
                 viaBridge(context, key)?.let { return@withContext it }
             }
 
@@ -384,7 +384,7 @@ object HubMediaResolver {
                 Log.e("ANTI_MEDIA", "HubMediaResolver: Error resolving media $rawUri: ${e.message}")
             }
             // the hub could not read it (not running, or not Antigravity's file): the bridge may
-            if (!com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) {
+            if (!com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) {
                 viaBridge(context, key)?.let { return@withContext it }
             }
         }
@@ -395,7 +395,7 @@ object HubMediaResolver {
     /** Marks a cached copy as just used, so the cache trim removes it last (phone files are left alone). */
     private fun touch(uri: String) {
         val file = File(localPathOf(uri))
-        if (file.parentFile?.name == HUB_MEDIA_DIR) com.sonic.super.fast.ai.data.files.CacheJanitor.touch(file)
+        if (file.parentFile?.name == HUB_MEDIA_DIR) com.sonic.`super`.fast.ai.data.files.CacheJanitor.touch(file)
     }
 
     /** Reads a file from the bridge's machine (`/api/fs/raw`) into the cache; its `file://` uri, or null when it cannot. */

@@ -1,12 +1,12 @@
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.components.bouncyVerticalScroll
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.components.bouncyVerticalScroll
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.filled.Close
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -34,15 +34,15 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.adb.AdbConnectManager
-import com.sonic.super.fast.ai.data.rea.ReaManager
-import com.sonic.super.fast.ai.data.rea.ReaManager.Component
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.data.adb.AdbConnectManager
+import com.sonic.`super`.fast.ai.data.rea.ReaManager
+import com.sonic.`super`.fast.ai.data.rea.ReaManager.Component
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
 import kotlinx.coroutines.delay
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 /**
  * Settings → REA: sets up REA (reverse engineering for agents) in a proot-distro Ubuntu container, part by part,
@@ -76,22 +76,22 @@ fun ReaScreen(
     val busy = state.busy
 
     // Installs take minutes: keep the screen on while one runs (the manager also holds a wake lock)
-    com.sonic.super.fast.ai.ui.components.KeepScreenOn(LocalSettingsPresented.current && busy)
+    com.sonic.`super`.fast.ai.ui.components.KeepScreenOn(LocalSettingsPresented.current && busy)
 
     val scroll = rememberScrollState()
     var confirm by remember(state.source, state.runtimePath, state.containerName, busy) { mutableStateOf<String?>(null) }
     val terminal by ReaManager.terminal.collectAsState()
     val terminalShown by ReaManager.terminalShown.collectAsState()
     val session = terminal?.takeIf { state.terminalRun == state.runId &&
-        com.sonic.super.fast.ai.data.rea.ReaSetupTerminal.matchesRuntime(it) }
+        com.sonic.`super`.fast.ai.data.rea.ReaSetupTerminal.matchesRuntime(it) }
     if (LocalSettingsReady.current && busy) LaunchedEffect(state.runId) { scroll.scrollTo(0) }
     Column(
         Modifier.fillMaxSize().settingsScroll(scroll).padding(horizontal = 16.dp, vertical = SettingsGap),
         verticalArrangement = Arrangement.spacedBy(SettingsGap)
     ) {
-        com.sonic.super.fast.ai.ui.settings.search.searchDependency(!state.isError || busy || state.logTask != "files",
+        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!state.isError || busy || state.logTask != "files",
             "settings.rea.setupFiles", L.settings.rea.setupFiles) { it == "settings.setup.retryFiles" }
-        com.sonic.super.fast.ai.ui.settings.search.searchDependency(!state.isError || busy || state.logTask != "doctor",
+        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!state.isError || busy || state.logTask != "doctor",
             "settings.rea.checkItWorks", L.settings.rea.checkItWorks) { it == "settings.setup.retryCheck" }
         SetupOutput(
             SettingsSection.REA.title, state.runId, busy, state.progress, state.log, state.message, state.isError,
@@ -116,7 +116,7 @@ fun ReaScreen(
             return@Column
         }
         if (!state.bootstrapInstalled) {
-            com.sonic.super.fast.ai.ui.settings.search.missingSearchItem(true)
+            com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(true)
             InfoCard(L.settings.rea.installTheTerminalFirst, cardBg, cardBorder) {
                 Hint(L.settings.rea.reaInstallsIntoSonicsTerminalInstall)
             }
@@ -125,7 +125,7 @@ fun ReaScreen(
             return@Column
         }
 
-        com.sonic.super.fast.ai.ui.settings.search.searchDependency(!state.chroot, "common.install", L.common.install) {
+        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!state.chroot, "common.install", L.common.install) {
             it == "settings.setup.checkEnvironment"
         }
         if (state.chroot) {
@@ -141,8 +141,8 @@ fun ReaScreen(
                 }
             }
         }
-        val requestedRow = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
-        com.sonic.super.fast.ai.ui.settings.search.searchDependency(busy, "common.install", L.common.install) {
+        val requestedRow = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(busy, "common.install", L.common.install) {
             it in listOf("settings.setup.review", "common.selectAll", "common.clear")
         }
         // Step 1: setup files, downloaded on demand (nothing of REA ships in the app)
@@ -166,9 +166,9 @@ fun ReaScreen(
                     ReaManager.setSource(it)
                     ReaManager.checkForUpdate()
                 }
-                com.sonic.super.fast.ai.ui.settings.search.searchDependency(state.filesReady, "settings.rea.setupFiles",
+                com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(state.filesReady, "settings.rea.setupFiles",
                     L.settings.rea.setupFiles) { it == "settings.rea.getSetupFiles" }
-                com.sonic.super.fast.ai.ui.settings.search.searchDependency(!state.filesReady || state.filesUpdate != null, "settings.rea.setupFiles",
+                com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!state.filesReady || state.filesUpdate != null, "settings.rea.setupFiles",
                     L.settings.rea.setupFiles) { it == "settings.rea.downloadAgain" }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     when {
@@ -218,7 +218,7 @@ fun ReaScreen(
             }
         }
 
-        if (com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) {
+        if (com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) {
             SettingsCardRow { SettingsGroupLabel(L.settings.rea.serverModeIsOnAgentsStart) }
         }
         agentLinks()
@@ -366,7 +366,7 @@ private fun InstallStep(state: ReaManager.State) {
                 val reason = selected.firstOrNull { part in it.needs } ?: Component.REA.takeIf { part == Component.LAUNCHER && it in selected }
                 if (part in selected || reason == null) line else line + "\n" + L.settings.setup.autoAdded(reason.label)
             }, !state.filesReady,
-            total = com.sonic.super.fast.ai.data.local.StorageSpace.format(plan.sumOf { com.sonic.super.fast.ai.data.local.StorageSpace.parseSize(it.size) }),
+            total = com.sonic.`super`.fast.ai.data.local.StorageSpace.format(plan.sumOf { com.sonic.`super`.fast.ai.data.local.StorageSpace.parseSize(it.size) }),
             onCancel = { review = false },
             onInstall = {
                 review = false
@@ -384,7 +384,7 @@ private fun InstallStep(state: ReaManager.State) {
             else -> null
         },
         initiallyOpen = !state.requiredDone,
-        reveal = (state.isError && state.batch.isNotEmpty()) || com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row in
+        reveal = (state.isError && state.batch.isNotEmpty()) || com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row in
             listOf("settings.setup.parts", "common.selectAll", "common.clear", "settings.setup.review")
     ) {
         Hint(L.settings.rea.pickThePartsYouNeedAnd)
@@ -514,7 +514,7 @@ private fun SkillPluginCard(
 @Composable
 private fun WebsitesCard(state: ReaManager.State, cardBg: Color, cardBorder: BorderStroke) {
     val context = LocalContext.current
-    val bridge by com.sonic.super.fast.ai.data.rea.ReaWebBridge.state.collectAsState()
+    val bridge by com.sonic.`super`.fast.ai.data.rea.ReaWebBridge.state.collectAsState()
     InfoCard(
         L.settings.rea.websitesOptional, cardBg, cardBorder,
         pill = if (bridge.reaOn) L.common.listening to Amber else null
@@ -527,7 +527,7 @@ private fun WebsitesCard(state: ReaManager.State, cardBg: Color, cardBorder: Bor
                 state.webEnabled, enabled = state.ready
             ) { ReaManager.setWebEnabled(it) }
         }
-        com.sonic.super.fast.ai.ui.settings.search.searchDependency(!state.webEnabled, "settings.rea.websiteAnalysis",
+        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!state.webEnabled, "settings.rea.websiteAnalysis",
             L.settings.rea.websiteAnalysis) { it == "settings.setup.browserConnection" }
         if (!state.webEnabled) return@InfoCard
         if (!state.usable) Hint(L.settings.rea.installReaAndTheMcpLauncher)
@@ -577,11 +577,11 @@ private fun SwitchRow(title: String, text: String, checked: Boolean, enabled: Bo
 
 @Composable
 private fun ManualSetupCard(state: ReaManager.State, cardBg: Color, cardBorder: BorderStroke) {
-    val requested = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+    val requested = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
     var open by androidx.compose.runtime.saveable.rememberSaveable {
         mutableStateOf(requested == "settings.rea.setUpInTheTerminal")
     }
-    val repo = runCatching { com.sonic.super.fast.ai.ui.browser.PluginRepositories.parse(state.source) }.getOrNull()
+    val repo = runCatching { com.sonic.`super`.fast.ai.ui.browser.PluginRepositories.parse(state.source) }.getOrNull()
     val raw = "https://raw.githubusercontent.com/${repo?.slug ?: "rajahaider50/sonic_plugins"}/${repo?.ref?.ifBlank { "main" } ?: "main"}/rea/skills/rea/scripts"
     // In the Ubuntu chroot the scripts run inside it, as root (Sonic copies the files to /opt/sonic/share/sonic-rea)
     val chrootSetup = "sudo env SONIC_RUNTIME=chroot bash /opt/sonic/share/sonic-rea/rea-setup.sh"
@@ -626,9 +626,9 @@ private fun ManualSetupCard(state: ReaManager.State, cardBg: Color, cardBorder: 
 
 @Composable
 private fun RemoveCard(state: ReaManager.State, busy: Boolean, cardBg: Color, cardBorder: BorderStroke, onConfirm: (String) -> Unit) {
-    val requested = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row == "settings.rea.removeRea2"
+    val requested = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row == "settings.rea.removeRea2"
     if (state.installed.isEmpty()) {
-        com.sonic.super.fast.ai.ui.settings.search.missingSearchItem(requested && state.ready)
+        com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(requested && state.ready)
         return
     }
     var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(requested) }

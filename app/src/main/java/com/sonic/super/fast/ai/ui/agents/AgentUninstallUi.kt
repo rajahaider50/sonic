@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.agents
+package com.sonic.`super`.fast.ai.ui.agents
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -42,12 +42,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.ui.claude.ClaudeCard
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 import kotlinx.serialization.Serializable
 import org.json.JSONObject
 import java.util.Locale

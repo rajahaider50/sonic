@@ -1,18 +1,18 @@
-package com.sonic.super.fast.ai.data.remote
+package com.sonic.`super`.fast.ai.data.remote
 
 import android.content.Context
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.core.AgyCsrfManager
-import com.sonic.super.fast.ai.data.remote.dto.AgyStreamFrameDto
-import com.sonic.super.fast.ai.data.remote.services.*
-import com.sonic.super.fast.ai.domain.chat.TrajectoryParser
-import com.sonic.super.fast.ai.domain.chat.extractAttachedFiles
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.domain.model.McpServerState
-import com.sonic.super.fast.ai.domain.model.QuotaSummaryResponse
-import com.sonic.super.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.core.AgyCsrfManager
+import com.sonic.`super`.fast.ai.data.remote.dto.AgyStreamFrameDto
+import com.sonic.`super`.fast.ai.data.remote.services.*
+import com.sonic.`super`.fast.ai.domain.chat.TrajectoryParser
+import com.sonic.`super`.fast.ai.domain.chat.extractAttachedFiles
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.McpServerState
+import com.sonic.`super`.fast.ai.domain.model.QuotaSummaryResponse
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.serialization.json.Json
@@ -273,7 +273,7 @@ class AgyHubClient {
         cascadeId: String,
         stepIndex: Int,
         trajectoryId: String = "",
-        responses: List<com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto>,
+        responses: List<com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto>,
         hubUrl: String = AuthPreferences.currentHubUrl
     ): Result<Unit> =
         chatService.handleAskQuestionInteraction(cascadeId, stepIndex, trajectoryId, responses, hubUrl)
@@ -463,11 +463,11 @@ class AgyHubClient {
         os: String = "linux",
         searchQuery: String = "",
         hubUrl: String = AuthPreferences.currentHubUrl
-    ): Result<List<com.sonic.super.fast.ai.data.remote.dto.AvailableCascadePluginDto>> =
+    ): Result<List<com.sonic.`super`.fast.ai.data.remote.dto.AvailableCascadePluginDto>> =
         pluginService.getAvailableCascadePlugins(os, searchQuery, hubUrl)
 
     suspend fun installCascadePlugin(
-        plugin: com.sonic.super.fast.ai.data.remote.dto.AvailableCascadePluginDto,
+        plugin: com.sonic.`super`.fast.ai.data.remote.dto.AvailableCascadePluginDto,
         context: Context,
         hubUrl: String = AuthPreferences.currentHubUrl
     ): Result<Unit> =
@@ -475,7 +475,7 @@ class AgyHubClient {
 
     suspend fun getBuildWithGooglePlugins(
         hubUrl: String = AuthPreferences.currentHubUrl
-    ): Result<List<com.sonic.super.fast.ai.data.remote.dto.BuildWithGooglePluginItemDto>> =
+    ): Result<List<com.sonic.`super`.fast.ai.data.remote.dto.BuildWithGooglePluginItemDto>> =
         pluginService.getBuildWithGooglePlugins(hubUrl)
 
     suspend fun downloadBuildWithGooglePlugin(
@@ -492,12 +492,12 @@ class AgyHubClient {
 
     suspend fun getAllPlugins(
         hubUrl: String = AuthPreferences.currentHubUrl
-    ): Result<List<com.sonic.super.fast.ai.data.remote.dto.InstalledPluginDto>> =
+    ): Result<List<com.sonic.`super`.fast.ai.data.remote.dto.InstalledPluginDto>> =
         pluginService.getAllPlugins(hubUrl)
 
     suspend fun getAllSkills(
         workspaceUris: List<String> = emptyList(),
         hubUrl: String = AuthPreferences.currentHubUrl
-    ): Result<List<com.sonic.super.fast.ai.data.remote.dto.SkillDefinitionDto>> =
+    ): Result<List<com.sonic.`super`.fast.ai.data.remote.dto.SkillDefinitionDto>> =
         pluginService.getAllSkills(workspaceUris, hubUrl)
 }

@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.data.checkpoint
+package com.sonic.`super`.fast.ai.data.checkpoint
 
 import android.util.Log
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.AgyBridgeService
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.AgyBridgeService
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Deferred
@@ -284,7 +284,7 @@ object ProjectCheckpoints {
         val started = System.currentTimeMillis()
         val r = post("/turn", mapOf(
             "project" to path, "agent" to agent.name.lowercase(), "chat_id" to chatId, "key" to key,
-            "title" to com.sonic.super.fast.ai.data.remote.PromptExpansion.collapse(title).lines().firstOrNull { it.isNotBlank() }.orEmpty(),
+            "title" to com.sonic.`super`.fast.ai.data.remote.PromptExpansion.collapse(title).lines().firstOrNull { it.isNotBlank() }.orEmpty(),
             "mid_turn" to midTurn, "deadline_ms" to TURN_DEADLINE_MS
         ), turnClient).mapCatching { it.field<TurnResult>("result") }
         r.onFailure { Log.w(TAG, "checkpoint before the message failed after ${System.currentTimeMillis() - started} ms: ${it.message}") }

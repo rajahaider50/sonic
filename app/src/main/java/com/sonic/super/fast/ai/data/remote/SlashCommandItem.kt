@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.remote
+package com.sonic.`super`.fast.ai.data.remote
 
 data class SlashCommandItem(
     val name: String,

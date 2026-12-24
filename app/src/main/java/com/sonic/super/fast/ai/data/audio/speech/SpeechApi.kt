@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.audio.speech
+package com.sonic.`super`.fast.ai.data.audio.speech
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import android.util.Base64
 import java.io.IOException
 import java.util.concurrent.TimeUnit

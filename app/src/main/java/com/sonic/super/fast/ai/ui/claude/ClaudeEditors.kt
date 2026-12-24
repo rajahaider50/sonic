@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.claude
+package com.sonic.`super`.fast.ai.ui.claude
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsReady
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.agents.AgentEditGuard
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.agents.AgentEditGuard
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -46,7 +46,7 @@ internal fun MemoryPage(deps: ClaudeSettingsDeps) {
     val memory by editor.memory.collectAsState()
     val auto by editor.autoMemory.collectAsState()
     // the project Claude chats run in: the open project, otherwise the bridge's default workspace
-    val cwd = rememberSaveable { com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path
+    val cwd = rememberSaveable { com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path
         ?.removePrefix("file://").orEmpty() }.takeIf { it.isNotBlank() }
     val projectName = cwd?.trimEnd('/')?.substringAfterLast('/')?.ifBlank { null } ?: L.claude.settings.defaultWorkspace
     var scope by rememberSaveable { mutableStateOf("user") }

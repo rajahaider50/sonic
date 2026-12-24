@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.ui.donate
+package com.sonic.`super`.fast.ai.ui.donate
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsRow
-import com.sonic.super.fast.ai.ui.settings.SettingsRowItem
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.connections.ConnectionColumn
-import com.sonic.super.fast.ai.ui.settings.home.homeAccents
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.ui.settings.setupForeground
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsRow
+import com.sonic.`super`.fast.ai.ui.settings.SettingsRowItem
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionColumn
+import com.sonic.`super`.fast.ai.ui.settings.home.homeAccents
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.setupForeground
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*

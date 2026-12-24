@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.voice
+package com.sonic.`super`.fast.ai.data.voice
 
-import com.sonic.super.fast.ai.SafeActivity
+import com.sonic.`super`.fast.ai.SafeActivity
 import android.os.Bundle
 import android.util.Log
 

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.jarvis
+package com.sonic.`super`.fast.ai.data.jarvis
 
 import android.Manifest
 import android.app.Application
@@ -10,25 +10,25 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.util.Log
 import androidx.core.content.ContextCompat
-import com.sonic.super.fast.ai.data.agent.ChatSessionStore
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeBridgeClient
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeChatBackend
-import com.sonic.super.fast.ai.data.audio.SpeechTranscriber
-import com.sonic.super.fast.ai.data.remote.AgyHubClient
-import com.sonic.super.fast.ai.data.remote.PromptExpansion
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.domain.model.ChoiceOption
-import com.sonic.super.fast.ai.domain.model.ChoiceQuestion
-import com.sonic.super.fast.ai.domain.model.ChoiceQuestionnaire
-import com.sonic.super.fast.ai.data.remote.dto.AskQuestionOptionDto
-import com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto
-import com.sonic.super.fast.ai.data.agent.ChatCompletionMonitor
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.domain.model.ToolType
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeBridgeClient
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend
+import com.sonic.`super`.fast.ai.data.audio.SpeechTranscriber
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
+import com.sonic.`super`.fast.ai.data.remote.PromptExpansion
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.ChoiceOption
+import com.sonic.`super`.fast.ai.domain.model.ChoiceQuestion
+import com.sonic.`super`.fast.ai.domain.model.ChoiceQuestionnaire
+import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionOptionDto
+import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto
+import com.sonic.`super`.fast.ai.data.agent.ChatCompletionMonitor
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -47,7 +47,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import java.util.UUID
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * The brain of Jarvis inside the app.
@@ -158,9 +158,9 @@ object JarvisController {
         ClaudeChatBackend(app, scope, ChatSessionStore(), vm.claudePrefs, ClaudeBridgeClient())
     }
     /** Backend of the Jarvis chat (OpenCode). It never changes the user's OpenCode defaults, and has no question forms. */
-    val jarvisOpenCode: com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend by lazy {
-        com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend(
-            app, scope, ChatSessionStore(), vm.openCodePrefs, com.sonic.super.fast.ai.data.agent.opencode.OpenCodeBridgeClient(),
+    val jarvisOpenCode: com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend by lazy {
+        com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend(
+            app, scope, ChatSessionStore(), vm.openCodePrefs, com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeBridgeClient(),
             rememberChoices = false,
             // Jarvis asks through jarvis_ask: OpenCode's own question form would wait in a chat nobody looks at
             extraRules = listOf(kotlinx.serialization.json.buildJsonObject {
@@ -172,9 +172,9 @@ object JarvisController {
     }
 
     /** Backend of the Jarvis chat (Codex). It never changes the user's Codex defaults; Codex's questions are answered empty. */
-    val jarvisCodex: com.sonic.super.fast.ai.data.agent.codex.CodexChatBackend by lazy {
-        com.sonic.super.fast.ai.data.agent.codex.androidCodexBackend(
-            app, scope, ChatSessionStore(), vm.codexPrefs, com.sonic.super.fast.ai.data.agent.codex.androidCodexBridgeClient(),
+    val jarvisCodex: com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend by lazy {
+        com.sonic.`super`.fast.ai.data.agent.codex.androidCodexBackend(
+            app, scope, ChatSessionStore(), vm.codexPrefs, com.sonic.`super`.fast.ai.data.agent.codex.androidCodexBridgeClient(),
             rememberChoices = false,
             // Jarvis asks through jarvis_ask: Codex's own question would wait in a chat nobody looks at
             skipQuestions = true
@@ -182,9 +182,9 @@ object JarvisController {
     }
 
     /** Backend of the Jarvis chat (DeepSeek Harness). The user's dsh defaults stay; dsh's questions are answered "cancelled". */
-    val jarvisDsh: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend by lazy {
-        com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend(
-            app, scope, ChatSessionStore(), vm.dshPrefs, com.sonic.super.fast.ai.data.agent.dsh.DshBridgeClient(),
+    val jarvisDsh: com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend by lazy {
+        com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend(
+            app, scope, ChatSessionStore(), vm.dshPrefs, com.sonic.`super`.fast.ai.data.agent.dsh.DshBridgeClient(),
             rememberChoices = false,
             // Jarvis asks through jarvis_ask: dsh's own question would wait in a chat nobody looks at
             skipQuestions = true
@@ -1730,7 +1730,7 @@ object JarvisController {
 
     private suspend fun sendDsh(prompt: String) {
         val b = jarvisDsh
-        if (b.state.value.isBlocking || b.state.value == com.sonic.super.fast.ai.data.agent.dsh.DshState.CHECKING) b.refreshStatus()
+        if (b.state.value.isBlocking || b.state.value == com.sonic.`super`.fast.ai.data.agent.dsh.DshState.CHECKING) b.refreshStatus()
         if (b.state.value.isBlocking) throw JarvisSetupException(L.jarvis.controller.dshIsNotAvailableStateCheck(b.state.value.label))
         val wanted = JarvisPreferences.modelId.value
         if (wanted.isNotBlank()) {
@@ -1785,8 +1785,8 @@ object JarvisController {
     }
 
     private fun defaultWorkspace(): String {
-        val p = com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path
-            ?: com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(app).absolutePath
+        val p = com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path
+            ?: com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(app).absolutePath
         return if (p.startsWith("file://")) p else "file://$p"
     }
 
@@ -1974,7 +1974,7 @@ object JarvisController {
                 AgentKind.DSH -> vm.dshBackend.loadMessages(id)
                 AgentKind.AGY -> {
                     val steps = hub.getCascadeTrajectorySteps(id).getOrNull().orEmpty()
-                    com.sonic.super.fast.ai.domain.chat.TrajectoryEngine().ingestStepsDirect(steps, id)
+                    com.sonic.`super`.fast.ai.domain.chat.TrajectoryEngine().ingestStepsDirect(steps, id)
                 }
             }
         }.getOrDefault(emptyList())
@@ -2236,7 +2236,7 @@ object JarvisController {
     private fun jstr(o: kotlinx.serialization.json.JsonObject, k: String) = (o[k] as? JsonPrimitive)?.contentOrNull
 
     /** OpenCode's permission requests (shell, edit, web…) as voice approvals. */
-    private fun openCodePerms(b: com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend, source: String): List<Perm> =
+    private fun openCodePerms(b: com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend, source: String): List<Perm> =
         b.pendingPermissions.value.map { p ->
             val res = p.resources.firstOrNull().orEmpty()
             val summary = when (p.action) {
@@ -2262,9 +2262,9 @@ object JarvisController {
         }
 
     /** Codex's approval requests (commands, file changes, more access) as voice approvals. */
-    private fun codexPerms(b: com.sonic.super.fast.ai.data.agent.codex.CodexChatBackend, source: String): List<Perm> =
+    private fun codexPerms(b: com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend, source: String): List<Perm> =
         b.pendingApprovals.value.map { p ->
-            val cmd = (p.params["command"] as? JsonPrimitive)?.contentOrNull?.let { com.sonic.super.fast.ai.data.agent.codex.CodexTranscript.unwrapShell(it) }
+            val cmd = (p.params["command"] as? JsonPrimitive)?.contentOrNull?.let { com.sonic.`super`.fast.ai.data.agent.codex.CodexTranscript.unwrapShell(it) }
             val summary = when (p.method) {
                 "item/commandExecution/requestApproval", "execCommandApproval" ->
                     if (p.params["networkApprovalContext"] != null) "use the network" else "run the command: ${(cmd ?: "").take(140)}"
@@ -2285,9 +2285,9 @@ object JarvisController {
             )
         }
 
-    private fun dshPerms(b: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend, source: String): List<Perm> =
+    private fun dshPerms(b: com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend, source: String): List<Perm> =
         b.pendingApprovals.value.map { p ->
-            val tool = p.callId?.let { c -> b.messages.value.asReversed().firstNotNullOfOrNull { m -> m.toolCalls.firstOrNull { it.id == com.sonic.super.fast.ai.data.agent.dsh.DshTranscript.safeId(c) } } }
+            val tool = p.callId?.let { c -> b.messages.value.asReversed().firstNotNullOfOrNull { m -> m.toolCalls.firstOrNull { it.id == com.sonic.`super`.fast.ai.data.agent.dsh.DshTranscript.safeId(c) } } }
             val name = p.toolName.ifBlank { tool?.name.orEmpty() }
             Perm(
                 key = "ds:${p.key}", source = source, chatId = p.sessionId.orEmpty(), tool = name,
@@ -2570,10 +2570,10 @@ object JarvisController {
                 approvedLines.joinToString("\n")
             }
             val open = android.app.PendingIntent.getActivity(app, APPROVALS_NOTIF_ID,
-                android.content.Intent(app, com.sonic.super.fast.ai.MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                android.content.Intent(app, com.sonic.`super`.fast.ai.MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
                 android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)
             val n = androidx.core.app.NotificationCompat.Builder(app, APPROVALS_CHANNEL)
-                .setSmallIcon(com.sonic.super.fast.ai.R.drawable.ic_notif_jarvis)
+                .setSmallIcon(com.sonic.`super`.fast.ai.R.drawable.ic_notif_jarvis)
                 .setContentTitle(L.jarvis.controller.jarvisApprovals)
                 .setContentText(text)
                 .setStyle(androidx.core.app.NotificationCompat.BigTextStyle().bigText(lines))

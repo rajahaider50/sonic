@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.i18n.L
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
 
 /**
  * The prompt a user message actually sent: a voice request's full prompt, else the text before the chat collapsed its

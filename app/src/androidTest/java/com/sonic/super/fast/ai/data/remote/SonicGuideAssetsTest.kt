@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.remote
+package com.sonic.`super`.fast.ai.data.remote
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider

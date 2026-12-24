@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.preferences
+package com.sonic.`super`.fast.ai.data.preferences
 
 /** The stored strings predate the single tap-action choice. OFF disables only overview. */
 internal enum class PillMode(val stored: String) {

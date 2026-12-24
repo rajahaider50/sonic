@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components.pet.pack
+package com.sonic.`super`.fast.ai.ui.components.pet.pack
 
 import android.content.Context
 import android.net.Uri

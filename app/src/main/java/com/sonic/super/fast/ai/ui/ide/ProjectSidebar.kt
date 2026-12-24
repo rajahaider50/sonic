@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.ide
+package com.sonic.`super`.fast.ai.ui.ide
 
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.super.fast.ai.ui.components.ChatMenuDivider
-import com.sonic.super.fast.ai.ui.components.ChatMenuRow
-import com.sonic.super.fast.ai.ui.components.ToolMore
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuDivider
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
+import com.sonic.`super`.fast.ai.ui.components.ToolMore
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -37,22 +37,22 @@ import android.util.Log
 import android.webkit.MimeTypeMap
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.FileProvider
-import com.sonic.super.fast.ai.data.daemon.FileNode
-import com.sonic.super.fast.ai.data.daemon.IdeApiClient
-import com.sonic.super.fast.ai.data.daemon.ProjectItem
-import com.sonic.super.fast.ai.data.daemon.ProjectSearchHit
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
-import com.sonic.super.fast.ai.ui.components.rememberTalkBackOn
+import com.sonic.`super`.fast.ai.data.daemon.FileNode
+import com.sonic.`super`.fast.ai.data.daemon.IdeApiClient
+import com.sonic.`super`.fast.ai.data.daemon.ProjectItem
+import com.sonic.`super`.fast.ai.data.daemon.ProjectSearchHit
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 enum class SidebarTab {
     EXPLORER,
@@ -95,7 +95,7 @@ internal fun ProjectSidebar(
     var showDeleteDialog by remember { mutableStateOf<FileNode?>(null) }
     var showDetailsDialog by remember { mutableStateOf<FileNode?>(null) }
     val treeScope = rememberCoroutineScope()
-    val daemonStatus by com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.status.collectAsState()
+    val daemonStatus by com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.status.collectAsState()
     // bigger buttons and rows while TalkBack is on
     val talkBackOn = rememberTalkBackOn()
 
@@ -390,7 +390,7 @@ internal fun ProjectSidebar(
                     contentAlignment = Alignment.Center
                 ) {
                     val rootError = fileTree.rootError
-                    if (daemonStatus != com.sonic.super.fast.ai.data.daemon.DaemonStatus.RUNNING) {
+                    if (daemonStatus != com.sonic.`super`.fast.ai.data.daemon.DaemonStatus.RUNNING) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
@@ -398,7 +398,7 @@ internal fun ProjectSidebar(
                             Icon(
                                 imageVector = Icons.Default.CloudOff,
                                 contentDescription = null,
-                                tint = com.sonic.super.fast.ai.theme.AppColors.danger,
+                                tint = com.sonic.`super`.fast.ai.theme.AppColors.danger,
                                 modifier = Modifier.size(32.dp)
                             )
                             Spacer(modifier = Modifier.height(8.dp))
@@ -643,7 +643,7 @@ internal fun ProjectSidebar(
 
     // --- 4. File / Folder Details Dialog ---
     showDetailsDialog?.let { node ->
-        com.sonic.super.fast.ai.ui.components.FileDetailsDialog(
+        com.sonic.`super`.fast.ai.ui.components.FileDetailsDialog(
             name = node.name,
             path = node.path,
             isDir = node.isDir,
@@ -882,7 +882,7 @@ object FileShareHelper {
                 localFile.copyTo(shareFile, overwrite = true)
             } else {
                 // a file only the bridge sees: streamed to the cache byte for byte (never read whole into memory)
-                val r = com.sonic.super.fast.ai.data.files.FileExplorerApi.download(filePath, shareFile)
+                val r = com.sonic.`super`.fast.ai.data.files.FileExplorerApi.download(filePath, shareFile)
                 if (!r.ok) throw java.io.IOException(r.error ?: "Download failed")
             }
 

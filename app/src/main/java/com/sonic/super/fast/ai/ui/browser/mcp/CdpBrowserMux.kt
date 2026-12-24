@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.browser.mcp
+package com.sonic.`super`.fast.ai.ui.browser.mcp
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.browser.BrowserIdentity
-import com.sonic.super.fast.ai.ui.browser.BrowserSessionManager
-import com.sonic.super.fast.ai.ui.browser.BrowserTabSession
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.browser.BrowserIdentity
+import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.`super`.fast.ai.ui.browser.BrowserTabSession
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.LocalSocket

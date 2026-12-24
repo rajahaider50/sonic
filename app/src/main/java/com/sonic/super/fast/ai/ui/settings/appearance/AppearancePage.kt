@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.settings.appearance
+package com.sonic.`super`.fast.ai.ui.settings.appearance
 
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.home.SettingsHomeIcons
-import com.sonic.super.fast.ai.ui.settings.home.homeAccents
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.home.SettingsHomeIcons
+import com.sonic.`super`.fast.ai.ui.settings.home.homeAccents
 import androidx.compose.runtime.Composable
 
 @Composable

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.homescreen
+package com.sonic.`super`.fast.ai.data.homescreen
 
 import android.content.Context
 import android.content.Intent
@@ -6,10 +6,10 @@ import android.net.Uri
 import android.util.Log
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
-import com.sonic.super.fast.ai.data.security.AppIntentKey
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.data.security.AppIntentKey
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import java.security.MessageDigest
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Everything the home screen can open in Sonic (a chat, a new chat, a page, a web page, a script, a finished run, the
@@ -188,7 +188,7 @@ object HomeLinks {
             }.distinctBy { it.id }
             if (updated.isNotEmpty()) ShortcutManagerCompat.updateShortcuts(context, updated)
         }.onFailure { Log.w("HomeLinks", "re-signing shortcuts: ${it.message}") }
-        runCatching { com.sonic.super.fast.ai.ui.homescreen.HomeWidgets.refreshAll(context) }
+        runCatching { com.sonic.`super`.fast.ai.ui.homescreen.HomeWidgets.refreshAll(context) }
     }
 
     /** Settings: a new key, and every shortcut and widget signed with it (for "I think a shortcut leaked"). */

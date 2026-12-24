@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.teams
+package com.sonic.`super`.fast.ai.ui.teams
 
-import com.sonic.super.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -55,14 +55,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.teams.ChatKind
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.TeamChat
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.health.MemberHealth
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.data.teams.ChatKind
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.TeamChat
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
 import kotlinx.coroutines.launch
 
 /**

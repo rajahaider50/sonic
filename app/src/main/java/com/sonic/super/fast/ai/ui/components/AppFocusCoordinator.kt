@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import android.util.Log
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.platform.SoftwareKeyboardController
-import com.sonic.super.fast.ai.AppViewMode
+import com.sonic.`super`.fast.ai.AppViewMode
 
 /**
  * Coordinates unified focus and keyboard (IME) handoff across persistent main screens:

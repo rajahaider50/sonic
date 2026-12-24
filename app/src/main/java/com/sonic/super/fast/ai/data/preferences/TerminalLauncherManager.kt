@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.preferences
+package com.sonic.`super`.fast.ai.data.preferences
 
 import android.content.ComponentName
 import android.content.Context

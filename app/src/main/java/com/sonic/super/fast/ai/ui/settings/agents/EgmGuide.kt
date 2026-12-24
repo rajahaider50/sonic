@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.data.egm.EgmManager
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.agents.AgentCard
-import com.sonic.super.fast.ai.ui.settings.components.SettingsCardRow
+import com.sonic.`super`.fast.ai.data.egm.EgmManager
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.selection.SelectionContainer

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.voice
+package com.sonic.`super`.fast.ai.ui.voice
 
 import android.content.Intent
 import android.net.Uri
@@ -38,15 +38,15 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.sonic.super.fast.ai.data.voice.AgyVoicePreferences
-import com.sonic.super.fast.ai.data.voice.VoiceCallLauncher
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences
+import com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 /**
  * Settings → Antigravity → Voice calls: calling from outside the app (the Voice call tile and the "Voice call" app
@@ -76,7 +76,7 @@ fun AgyVoiceCallSettingsCard(modifier: Modifier = Modifier) {
     }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Surface(
-            shape = RoundedCornerShape(16.dp), color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(),
+            shape = RoundedCornerShape(16.dp), color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(),
             modifier = Modifier.searchableSetting(
                 SettingsSection.AGY_VOICE, L.voice.agyVoiceCallSettings.callFromAnywhere, hint = L.voice.agyVoiceCallSettings.theVoiceCallTileInQuick, keywords = "quick settings tile shortcut home"
             ).fillMaxWidth()
@@ -117,7 +117,7 @@ fun AgyVoiceCallSettingsCard(modifier: Modifier = Modifier) {
             }
         }
         Surface(
-            shape = RoundedCornerShape(16.dp), color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(),
+            shape = RoundedCornerShape(16.dp), color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(),
             modifier = Modifier.searchableSetting(
                 SettingsSection.AGY_VOICE, L.voice.agyVoiceCallSettings.floatingCallWindow, hint = L.voice.agyVoiceCallSettings.whileACallRunsAndSonic, keywords = "bubble overlay pip voice"
             ).fillMaxWidth()

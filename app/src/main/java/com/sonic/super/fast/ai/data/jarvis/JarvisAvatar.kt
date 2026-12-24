@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.jarvis
+package com.sonic.`super`.fast.ai.data.jarvis
 
 import android.content.Context
 import android.graphics.Bitmap

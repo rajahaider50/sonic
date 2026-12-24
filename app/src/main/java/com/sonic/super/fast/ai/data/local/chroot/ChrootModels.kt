@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.local.chroot
+package com.sonic.`super`.fast.ai.data.local.chroot
 
 import org.json.JSONArray
 import org.json.JSONObject
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Where the chroot's mounts live (see chrootctl.sh). */
 enum class ChrootNsMode(val conf: String, private val labelText: () -> String) {
@@ -37,7 +37,7 @@ data class ChrootBind(val source: String, val target: String, val readOnly: Bool
     companion object {
         /** Sonic's Termux home (files/home: projects, configs, everything) inside the chroot at ~/sonic_home. */
         fun termuxHome(context: android.content.Context, user: String) = ChrootBind(
-            com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context).absolutePath, "/home/$user/sonic_home", false
+            com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context).absolutePath, "/home/$user/sonic_home", false
         )
     }
 }

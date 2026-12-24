@@ -1,15 +1,15 @@
 // Preview cards adapted from Mangi-11/Eta 0fbbd4b, AppearanceSettingsScreen.kt (GPL-3.0).
-package com.sonic.super.fast.ai.ui.settings.appearance
+package com.sonic.`super`.fast.ai.ui.settings.appearance
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.ThemeManager
-import com.sonic.super.fast.ai.theme.baseScheme
-import com.sonic.super.fast.ai.theme.isAppInDarkTheme
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.ThemeGallery
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.home.landscape
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.ThemeManager
+import com.sonic.`super`.fast.ai.theme.baseScheme
+import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.ThemeGallery
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.home.landscape
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background

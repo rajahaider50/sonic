@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -28,9 +28,9 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import com.sonic.super.fast.ai.data.remote.core.SonicLiveDiagnostics
+import com.sonic.`super`.fast.ai.data.remote.core.SonicLiveDiagnostics
 import kotlin.math.roundToInt
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 @Composable
 fun FloatingDiagnosticsOverlay(
@@ -70,8 +70,8 @@ fun FloatingDiagnosticsOverlay(
         ) {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = com.sonic.super.fast.ai.theme.AppColors.editorPanel.copy(alpha = 0.93f),
-                border = BorderStroke(1.dp, if (snapshot.isLagging || snapshot.agyQueued > 0) com.sonic.super.fast.ai.theme.AppColors.danger else com.sonic.super.fast.ai.theme.AppColors.success.copy(alpha = 0.27f)),
+                color = com.sonic.`super`.fast.ai.theme.AppColors.editorPanel.copy(alpha = 0.93f),
+                border = BorderStroke(1.dp, if (snapshot.isLagging || snapshot.agyQueued > 0) com.sonic.`super`.fast.ai.theme.AppColors.danger else com.sonic.`super`.fast.ai.theme.AppColors.success.copy(alpha = 0.27f)),
                 shadowElevation = 8.dp,
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
@@ -90,14 +90,14 @@ fun FloatingDiagnosticsOverlay(
                             modifier = Modifier
                                 .size(8.dp)
                                 .clip(CircleShape)
-                                .background(if (snapshot.isLagging || snapshot.agyQueued > 0) com.sonic.super.fast.ai.theme.AppColors.danger else com.sonic.super.fast.ai.theme.AppColors.success)
+                                .background(if (snapshot.isLagging || snapshot.agyQueued > 0) com.sonic.`super`.fast.ai.theme.AppColors.danger else com.sonic.`super`.fast.ai.theme.AppColors.success)
                         )
 
                         Text(
                             text = "🧵 ${snapshot.activeJvmThreads}",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            color = com.sonic.super.fast.ai.theme.AppColors.editorText,
+                            color = com.sonic.`super`.fast.ai.theme.AppColors.editorText,
                             fontFamily = FontFamily.Monospace
                         )
 
@@ -105,7 +105,7 @@ fun FloatingDiagnosticsOverlay(
                             text = "⚡${snapshot.agyRunning + snapshot.ideRunning}r",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            color = if (snapshot.agyRunning > 0) com.sonic.super.fast.ai.theme.AppColors.info else com.sonic.super.fast.ai.theme.AppColors.editorMuted,
+                            color = if (snapshot.agyRunning > 0) com.sonic.`super`.fast.ai.theme.AppColors.info else com.sonic.`super`.fast.ai.theme.AppColors.editorMuted,
                             fontFamily = FontFamily.Monospace
                         )
 
@@ -114,7 +114,7 @@ fun FloatingDiagnosticsOverlay(
                                 text = "⏳${snapshot.agyQueued + snapshot.ideQueued}q",
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = com.sonic.super.fast.ai.theme.AppColors.danger,
+                                color = com.sonic.`super`.fast.ai.theme.AppColors.danger,
                                 fontFamily = FontFamily.Monospace
                             )
                         }
@@ -122,14 +122,14 @@ fun FloatingDiagnosticsOverlay(
                         Text(
                             text = "🔌${snapshot.agyConns + snapshot.ideConns}c",
                             fontSize = 11.sp,
-                            color = com.sonic.super.fast.ai.theme.AppColors.editorMuted,
+                            color = com.sonic.`super`.fast.ai.theme.AppColors.editorMuted,
                             fontFamily = FontFamily.Monospace
                         )
 
                         Text(
                             text = if (snapshot.ioLagMs >= 0) "${snapshot.ioLagMs}ms" else L.components.floatingDiagnosticsOverlay.err,
                             fontSize = 10.sp,
-                            color = if (snapshot.isLagging) com.sonic.super.fast.ai.theme.AppColors.danger else com.sonic.super.fast.ai.theme.AppColors.success,
+                            color = if (snapshot.isLagging) com.sonic.`super`.fast.ai.theme.AppColors.danger else com.sonic.`super`.fast.ai.theme.AppColors.success,
                             fontFamily = FontFamily.Monospace
                         )
                     }
@@ -142,13 +142,13 @@ fun FloatingDiagnosticsOverlay(
                                 .widthIn(max = 280.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            HorizontalDivider(color = com.sonic.super.fast.ai.theme.AppColors.editorText.copy(alpha = 0.2f), thickness = 0.5.dp)
+                            HorizontalDivider(color = com.sonic.`super`.fast.ai.theme.AppColors.editorText.copy(alpha = 0.2f), thickness = 0.5.dp)
 
                             // Groups
                             Text(
                                 text = L.components.floatingDiagnosticsOverlay.threadGroupsThreadgroupsummary(snapshot.threadGroupSummary),
                                 fontSize = 10.sp,
-                                color = com.sonic.super.fast.ai.theme.AppColors.editorMuted,
+                                color = com.sonic.`super`.fast.ai.theme.AppColors.editorMuted,
                                 fontFamily = FontFamily.Monospace
                             )
 
@@ -161,13 +161,13 @@ fun FloatingDiagnosticsOverlay(
                                     text = L.components.floatingDiagnosticsOverlay.agygrpcHub,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = com.sonic.super.fast.ai.theme.AppColors.editorInfoText,
+                                    color = com.sonic.`super`.fast.ai.theme.AppColors.editorInfoText,
                                     fontFamily = FontFamily.Monospace
                                 )
                                 Text(
                                     text = L.components.floatingDiagnosticsOverlay.runAgyrunningQAgyqueuedPoolAgyconns(snapshot.agyRunning, snapshot.agyQueued, snapshot.agyConns, snapshot.agyIdleConns),
                                     fontSize = 10.sp,
-                                    color = com.sonic.super.fast.ai.theme.AppColors.editorText,
+                                    color = com.sonic.`super`.fast.ai.theme.AppColors.editorText,
                                     fontFamily = FontFamily.Monospace
                                 )
                             }
@@ -181,13 +181,13 @@ fun FloatingDiagnosticsOverlay(
                                     text = L.components.floatingDiagnosticsOverlay.ideBridge,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = com.sonic.super.fast.ai.theme.AppColors.success,
+                                    color = com.sonic.`super`.fast.ai.theme.AppColors.success,
                                     fontFamily = FontFamily.Monospace
                                 )
                                 Text(
                                     text = L.components.floatingDiagnosticsOverlay.runIderunningQIdequeuedPoolIdeconns(snapshot.ideRunning, snapshot.ideQueued, snapshot.ideConns, snapshot.ideIdleConns),
                                     fontSize = 10.sp,
-                                    color = com.sonic.super.fast.ai.theme.AppColors.editorText,
+                                    color = com.sonic.`super`.fast.ai.theme.AppColors.editorText,
                                     fontFamily = FontFamily.Monospace
                                 )
                             }
@@ -198,14 +198,14 @@ fun FloatingDiagnosticsOverlay(
                                     text = L.components.floatingDiagnosticsOverlay.blockedSocketReads,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = com.sonic.super.fast.ai.theme.AppColors.warning,
+                                    color = com.sonic.`super`.fast.ai.theme.AppColors.warning,
                                     fontFamily = FontFamily.Monospace
                                 )
                                 snapshot.topBlockedThreads.forEach { trace ->
                                     Text(
                                         text = "• $trace",
                                         fontSize = 9.sp,
-                                        color = com.sonic.super.fast.ai.theme.AppColors.warning,
+                                        color = com.sonic.`super`.fast.ai.theme.AppColors.warning,
                                         fontFamily = FontFamily.Monospace,
                                         maxLines = 1
                                     )
@@ -223,7 +223,7 @@ fun FloatingDiagnosticsOverlay(
                                     },
                                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
                                 ) {
-                                    Text(L.components.floatingDiagnosticsOverlay.hideHud, fontSize = 10.sp, color = com.sonic.super.fast.ai.theme.AppColors.danger)
+                                    Text(L.components.floatingDiagnosticsOverlay.hideHud, fontSize = 10.sp, color = com.sonic.`super`.fast.ai.theme.AppColors.danger)
                                 }
                             }
                         }

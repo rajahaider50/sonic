@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.settings.appearance
+package com.sonic.`super`.fast.ai.ui.settings.appearance
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.*
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.*
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -81,7 +81,7 @@ internal fun TextSizePage(chatScale: Float, changeChat: (Float) -> Unit, startCh
         selected = scale
         changeChat(scale)
     }
-    val row = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+    val row = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
     var chat by rememberSaveable { mutableStateOf(when (row) {
         "settings.dialog.chatTextSize", "settings.eta.presets" -> true
         null -> startChat

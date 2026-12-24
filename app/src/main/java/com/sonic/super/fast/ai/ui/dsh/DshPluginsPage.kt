@@ -1,20 +1,20 @@
-package com.sonic.super.fast.ai.ui.dsh
+package com.sonic.`super`.fast.ai.ui.dsh
 
-import com.sonic.super.fast.ai.data.agent.dsh.DshPluginsAnswer
-import com.sonic.super.fast.ai.data.agent.opencode.a
-import com.sonic.super.fast.ai.data.agent.opencode.bool
-import com.sonic.super.fast.ai.data.agent.opencode.long
-import com.sonic.super.fast.ai.data.agent.opencode.o
-import com.sonic.super.fast.ai.data.agent.opencode.obj
-import com.sonic.super.fast.ai.data.agent.opencode.str
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.i18n.LanguageManager
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.claude.ClaudeCard
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.data.agent.dsh.DshPluginsAnswer
+import com.sonic.`super`.fast.ai.data.agent.opencode.a
+import com.sonic.`super`.fast.ai.data.agent.opencode.bool
+import com.sonic.`super`.fast.ai.data.agent.opencode.long
+import com.sonic.`super`.fast.ai.data.agent.opencode.o
+import com.sonic.`super`.fast.ai.data.agent.opencode.obj
+import com.sonic.`super`.fast.ai.data.agent.opencode.str
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.LanguageManager
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -86,7 +86,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.Role
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
 
 // Settings → DeepSeek Harness → Plugins. dsh's own plugin manager (pnpm installs into Sonic's dsh profile, bundle and
 // plugin switches) through the bridge's /api/dsh/plugins routes. There is no hot reload: a change applies when dsh
@@ -487,7 +487,7 @@ private fun DpJob.finished(ok: Boolean, result: String, pendingBuilds: List<Stri
  * Changes apply when dsh restarts (by itself once no reply runs, or now with "Restart now").
  */
 @Composable
-fun DshPluginsPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend) {
+fun DshPluginsPage(backend: com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend) {
     val client = backend.client
     val settings = backend.settings
     // dsh's own packages are installed in the version of the dsh that runs them
@@ -514,7 +514,7 @@ fun DshPluginsPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBacken
     var restarting by remember { mutableStateOf(false) }
 
     var spec by remember { mutableStateOf("") }
-    com.sonic.super.fast.ai.ui.settings.agents.AgentEditGuard(spec.isNotBlank()) { spec = "" }
+    com.sonic.`super`.fast.ai.ui.settings.agents.AgentEditGuard(spec.isNotBlank()) { spec = "" }
     var inspecting by remember { mutableStateOf(false) }
     var inspect by remember { mutableStateOf<DpInspect?>(null) }
     var job by remember { mutableStateOf<DpJob?>(null) }
@@ -713,7 +713,7 @@ fun DshPluginsPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBacken
         }
     }
 
-    if (com.sonic.super.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
+    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
     // the saved list is on screen while dsh starts: read the live one once it runs
     val dshRunning = backend.status.collectAsState().value?.running == true
     LaunchedEffect(dshRunning, cachedShown) { if (dshRunning && cachedShown) reload() }
@@ -734,7 +734,7 @@ fun DshPluginsPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBacken
     }
 
     val d = data
-    com.sonic.super.fast.ai.ui.settings.search.SearchList(
+    com.sonic.`super`.fast.ai.ui.settings.search.SearchList(
         Modifier.fillMaxSize(), state = listState,
         complete = !loading && !cachedShown && (d != null || error != null),
         keyFor = {
@@ -747,8 +747,8 @@ fun DshPluginsPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBacken
         spacing = 12.dp
     ) {
         item(key = "head") {
-            com.sonic.super.fast.ai.ui.settings.agents.AgentCard {
-                com.sonic.super.fast.ai.ui.settings.ToolTarget(com.sonic.super.fast.ai.domain.model.AgentKind.DSH, project = null)
+            com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard {
+                com.sonic.`super`.fast.ai.ui.settings.ToolTarget(com.sonic.`super`.fast.ai.domain.model.AgentKind.DSH, project = null)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         L.dsh.plugins.pluginsAddToolsServicesAndPanels,
@@ -763,7 +763,7 @@ fun DshPluginsPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBacken
         if (loading || cachedShown) item(key = "loading") { DpLoading(hasData = d != null, slow = slow || cachedShown) }
         error?.let { e ->
             item(key = "error") {
-                com.sonic.super.fast.ai.ui.settings.agents.AgentCard {
+                com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard {
                     Text(e, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.error)
                     if (d == null && !loading) {
                         Spacer(Modifier.height(8.dp))
@@ -846,7 +846,7 @@ fun DshPluginsPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBacken
                 }
                 bundleItems(offered)
             }
-            if (unlisted > 0) item(key = "unlisted") { com.sonic.super.fast.ai.ui.settings.components.SettingsCardRow {
+            if (unlisted > 0) item(key = "unlisted") { com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow {
                 TextButton(onClick = { showUnlisted = !showUnlisted }) {
                     Text(if (showUnlisted) L.dsh.plugins.showFewer else L.dsh.plugins.showUnlistedMore(unlisted), color = MaterialTheme.colorScheme.primary)
                 }
@@ -974,7 +974,7 @@ private fun DpLoading(hasData: Boolean, slow: Boolean) {
 
 @Composable
 private fun DpRestartBanner(restarting: Boolean, onRestart: () -> Unit) {
-    com.sonic.super.fast.ai.ui.settings.agents.AgentCard {
+    com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard {
         Text(L.dsh.plugins.appliesWhenDeepseekHarnessRestartsIt, fontSize = 12.5.sp, lineHeight = 17.sp)
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = onRestart, enabled = !restarting) {

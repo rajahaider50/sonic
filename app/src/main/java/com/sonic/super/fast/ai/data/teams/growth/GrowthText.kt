@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.teams.growth
+package com.sonic.`super`.fast.ai.data.teams.growth
 
 import java.text.SimpleDateFormat
 import java.util.Date

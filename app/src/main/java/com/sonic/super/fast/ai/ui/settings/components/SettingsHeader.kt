@@ -1,13 +1,13 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AdaptiveTopAppBar.kt and TopBarButtons.kt, GPL-3.0.
-package com.sonic.super.fast.ai.ui.settings.components
+package com.sonic.`super`.fast.ai.ui.settings.components
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.GlassStrength
-import com.sonic.super.fast.ai.theme.LocalUiSurfaceConfig
-import com.sonic.super.fast.ai.theme.adjustBlur
-import com.sonic.super.fast.ai.ui.components.*
-import com.sonic.super.fast.ai.ui.settings.search.SettingsSearchNav
-import com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.GlassStrength
+import com.sonic.`super`.fast.ai.theme.LocalUiSurfaceConfig
+import com.sonic.`super`.fast.ai.theme.adjustBlur
+import com.sonic.`super`.fast.ai.ui.components.*
+import com.sonic.`super`.fast.ai.ui.settings.search.SettingsSearchNav
+import com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown

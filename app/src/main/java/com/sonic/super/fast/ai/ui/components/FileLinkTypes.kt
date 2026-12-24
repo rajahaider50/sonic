@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.remote.HostFileUri
+import com.sonic.`super`.fast.ai.data.remote.HostFileUri
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import java.io.File

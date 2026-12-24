@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.daemon
+package com.sonic.`super`.fast.ai.data.daemon
 
 import android.util.Log
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -12,7 +12,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 data class GitFileStatus(
     val path: String,
@@ -98,7 +98,7 @@ object GitApiClient {
         get() = AuthPreferences.currentBridgeHttpUrl
         set(value) { AuthPreferences.currentBridgeHttpUrl = value }
 
-    private val client: OkHttpClient get() = com.sonic.super.fast.ai.data.remote.AgyBridgeService.instance.client
+    private val client: OkHttpClient get() = com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.client
 
     private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
 

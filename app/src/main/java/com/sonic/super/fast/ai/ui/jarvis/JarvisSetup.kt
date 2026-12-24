@@ -1,23 +1,23 @@
-package com.sonic.super.fast.ai.ui.jarvis
+package com.sonic.`super`.fast.ai.ui.jarvis
 
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeMcpAddRequest
-import com.sonic.super.fast.ai.data.agent.dsh.DshMcpServer
-import com.sonic.super.fast.ai.data.jarvis.JarvisController
-import com.sonic.super.fast.ai.data.jarvis.JarvisPreferences as P
-import com.sonic.super.fast.ai.data.jarvis.JarvisSkill
-import com.sonic.super.fast.ai.data.remote.AndroidLocalBridgeServer
-import com.sonic.super.fast.ai.data.remote.LocalServerAuth
-import com.sonic.super.fast.ai.data.teams.health.MemberHealth
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.McpServerSpec
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsReady
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchDependency
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeMcpAddRequest
+import com.sonic.`super`.fast.ai.data.agent.dsh.DshMcpServer
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisController
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences as P
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisSkill
+import com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer
+import com.sonic.`super`.fast.ai.data.remote.LocalServerAuth
+import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.McpServerSpec
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import android.Manifest
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -99,7 +99,7 @@ internal fun JarvisSetup(checks: MutableMap<AgentKind, Boolean>, open: (Settings
     key(agent) {
         var refresh by remember { mutableIntStateOf(0) }
         val resume = resumeCount()
-        val ready = LocalSettingsReady.current && com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current != null
+        val ready = LocalSettingsReady.current && com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current != null
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         var installed by remember { mutableStateOf<Boolean?>(null) }

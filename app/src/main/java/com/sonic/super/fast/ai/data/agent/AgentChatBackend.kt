@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.data.agent
+package com.sonic.`super`.fast.ai.data.agent
 
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.data.agent.queue.PendingMessage
-import com.sonic.super.fast.ai.data.agent.queue.QueueTurn
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.data.agent.queue.PendingMessage
+import com.sonic.`super`.fast.ai.data.agent.queue.QueueTurn
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.Conversation
 import kotlinx.coroutines.flow.StateFlow
 
 /** Chat lifecycle every agent backend (Antigravity, Claude Code) implements. */
@@ -27,7 +27,7 @@ interface AgentChatBackend {
     /** A suspended, unsent chat must attach its original local id without fetching a transcript. */
     fun startNewChat(draft: Conversation? = null)
     fun selectConversation(id: String)
-    fun sendMessage(content: String, delivery: com.sonic.super.fast.ai.data.agent.queue.QueueDelivery? = null)
+    fun sendMessage(content: String, delivery: com.sonic.`super`.fast.ai.data.agent.queue.QueueDelivery? = null)
     fun stopStreaming()
     fun deleteConversation(id: String)
     fun forkConversation(id: String)
@@ -60,5 +60,5 @@ interface AgentChatBackend {
      * A card of the open chat whose output came cut ([ToolCall.detailPending]: a preview, or Antigravity's step without
      * its detail) was opened: read that one result in full and show it. Does nothing for an agent without previews.
      */
-    fun requestToolDetail(toolCall: com.sonic.super.fast.ai.domain.model.ToolCall) {}
+    fun requestToolDetail(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall) {}
 }

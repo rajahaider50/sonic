@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.claude
+package com.sonic.`super`.fast.ai.ui.claude
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.NoteAdd
@@ -11,17 +11,17 @@ import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeChatBackend
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeTranscript
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.agents.ApprovalChoice
-import com.sonic.super.fast.ai.ui.agents.ApprovalItem
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeTranscript
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.agents.ApprovalChoice
+import com.sonic.`super`.fast.ai.ui.agents.ApprovalItem
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Claude's permission prompts as approval-panel items: tool approvals (allow once / always allow from Claude's

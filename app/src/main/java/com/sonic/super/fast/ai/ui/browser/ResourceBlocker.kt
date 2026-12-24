@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.browser
+package com.sonic.`super`.fast.ai.ui.browser
 
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse

@@ -1,17 +1,17 @@
-package com.sonic.super.fast.ai.ui.privatespace
+package com.sonic.`super`.fast.ai.ui.privatespace
 
-import com.sonic.super.fast.ai.ui.components.pageImePadding
-import com.sonic.super.fast.ai.theme.chatPartBackground
+import com.sonic.`super`.fast.ai.ui.components.pageImePadding
+import com.sonic.`super`.fast.ai.theme.chatPartBackground
 import androidx.activity.compose.BackHandler
-import com.sonic.super.fast.ai.theme.ChatType
-import com.sonic.super.fast.ai.ui.components.ToolAction
-import com.sonic.super.fast.ai.ui.components.ToolAddButton
-import com.sonic.super.fast.ai.ui.components.ToolFilter
-import com.sonic.super.fast.ai.ui.components.ToolHeader
-import com.sonic.super.fast.ai.ui.components.ToolMore
-import com.sonic.super.fast.ai.ui.components.ToolScaffold
-import com.sonic.super.fast.ai.ui.components.ChatMenuRow
-import com.sonic.super.fast.ai.ui.components.rememberBouncyLazyScroll
+import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.`super`.fast.ai.ui.components.ToolAction
+import com.sonic.`super`.fast.ai.ui.components.ToolAddButton
+import com.sonic.`super`.fast.ai.ui.components.ToolFilter
+import com.sonic.`super`.fast.ai.ui.components.ToolHeader
+import com.sonic.`super`.fast.ai.ui.components.ToolMore
+import com.sonic.`super`.fast.ai.ui.components.ToolScaffold
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
+import com.sonic.`super`.fast.ai.ui.components.rememberBouncyLazyScroll
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -51,19 +51,19 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.privatespace.PasswordTools
-import com.sonic.super.fast.ai.data.privatespace.PrivateSpace
-import com.sonic.super.fast.ai.data.privatespace.QuickNotice
-import com.sonic.super.fast.ai.data.privatespace.SpaceField
-import com.sonic.super.fast.ai.data.privatespace.SpaceFieldKind
-import com.sonic.super.fast.ai.data.privatespace.SpaceHistoryEntry
-import com.sonic.super.fast.ai.data.privatespace.SpaceItem
-import com.sonic.super.fast.ai.data.privatespace.SpaceItemType
-import com.sonic.super.fast.ai.data.privatespace.Totp
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.data.privatespace.PasswordTools
+import com.sonic.`super`.fast.ai.data.privatespace.PrivateSpace
+import com.sonic.`super`.fast.ai.data.privatespace.QuickNotice
+import com.sonic.`super`.fast.ai.data.privatespace.SpaceField
+import com.sonic.`super`.fast.ai.data.privatespace.SpaceFieldKind
+import com.sonic.`super`.fast.ai.data.privatespace.SpaceHistoryEntry
+import com.sonic.`super`.fast.ai.data.privatespace.SpaceItem
+import com.sonic.`super`.fast.ai.data.privatespace.SpaceItemType
+import com.sonic.`super`.fast.ai.data.privatespace.Totp
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 private sealed interface SpacePage {
     data object List : SpacePage

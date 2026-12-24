@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.components.pet
+package com.sonic.`super`.fast.ai.ui.components.pet
 
-import com.sonic.super.fast.ai.data.attention.AgentNotifier
-import com.sonic.super.fast.ai.data.attention.AttentionHub
-import com.sonic.super.fast.ai.data.homescreen.HomeIcons
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.attention.AgentNotifier
+import com.sonic.`super`.fast.ai.data.attention.AttentionHub
+import com.sonic.`super`.fast.ai.data.homescreen.HomeIcons
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable

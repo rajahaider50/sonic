@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.ui.agents
+package com.sonic.`super`.fast.ai.ui.agents
 
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.agents.AgentEditGuard
-import com.sonic.super.fast.ai.ui.settings.agents.AgentCard
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.agents.AgentEditGuard
+import com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.heightIn
@@ -65,15 +65,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.components.accent
-import com.sonic.super.fast.ai.ui.components.label
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.components.accent
+import com.sonic.`super`.fast.ai.ui.components.label
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 private data class AgentOption(val agent: AgentKind, val title: String, val description: String)
 
@@ -118,9 +118,9 @@ private fun unavailable(agent: AgentKind): Unavailable? {
     if (agent != AgentKind.DSH) return null
     val context = androidx.compose.ui.platform.LocalContext.current
     // DeepSeek Harness runs on Termux's Node.js on arm64 phones only (see docs/dsh: chroot and x86_64 are later phases)
-    val chroot = remember { com.sonic.super.fast.ai.BuildConfig.HAS_CHROOT && com.sonic.super.fast.ai.data.preferences.AuthPreferences(context).isChrootModeSync() }
+    val chroot = remember { com.sonic.`super`.fast.ai.BuildConfig.HAS_CHROOT && com.sonic.`super`.fast.ai.data.preferences.AuthPreferences(context).isChrootModeSync() }
     return when {
-        com.sonic.super.fast.ai.BuildConfig.TARGET_ABI == "x86_64" -> Unavailable(L.agents.setupUi.notAvailableOnThisDevice, L.agents.setupUi.dshNotOnX86)
+        com.sonic.`super`.fast.ai.BuildConfig.TARGET_ABI == "x86_64" -> Unavailable(L.agents.setupUi.notAvailableOnThisDevice, L.agents.setupUi.dshNotOnX86)
         chroot -> Unavailable(L.agents.setupUi.notAvailableInChroot, L.agents.setupUi.dshNotInChroot)
         else -> null
     }
@@ -177,7 +177,7 @@ fun AgentSelector(
                     ).semantics { toggleableState = ToggleableState(isOn) }.heightIn(min = 52.dp)
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        com.sonic.super.fast.ai.ui.components.AgentLogo(option.agent, Modifier.size(24.dp))
+                        com.sonic.`super`.fast.ai.ui.components.AgentLogo(option.agent, Modifier.size(24.dp))
                         Column(Modifier.weight(1f)) {
                             Text(option.title, style = MaterialTheme.typography.titleMedium)
                             blocked?.let { Text(it.label, style = MaterialTheme.typography.bodySmall) }

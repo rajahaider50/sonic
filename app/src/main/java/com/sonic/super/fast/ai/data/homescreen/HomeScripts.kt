@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.homescreen
+package com.sonic.`super`.fast.ai.data.homescreen
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -15,16 +15,16 @@ import androidx.activity.ComponentActivity
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.lifecycleScope
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.local.LocalTerminalManager
-import com.sonic.super.fast.ai.data.local.chroot.ChrootInstall
-import com.sonic.super.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.super.fast.ai.data.local.chroot.ChrootSetup
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.run.RunManager
-import com.sonic.super.fast.ai.data.run.RunStatus
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.local.LocalTerminalManager
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstall
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootSetup
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.run.RunManager
+import com.sonic.`super`.fast.ai.data.run.RunStatus
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -38,7 +38,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Scripts on the home screen, the way Termux:Widget does it: every file in `~/.shortcuts` (and its folders, 5 deep)
@@ -594,7 +594,7 @@ case "${'$'}l" in "${'$'}HOME"/.shortcuts/*) ;; *) exit 2;; esac
                 command = command(real)
             }
             val run = runCatching {
-                com.sonic.super.fast.ai.data.service.SonicService.startForHomeScript(app)
+                com.sonic.`super`.fast.ai.data.service.SonicService.startForHomeScript(app)
                 RunManager.startHomeScript(app, name, command, folder)
             }.getOrElse {
                 toast(app, L.homescreen.homeScripts.couldNotStartNameMessage(name, it.message))

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -31,12 +31,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.daemon.ProjectItem
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.daemon.ProjectItem
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.File
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 private const val CLONED_PATH_MARKER = "SONIC_CLONED_PATH="
 
@@ -88,18 +88,18 @@ internal fun CloneEditorDialog(
         onCloned(resultToOpen)
     }
     // Signed in to GitHub or GitLab (Settings → Connections): private repositories clone too, and can be picked from a list
-    val github by com.sonic.super.fast.ai.data.github.GitHubManager.state.collectAsState()
-    val gitlab by com.sonic.super.fast.ai.data.gitlab.GitLabManager.state.collectAsState()
+    val github by com.sonic.`super`.fast.ai.data.github.GitHubManager.state.collectAsState()
+    val gitlab by com.sonic.`super`.fast.ai.data.gitlab.GitLabManager.state.collectAsState()
     val githubSignedIn = github.signedIn
     val gitlabSignedIn = gitlab.signedIn
     val anySignedIn = githubSignedIn || gitlabSignedIn
     var showRepoPicker by remember { mutableStateOf(false) }
     var pickerSource by remember { mutableStateOf(CloneRepoSource.GITHUB) }
     LaunchedEffect(Unit) {
-        com.sonic.super.fast.ai.data.github.GitHubManager.init(context)
-        com.sonic.super.fast.ai.data.github.GitHubManager.refreshIfStale()
-        com.sonic.super.fast.ai.data.gitlab.GitLabManager.init(context)
-        com.sonic.super.fast.ai.data.gitlab.GitLabManager.refreshIfStale()
+        com.sonic.`super`.fast.ai.data.github.GitHubManager.init(context)
+        com.sonic.`super`.fast.ai.data.github.GitHubManager.refreshIfStale()
+        com.sonic.`super`.fast.ai.data.gitlab.GitLabManager.init(context)
+        com.sonic.`super`.fast.ai.data.gitlab.GitLabManager.refreshIfStale()
     }
     LaunchedEffect(githubSignedIn, gitlabSignedIn) {
         if (!githubSignedIn && gitlabSignedIn) pickerSource = CloneRepoSource.GITLAB
@@ -111,7 +111,7 @@ internal fun CloneEditorDialog(
     val urlValid = trimmedUrl.startsWith("https://") && repoNameOf(trimmedUrl).isNotBlank()
     val nameValid = projectName.isBlank() || projectName.trim().matches(Regex("[A-Za-z0-9._-]+"))
 
-    com.sonic.super.fast.ai.ui.components.KeepScreenOn(isRunning)
+    com.sonic.`super`.fast.ai.ui.components.KeepScreenOn(isRunning)
 
     fun startClone() {
         if (isRunning) return
@@ -128,8 +128,8 @@ internal fun CloneEditorDialog(
             // Remote mode: the repository is cloned by the bridge on the server, not by a script on the phone
             val runClone: suspend ((String) -> Unit) -> Pair<Int, Long> = { sink ->
                 // the Ubuntu chroot too: its git is inside the chroot, which the bridge runs in
-                if (com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode || com.sonic.super.fast.ai.data.local.chroot.ChrootManager.isActiveNow()) {
-                    val code = com.sonic.super.fast.ai.data.remote.AgyBridgeService.instance
+                if (com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode || com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.isActiveNow()) {
+                    val code = com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance
                         .cloneRepository(trimmedUrl, projectName.trim(), onLine = sink)
                     code to (System.currentTimeMillis() - startedAt)
                 } else {
@@ -282,8 +282,8 @@ internal fun CloneEditorDialog(
                         TextButton(onClick = {
                             showRepoPicker = !showRepoPicker
                             if (showRepoPicker) {
-                                if (activeSource == CloneRepoSource.GITHUB && !github.reposLoaded) com.sonic.super.fast.ai.data.github.GitHubManager.loadRepos()
-                                if (activeSource == CloneRepoSource.GITLAB && !gitlab.reposLoaded) com.sonic.super.fast.ai.data.gitlab.GitLabManager.loadRepos()
+                                if (activeSource == CloneRepoSource.GITHUB && !github.reposLoaded) com.sonic.`super`.fast.ai.data.github.GitHubManager.loadRepos()
+                                if (activeSource == CloneRepoSource.GITLAB && !gitlab.reposLoaded) com.sonic.`super`.fast.ai.data.gitlab.GitLabManager.loadRepos()
                             }
                         }, contentPadding = PaddingValues(horizontal = 4.dp)) {
                             Text(toggleLabel, fontSize = 12.5.sp)
@@ -295,7 +295,7 @@ internal fun CloneEditorDialog(
                                         selected = activeSource == CloneRepoSource.GITHUB,
                                         onClick = {
                                             pickerSource = CloneRepoSource.GITHUB
-                                            if (!github.reposLoaded) com.sonic.super.fast.ai.data.github.GitHubManager.loadRepos()
+                                            if (!github.reposLoaded) com.sonic.`super`.fast.ai.data.github.GitHubManager.loadRepos()
                                         },
                                         label = { Text(L.settings.shell.github) }
                                     )
@@ -303,7 +303,7 @@ internal fun CloneEditorDialog(
                                         selected = activeSource == CloneRepoSource.GITLAB,
                                         onClick = {
                                             pickerSource = CloneRepoSource.GITLAB
-                                            if (!gitlab.reposLoaded) com.sonic.super.fast.ai.data.gitlab.GitLabManager.loadRepos()
+                                            if (!gitlab.reposLoaded) com.sonic.`super`.fast.ai.data.gitlab.GitLabManager.loadRepos()
                                         },
                                         label = { Text(L.settings.shell.gitlab) }
                                     )
@@ -361,8 +361,8 @@ internal fun CloneEditorDialog(
                     // Terminal output container
                     Surface(
                         shape = RoundedCornerShape(10.dp),
-                        color = com.sonic.super.fast.ai.theme.AppColors.terminalBg,
-                        border = BorderStroke(1.dp, com.sonic.super.fast.ai.theme.AppColors.editorBorder),
+                        color = com.sonic.`super`.fast.ai.theme.AppColors.terminalBg,
+                        border = BorderStroke(1.dp, com.sonic.`super`.fast.ai.theme.AppColors.editorBorder),
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f)
@@ -377,10 +377,10 @@ internal fun CloneEditorDialog(
                                 val cleanLine = line.replace(Regex("\u001B\\[[;\\d]*m"), "")
                                 val lineColor = when {
                                     cleanLine.startsWith("❌") || cleanLine.startsWith("fatal:") || cleanLine.startsWith("error:") -> MaterialTheme.colorScheme.error
-                                    cleanLine.startsWith("✅") -> com.sonic.super.fast.ai.theme.AppColors.success
-                                    cleanLine.startsWith("⚠️") || cleanLine.startsWith("warning:") -> com.sonic.super.fast.ai.theme.AppColors.warning
-                                    cleanLine.startsWith("=") || cleanLine.startsWith("[") -> com.sonic.super.fast.ai.theme.AppColors.info
-                                    else -> com.sonic.super.fast.ai.theme.AppColors.onTerminal(com.sonic.super.fast.ai.theme.AppColors.editorText)
+                                    cleanLine.startsWith("✅") -> com.sonic.`super`.fast.ai.theme.AppColors.success
+                                    cleanLine.startsWith("⚠️") || cleanLine.startsWith("warning:") -> com.sonic.`super`.fast.ai.theme.AppColors.warning
+                                    cleanLine.startsWith("=") || cleanLine.startsWith("[") -> com.sonic.`super`.fast.ai.theme.AppColors.info
+                                    else -> com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(com.sonic.`super`.fast.ai.theme.AppColors.editorText)
                                 }
                                 Text(
                                     text = cleanLine,
@@ -494,7 +494,7 @@ private fun RemoteRepoPicker(
                                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                                 if (repo.isPrivate) {
                                     Spacer(Modifier.width(6.dp))
-                                    Text(L.common.private, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = com.sonic.super.fast.ai.theme.AppColors.warning)
+                                    Text(L.common.private, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = com.sonic.`super`.fast.ai.theme.AppColors.warning)
                                 } else if (repo.isInternal) {
                                     Spacer(Modifier.width(6.dp))
                                     Text(L.settings.gitLab.internalRepo, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)

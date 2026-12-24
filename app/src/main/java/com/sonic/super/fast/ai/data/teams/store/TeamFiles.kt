@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.data.teams.store
+package com.sonic.`super`.fast.ai.data.teams.store
 
-import com.sonic.super.fast.ai.data.teams.CompanySettings
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.Team
-import com.sonic.super.fast.ai.data.teams.TeamJson
+import com.sonic.`super`.fast.ai.data.teams.CompanySettings
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.Team
+import com.sonic.`super`.fast.ai.data.teams.TeamJson
 import java.io.File
 
 /**

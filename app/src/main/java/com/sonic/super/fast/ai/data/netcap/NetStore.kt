@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.netcap
+package com.sonic.`super`.fast.ai.data.netcap
 
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope

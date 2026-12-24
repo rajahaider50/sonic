@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.i18n
+package com.sonic.`super`.fast.ai.i18n
 
 /**
  * Texts a language may not change: the buttons, titles and descriptions of the screens where the user approves or

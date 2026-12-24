@@ -1,24 +1,24 @@
-package com.sonic.super.fast.ai.data.agent.claude
+package com.sonic.`super`.fast.ai.data.agent.claude
 
 import android.app.Application
 import android.util.Log
-import com.sonic.super.fast.ai.data.agent.queue.QueueDelivery
-import com.sonic.super.fast.ai.data.agent.queue.PendingMessage
-import com.sonic.super.fast.ai.data.agent.queue.QueueTurn
-import com.sonic.super.fast.ai.data.agent.AgentChatBackend
-import com.sonic.super.fast.ai.data.agent.RunningCommand
-import com.sonic.super.fast.ai.data.agent.RunningCommandKillScope
-import com.sonic.super.fast.ai.data.agent.bridgeCommands
-import com.sonic.super.fast.ai.data.agent.canStop
-import com.sonic.super.fast.ai.data.agent.ChatSessionStore
-import com.sonic.super.fast.ai.data.remote.SlashCommandItem
-import com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.data.agent.queue.QueueDelivery
+import com.sonic.`super`.fast.ai.data.agent.queue.PendingMessage
+import com.sonic.`super`.fast.ai.data.agent.queue.QueueTurn
+import com.sonic.`super`.fast.ai.data.agent.AgentChatBackend
+import com.sonic.`super`.fast.ai.data.agent.RunningCommand
+import com.sonic.`super`.fast.ai.data.agent.RunningCommandKillScope
+import com.sonic.`super`.fast.ai.data.agent.bridgeCommands
+import com.sonic.`super`.fast.ai.data.agent.canStop
+import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
+import com.sonic.`super`.fast.ai.data.remote.SlashCommandItem
+import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -46,7 +46,7 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.jsonPrimitive
 import java.util.UUID
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Claude Code chat backend. The bridge runs one `claude` process per conversation; this class attaches to the
@@ -247,7 +247,7 @@ class ClaudeChatBackend(
     private var replayUntilSeq: Long? = null
     private var replayDeadline: Job? = null
     // messages sent while Claude was replying, not delivered yet: chat id → (uuid → entry); kept across chat switches
-    private val queuedByChat = HashMap<String, LinkedHashMap<String, com.sonic.super.fast.ai.domain.model.QueuedMessage>>()
+    private val queuedByChat = HashMap<String, LinkedHashMap<String, com.sonic.`super`.fast.ai.domain.model.QueuedMessage>>()
     private var loopJob: Job? = null
     private val titleRefreshes = HashMap<String, Job>()
 
@@ -339,7 +339,7 @@ class ClaudeChatBackend(
     private fun sendPrompt(conv: Conversation, text: String, atts: List<ChatAttachment>, delivery: QueueDelivery? = null) {
         val displayText = text.ifBlank { if (atts.any { it.isImage }) L.agent.claudeChatBackend.image else L.agent.claudeChatBackend.attachment }
         val title = if (conv.title == "New Chat" || conv.title.isBlank()) {
-            val first = com.sonic.super.fast.ai.data.remote.PromptExpansion.collapse(displayText).lines().firstOrNull { it.isNotBlank() } ?: L.agent.claudeChatBackend.chat
+            val first = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.collapse(displayText).lines().firstOrNull { it.isNotBlank() } ?: L.agent.claudeChatBackend.chat
             first.take(40) + if (first.length > 40) "..." else ""
         } else conv.title
         val updated = conv.copy(title = title, updatedAt = System.currentTimeMillis(), modelId = _selectedModelId.value)
@@ -371,7 +371,7 @@ class ClaudeChatBackend(
                     return@launch
                 }
                 val frame = ClaudeJson.encodeToString(ClaudeUserMessage(uuid = uuid, message = ClaudeOutgoingMessage(buildBlocks(text, atts))))
-                com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurnInBackground(AgentKind.CLAUDE, conv.id, conv.workspaceUri, uuid, displayText)
+                com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurnInBackground(AgentKind.CLAUDE, conv.id, conv.workspaceUri, uuid, displayText)
                 if (socket?.send(frame) != true) {
                     delivery.rejected()
                     emitNow()
@@ -390,7 +390,7 @@ class ClaudeChatBackend(
                 // Claude is replying: the CLI queues it (command_lifecycle "queued") and delivers it at the next tool
                 // boundary, or as the next turn. Its replay adds it to the chat once it is delivered ("started").
                 synchronized(queuedByChat) {
-                    queuedByChat.getOrPut(conv.id) { LinkedHashMap() }[uuid] = com.sonic.super.fast.ai.domain.model.QueuedMessage(
+                    queuedByChat.getOrPut(conv.id) { LinkedHashMap() }[uuid] = com.sonic.`super`.fast.ai.domain.model.QueuedMessage(
                         id = uuid,
                         text = displayText,
                         attachmentCount = atts.size,
@@ -400,7 +400,7 @@ class ClaudeChatBackend(
                 }
                 publishQueue()
                 // project checkpoint (when on): sent while Claude works, so marked mid-turn; its reply never waits for it
-                com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurnInBackground(AgentKind.CLAUDE, conv.id, conv.workspaceUri, uuid, displayText)
+                com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurnInBackground(AgentKind.CLAUDE, conv.id, conv.workspaceUri, uuid, displayText)
                 val frame = ClaudeJson.encodeToString(ClaudeUserMessage(uuid = uuid, message = ClaudeOutgoingMessage(buildBlocks(text, atts))))
                 ensureConnected(conv.id)
                 send(frame)
@@ -419,9 +419,9 @@ class ClaudeChatBackend(
             emitNow()
             // project checkpoint (when on): the files right before Claude gets the message. The worker waits for it
             // (Claude is not replying in this chat now) so nothing, such as a chat switch, runs between it and the send.
-            if (com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.mayCheckpoint(conv.workspaceUri)) {
+            if (com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.mayCheckpoint(conv.workspaceUri)) {
                 kotlinx.coroutines.runBlocking(Dispatchers.IO) {
-                    com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurn(AgentKind.CLAUDE, conv.id, conv.workspaceUri, uuid, displayText)
+                    com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.beforeTurn(AgentKind.CLAUDE, conv.id, conv.workspaceUri, uuid, displayText)
                 }
             }
             val frame = ClaudeJson.encodeToString(ClaudeUserMessage(uuid = uuid, message = ClaudeOutgoingMessage(buildBlocks(text, atts))))
@@ -433,9 +433,9 @@ class ClaudeChatBackend(
     override fun checkpointKey(message: ChatMessage): String? =
         message.id.takeIf { it.startsWith("user_") }?.removePrefix("user_")
 
-    private val _queuedMessages = MutableStateFlow<List<com.sonic.super.fast.ai.domain.model.QueuedMessage>>(emptyList())
+    private val _queuedMessages = MutableStateFlow<List<com.sonic.`super`.fast.ai.domain.model.QueuedMessage>>(emptyList())
     /** The open chat's messages waiting for Claude to finish (shown in the queued-messages card). */
-    val queuedMessages: StateFlow<List<com.sonic.super.fast.ai.domain.model.QueuedMessage>> = _queuedMessages.asStateFlow()
+    val queuedMessages: StateFlow<List<com.sonic.`super`.fast.ai.domain.model.QueuedMessage>> = _queuedMessages.asStateFlow()
 
     private fun publishQueue() {
         val id = attachedId ?: store.currentConversation.value?.id
@@ -1145,8 +1145,8 @@ class ClaudeChatBackend(
                 .onFailure { e ->
                     Log.w(TAG, "archive $id failed: ${e.message}")
                     _conversations.value = _conversations.value.map { if (it.id == id) it.copy(archived = before) else it }
-                    com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
-                        if (archived) L.agent.claudeChatBackend.couldNotArchiveError(e.message) else L.agent.claudeChatBackend.couldNotUnarchiveError(e.message), com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR
+                    com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
+                        if (archived) L.agent.claudeChatBackend.couldNotArchiveError(e.message) else L.agent.claudeChatBackend.couldNotUnarchiveError(e.message), com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
                     )
                 }
             refreshSessions()
@@ -1239,7 +1239,7 @@ class ClaudeChatBackend(
                 AiModel(
                     id = m.value,
                     displayName = resolved?.let { "Default ($it)" } ?: m.displayName.ifBlank { m.value },
-                    family = com.sonic.super.fast.ai.domain.model.ModelFamily.CLAUDE,
+                    family = com.sonic.`super`.fast.ai.domain.model.ModelFamily.CLAUDE,
                     description = m.description,
                     key = m.value,
                     baseName = m.displayName.ifBlank { m.value }
@@ -1275,7 +1275,7 @@ class ClaudeChatBackend(
                 AiModel(
                     id = ref,
                     displayName = m.name?.takeIf { it.isNotBlank() } ?: m.id,
-                    family = com.sonic.super.fast.ai.domain.model.ModelFamily.CLAUDE,
+                    family = com.sonic.`super`.fast.ai.domain.model.ModelFamily.CLAUDE,
                     description = listOfNotNull(p.name, m.contextLabel(p)).joinToString(" · "),
                     key = ref,
                     baseName = m.id
@@ -1437,10 +1437,10 @@ class ClaudeChatBackend(
      */
     private fun requestTitleOnce() {
         val id = attachedId ?: return
-        val prompts = _messages.value.filter { it.role == com.sonic.super.fast.ai.domain.model.MessageRole.USER }
+        val prompts = _messages.value.filter { it.role == com.sonic.`super`.fast.ai.domain.model.MessageRole.USER }
         if (prompts.size != 1 || !titleAsked.add(id)) return
         val first = prompts.first()
-        val typed = com.sonic.super.fast.ai.data.remote.PromptExpansion.cleanTitle(first.content).trim()
+        val typed = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.cleanTitle(first.content).trim()
         val files = first.attachments.map { it.name }.filter { it.isNotBlank() }
         val description = listOfNotNull(
             typed.takeIf { it.isNotBlank() },
@@ -1450,7 +1450,7 @@ class ClaudeChatBackend(
         backendScope.launch(worker) {
             val reply = request(ClaudeControlRequestBody(subtype = "generate_session_title", description = description, persist = true), 60_000)
             val title = reply?.response?.get("title")?.jsonPrimitive?.contentOrNull
-                ?.let { com.sonic.super.fast.ai.data.remote.PromptExpansion.cleanTitle(it).trim() }
+                ?.let { com.sonic.`super`.fast.ai.data.remote.PromptExpansion.cleanTitle(it).trim() }
             if (title.isNullOrBlank()) {
                 Log.w(TAG, "no title for $id: ${reply?.error ?: "no reply"}")
                 return@launch
@@ -1479,7 +1479,7 @@ class ClaudeChatBackend(
                 Conversation(
                     id = s.id,
                     // an older bridge makes titles from the raw first prompt, hidden blocks included
-                    title = com.sonic.super.fast.ai.data.remote.PromptExpansion.cleanTitle(s.title).ifBlank { L.agent.claudeChatBackend.claudeChat },
+                    title = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.cleanTitle(s.title).ifBlank { L.agent.claudeChatBackend.claudeChat },
                     sessionId = s.id,
                     createdAt = s.created_at,
                     updatedAt = s.updated_at,
@@ -1555,7 +1555,7 @@ class ClaudeChatBackend(
         val reconnect = socketJob != null || processId != null
         readingPage = true
         disconnectSocket()
-        com.sonic.super.fast.ai.ui.chat.ChatPerf.mark("request", "history", id)
+        com.sonic.`super`.fast.ai.ui.chat.ChatPerf.mark("request", "history", id)
         // a long chat opens on its newest turns (older ones: loadOlder)
         val res = pageRead.withLock {
             if (attachedId != id || generation != loadGeneration) return
@@ -1582,7 +1582,7 @@ class ClaudeChatBackend(
             transcript.restoreTurn(h.state)
             if (h.has_more) olderNotLoaded.add(id) else olderNotLoaded.remove(id)
             notePage(id, h)
-            com.sonic.super.fast.ai.ui.chat.ChatPerf.mark("history applied", "entries=${h.entries.size} live=${h.state.live} more=${h.has_more}", id)
+            com.sonic.`super`.fast.ai.ui.chat.ChatPerf.mark("history applied", "entries=${h.entries.size} live=${h.state.live} more=${h.has_more}", id)
             processId = h.state.process_id
             val since = if (processId != null) h.state.next_seq else h.state.buffer_start_seq
             lastSeq = since - 1
@@ -1728,7 +1728,7 @@ class ClaudeChatBackend(
     private fun activateSocket(id: String, opened: ClaudeSocket) {
         socket = opened
         // Teams setup must reach the bridge before a prompt starts the process.
-        (teamSetup ?: com.sonic.super.fast.ai.data.agent.AgentTeamLinks.claude?.invoke(id))
+        (teamSetup ?: com.sonic.`super`.fast.ai.data.agent.AgentTeamLinks.claude?.invoke(id))
             ?.let { opened.send(ClaudeJson.encodeToString(BridgeConfigFrame(crew = it))) }
         while (outbox.isNotEmpty() && opened.send(outbox.first())) outbox.removeFirst()
     }
@@ -1876,7 +1876,7 @@ class ClaudeChatBackend(
                     "system" -> when (data["subtype"]?.jsonPrimitive?.contentOrNull) {
                         "api_retry" -> showRetryNotice(data)
                         "session_title_changed" -> {
-                            val title = data["title"]?.jsonPrimitive?.contentOrNull?.let { com.sonic.super.fast.ai.data.remote.PromptExpansion.cleanTitle(it) }
+                            val title = data["title"]?.jsonPrimitive?.contentOrNull?.let { com.sonic.`super`.fast.ai.data.remote.PromptExpansion.cleanTitle(it) }
                             val cur = store.currentConversation.value
                             if (!title.isNullOrBlank() && cur != null && cur.id == attachedId) {
                                 store.currentConversation.value = cur.copy(title = title)
@@ -1900,9 +1900,9 @@ class ClaudeChatBackend(
                         "compact_boundary" -> {
                             endCompactingNotice()
                             // the chat's first message (with the app's global context) was summarized away: resend it next time
-                            com.sonic.super.fast.ai.data.context.GlobalContext.forget(attachedId ?: store.currentConversation.value?.id)
+                            com.sonic.`super`.fast.ai.data.context.GlobalContext.forget(attachedId ?: store.currentConversation.value?.id)
                             // and the Agent memory text with it
-                            com.sonic.super.fast.ai.data.memory.AgentMemory.forget(attachedId ?: store.currentConversation.value?.id)
+                            com.sonic.`super`.fast.ai.data.memory.AgentMemory.forget(attachedId ?: store.currentConversation.value?.id)
                         }
                     }
                 }
@@ -2075,7 +2075,7 @@ class ClaudeChatBackend(
         if (replayUntilSeq != null) return
         val id = attachedId ?: return
         if (store.currentConversation.value?.id != id) return
-        val msgs = com.sonic.super.fast.ai.ui.chat.ChatPerf.emit { transcript.toChatMessages() }
+        val msgs = com.sonic.`super`.fast.ai.ui.chat.ChatPerf.emit { transcript.toChatMessages() }
         _messages.value = msgs
         val active = transcript.isTurnActive
         _isTurnActive.value = active
@@ -2093,7 +2093,7 @@ class ClaudeChatBackend(
         if (transcript.sessionCostUsd > 0) _sessionCost.value = transcript.sessionCostUsd
         _needsLogin.value = transcript.needsLogin
         transcript.sessionModel?.let { _activeModel.value = it }
-        com.sonic.super.fast.ai.ui.chat.ChatFeedCache.prewarm(msgs)
+        com.sonic.`super`.fast.ai.ui.chat.ChatFeedCache.prewarm(msgs)
     }
 
     private fun upsertLocal(conv: Conversation) {
@@ -2103,7 +2103,7 @@ class ClaudeChatBackend(
     }
 
     private fun defaultWorkspaceUri(): String {
-        val path = com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path.orEmpty()
+        val path = com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path.orEmpty()
         return if (path.isBlank()) "" else if (path.startsWith("file://")) path else "file://$path"
     }
 
@@ -2117,7 +2117,7 @@ class ClaudeChatBackend(
         val notes = mutableListOf<String>()
         for (a in atts) {
             // its own data, or (a picture shown from a saved file) the file's
-            val b64 = com.sonic.super.fast.ai.data.media.InlineMediaStore.base64Of(a)
+            val b64 = com.sonic.`super`.fast.ai.data.media.InlineMediaStore.base64Of(a)
             if (a.reference && b64.isNullOrBlank()) continue
             val mime = a.mimeType?.lowercase().orEmpty()
             if (b64.isNullOrBlank()) {

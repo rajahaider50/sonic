@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.ui.netcap
+package com.sonic.`super`.fast.ai.ui.netcap
 
-import com.sonic.super.fast.ai.ui.components.pageImePadding
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.super.fast.ai.theme.pageWallpaper
+import com.sonic.`super`.fast.ai.ui.components.pageImePadding
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.theme.pageWallpaper
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterExitState
@@ -44,12 +44,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.netcap.NetApps
-import com.sonic.super.fast.ai.data.netcap.NetStore
-import com.sonic.super.fast.ai.data.netcap.NetcapManager
-import com.sonic.super.fast.ai.data.netcap.NetcapVpnService
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.data.netcap.NetApps
+import com.sonic.`super`.fast.ai.data.netcap.NetStore
+import com.sonic.`super`.fast.ai.data.netcap.NetcapManager
+import com.sonic.`super`.fast.ai.data.netcap.NetcapVpnService
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.AppColors
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
@@ -224,7 +224,7 @@ fun NetworkScreen(
             // the list stays built underneath (going back is instant, its scroll and filters stay); hidden from
             // TalkBack while another screen covers it
             Box(Modifier.fillMaxSize().then(if (covered) Modifier.clearAndSetSemantics { } else Modifier)) {
-                com.sonic.super.fast.ai.ui.navigation.BackBranch(isVisible && !covered) {
+                com.sonic.`super`.fast.ai.ui.navigation.BackBranch(isVisible && !covered) {
                     NetHome(tab = tab, onTab = { tab = it }, engineState = engine)
                 }
             }
@@ -384,7 +384,7 @@ private fun CaptureFab(modifier: Modifier = Modifier) {
         scope.launch {
             val r = NetcapVpnService.startCapture(context, NetcapManager.Prefs.lastApps(context))
             busy = false
-            r.exceptionOrNull()?.let { com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(it.message ?: it.toString()) }
+            r.exceptionOrNull()?.let { com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(it.message ?: it.toString()) }
         }
     }
     if (askCert) {
@@ -433,7 +433,7 @@ private fun HomeMenu() {
             DropdownMenuItem(text = { Text(L.netcap.ui.newSession) }, leadingIcon = { Icon(Icons.Outlined.CreateNewFolder, null) },
                 onClick = {
                     open = false
-                    scope.launch { netTry { com.sonic.super.fast.ai.data.netcap.NetcapApi.post("/v1/ui/sessions", JSONObject().put("action", "new")) }; NetStore.reload() }
+                    scope.launch { netTry { com.sonic.`super`.fast.ai.data.netcap.NetcapApi.post("/v1/ui/sessions", JSONObject().put("action", "new")) }; NetStore.reload() }
                 })
             DropdownMenuItem(text = { Text(L.netcap.ui.clearList) }, leadingIcon = { Icon(Icons.Outlined.DeleteSweep, null) },
                 onClick = { open = false; confirmClear = true })

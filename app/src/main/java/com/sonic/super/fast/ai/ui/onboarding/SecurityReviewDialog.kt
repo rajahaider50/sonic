@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.onboarding
+package com.sonic.`super`.fast.ai.ui.onboarding
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.chatGlass
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.theme.QuotaRed
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.chatGlass
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.theme.QuotaRed
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler

@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.i18n.L
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

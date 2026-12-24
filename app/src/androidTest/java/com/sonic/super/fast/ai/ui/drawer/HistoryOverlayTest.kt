@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.ui.drawer
+package com.sonic.`super`.fast.ai.ui.drawer
 
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.chat.ChatSettingsOverlay
-import com.sonic.super.fast.ai.ui.chat.HistorySettingsSlide
-import com.sonic.super.fast.ai.ui.chat.historyBehindSettings
-import com.sonic.super.fast.ai.ui.chat.historySettingsSlide
-import com.sonic.super.fast.ai.ui.components.hiddenWhileOffscreen
-import com.sonic.super.fast.ai.ui.settings.HomeRefreshes
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsPresented
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.chat.ChatSettingsOverlay
+import com.sonic.`super`.fast.ai.ui.chat.HistorySettingsSlide
+import com.sonic.`super`.fast.ai.ui.chat.historyBehindSettings
+import com.sonic.`super`.fast.ai.ui.chat.historySettingsSlide
+import com.sonic.`super`.fast.ai.ui.components.hiddenWhileOffscreen
+import com.sonic.`super`.fast.ai.ui.settings.HomeRefreshes
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize

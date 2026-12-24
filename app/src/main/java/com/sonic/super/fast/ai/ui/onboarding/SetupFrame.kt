@@ -1,12 +1,12 @@
 // Page capture and thin glass adapted from Mangi-11/Eta 0fbbd4b,
 // GlassBackdrop.kt and chat/AgentChatInputBar.kt (GPL-3.0).
-package com.sonic.super.fast.ai.ui.onboarding
+package com.sonic.`super`.fast.ai.ui.onboarding
 
-import com.sonic.super.fast.ai.theme.ModernUi
-import com.sonic.super.fast.ai.ui.components.ChatBackdrop
-import com.sonic.super.fast.ai.ui.components.capturePage
-import com.sonic.super.fast.ai.ui.components.uiGlassPanel
-import com.sonic.super.fast.ai.ui.components.rememberPane
+import com.sonic.`super`.fast.ai.theme.ModernUi
+import com.sonic.`super`.fast.ai.ui.components.ChatBackdrop
+import com.sonic.`super`.fast.ai.ui.components.capturePage
+import com.sonic.`super`.fast.ai.ui.components.uiGlassPanel
+import com.sonic.`super`.fast.ai.ui.components.rememberPane
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*

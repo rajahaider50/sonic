@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.main
+package com.sonic.`super`.fast.ai.ui.main
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
@@ -9,9 +9,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
-import com.sonic.super.fast.ai.data.DefaultDataRepository
-import com.sonic.super.fast.ai.theme.GeminiTheme
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.DefaultDataRepository
+import com.sonic.`super`.fast.ai.theme.GeminiTheme
+import com.sonic.`super`.fast.ai.i18n.L
 
 @Composable
 fun MainScreen(

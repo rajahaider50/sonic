@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.local
+package com.sonic.`super`.fast.ai.data.local
 
 import android.net.Uri
 import android.os.Environment

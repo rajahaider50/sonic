@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.agent.queue
+package com.sonic.`super`.fast.ai.data.agent.queue
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

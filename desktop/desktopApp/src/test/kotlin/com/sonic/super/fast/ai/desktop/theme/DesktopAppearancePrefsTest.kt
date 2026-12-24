@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.desktop.theme
+package com.sonic.`super`.fast.ai.desktop.theme
 
-import com.sonic.super.fast.ai.desktop.profile.Access
-import com.sonic.super.fast.ai.desktop.profile.DesktopAppearancePrefs
-import com.sonic.super.fast.ai.desktop.profile.DesktopRoots
-import com.sonic.super.fast.ai.desktop.profile.DesktopThemeMode
-import com.sonic.super.fast.ai.desktop.profile.Preferences
-import com.sonic.super.fast.ai.theme.Accent
-import com.sonic.super.fast.ai.theme.FontOption
-import com.sonic.super.fast.ai.theme.FontScaleDefaults
-import com.sonic.super.fast.ai.theme.GlassStrength
-import com.sonic.super.fast.ai.theme.Palette
+import com.sonic.`super`.fast.ai.desktop.profile.Access
+import com.sonic.`super`.fast.ai.desktop.profile.DesktopAppearancePrefs
+import com.sonic.`super`.fast.ai.desktop.profile.DesktopRoots
+import com.sonic.`super`.fast.ai.desktop.profile.DesktopThemeMode
+import com.sonic.`super`.fast.ai.desktop.profile.Preferences
+import com.sonic.`super`.fast.ai.theme.Accent
+import com.sonic.`super`.fast.ai.theme.FontOption
+import com.sonic.`super`.fast.ai.theme.FontScaleDefaults
+import com.sonic.`super`.fast.ai.theme.GlassStrength
+import com.sonic.`super`.fast.ai.theme.Palette
 import java.nio.file.Files
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals

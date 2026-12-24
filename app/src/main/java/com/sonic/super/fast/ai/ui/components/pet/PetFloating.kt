@@ -1,17 +1,17 @@
-package com.sonic.super.fast.ai.ui.components.pet
+package com.sonic.`super`.fast.ai.ui.components.pet
 
-import com.sonic.super.fast.ai.MainActivity
-import com.sonic.super.fast.ai.data.homescreen.HomeLinks
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.service.BackgroundRecovery
-import com.sonic.super.fast.ai.data.voice.VoiceCallLauncher
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.ui.components.MascotSpeechBubble
-import com.sonic.super.fast.ai.ui.components.PetMenu
-import com.sonic.super.fast.ai.ui.components.PetSession
-import com.sonic.super.fast.ai.ui.components.anchorAboveHead
+import com.sonic.`super`.fast.ai.MainActivity
+import com.sonic.`super`.fast.ai.data.homescreen.HomeLinks
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.service.BackgroundRecovery
+import com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.ui.components.MascotSpeechBubble
+import com.sonic.`super`.fast.ai.ui.components.PetMenu
+import com.sonic.`super`.fast.ai.ui.components.PetSession
+import com.sonic.`super`.fast.ai.ui.components.anchorAboveHead
 import android.annotation.SuppressLint
 import android.app.AppOpsManager
 import android.content.ComponentCallbacks
@@ -201,7 +201,7 @@ object PetFloating : LifecycleOwner, SavedStateRegistryOwner {
         /** The frame the pet needs now; true when the window must change size. Quantized: no resize for a pixel or two. */
         fun wantFrame(): Boolean {
             art.windowFrame(sim, want)
-            if (art is com.sonic.super.fast.ai.ui.components.pet.pack.SpritePetArt) {
+            if (art is com.sonic.`super`.fast.ai.ui.components.pet.pack.SpritePetArt) {
                 val q = 6f * density
                 for (i in 0..3) want[i] = if (i < 2) kotlin.math.floor(want[i] / q) * q else kotlin.math.ceil(want[i] / q) * q
             }
@@ -432,7 +432,7 @@ object PetFloating : LifecycleOwner, SavedStateRegistryOwner {
         root.setViewTreeSavedStateRegistryOwner(this)
         root.addView(
             ComposeView(root.context).apply {
-                setContent { com.sonic.super.fast.ai.i18n.ProvideAppLanguageDirection(content) }
+                setContent { com.sonic.`super`.fast.ai.i18n.ProvideAppLanguageDirection(content) }
             },
             FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         )
@@ -527,7 +527,7 @@ object PetFloating : LifecycleOwner, SavedStateRegistryOwner {
         sim.onOpenChat()
         openJob = scope.launch {
             delay(OPEN_AFTER_HOP_MS)
-            openChat(target ?: com.sonic.super.fast.ai.data.attention.AgentNotifier.bestChatToOpen(), float)
+            openChat(target ?: com.sonic.`super`.fast.ai.data.attention.AgentNotifier.bestChatToOpen(), float)
         }
     }
 
@@ -535,7 +535,7 @@ object PetFloating : LifecycleOwner, SavedStateRegistryOwner {
         val a = app ?: return
         val vm = chat.value
         val intent = when {
-            float -> Intent(a, com.sonic.super.fast.ai.ui.bubble.FloatingChatActivity::class.java).apply {
+            float -> Intent(a, com.sonic.`super`.fast.ai.ui.bubble.FloatingChatActivity::class.java).apply {
                 addFlags(
                     Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or
                         Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
@@ -556,18 +556,18 @@ object PetFloating : LifecycleOwner, SavedStateRegistryOwner {
     }
 
     /** Approve / Deny / an answer from the glance; says why when it did not work. */
-    private fun answerFromGlance(c: com.sonic.super.fast.ai.data.attention.AttentionHub.ChatState, item: com.sonic.super.fast.ai.data.attention.AttentionHub.Item, action: String, answer: String?) {
+    private fun answerFromGlance(c: com.sonic.`super`.fast.ai.data.attention.AttentionHub.ChatState, item: com.sonic.`super`.fast.ai.data.attention.AttentionHub.Item, action: String, answer: String?) {
         scope.launch {
-            com.sonic.super.fast.ai.data.attention.AttentionHub.answer(c.id, item.id, action, answer).onFailure { e ->
+            com.sonic.`super`.fast.ai.data.attention.AttentionHub.answer(c.id, item.id, action, answer).onFailure { e ->
                 app?.let { Toast.makeText(it, L.attention.notifier.didNotWorkValue(e.message.orEmpty()), Toast.LENGTH_SHORT).show() }
             }
         }
     }
 
     /** Stop on the glance: the chat's current turn ends (as its stop button in the chat). */
-    private fun stopFromGlance(c: com.sonic.super.fast.ai.data.attention.AttentionHub.ChatState) {
-        if (!com.sonic.super.fast.ai.data.jarvis.JarvisController.isAttached) return
-        scope.launch { runCatching { com.sonic.super.fast.ai.data.jarvis.JarvisDriver.stop(c.id) }.onFailure { Log.w(TAG, "stop: ${it.message}") } }
+    private fun stopFromGlance(c: com.sonic.`super`.fast.ai.data.attention.AttentionHub.ChatState) {
+        if (!com.sonic.`super`.fast.ai.data.jarvis.JarvisController.isAttached) return
+        scope.launch { runCatching { com.sonic.`super`.fast.ai.data.jarvis.JarvisDriver.stop(c.id) }.onFailure { Log.w(TAG, "stop: ${it.message}") } }
     }
 
     /** Opens Sonic on Settings → Pets (the pet's menu). */

@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.data.remote.core
+package com.sonic.`super`.fast.ai.data.remote.core
 
-import com.sonic.super.fast.ai.data.remote.core.hubws.HubBindings
-import com.sonic.super.fast.ai.data.remote.core.hubws.HubWebSocket
-import com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorInterceptor
-import com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorManager
+import com.sonic.`super`.fast.ai.data.remote.core.hubws.HubBindings
+import com.sonic.`super`.fast.ai.data.remote.core.hubws.HubWebSocket
+import com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorInterceptor
+import com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager
 import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response

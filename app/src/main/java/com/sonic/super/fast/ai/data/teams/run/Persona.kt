@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.teams.run
+package com.sonic.`super`.fast.ai.data.teams.run
 
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.Team
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.Team
 import java.security.MessageDigest
 
 /**

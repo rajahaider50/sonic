@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.ui.settings.appearance
+package com.sonic.`super`.fast.ai.ui.settings.appearance
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.pet.PetKind
-import com.sonic.super.fast.ai.ui.components.pet.PetSettings
-import com.sonic.super.fast.ai.ui.components.pet.pack.PetPacks
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
+import com.sonic.`super`.fast.ai.ui.components.pet.PetSettings
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -29,8 +29,8 @@ internal fun PetCollection(s: PetSettings, update: PetUpdate, edit: (String) -> 
     val listed = PetPacks.listed.homeValue()
     SettingsList {
         item("links") {
-            com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks(SettingsSection.PET_ADD to com.sonic.super.fast.ai.ui.settings.home.SettingsHomeIcons.Add,
-                SettingsSection.PET_STORE to com.sonic.super.fast.ai.ui.settings.home.SettingsHomeIcons.Store, open = open)
+            com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks(SettingsSection.PET_ADD to com.sonic.`super`.fast.ai.ui.settings.home.SettingsHomeIcons.Add,
+                SettingsSection.PET_STORE to com.sonic.`super`.fast.ai.ui.settings.home.SettingsHomeIcons.Store, open = open)
             Spacer(Modifier.height(SettingsGap))
         }
         itemsIndexed(builtIn, key = { _, kind -> kind.id }) { index, kind ->
@@ -73,7 +73,7 @@ private fun PetRecord(name: String, selected: Boolean, edit: () -> Unit, use: ()
 
 /** A pack's thumbnail (its first idle picture), decoded off the main thread. */
 @Composable
-internal fun PackThumb(info: com.sonic.super.fast.ai.ui.components.pet.pack.PackInfo, modifier: Modifier) {
+internal fun PackThumb(info: com.sonic.`super`.fast.ai.ui.components.pet.pack.PackInfo, modifier: Modifier) {
     var visible by remember(info.id) { mutableStateOf(false) }
     Box(modifier.onGloballyPositioned { visible = !it.boundsInWindow().isEmpty }, contentAlignment = Alignment.Center) {
         if (visible && LocalSettingsReady.current) {
@@ -86,7 +86,7 @@ internal fun PackThumb(info: com.sonic.super.fast.ai.ui.components.pet.pack.Pack
             if (bmp != null) androidx.compose.foundation.Image(bmp, null, Modifier.fillMaxSize(),
                 contentScale = androidx.compose.ui.layout.ContentScale.Fit,
                 filterQuality = if (info.pixelArt) androidx.compose.ui.graphics.FilterQuality.None else androidx.compose.ui.graphics.FilterQuality.Low)
-            else Icon(com.sonic.super.fast.ai.ui.settings.home.SettingsHomeIcons.Paw, null)
+            else Icon(com.sonic.`super`.fast.ai.ui.settings.home.SettingsHomeIcons.Paw, null)
         }
     }
 }

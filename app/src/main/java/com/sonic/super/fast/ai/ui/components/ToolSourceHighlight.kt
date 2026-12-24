@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.domain.model.ToolType
-import com.sonic.super.fast.ai.theme.ThemeManager
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.theme.ThemeManager
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State

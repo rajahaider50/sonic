@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.remote.dto
+package com.sonic.`super`.fast.ai.data.remote.dto
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement

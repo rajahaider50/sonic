@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.miniapps
+package com.sonic.`super`.fast.ai.ui.miniapps
 
-import com.sonic.super.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
@@ -64,21 +64,21 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
-import com.sonic.super.fast.ai.data.miniapps.MiniApp
-import com.sonic.super.fast.ai.data.miniapps.MiniAppConsole
-import com.sonic.super.fast.ai.data.miniapps.MiniAppMcpAccess
-import com.sonic.super.fast.ai.data.miniapps.MiniAppPermissions
-import com.sonic.super.fast.ai.data.miniapps.MiniAppRuntime
-import com.sonic.super.fast.ai.data.miniapps.MiniAppScheduler
-import com.sonic.super.fast.ai.data.miniapps.MiniApps
-import com.sonic.super.fast.ai.data.miniapps.MiniAppNet
+import com.sonic.`super`.fast.ai.data.miniapps.MiniApp
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppConsole
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppMcpAccess
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppPermissions
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppRuntime
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppScheduler
+import com.sonic.`super`.fast.ai.data.miniapps.MiniApps
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppNet
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 
 object MiniAppShortcuts {
     /** Home-screen shortcuts made before the launcher activity existed opened the root directly (losing the page): point them at it. */
@@ -90,7 +90,7 @@ object MiniAppShortcuts {
         val updated = stale.mapNotNull { s ->
             val app = MiniApps.find(context, s.id.removePrefix("miniapp:")) ?: return@mapNotNull null
             ShortcutInfoCompat.Builder(context, s.id).setShortLabel(app.name)
-                .setIcon(com.sonic.super.fast.ai.data.homescreen.ShortcutIcons.icon(context, s.id) ?: IconCompat.createWithBitmap(MiniApps.iconBitmap(app, 192)))
+                .setIcon(com.sonic.`super`.fast.ai.data.homescreen.ShortcutIcons.icon(context, s.id) ?: IconCompat.createWithBitmap(MiniApps.iconBitmap(app, 192)))
                 .setIntent(MiniAppLaunchActivity.intent(context, app.id)).build()
         }
         ShortcutManagerCompat.updateShortcuts(context, updated)
@@ -101,15 +101,15 @@ object MiniAppShortcuts {
             Toast.makeText(context, L.miniapps.miniAppUi.thisLauncherCantAddShortcuts, Toast.LENGTH_SHORT).show(); return
         }
         val sid = "miniapp:${app.id}"
-        com.sonic.super.fast.ai.data.homescreen.ShortcutIconPicker.ask(
+        com.sonic.`super`.fast.ai.data.homescreen.ShortcutIconPicker.ask(
             context,
-            com.sonic.super.fast.ai.data.homescreen.ShortcutIconPicker.Request(sid, app.name, { IconCompat.createWithBitmap(MiniApps.iconBitmap(app, 192)) }) { c ->
+            com.sonic.`super`.fast.ai.data.homescreen.ShortcutIconPicker.Request(sid, app.name, { IconCompat.createWithBitmap(MiniApps.iconBitmap(app, 192)) }) { c ->
                 val info = ShortcutInfoCompat.Builder(c, sid)
                     .setShortLabel(app.name)
-                    .setIcon(com.sonic.super.fast.ai.data.homescreen.ShortcutIcons.icon(c, sid) ?: IconCompat.createWithBitmap(MiniApps.iconBitmap(app, 192)))
+                    .setIcon(com.sonic.`super`.fast.ai.data.homescreen.ShortcutIcons.icon(c, sid) ?: IconCompat.createWithBitmap(MiniApps.iconBitmap(app, 192)))
                     .setIntent(MiniAppLaunchActivity.intent(c, app.id))
                     .build()
-                com.sonic.super.fast.ai.data.homescreen.HomeShortcuts.pin(c, info)
+                com.sonic.`super`.fast.ai.data.homescreen.HomeShortcuts.pin(c, info)
             }
         )
     }
@@ -202,7 +202,7 @@ private fun PermissionDialog(d: NativeDialog.Permissions) {
     AlertDialog(
         onDismissRequest = { d.result.complete(d.names.associateWith { false }) },
         icon = { Image(icon, null, Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))) },
-        title = { com.sonic.super.fast.ai.ui.components.FilterObscuredTouches(); Text(if (d.firstLaunch) L.miniapps.miniAppUi.nameWantsTo(app.name) else L.miniapps.miniAppUi.allowNameToUseThis(app.name), style = MaterialTheme.typography.titleLarge) },
+        title = { com.sonic.`super`.fast.ai.ui.components.FilterObscuredTouches(); Text(if (d.firstLaunch) L.miniapps.miniAppUi.nameWantsTo(app.name) else L.miniapps.miniAppUi.allowNameToUseThis(app.name), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 d.names.forEach { name ->
@@ -255,7 +255,7 @@ private fun McpCallDialog(d: NativeDialog.McpCall) {
     AlertDialog(
         onDismissRequest = { d.result.complete(null) },
         icon = { Icon(Icons.Outlined.WarningAmber, null, tint = if (MiniAppMcpAccess.isSensitive(d.server)) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary) },
-        title = { com.sonic.super.fast.ai.ui.components.FilterObscuredTouches(); Text(L.miniapps.miniAppUi.nameWantsToUseTool(d.app.name, d.tool)) },
+        title = { com.sonic.`super`.fast.ai.ui.components.FilterObscuredTouches(); Text(L.miniapps.miniAppUi.nameWantsToUseTool(d.app.name, d.tool)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(L.miniapps.miniAppUi.sonicToolsServer(d.server), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -393,7 +393,7 @@ fun AppInfoSheet(app: MiniApp, onDismiss: () -> Unit, onClearData: () -> Unit) {
                     Text(app.name, style = MaterialTheme.typography.titleLarge)
                     Text("${app.version} · ${app.id}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
-                        if (app.signed) L.miniapps.miniAppUi.installedSignedByDeveloper(app.developer, com.sonic.super.fast.ai.data.miniapps.MiniAppSigning.shortFingerprint(app.signer.orEmpty()))
+                        if (app.signed) L.miniapps.miniAppUi.installedSignedByDeveloper(app.developer, com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning.shortFingerprint(app.signer.orEmpty()))
                         else L.miniapps.miniAppUi.developmentAppUnsignedMiniAppsName(app.folder.name),
                         style = MaterialTheme.typography.bodySmall,
                         color = if (app.tampered) MaterialTheme.colorScheme.error else if (app.signed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary,
@@ -477,7 +477,7 @@ fun AppInfoSheet(app: MiniApp, onDismiss: () -> Unit, onClearData: () -> Unit) {
                 OutlinedButton(onClick = { MiniAppShortcuts.addToHome(context, app) }) { Text(L.common.addToHomeScreen) }
                 if (app.signed) OutlinedButton(onClick = { confirmUninstall = true }) { Text(L.common.uninstall, color = MaterialTheme.colorScheme.error) }
                 else OutlinedButton(enabled = !exporting, onClick = {
-                    if (!com.sonic.super.fast.ai.data.miniapps.MiniAppSigning.hasKey(context)) {
+                    if (!com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning.hasKey(context)) {
                         Toast.makeText(context, L.miniapps.miniAppUi.createADeveloperKeyFirstMini, Toast.LENGTH_LONG).show(); return@OutlinedButton
                     }
                     exporting = true
@@ -492,7 +492,7 @@ fun AppInfoSheet(app: MiniApp, onDismiss: () -> Unit, onClearData: () -> Unit) {
             // an installed app is shared as the exact package it was installed from (still the developer's signature)
             if (app.signed) Row(Modifier.padding(top = 4.dp)) {
                 OutlinedButton(onClick = {
-                    val f = runCatching { com.sonic.super.fast.ai.data.miniapps.MiniAppInstaller.shareablePackage(context, app) }.getOrNull()
+                    val f = runCatching { com.sonic.`super`.fast.ai.data.miniapps.MiniAppInstaller.shareablePackage(context, app) }.getOrNull()
                     if (f == null) Toast.makeText(context, L.miniapps.miniAppUi.thePackageIsntKeptForApps, Toast.LENGTH_LONG).show()
                     else MiniAppPackages.sharePackage(context, f)
                 }) { Text(L.miniapps.miniAppUi.shareApp) }
@@ -517,7 +517,7 @@ fun AppInfoSheet(app: MiniApp, onDismiss: () -> Unit, onClearData: () -> Unit) {
         confirmButton = {
             TextButton(onClick = {
                 confirmUninstall = false
-                runCatching { com.sonic.super.fast.ai.data.miniapps.MiniAppInstaller.uninstall(context, app) }
+                runCatching { com.sonic.`super`.fast.ai.data.miniapps.MiniAppInstaller.uninstall(context, app) }
                     .onSuccess { Toast.makeText(context, "${app.name} uninstalled", Toast.LENGTH_SHORT).show(); onDismiss() }
                     .onFailure { Toast.makeText(context, it.message ?: L.miniapps.miniAppUi.couldntUninstall, Toast.LENGTH_LONG).show() }
             }) { Text(L.common.uninstall, color = MaterialTheme.colorScheme.error) }
@@ -589,11 +589,11 @@ private fun BackgroundSection(app: MiniApp, tick: Int, refresh: () -> Unit) {
     }
     if (tasks.length() > 0 || app.backgroundScript != null) {
         Text(L.miniapps.miniAppUi.runsOfMaxRunsPerDay(runs, MiniAppScheduler.MAX_RUNS_PER_DAY), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (!com.sonic.super.fast.ai.ui.components.rememberBatteryExemption()) {
+        if (!com.sonic.`super`.fast.ai.ui.components.rememberBatteryExemption()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(L.miniapps.miniAppUi.androidMayDelayOrSkipBackground, style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f))
-                TextButton(onClick = { com.sonic.super.fast.ai.data.power.BatteryAccess.open(context) }) { Text(L.common.allow) }
+                TextButton(onClick = { com.sonic.`super`.fast.ai.data.power.BatteryAccess.open(context) }) { Text(L.common.allow) }
             }
         }
     }
@@ -616,7 +616,7 @@ private fun McpTypedConfirmDialog(app: MiniApp, name: String, onResult: (Boolean
     AlertDialog(
         onDismissRequest = { onResult(false) },
         icon = { Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp)) },
-        title = { com.sonic.super.fast.ai.ui.components.FilterObscuredTouches(); Text(L.miniapps.miniAppUi.letNameUseWhat(app.name, what)) },
+        title = { com.sonic.`super`.fast.ai.ui.components.FilterObscuredTouches(); Text(L.miniapps.miniAppUi.letNameUseWhat(app.name, what)) },
         text = {
             Column {
                 Text(

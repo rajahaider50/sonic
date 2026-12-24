@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.settings.chat
+package com.sonic.`super`.fast.ai.ui.settings.chat
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -12,12 +12,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun MessageQueueSettings(manager: com.sonic.super.fast.ai.data.agent.queue.MessageQueueManager) {
+internal fun MessageQueueSettings(manager: com.sonic.`super`.fast.ai.data.agent.queue.MessageQueueManager) {
     val settings by manager.settings.collectAsState()
-    com.sonic.super.fast.ai.ui.settings.search.searchDependency(!settings.enabled, "queue.enable", L.queue.enable) {
+    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!settings.enabled, "queue.enable", L.queue.enable) {
         it.startsWith("queue.")
     }
-    com.sonic.super.fast.ai.ui.settings.search.searchDependency(settings.enabled && !settings.automatic, "queue.automatic", L.queue.automatic) {
+    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(settings.enabled && !settings.automatic, "queue.automatic", L.queue.automatic) {
         it == "queue.delay"
     }
     var seconds by remember(settings.delaySeconds) { mutableStateOf(settings.delaySeconds) }

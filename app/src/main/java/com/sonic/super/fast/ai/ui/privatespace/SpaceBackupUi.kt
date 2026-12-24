@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.privatespace
+package com.sonic.`super`.fast.ai.ui.privatespace
 
 import android.net.Uri
-import com.sonic.super.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -24,13 +24,13 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.privatespace.OpenedBackup
-import com.sonic.super.fast.ai.data.privatespace.PrivateSpace
-import com.sonic.super.fast.ai.data.privatespace.SpaceBackupFile
+import com.sonic.`super`.fast.ai.data.privatespace.OpenedBackup
+import com.sonic.`super`.fast.ai.data.privatespace.PrivateSpace
+import com.sonic.`super`.fast.ai.data.privatespace.SpaceBackupFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Making a backup: the master password first (so the user knows what opens it), then where to save the file.

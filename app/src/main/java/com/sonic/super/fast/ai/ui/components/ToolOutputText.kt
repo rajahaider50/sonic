@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Row
@@ -47,10 +47,10 @@ internal fun ToolOutputText(
     onOpenFullOutput: () -> Unit
 ) {
     val diffColors = DiffColors(
-        addedText = com.sonic.super.fast.ai.theme.AppColors.editorAddedText,
-        addedBg = com.sonic.super.fast.ai.theme.AppColors.editorAddedBg,
-        removedText = com.sonic.super.fast.ai.theme.AppColors.editorRemovedText,
-        removedBg = com.sonic.super.fast.ai.theme.AppColors.editorRemovedBg,
+        addedText = com.sonic.`super`.fast.ai.theme.AppColors.editorAddedText,
+        addedBg = com.sonic.`super`.fast.ai.theme.AppColors.editorAddedBg,
+        removedText = com.sonic.`super`.fast.ai.theme.AppColors.editorRemovedText,
+        removedBg = com.sonic.`super`.fast.ai.theme.AppColors.editorRemovedBg,
         hunk = ClaudeTerracotta
     )
     val diff = remember(shownText, isEditFile) {
@@ -107,12 +107,12 @@ internal fun ToolOutputText(
         firstNumber != null -> (firstNumber + lineCount(visible) - 1).toString().length + 3
         else -> 0
     }
-    val outputFeed = com.sonic.super.fast.ai.ui.components.feedselect.rememberFeedText(1L, gutter = gutter)
+    val outputFeed = com.sonic.`super`.fast.ai.ui.components.feedselect.rememberFeedText(1L, gutter = gutter)
     Text(
         text = shownOutput,
-        style = com.sonic.super.fast.ai.theme.LocalChatType.current?.code ?: androidx.compose.ui.text.TextStyle(
+        style = com.sonic.`super`.fast.ai.theme.LocalChatType.current?.code ?: androidx.compose.ui.text.TextStyle(
             fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 16.sp),
-        color = messageInk()?.base ?: com.sonic.super.fast.ai.theme.AppColors.onTerminal(com.sonic.super.fast.ai.theme.AppColors.editorText),
+        color = messageInk()?.base ?: com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(com.sonic.`super`.fast.ai.theme.AppColors.editorText),
         onTextLayout = { outputFeed?.onTextLayout?.invoke(it) },
         modifier = Modifier
             .fillMaxWidth()

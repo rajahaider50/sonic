@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -42,16 +42,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.ui.settings.components.SettingsCardRow
-import com.sonic.super.fast.ai.ui.settings.components.SettingsDetailRow
-import com.sonic.super.fast.ai.ui.settings.components.SettingsList
-import com.sonic.super.fast.ai.ui.settings.components.settingsCardColor
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.data.changelog.ChangeKind
-import com.sonic.super.fast.ai.data.changelog.Changelog
-import com.sonic.super.fast.ai.data.changelog.ChangelogVersion
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsDetailRow
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsList
+import com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.data.changelog.ChangeKind
+import com.sonic.`super`.fast.ai.data.changelog.Changelog
+import com.sonic.`super`.fast.ai.data.changelog.ChangelogVersion
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.i18n.L
 
 // Timeline geometry: the rail runs down the left gutter, each version's dot sits level with its card's title.
 private val RailWidth = 34.dp

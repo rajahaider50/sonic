@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -49,11 +49,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.domain.model.ToolType
-import com.sonic.super.fast.ai.theme.*
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.theme.*
+import com.sonic.`super`.fast.ai.i18n.L
 
 private val IMAGE_FILE_REGEX = Regex(".*\\.(png|jpe?g|webp|gif)(\\?.*)?$", RegexOption.IGNORE_CASE)
 // image files whose read counts toward the header's picture badge before the step's detail is loaded
@@ -130,14 +130,14 @@ fun AgentToolCallCard(
         if (isBash && toolCall.images.isEmpty() && toolCall.status != "RUNNING") ShellImageCache.key(toolCall.id, toolCall.command, toolCall.output) else null
     }
     // (other cards don't search at all: no coroutine, no work)
-    val shellFound: List<com.sonic.super.fast.ai.domain.model.ChatAttachment> =
+    val shellFound: List<com.sonic.`super`.fast.ai.domain.model.ChatAttachment> =
         if (shellKey == null) emptyList() else shellPictures(shellKey, toolCall.command, toolCall.output)
     val shownImages = toolCall.images.ifEmpty { shellFound }
     // a card whose step came without its detail (Antigravity / preview-cut agents): opening it reads that full entry.
     // Keying on ChatTails.handOvers re-requests if the card was opened while a kept tail was still handing over.
     if (isExpanded && toolCall.detailPending) {
-        val handOvers = com.sonic.super.fast.ai.ui.chat.ChatTails.handOvers.intValue
-        LaunchedEffect(toolCall.id, handOvers) { com.sonic.super.fast.ai.domain.model.ToolDetailRequests.request(toolCall) }
+        val handOvers = com.sonic.`super`.fast.ai.ui.chat.ChatTails.handOvers.intValue
+        LaunchedEffect(toolCall.id, handOvers) { com.sonic.`super`.fast.ai.domain.model.ToolDetailRequests.request(toolCall) }
     }
     // the file or folder of a file card, shortened (relative to the chat's project, "~/…" in the home folder)
     val project = LocalChatWorkspace.current
@@ -215,10 +215,10 @@ fun AgentToolCallCard(
     }
 
     val actionColor = when {
-        isPendingApproval -> com.sonic.super.fast.ai.theme.AppColors.warning
+        isPendingApproval -> com.sonic.`super`.fast.ai.theme.AppColors.warning
         isRunning -> ClaudeTerracotta
         isSuccess || nonZero -> MaterialTheme.colorScheme.onSurfaceVariant
-        isTerminated || isFailed -> com.sonic.super.fast.ai.theme.AppColors.danger
+        isTerminated || isFailed -> com.sonic.`super`.fast.ai.theme.AppColors.danger
         isRejected -> Color.Gray
         else -> MaterialTheme.colorScheme.onSurface
     }
@@ -262,14 +262,14 @@ fun AgentToolCallCard(
                     Icon(
                         imageVector = Icons.Default.HourglassEmpty,
                         contentDescription = L.components.agentToolCallCard.pendingApproval,
-                        tint = com.sonic.super.fast.ai.theme.AppColors.warning,
+                        tint = com.sonic.`super`.fast.ai.theme.AppColors.warning,
                         modifier = Modifier.size(14.dp)
                     )
                 } else if (isTerminated) {
                     Icon(
                         imageVector = Icons.Default.Cancel,
                         contentDescription = L.components.agentToolCallCard.terminated,
-                        tint = com.sonic.super.fast.ai.theme.AppColors.danger,
+                        tint = com.sonic.`super`.fast.ai.theme.AppColors.danger,
                         modifier = Modifier.size(14.dp)
                     )
                 } else if (isRejected) {
@@ -301,7 +301,7 @@ fun AgentToolCallCard(
             // Action Verb
             Text(
                 text = actionPrefix, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                style = com.sonic.super.fast.ai.theme.ChatType.thinking.body,
+                style = com.sonic.`super`.fast.ai.theme.ChatType.thinking.body,
                 modifier = Modifier.workShimmer(active),
                 color = actionColor
             )
@@ -311,8 +311,8 @@ fun AgentToolCallCard(
             // Command / Target argument
             Text(
                 text = toolCall.command,
-                style = if (isBash || isMcp || isViewFile || isEditFile) com.sonic.super.fast.ai.theme.ChatType.thinking.code
-                    else com.sonic.super.fast.ai.theme.ChatType.thinking.body,
+                style = if (isBash || isMcp || isViewFile || isEditFile) com.sonic.`super`.fast.ai.theme.ChatType.thinking.code
+                    else com.sonic.`super`.fast.ai.theme.ChatType.thinking.body,
                 fontWeight = FontWeight.Normal,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -321,7 +321,7 @@ fun AgentToolCallCard(
             )
 
             // an Android Automation tool while the virtual screen runs: watch it live
-            if (isMcp && toolCall.name.contains("android_")) com.sonic.super.fast.ai.ui.vscreen.VScreenWatchLink()
+            if (isMcp && toolCall.name.contains("android_")) com.sonic.`super`.fast.ai.ui.vscreen.VScreenWatchLink()
 
             // Pristine Circular Terminate (Stop) Button while Running
             if (isRunning && onTerminate != null && isBash) {
@@ -330,7 +330,7 @@ fun AgentToolCallCard(
                         .a11yMinTouchTarget(LocalTalkBackOn.current)
                         .size(22.dp)
                         .clip(CircleShape)
-                        .background(com.sonic.super.fast.ai.theme.AppColors.danger.copy(alpha = 0.18f))
+                        .background(com.sonic.`super`.fast.ai.theme.AppColors.danger.copy(alpha = 0.18f))
                         .clickable(
                             role = androidx.compose.ui.semantics.Role.Button,
                             onClick = { onTerminate(toolCall) }
@@ -340,7 +340,7 @@ fun AgentToolCallCard(
                     Icon(
                         imageVector = Icons.Default.Stop,
                         contentDescription = L.components.agentToolCallCard.stopCommand,
-                        tint = com.sonic.super.fast.ai.theme.AppColors.danger,
+                        tint = com.sonic.`super`.fast.ai.theme.AppColors.danger,
                         modifier = Modifier.size(12.dp)
                     )
                 }
@@ -419,7 +419,7 @@ fun AgentToolCallCard(
             val coilData = displayUri.takeIf { it.isNotBlank() }
             Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = com.sonic.super.fast.ai.theme.AppColors.terminalBg,
+                    color = com.sonic.`super`.fast.ai.theme.AppColors.terminalBg,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(start = 12.dp, top = 4.dp, bottom = 4.dp)
@@ -434,7 +434,7 @@ fun AgentToolCallCard(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(com.sonic.super.fast.ai.theme.AppColors.editorBg)
+                                .background(com.sonic.`super`.fast.ai.theme.AppColors.editorBg)
                                 .clickable(onClickLabel = L.components.agentToolCallCard.fullView) {
                                     if (displayUri.isNotBlank()) showFullScreenViewer = true
                                 },
@@ -608,10 +608,10 @@ fun AgentToolCallCard(
                             var commandLong by remember(toolCall.id) { mutableStateOf(false) }
                             Column(Modifier.weight(1f)) {
                                 // the chat's text selection: the command is the card's first text (its island)
-                                val commandFeed = com.sonic.super.fast.ai.ui.components.feedselect.rememberFeedText(0L)
+                                val commandFeed = com.sonic.`super`.fast.ai.ui.components.feedselect.rememberFeedText(0L)
                                 Text(
                                     text = commandPrefix,
-                                    style = com.sonic.super.fast.ai.theme.ChatType.answer.code,
+                                    style = com.sonic.`super`.fast.ai.theme.ChatType.answer.code,
                                     fontWeight = FontWeight.Bold,
                                     color = ClaudeTerracotta,
                                     maxLines = if (commandOpen) Int.MAX_VALUE else COMMAND_FOLD_LINES,
@@ -707,7 +707,7 @@ fun AgentToolCallCard(
 
                     // a read's or an image tool's pictures are its result: first. A shell command's come after its text.
                     val retryToolDetail: (() -> Unit)? = if (toolCall.detailPending) {
-                        { com.sonic.super.fast.ai.domain.model.ToolDetailRequests.request(toolCall) }
+                        { com.sonic.`super`.fast.ai.domain.model.ToolDetailRequests.request(toolCall) }
                     } else null
                     if (!isBash) ToolPictures(shownImages, pictureNames, pictureFolder, detailPending = toolCall.detailPending, onRetryDetail = retryToolDetail)
 
@@ -765,7 +765,7 @@ fun AgentToolCallCard(
 
     if (showFullOutput) {
         // a window of its own: never part of the chat's text selection (it has its own)
-        androidx.compose.runtime.CompositionLocalProvider(com.sonic.super.fast.ai.ui.components.feedselect.LocalFeedItem provides null) {
+        androidx.compose.runtime.CompositionLocalProvider(com.sonic.`super`.fast.ai.ui.components.feedselect.LocalFeedItem provides null) {
             ToolOutputDialog(
                 title = toolCall.command,
                 output = toolCall.output,
@@ -790,7 +790,7 @@ fun AgentToolCallCard(
  * thread, once per card and output ([ShellImageCache]); a card scrolled back into view gets them at once.
  */
 @Composable
-private fun shellPictures(key: String, command: String, output: String): List<com.sonic.super.fast.ai.domain.model.ChatAttachment> {
+private fun shellPictures(key: String, command: String, output: String): List<com.sonic.`super`.fast.ai.domain.model.ChatAttachment> {
     val context = LocalContext.current
     val found by produceState(initialValue = ShellImageCache.get(key) ?: emptyList(), key) {
         ShellImageCache.get(key)?.let {
@@ -798,7 +798,7 @@ private fun shellPictures(key: String, command: String, output: String): List<co
             return@produceState
         }
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            val home = com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context).absolutePath
+            val home = com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context).absolutePath
             shellImages(command, output.takeLast(SHELL_PICTURE_SCAN_CHARS), home).also { ShellImageCache.put(key, it) }
         }
     }

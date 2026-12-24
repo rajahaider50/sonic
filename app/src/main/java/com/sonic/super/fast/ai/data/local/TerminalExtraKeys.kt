@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.local
+package com.sonic.`super`.fast.ai.data.local
 
 import android.view.KeyEvent
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import org.json.JSONArray
 import org.json.JSONObject
 

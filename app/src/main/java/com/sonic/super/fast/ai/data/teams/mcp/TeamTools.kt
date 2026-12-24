@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.teams.mcp
+package com.sonic.`super`.fast.ai.data.teams.mcp
 
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.run.Persona
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.run.Persona
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -90,9 +90,9 @@ object TeamTools {
         return when (name) {
             "team_info" -> text(info(me.id, args.optString("about").trim()))
             "team_history" -> TeamHistoryTool.call(sessionId, me, args)
-            "team_note" -> com.sonic.super.fast.ai.data.teams.growth.MemberNotes.call(me, sessionId, args).let { (ok, msg) -> if (ok) text(msg) else refuse(msg) }
+            "team_note" -> com.sonic.`super`.fast.ai.data.teams.growth.MemberNotes.call(me, sessionId, args).let { (ok, msg) -> if (ok) text(msg) else refuse(msg) }
             "team_task" -> TeamTaskTool.call(me, sessionId, args)
-            "team_later" -> com.sonic.super.fast.ai.data.teams.timers.Routines.suggest(me, sessionId, args.optString("when"), args.optString("title"),
+            "team_later" -> com.sonic.`super`.fast.ai.data.teams.timers.Routines.suggest(me, sessionId, args.optString("when"), args.optString("title"),
                 args.optString("instructions"), args.optString("post_to").takeIf { it.isNotBlank() }, args.optBoolean("notify_me"))
                 .let { (ok, msg) -> if (ok) text(msg) else refuse(msg) }
             "team_message" -> {
@@ -100,7 +100,7 @@ object TeamTools {
                 val text = args.optString("text").trim()
                 if (to.isEmpty() || text.isEmpty()) return refuse("Give to and text.")
                 if (!TeamCore.allowMessage(me.id)) return refuse("Too many messages in a short time. Wait a minute, or finish your turn.")
-                text(com.sonic.super.fast.ai.data.teams.chats.ChatEngine.memberWrites(me, sessionId, to, text.take(4_000)))
+                text(com.sonic.`super`.fast.ai.data.teams.chats.ChatEngine.memberWrites(me, sessionId, to, text.take(4_000)))
             }
             else -> refuse("Unknown tool $name.")
         }
@@ -116,12 +116,12 @@ object TeamTools {
                 return buildString {
                     appendLine("${c.name}${if (c.role.isNotBlank()) " · ${c.role}" else ""}")
                     if (c.about.isNotBlank()) appendLine(c.about)
-                    appendLine("Agent: ${com.sonic.super.fast.ai.data.teams.health.MemberHealth.agentName(c.agentKind)}")
+                    appendLine("Agent: ${com.sonic.`super`.fast.ai.data.teams.health.MemberHealth.agentName(c.agentKind)}")
                     appendLine("Now: ${TeamCore.stateLine(c.id)}")
                     val ts = teams.filter { it.id in c.teams }.joinToString { it.name }
                     if (ts.isNotBlank()) appendLine("Teams: $ts")
                     notes[c.name.lowercase()]?.let { appendLine("Your notes: $it") }
-                    com.sonic.super.fast.ai.data.teams.growth.Growth.statsLine(memberId, c.id)?.let { appendLine("Facts (by the app): $it") }
+                    com.sonic.`super`.fast.ai.data.teams.growth.Growth.statsLine(memberId, c.id)?.let { appendLine("Facts (by the app): $it") }
                 }.trim()
             }
             teams.firstOrNull { it.name.equals(about, true) }?.let { t ->
@@ -149,7 +149,7 @@ object TeamTools {
                     append(" · ${TeamCore.stateLine(c.id)}")
                     appendLine()
                     notes[c.name.lowercase()]?.let { appendLine("  Your notes: $it") }
-                    com.sonic.super.fast.ai.data.teams.growth.Growth.statsLine(memberId, c.id)?.let { appendLine("  Facts (by the app): $it") }
+                    com.sonic.`super`.fast.ai.data.teams.growth.Growth.statsLine(memberId, c.id)?.let { appendLine("  Facts (by the app): $it") }
                 }
             }
             val chats = TeamCore.chats().filter { memberId in it.memberIds }
@@ -162,7 +162,7 @@ object TeamTools {
             if (mine.isEmpty()) appendLine("Your open tasks: none.")
             else {
                 appendLine("Your open tasks:")
-                mine.forEach { appendLine("- #${it.num} ${it.title} · ${com.sonic.super.fast.ai.data.teams.tasks.TaskEngine.statusWord(it.status)}") }
+                mine.forEach { appendLine("- #${it.num} ${it.title} · ${com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine.statusWord(it.status)}") }
             }
         }.trim()
     }

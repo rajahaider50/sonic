@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.jarvis
+package com.sonic.`super`.fast.ai.ui.jarvis
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -45,13 +45,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.jarvis.JarvisController
-import com.sonic.super.fast.ai.data.jarvis.JarvisController.Phase
-import com.sonic.super.fast.ai.data.jarvis.JarvisManagers
-import com.sonic.super.fast.ai.data.jarvis.JarvisPreferences
-import com.sonic.super.fast.ai.data.jarvis.JarvisTasks
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisController
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisController.Phase
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisManagers
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisTasks
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * The Jarvis panel (long-press the orb): the quick switches the user pinned (the tune icon opens all quick settings),

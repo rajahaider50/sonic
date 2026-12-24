@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.rea
+package com.sonic.`super`.fast.ai.data.rea
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -6,15 +6,15 @@ import android.net.LocalSocket
 import android.net.LocalSocketAddress
 import android.util.Base64
 import android.util.Log
-import com.sonic.super.fast.ai.ui.browser.BrowserIdentity
-import com.sonic.super.fast.ai.ui.browser.BrowserSessionManager
-import com.sonic.super.fast.ai.ui.browser.BrowserTabSession
-import com.sonic.super.fast.ai.ui.browser.mcp.BrowserCdp
-import com.sonic.super.fast.ai.ui.browser.mcp.CdpBrowserMux
-import com.sonic.super.fast.ai.ui.browser.mcp.CdpEndpoint
-import com.sonic.super.fast.ai.ui.browser.mcp.CdpSession
-import com.sonic.super.fast.ai.ui.browser.mcp.CdpTabs
-import com.sonic.super.fast.ai.ui.browser.mcp.Ws
+import com.sonic.`super`.fast.ai.ui.browser.BrowserIdentity
+import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.`super`.fast.ai.ui.browser.BrowserTabSession
+import com.sonic.`super`.fast.ai.ui.browser.mcp.BrowserCdp
+import com.sonic.`super`.fast.ai.ui.browser.mcp.CdpBrowserMux
+import com.sonic.`super`.fast.ai.ui.browser.mcp.CdpEndpoint
+import com.sonic.`super`.fast.ai.ui.browser.mcp.CdpSession
+import com.sonic.`super`.fast.ai.ui.browser.mcp.CdpTabs
+import com.sonic.`super`.fast.ai.ui.browser.mcp.Ws
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -40,7 +40,7 @@ import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * The loopback DevTools server of Sonic's browser (127.0.0.1:[DEFAULT_PORT]), with two users that switch it on, and a
@@ -133,7 +133,7 @@ object ReaWebBridge {
                 return false
             }
             server = socket
-            com.sonic.super.fast.ai.data.security.LocalPorts.add(socket.localPort)
+            com.sonic.`super`.fast.ai.data.security.LocalPorts.add(socket.localPort)
             _state.update { State(running = true, port = port) }
             Log.i(TAG, "listening on 127.0.0.1:$port")
             thread(name = "rea-web-bridge", isDaemon = true) {
@@ -146,7 +146,7 @@ object ReaWebBridge {
         if (holders.add(holder) && holder == REA) {
             reaToken = newReaToken()
             // DevTools must be on for the WebView to serve its socket (the browser turns it on too)
-            com.sonic.super.fast.ai.ui.browser.WebDebug.hold("rea")
+            com.sonic.`super`.fast.ai.ui.browser.WebDebug.hold("rea")
             // no secret for REA (its client may drop a path): it stops itself when nobody used it for a while
             lastUse = android.os.SystemClock.elapsedRealtime()
             idleWatch?.cancel()
@@ -171,7 +171,7 @@ object ReaWebBridge {
     fun close(holder: String) {
         if (!holders.remove(holder)) return
         if (holder == REA) {
-            com.sonic.super.fast.ai.ui.browser.WebDebug.drop("rea")
+            com.sonic.`super`.fast.ai.ui.browser.WebDebug.drop("rea")
             idleWatch?.cancel()
             idleWatch = null
             reaToken = null
@@ -299,12 +299,12 @@ object ReaWebBridge {
 
     /** Holds the WebView's DevTools on while an Automation endpoint request runs. */
     private inline fun <T> tokenUse(block: () -> T): T {
-        if (tokenUsers.incrementAndGet() == 1) com.sonic.super.fast.ai.ui.browser.WebDebug.hold("cdp-endpoint")
+        if (tokenUsers.incrementAndGet() == 1) com.sonic.`super`.fast.ai.ui.browser.WebDebug.hold("cdp-endpoint")
         _state.update { it.copy(cdpClients = tokenUsers.get()) }
         try {
             return block()
         } finally {
-            if (tokenUsers.decrementAndGet() == 0) com.sonic.super.fast.ai.ui.browser.WebDebug.drop("cdp-endpoint")
+            if (tokenUsers.decrementAndGet() == 0) com.sonic.`super`.fast.ai.ui.browser.WebDebug.drop("cdp-endpoint")
             _state.update { it.copy(cdpClients = tokenUsers.get().coerceAtLeast(0)) }
         }
     }

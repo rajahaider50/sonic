@@ -1,22 +1,22 @@
-package com.sonic.super.fast.ai.data.homescreen
+package com.sonic.`super`.fast.ai.data.homescreen
 
-import com.sonic.super.fast.ai.redirectToAlphaPreview
-import com.sonic.super.fast.ai.SafeActivity
+import com.sonic.`super`.fast.ai.redirectToAlphaPreview
+import com.sonic.`super`.fast.ai.SafeActivity
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
-import com.sonic.super.fast.ai.MainActivity
-import com.sonic.super.fast.ai.TerminalActivity
-import com.sonic.super.fast.ai.data.jarvis.JarvisLauncher
-import com.sonic.super.fast.ai.data.security.AppIntentKey
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.data.jarvis.JarvisTalkActivity
-import com.sonic.super.fast.ai.data.voice.VoiceCallLaunchActivity
-import com.sonic.super.fast.ai.data.voice.VoiceCallLauncher
-import com.sonic.super.fast.ai.ui.bubble.FloatingChatActivity
-import com.sonic.super.fast.ai.ui.chat.ChatViewModelHolder
-import com.sonic.super.fast.ai.ui.miniapps.MiniAppsActivity
+import com.sonic.`super`.fast.ai.MainActivity
+import com.sonic.`super`.fast.ai.TerminalActivity
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisLauncher
+import com.sonic.`super`.fast.ai.data.security.AppIntentKey
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisTalkActivity
+import com.sonic.`super`.fast.ai.data.voice.VoiceCallLaunchActivity
+import com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher
+import com.sonic.`super`.fast.ai.ui.bubble.FloatingChatActivity
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder
+import com.sonic.`super`.fast.ai.ui.miniapps.MiniAppsActivity
 
 /**
  * The invisible screen every home-screen shortcut, app-icon menu entry and widget tap opens (see [HomeLinks]). It

@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.desktop.profile
+package com.sonic.`super`.fast.ai.desktop.profile
 
-import com.sonic.super.fast.ai.data.agent.codex.CodexPolicy
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexPolicy
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel

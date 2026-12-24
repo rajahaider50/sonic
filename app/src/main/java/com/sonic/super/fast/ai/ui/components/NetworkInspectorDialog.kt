@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import android.content.Context
 import android.widget.Toast
@@ -35,9 +35,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorManager
-import com.sonic.super.fast.ai.data.remote.inspector.NetworkLogEntry
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager
+import com.sonic.`super`.fast.ai.data.remote.inspector.NetworkLogEntry
+import com.sonic.`super`.fast.ai.i18n.L
 
 enum class NetworkFilterType(private val labelText: () -> String) {
     ALL({ L.components.networkInspector.all }),
@@ -110,13 +110,13 @@ fun NetworkInspectorDialog(
                             modifier = Modifier
                                 .size(32.dp)
                                 .clip(CircleShape)
-                                .background(com.sonic.super.fast.ai.theme.AppColors.info.copy(alpha = 0.15f)),
+                                .background(com.sonic.`super`.fast.ai.theme.AppColors.info.copy(alpha = 0.15f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Language,
                                 contentDescription = null,
-                                tint = com.sonic.super.fast.ai.theme.AppColors.info,
+                                tint = com.sonic.`super`.fast.ai.theme.AppColors.info,
                                 modifier = Modifier.size(18.dp)
                             )
                         }
@@ -280,12 +280,12 @@ private fun NetworkLogItemRow(
     onClick: () -> Unit
 ) {
     val methodColor = when (entry.method.uppercase()) {
-        "GRPC" -> com.sonic.super.fast.ai.theme.AppColors.accentAlt // Purple
-        "GET" -> com.sonic.super.fast.ai.theme.AppColors.success // Green
-        "POST" -> com.sonic.super.fast.ai.theme.AppColors.info // Blue
-        "PUT", "PATCH" -> com.sonic.super.fast.ai.theme.AppColors.warning // Amber
-        "DELETE" -> com.sonic.super.fast.ai.theme.AppColors.danger // Red
-        else -> com.sonic.super.fast.ai.theme.AppColors.textSecondary
+        "GRPC" -> com.sonic.`super`.fast.ai.theme.AppColors.accentAlt // Purple
+        "GET" -> com.sonic.`super`.fast.ai.theme.AppColors.success // Green
+        "POST" -> com.sonic.`super`.fast.ai.theme.AppColors.info // Blue
+        "PUT", "PATCH" -> com.sonic.`super`.fast.ai.theme.AppColors.warning // Amber
+        "DELETE" -> com.sonic.`super`.fast.ai.theme.AppColors.danger // Red
+        else -> com.sonic.`super`.fast.ai.theme.AppColors.textSecondary
     }
 
     val isConnected = entry.isConnected
@@ -314,9 +314,9 @@ private fun NetworkLogItemRow(
     }
 
     val statusColor = when {
-        isConnected -> com.sonic.super.fast.ai.theme.AppColors.success
-        !entry.isSuccess -> com.sonic.super.fast.ai.theme.AppColors.danger
-        else -> com.sonic.super.fast.ai.theme.AppColors.success
+        isConnected -> com.sonic.`super`.fast.ai.theme.AppColors.success
+        !entry.isSuccess -> com.sonic.`super`.fast.ai.theme.AppColors.danger
+        else -> com.sonic.`super`.fast.ai.theme.AppColors.success
     }
 
     Row(
@@ -358,13 +358,13 @@ private fun NetworkLogItemRow(
                     Spacer(modifier = Modifier.width(6.dp))
                     Surface(
                         shape = RoundedCornerShape(3.dp),
-                        color = com.sonic.super.fast.ai.theme.AppColors.success.copy(alpha = 0.15f)
+                        color = com.sonic.`super`.fast.ai.theme.AppColors.success.copy(alpha = 0.15f)
                     ) {
                         Text(
                             text = if (isConnected) L.components.networkInspector.streaming else L.components.networkInspector.stream,
                             fontSize = 8.5.sp,
                             fontWeight = FontWeight.Bold,
-                            color = com.sonic.super.fast.ai.theme.AppColors.success,
+                            color = com.sonic.`super`.fast.ai.theme.AppColors.success,
                             modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
                         )
                     }
@@ -393,7 +393,7 @@ private fun NetworkLogItemRow(
         Column(horizontalAlignment = Alignment.End) {
             Surface(
                 shape = RoundedCornerShape(4.dp),
-                color = if (isConnected) com.sonic.super.fast.ai.theme.AppColors.success.copy(alpha = 0.15f) else statusColor.copy(alpha = 0.12f)
+                color = if (isConnected) com.sonic.`super`.fast.ai.theme.AppColors.success.copy(alpha = 0.15f) else statusColor.copy(alpha = 0.12f)
             ) {
                 Text(
                     text = when {
@@ -406,7 +406,7 @@ private fun NetworkLogItemRow(
                     },
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
-                    color = if (isConnected) com.sonic.super.fast.ai.theme.AppColors.success else statusColor,
+                    color = if (isConnected) com.sonic.`super`.fast.ai.theme.AppColors.success else statusColor,
                     modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.5.dp)
                 )
             }
@@ -417,7 +417,7 @@ private fun NetworkLogItemRow(
                 text = liveDurationText,
                 fontSize = 10.5.sp,
                 fontWeight = FontWeight.Medium,
-                color = if (isConnected) com.sonic.super.fast.ai.theme.AppColors.success else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                color = if (isConnected) com.sonic.`super`.fast.ai.theme.AppColors.success else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                 fontFamily = FontFamily.Monospace
             )
         }
@@ -435,7 +435,7 @@ private fun NetworkLogDetailDialog(
 
     fun copyToClipboard(label: String, text: String) {
         // requests carry tokens and cookies: copied as sensitive
-        if (com.sonic.super.fast.ai.data.security.SecretClipboard.copy(context, label, text)) {
+        if (com.sonic.`super`.fast.ai.data.security.SecretClipboard.copy(context, label, text)) {
             Toast.makeText(context, L.components.networkInspector.copiedLabelToClipboard(label), Toast.LENGTH_SHORT).show()
         }
     }

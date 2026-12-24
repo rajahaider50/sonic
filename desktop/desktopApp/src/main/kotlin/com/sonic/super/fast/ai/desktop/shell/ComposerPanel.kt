@@ -1,16 +1,16 @@
 // Compared with Mangi-11/Eta 0fbbd4b AgentChatInputBar.kt, AgentChatFileAttachments.kt
 // and AgentChatQueueStrip.kt (GPL-3.0). Sonic keeps its taller editor and separate Stop.
-package com.sonic.super.fast.ai.desktop.shell
+package com.sonic.`super`.fast.ai.desktop.shell
 
-import com.sonic.super.fast.ai.data.agent.PromptText
-import com.sonic.super.fast.ai.data.agent.opencode.*
-import com.sonic.super.fast.ai.desktop.render.DesktopMediaContext
-import com.sonic.super.fast.ai.desktop.session.*
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.i18n.L.desktopCodex as C
-import com.sonic.super.fast.ai.theme.ChatType
-import com.sonic.super.fast.ai.ui.chat.*
-import com.sonic.super.fast.ai.ui.components.StopGenerationDialog
+import com.sonic.`super`.fast.ai.data.agent.PromptText
+import com.sonic.`super`.fast.ai.data.agent.opencode.*
+import com.sonic.`super`.fast.ai.desktop.render.DesktopMediaContext
+import com.sonic.`super`.fast.ai.desktop.session.*
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L.desktopCodex as C
+import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.`super`.fast.ai.ui.chat.*
+import com.sonic.`super`.fast.ai.ui.components.StopGenerationDialog
 import androidx.compose.foundation.*
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.layout.*

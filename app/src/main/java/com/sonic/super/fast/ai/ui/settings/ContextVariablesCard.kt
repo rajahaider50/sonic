@@ -1,14 +1,14 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.data.context.PromptVariables
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.agents.rememberEditorClose
-import com.sonic.super.fast.ai.ui.settings.components.SettingsCardRow
-import com.sonic.super.fast.ai.ui.settings.components.SettingsGroupLabel
-import com.sonic.super.fast.ai.ui.settings.components.SettingsRule
-import com.sonic.super.fast.ai.ui.settings.components.SettingsSwitch
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.data.context.PromptVariables
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.agents.rememberEditorClose
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsGroupLabel
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsRule
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsSwitch
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState

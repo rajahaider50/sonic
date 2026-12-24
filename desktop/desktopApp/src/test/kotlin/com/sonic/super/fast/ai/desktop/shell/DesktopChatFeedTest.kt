@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.desktop.shell
+package com.sonic.`super`.fast.ai.desktop.shell
 
-import com.sonic.super.fast.ai.desktop.profile.DesktopAppearancePrefs
-import com.sonic.super.fast.ai.desktop.theme.DesktopTheme
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.ui.chat.FeedTrim
-import com.sonic.super.fast.ai.ui.chat.FeedWindow
-import com.sonic.super.fast.ai.ui.chat.FeedWindowState
-import com.sonic.super.fast.ai.ui.chat.ScreenFeed
+import com.sonic.`super`.fast.ai.desktop.profile.DesktopAppearancePrefs
+import com.sonic.`super`.fast.ai.desktop.theme.DesktopTheme
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.ui.chat.FeedTrim
+import com.sonic.`super`.fast.ai.ui.chat.FeedWindow
+import com.sonic.`super`.fast.ai.ui.chat.FeedWindowState
+import com.sonic.`super`.fast.ai.ui.chat.ScreenFeed
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height

@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.models
+package com.sonic.`super`.fast.ai.ui.models
 
-import com.sonic.super.fast.ai.ui.components.ChatPickerSheet
+import com.sonic.`super`.fast.ai.ui.components.ChatPickerSheet
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -26,12 +26,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.theme.isAppInDarkTheme
-import com.sonic.super.fast.ai.domain.model.ThinkingLevel
-import com.sonic.super.fast.ai.domain.model.ThinkingPreference
-import com.sonic.super.fast.ai.theme.ClaudeDarkSurface
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
+import com.sonic.`super`.fast.ai.domain.model.ThinkingLevel
+import com.sonic.`super`.fast.ai.domain.model.ThinkingPreference
+import com.sonic.`super`.fast.ai.theme.ClaudeDarkSurface
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.i18n.L
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,7 +46,7 @@ fun ThinkingSelectorBottomSheet(
     ChatPickerSheet(
         onDismissRequest = onDismiss,
         // full height while TalkBack is on (half height as before otherwise)
-        sheetState = com.sonic.super.fast.ai.ui.components.rememberSheetStateFullUnderTalkBack()
+        sheetState = com.sonic.`super`.fast.ai.ui.components.rememberSheetStateFullUnderTalkBack()
     ) {
         Column(
             modifier = Modifier
@@ -91,7 +91,7 @@ fun ThinkingSelectorBottomSheet(
                 val isDark = isAppInDarkTheme()
                 val isSelected = selectedLevel == level
                 val borderColor = if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
-                val unselectedBg = com.sonic.super.fast.ai.theme.AppColors.card
+                val unselectedBg = com.sonic.`super`.fast.ai.theme.AppColors.card
                 val bgColor = if (isSelected) ClaudeTerracotta.copy(alpha = 0.08f) else unselectedBg
 
                 Card(

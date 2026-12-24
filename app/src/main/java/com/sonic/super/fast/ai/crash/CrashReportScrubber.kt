@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.crash
+package com.sonic.`super`.fast.ai.crash
 
 import android.content.Context
 

@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.ui.settings.agents.AgentCard
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
 import androidx.compose.material.icons.outlined.*
 import android.content.Intent
 import android.net.Uri
@@ -41,12 +41,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.egm.EgmManager
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.ui.components.bouncyVerticalScroll
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.data.egm.EgmManager
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.ui.components.bouncyVerticalScroll
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 
 /**
  * Settings → Agents → EGM: installs Google's Elephant-Goldfish Model ([EgmManager]) and sets how its slash commands
@@ -381,7 +381,7 @@ private fun EgmStepper(title: String, text: String, value: Int, min: Int, max: I
 @Composable
 private fun EgmArtifactDirField(saved: String) {
     var dir by androidx.compose.runtime.saveable.rememberSaveable(saved) { mutableStateOf(saved) }
-    com.sonic.super.fast.ai.ui.settings.agents.AgentEditGuard(dir != saved) { dir = saved }
+    com.sonic.`super`.fast.ai.ui.settings.agents.AgentEditGuard(dir != saved) { dir = saved }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(
@@ -421,7 +421,7 @@ private fun EgmTemplateRow(title: String, changed: Boolean, onClick: () -> Unit)
 @Composable
 private fun EgmTemplateDialog(jarvis: Boolean, current: String, onDismiss: () -> Unit) {
     var text by remember(jarvis) { mutableStateOf(current) }
-    val closeEditor = com.sonic.super.fast.ai.ui.settings.agents.rememberEditorClose(
+    val closeEditor = com.sonic.`super`.fast.ai.ui.settings.agents.rememberEditorClose(
         text != current,
         false, onDismiss
     )

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import androidx.test.core.app.ApplicationProvider
 import android.content.Context

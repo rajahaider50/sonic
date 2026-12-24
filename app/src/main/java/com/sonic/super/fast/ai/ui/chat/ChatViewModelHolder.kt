@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
 import android.app.Application
 import androidx.lifecycle.ViewModelProvider

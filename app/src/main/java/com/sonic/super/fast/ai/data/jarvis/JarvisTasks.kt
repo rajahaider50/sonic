@@ -1,17 +1,17 @@
-package com.sonic.super.fast.ai.data.jarvis
+package com.sonic.`super`.fast.ai.data.jarvis
 
 import android.app.Application
 import android.content.Context
 import android.util.Log
-import com.sonic.super.fast.ai.data.agent.ChatSessionStore
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeBridgeClient
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeChatBackend
-import com.sonic.super.fast.ai.data.remote.AgyHubClient
-import com.sonic.super.fast.ai.data.remote.PromptExpansion
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeBridgeClient
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
+import com.sonic.`super`.fast.ai.data.remote.PromptExpansion
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.domain.model.ToolType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -93,10 +93,10 @@ object JarvisTasks {
     /** Claude task chats → their own backend, attached to that chat. */
     private val claudeBackends = ConcurrentHashMap<String, ClaudeChatBackend>()
     /** OpenCode task chats → their own backend (follows that chat's events), like the Claude ones. */
-    private val openCodeBackends = ConcurrentHashMap<String, com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend>()
-    private val codexBackends = ConcurrentHashMap<String, com.sonic.super.fast.ai.data.agent.codex.CodexChatBackend>()
+    private val openCodeBackends = ConcurrentHashMap<String, com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend>()
+    private val codexBackends = ConcurrentHashMap<String, com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend>()
     /** DeepSeek Harness task chats → their own backend, like the Codex ones. */
-    private val dshBackends = ConcurrentHashMap<String, com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend>()
+    private val dshBackends = ConcurrentHashMap<String, com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend>()
     private val attachedAt = ConcurrentHashMap<String, Long>()
     private val progressSig = ConcurrentHashMap<String, String>()
     /** Approvals waiting in Antigravity chats that are not on screen (tasks and the Jarvis chat), from the hub. */
@@ -136,20 +136,20 @@ object JarvisTasks {
     fun backendOf(id: String): ClaudeChatBackend? = claudeBackends[id]
 
     /** OpenCode task backends Jarvis reads approvals from. */
-    fun openCodeTaskBackends(): List<Pair<Task, com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend>> =
+    fun openCodeTaskBackends(): List<Pair<Task, com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend>> =
         _tasks.value.filter { it.agent == AgentKind.OPENCODE }.mapNotNull { t -> openCodeBackends[t.id]?.let { t to it } }
 
-    fun openCodeBackendOf(id: String): com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend? = openCodeBackends[id]
+    fun openCodeBackendOf(id: String): com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend? = openCodeBackends[id]
 
-    fun codexTaskBackends(): List<Pair<Task, com.sonic.super.fast.ai.data.agent.codex.CodexChatBackend>> =
+    fun codexTaskBackends(): List<Pair<Task, com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend>> =
         _tasks.value.filter { it.agent == AgentKind.CODEX }.mapNotNull { t -> codexBackends[t.id]?.let { t to it } }
 
-    fun codexBackendOf(id: String): com.sonic.super.fast.ai.data.agent.codex.CodexChatBackend? = codexBackends[id]
+    fun codexBackendOf(id: String): com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend? = codexBackends[id]
 
-    fun dshTaskBackends(): List<Pair<Task, com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend>> =
+    fun dshTaskBackends(): List<Pair<Task, com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend>> =
         _tasks.value.filter { it.agent == AgentKind.DSH }.mapNotNull { t -> dshBackends[t.id]?.let { t to it } }
 
-    fun dshBackendOf(id: String): com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend? = dshBackends[id]
+    fun dshBackendOf(id: String): com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend? = dshBackends[id]
 
     // ------------------------------------------------------------------ starting and steering
 
@@ -159,8 +159,8 @@ object JarvisTasks {
      * A backend for one OpenCode task chat. It never changes the user's OpenCode defaults, and OpenCode's question form
      * is denied: nobody sees a task's chat, so the agent asks in its reply instead (Jarvis reads that out).
      */
-    private fun newOpenCodeBackend() = com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend(
-        app, scope, ChatSessionStore(), vm.openCodePrefs, com.sonic.super.fast.ai.data.agent.opencode.OpenCodeBridgeClient(),
+    private fun newOpenCodeBackend() = com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend(
+        app, scope, ChatSessionStore(), vm.openCodePrefs, com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeBridgeClient(),
         rememberChoices = false,
         extraRules = listOf(kotlinx.serialization.json.buildJsonObject {
             put("action", kotlinx.serialization.json.JsonPrimitive("question"))
@@ -182,13 +182,13 @@ object JarvisTasks {
         val text = goal.trim()
         require(text.isNotEmpty()) { "The task needs a goal." }
         // the task chat gets Jarvis' brief and the app's global context (with the user's entries allowed for Jarvis)
-        val hiddenNote = listOfNotNull(brief?.takeIf { it.isNotBlank() }, com.sonic.super.fast.ai.data.context.GlobalContext.taskBody()).joinToString("\n\n")
+        val hiddenNote = listOfNotNull(brief?.takeIf { it.isNotBlank() }, com.sonic.`super`.fast.ai.data.context.GlobalContext.taskBody()).joinToString("\n\n")
         val prompt = (if (hiddenNote.isNotBlank()) PromptExpansion.hidden(hiddenNote) else "") + PromptExpansion.expand(text)
         val id = when (agent) {
             AgentKind.LOCAL -> error("Jarvis can't run tasks in the on-device chat.")
             AgentKind.DSH -> {
                 val b = newDshBackend()
-                if (b.state.value.isBlocking || b.state.value == com.sonic.super.fast.ai.data.agent.dsh.DshState.CHECKING) b.refreshStatus()
+                if (b.state.value.isBlocking || b.state.value == com.sonic.`super`.fast.ai.data.agent.dsh.DshState.CHECKING) b.refreshStatus()
                 if (b.state.value.isBlocking) { b.stop(); error("DeepSeek Harness is not available: ${b.state.value.label}.") }
                 // created in dsh right away (folder and model set), so the task knows its id
                 val id = runCatching { b.createChatNow(projectPath, modelId) }.getOrElse { b.stop(); throw it }
@@ -273,8 +273,8 @@ object JarvisTasks {
                 val id = UUID.randomUUID().toString()
                 val chosen = modelId?.takeIf { it.isNotBlank() } ?: vm.agyBackend.selectedModelId.value
                 val enum = AgyHubClient.resolveModelEnum(chosen)
-                val ws = projectPath ?: (com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path
-                    ?: com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(app).absolutePath)
+                val ws = projectPath ?: (com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path
+                    ?: com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(app).absolutePath)
                 hub.startCascade(id, enum, if (ws.startsWith("file://")) ws else "file://$ws").getOrThrow()
                 vm.agyBackend.rememberChatModel(id, chosen)
                 hub.sendUserPrompt(id, prompt, enum).getOrThrow()
@@ -321,7 +321,7 @@ object JarvisTasks {
             while (isRunningNow(t) && w < 24) { delay(500); w++ }
         }
         // the user's every-message entries allowed for Jarvis go along with each follow-up
-        val outgoing = com.sonic.super.fast.ai.data.context.GlobalContext.taskFollowUp(PromptExpansion.expand(text))
+        val outgoing = com.sonic.`super`.fast.ai.data.context.GlobalContext.taskFollowUp(PromptExpansion.expand(text))
         when (t.agent) {
             AgentKind.LOCAL -> return "Jarvis can't run tasks in the on-device chat."
             AgentKind.DSH -> {
@@ -473,12 +473,12 @@ object JarvisTasks {
      * A backend for one Codex task chat. It never changes the user's Codex defaults, and Codex's questions are answered
      * empty: nobody sees a task's chat, so the agent asks in its reply instead (Jarvis reads that out).
      */
-    private fun newCodexBackend() = com.sonic.super.fast.ai.data.agent.codex.androidCodexBackend(
-        app, scope, ChatSessionStore(), vm.codexPrefs, com.sonic.super.fast.ai.data.agent.codex.androidCodexBridgeClient(),
+    private fun newCodexBackend() = com.sonic.`super`.fast.ai.data.agent.codex.androidCodexBackend(
+        app, scope, ChatSessionStore(), vm.codexPrefs, com.sonic.`super`.fast.ai.data.agent.codex.androidCodexBridgeClient(),
         rememberChoices = false, skipQuestions = true
     ).also { it.start() }
 
-    private fun ensureCodexBackend(id: String): com.sonic.super.fast.ai.data.agent.codex.CodexChatBackend = codexBackends.getOrPut(id) {
+    private fun ensureCodexBackend(id: String): com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend = codexBackends.getOrPut(id) {
         attachedAt[id] = System.currentTimeMillis()
         newCodexBackend().also { it.selectConversation(id) }
     }
@@ -487,12 +487,12 @@ object JarvisTasks {
      * A backend for one DeepSeek Harness task chat: the user's dsh defaults stay, and dsh's questions are answered
      * "cancelled" (nobody sees a task's chat: the agent asks in its reply instead, which Jarvis reads out).
      */
-    private fun newDshBackend() = com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend(
-        app, scope, ChatSessionStore(), vm.dshPrefs, com.sonic.super.fast.ai.data.agent.dsh.DshBridgeClient(),
+    private fun newDshBackend() = com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend(
+        app, scope, ChatSessionStore(), vm.dshPrefs, com.sonic.`super`.fast.ai.data.agent.dsh.DshBridgeClient(),
         rememberChoices = false, skipQuestions = true
     ).also { it.start() }
 
-    private fun ensureDshBackend(id: String): com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend = dshBackends.getOrPut(id) {
+    private fun ensureDshBackend(id: String): com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend = dshBackends.getOrPut(id) {
         attachedAt[id] = System.currentTimeMillis()
         newDshBackend().also { it.selectConversation(id) }
     }
@@ -502,7 +502,7 @@ object JarvisTasks {
         newClaudeBackend().also { it.selectConversation(id) }
     }
 
-    private fun ensureOpenCodeBackend(id: String): com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend = openCodeBackends.getOrPut(id) {
+    private fun ensureOpenCodeBackend(id: String): com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend = openCodeBackends.getOrPut(id) {
         attachedAt[id] = System.currentTimeMillis()
         newOpenCodeBackend().also { it.selectConversation(id) }
     }

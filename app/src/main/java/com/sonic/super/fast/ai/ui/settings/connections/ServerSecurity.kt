@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.ui.settings.connections
+package com.sonic.`super`.fast.ai.ui.settings.connections
 
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.navigation.*
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.navigation.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.text.input.VisualTransformation
-import com.sonic.super.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -47,10 +47,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 @Composable
 internal fun ServerDraft.Security() {
@@ -74,9 +74,9 @@ internal fun ServerDraft.Security() {
                 Button(
                     onClick = {
                         confirmNewPhoneKey = false
-                        com.sonic.super.fast.ai.data.remote.LocalServerAuth.rotate(context)
-                        coroutineScope.launch(Dispatchers.IO) { runCatching { com.sonic.super.fast.ai.data.adb.DeviceAccess.ensureTerminalCommands(context) } }
-                        com.sonic.super.fast.ai.ui.browser.BrowserExtensionManager.instance.restartHost()
+                        com.sonic.`super`.fast.ai.data.remote.LocalServerAuth.rotate(context)
+                        coroutineScope.launch(Dispatchers.IO) { runCatching { com.sonic.`super`.fast.ai.data.adb.DeviceAccess.ensureTerminalCommands(context) } }
+                        com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance.restartHost()
                         Toast.makeText(context, L.settings.serversSettings.newKeyMcpRepair, Toast.LENGTH_LONG).show()
                     },
                     shape = RoundedCornerShape(8.dp)
@@ -129,7 +129,7 @@ internal fun ServerDraft.Security() {
                     onClick = {
                         val nginxVar = "http_" + edgeName.trim().lowercase().replace('-', '_')
                         val snippet = L.settings.serversSettings.mapNginxvarSonicKeyOkDefault(nginxVar, edgeValue.trim())
-                        com.sonic.super.fast.ai.data.security.SecretClipboard.copy(context, L.settings.shell.nginxRule, snippet)
+                        com.sonic.`super`.fast.ai.data.security.SecretClipboard.copy(context, L.settings.shell.nginxRule, snippet)
                         Toast.makeText(context, L.settings.serversSettings.nginxRuleCopied, Toast.LENGTH_SHORT).show()
                     },
                     modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)
@@ -192,7 +192,7 @@ internal fun ServerDraft.Security() {
                 }
                 OutlinedButton(
                     onClick = {
-                        com.sonic.super.fast.ai.data.security.SecretClipboard.copy(context, L.settings.shell.framedHeader, framedHeader)
+                        com.sonic.`super`.fast.ai.data.security.SecretClipboard.copy(context, L.settings.shell.framedHeader, framedHeader)
                         Toast.makeText(context, L.settings.connections.copied, Toast.LENGTH_SHORT).show()
                     },
                     modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)
@@ -218,10 +218,10 @@ internal fun ServerDraft.Security() {
                 }
             }
             Spacer(Modifier.height(10.dp))
-            val key by com.sonic.super.fast.ai.data.remote.LocalServerAuth.currentKey.collectAsState()
-            if (reveal) Text(key ?: com.sonic.super.fast.ai.data.remote.LocalServerAuth.key(context), fontFamily = FontFamily.Monospace)
+            val key by com.sonic.`super`.fast.ai.data.remote.LocalServerAuth.currentKey.collectAsState()
+            if (reveal) Text(key ?: com.sonic.`super`.fast.ai.data.remote.LocalServerAuth.key(context), fontFamily = FontFamily.Monospace)
             TextButton(onClick = {
-                com.sonic.super.fast.ai.data.security.SecretClipboard.copy(context, L.settings.serversSettings.phoneToolsKey, com.sonic.super.fast.ai.data.remote.LocalServerAuth.key(context))
+                com.sonic.`super`.fast.ai.data.security.SecretClipboard.copy(context, L.settings.serversSettings.phoneToolsKey, com.sonic.`super`.fast.ai.data.remote.LocalServerAuth.key(context))
                 Toast.makeText(context, L.settings.connections.copied, Toast.LENGTH_SHORT).show()
             }, modifier = Modifier.searchableSetting(SettingsSection.SERVER_SECURITY, L.common.copy)) { Text(L.common.copy) }
             OutlinedButton(onClick = { confirmNewPhoneKey = true }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)) {

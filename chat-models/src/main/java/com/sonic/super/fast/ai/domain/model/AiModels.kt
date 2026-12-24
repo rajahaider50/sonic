@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.domain.model
+package com.sonic.`super`.fast.ai.domain.model
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import kotlinx.serialization.Serializable
 
 /** A message sent while the agent was working, waiting to be delivered (shown in the queued-messages card). */

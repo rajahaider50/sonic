@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.miniapps
+package com.sonic.`super`.fast.ai.ui.miniapps
 
 import android.app.ActivityManager
 import android.app.DatePickerDialog
@@ -15,8 +15,8 @@ import android.view.WindowManager
 import android.webkit.WebChromeClient
 import android.widget.FrameLayout
 import android.widget.Toast
-import com.sonic.super.fast.ai.SafeComponentActivity
-import com.sonic.super.fast.ai.ui.components.registerFilePickerLauncher
+import com.sonic.`super`.fast.ai.SafeComponentActivity
+import com.sonic.`super`.fast.ai.ui.components.registerFilePickerLauncher
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -62,12 +62,12 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.data.miniapps.MiniApp
-import com.sonic.super.fast.ai.data.miniapps.MiniAppPermissions
-import com.sonic.super.fast.ai.data.miniapps.MiniApps
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.theme.ThemeManager
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.data.miniapps.MiniApp
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppPermissions
+import com.sonic.`super`.fast.ai.data.miniapps.MiniApps
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.theme.ThemeManager
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
@@ -75,7 +75,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import java.util.Calendar
 import kotlin.coroutines.resume
 import kotlin.math.roundToInt
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** A native dialog a page asked for; [result] completes when the user answers. */
 sealed class NativeDialog {
@@ -151,7 +151,7 @@ open class MiniAppActivity : SafeComponentActivity(), MiniAppHost {
     private var blocked by mutableStateOf<List<String>?>(null)
     private var cantRun by mutableStateOf<String?>(null)
     private var pageLoaded = false
-    private var folderPick by mutableStateOf<Pair<CompletableDeferred<Pair<String, com.sonic.super.fast.ai.data.files.ExplorerSide>?>, String>?>(null)
+    private var folderPick by mutableStateOf<Pair<CompletableDeferred<Pair<String, com.sonic.`super`.fast.ai.data.files.ExplorerSide>?>, String>?>(null)
     private var fullscreenView: View? = null
     private var fullscreenCallback: WebChromeClient.CustomViewCallback? = null
 
@@ -304,17 +304,17 @@ open class MiniAppActivity : SafeComponentActivity(), MiniAppHost {
 
     /** Sonic's own file explorer, to pick a folder on this phone; the real (canonical) folder, or null. */
     override suspend fun pickFolder(title: String): java.io.File? {
-        val d = CompletableDeferred<Pair<String, com.sonic.super.fast.ai.data.files.ExplorerSide>?>()
+        val d = CompletableDeferred<Pair<String, com.sonic.`super`.fast.ai.data.files.ExplorerSide>?>()
         folderPick = d to title
         val picked = try { d.await() } finally { folderPick = null } ?: return null
         val (path, side) = picked
-        val remote = com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
-        if (remote && side == com.sonic.super.fast.ai.data.files.ExplorerSide.BRIDGE)
-            throw com.sonic.super.fast.ai.data.miniapps.MiniAppError("NotAllowedError", "Pick a folder on this phone, not on the PC / server")
+        val remote = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode
+        if (remote && side == com.sonic.`super`.fast.ai.data.files.ExplorerSide.BRIDGE)
+            throw com.sonic.`super`.fast.ai.data.miniapps.MiniAppError("NotAllowedError", "Pick a folder on this phone, not on the PC / server")
         // the explorer's "~" is the Termux home on its main side and shared storage on the phone tab
         val file = when {
             path == "~" || path.startsWith("~/") -> java.io.File(
-                if (side == com.sonic.super.fast.ai.data.files.ExplorerSide.PHONE) android.os.Environment.getExternalStorageDirectory() else MiniApps.home(this),
+                if (side == com.sonic.`super`.fast.ai.data.files.ExplorerSide.PHONE) android.os.Environment.getExternalStorageDirectory() else MiniApps.home(this),
                 path.removePrefix("~").trimStart('/'),
             )
             else -> java.io.File(path)
@@ -432,14 +432,14 @@ open class MiniAppActivity : SafeComponentActivity(), MiniAppHost {
     private var lastBattery = ""
     private val batteryReceiver = object : android.content.BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
-            val b = com.sonic.super.fast.ai.data.miniapps.MiniAppDeviceStatus.battery(c, i)
+            val b = com.sonic.`super`.fast.ai.data.miniapps.MiniAppDeviceStatus.battery(c, i)
             val key = "${b.opt("level")}|${b.optBoolean("charging")}|${b.optBoolean("saver")}"
             if (key != lastBattery) { if (lastBattery.isNotEmpty() && ::page.isInitialized) page.emit("battery", b); lastBattery = key }
         }
     }
 
     private fun emitNetwork() {
-        val n = com.sonic.super.fast.ai.data.miniapps.MiniAppDeviceStatus.network(this)
+        val n = com.sonic.`super`.fast.ai.data.miniapps.MiniAppDeviceStatus.network(this)
         val key = n.toString()
         if (key != lastNet) { if (lastNet.isNotEmpty() && ::page.isInitialized) page.emit("network", n); lastNet = key }
     }
@@ -447,7 +447,7 @@ open class MiniAppActivity : SafeComponentActivity(), MiniAppHost {
     override fun onStart() {
         super.onStart()
         if (!::page.isInitialized) return
-        lastNet = com.sonic.super.fast.ai.data.miniapps.MiniAppDeviceStatus.network(this).toString()
+        lastNet = com.sonic.`super`.fast.ai.data.miniapps.MiniAppDeviceStatus.network(this).toString()
         val cm = getSystemService(android.net.ConnectivityManager::class.java)
         netCallback = object : android.net.ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: android.net.Network) = runOnUiThread { emitNetwork() }
@@ -501,15 +501,15 @@ open class MiniAppActivity : SafeComponentActivity(), MiniAppHost {
     @Composable
     private fun Screen() {
         // Mini apps own their system bars, but use the same saved palette as chat even on cold launch.
-        val dark = com.sonic.super.fast.ai.theme.savedDarkMode()
+        val dark = com.sonic.`super`.fast.ai.theme.savedDarkMode()
         val appearance = ThemeManager.appearance
-        val day = com.sonic.super.fast.ai.theme.baseScheme(appearance, false, false)
-        val night = com.sonic.super.fast.ai.theme.baseScheme(appearance, true, false)
+        val day = com.sonic.`super`.fast.ai.theme.baseScheme(appearance, false, false)
+        val night = com.sonic.`super`.fast.ai.theme.baseScheme(appearance, true, false)
         ThemeManager.publish(day.theme, night.theme, dark)
         val scheme = if (dark) night.material else day.material
         LaunchedEffect(scheme) { onThemeChanged(dark) }
-        com.sonic.super.fast.ai.i18n.ProvideAppLanguageDirection {
-        MaterialTheme(colorScheme = scheme, typography = com.sonic.super.fast.ai.theme.Typography) {
+        com.sonic.`super`.fast.ai.i18n.ProvideAppLanguageDirection {
+        MaterialTheme(colorScheme = scheme, typography = com.sonic.`super`.fast.ai.theme.Typography) {
             Box(Modifier.fillMaxSize().background(scheme.background)) {
                 AndroidView(factory = { page.webView.also { (it.parent as? ViewGroup)?.removeView(it) } }, modifier = Modifier.fillMaxSize())
 
@@ -521,25 +521,25 @@ open class MiniAppActivity : SafeComponentActivity(), MiniAppHost {
 
                 dialogs.lastOrNull()?.let { d -> NativeDialogHost(d) }
                 // an agent's / Jarvis' / a mini app's question that only the user may answer (UserConfirm)
-                com.sonic.super.fast.ai.ui.components.UserConfirmHost()
+                com.sonic.`super`.fast.ai.ui.components.UserConfirmHost()
                 // "Add to home screen" from the app's menu or App info: the icon dialog first
-                com.sonic.super.fast.ai.ui.homescreen.ShortcutIconHost()
+                com.sonic.`super`.fast.ai.ui.homescreen.ShortcutIconHost()
                 if (consoleOpen) ConsoleSheet(app.id, onEval = { code, done -> page.evaluate(code, done) }, onDevtools = { consoleOpen = false; page.openDevtools() }, onDismiss = { consoleOpen = false })
                 if (devMenuOpen) DevMenu()
                 if (infoOpen) AppInfoSheet(app, onDismiss = { infoOpen = false; page.pushPermissions(); if (!isPushed) loadIfAllowed() }, onClearData = { page.reload() })
                 blocked?.let { BlockedScreen(it) }
                 cantRun?.let { CantRunScreen(it) }
                 folderPick?.let { (d, title) ->
-                    com.sonic.super.fast.ai.ui.files.FileExplorerDialog(
+                    com.sonic.`super`.fast.ai.ui.files.FileExplorerDialog(
                         stateKey = "miniapp_pick_folder",
                         onDismiss = { d.complete(null) },
                         title = title,
                         confirmLabel = L.miniapps.miniAppActivity.giveAccessToThisFolder,
-                        onConfirmFolder = { path -> d.complete(path to com.sonic.super.fast.ai.data.files.ExplorerSide.BRIDGE) },
+                        onConfirmFolder = { path -> d.complete(path to com.sonic.`super`.fast.ai.data.files.ExplorerSide.BRIDGE) },
                         onConfirmFolderAt = { path, side -> d.complete(path to side) },
                         showClipboard = false,
                         allowPhoneTab = true,
-                        initialSide = com.sonic.super.fast.ai.data.files.ExplorerSide.PHONE,
+                        initialSide = com.sonic.`super`.fast.ai.data.files.ExplorerSide.PHONE,
                     )
                 }
             }
@@ -557,7 +557,7 @@ open class MiniAppActivity : SafeComponentActivity(), MiniAppHost {
                 Text(L.miniapps.miniAppActivity.nameCantOpen(app.name), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 20.dp, bottom = 12.dp))
                 Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 if (app.tampered) androidx.compose.material3.Button(onClick = {
-                    runCatching { com.sonic.super.fast.ai.data.miniapps.MiniAppInstaller.uninstall(this@MiniAppActivity, app) }
+                    runCatching { com.sonic.`super`.fast.ai.data.miniapps.MiniAppInstaller.uninstall(this@MiniAppActivity, app) }
                         .onSuccess { toast("${app.name} uninstalled", false) }.onFailure { toast(it.message ?: L.miniapps.miniAppActivity.couldntUninstall, true) }
                     closeApp()
                 }, modifier = Modifier.padding(top = 24.dp)) { Text(L.common.uninstall) }

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.files
+package com.sonic.`super`.fast.ai.data.files
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -6,7 +6,7 @@ import java.io.File
 import java.nio.ByteBuffer
 import java.nio.CharBuffer
 import java.nio.charset.CodingErrorAction
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Works out what a tapped file path is before opening it: a folder, a missing file, text (opens in the editor) or

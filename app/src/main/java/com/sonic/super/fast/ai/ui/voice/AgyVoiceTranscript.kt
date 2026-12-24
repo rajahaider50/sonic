@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.voice
+package com.sonic.`super`.fast.ai.ui.voice
 
-import com.sonic.super.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -35,10 +35,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.voice.VoiceChatRecord
-import com.sonic.super.fast.ai.theme.GeminiBlue
-import com.sonic.super.fast.ai.ui.chat.ChatFeedItem
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.voice.VoiceChatRecord
+import com.sonic.`super`.fast.ai.theme.GeminiBlue
+import com.sonic.`super`.fast.ai.ui.chat.ChatFeedItem
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** "3m 01s" / "42s", as the Antigravity app writes call lengths. */
 fun voiceCallLength(ms: Long): String {
@@ -62,7 +62,7 @@ fun VoiceCallMarker(item: ChatFeedItem.VoiceCall, onOpen: () -> Unit) {
         item.durationMs != null -> L.voice.agyVoiceTranscript.voiceCallTimeVoicecalllength(time, voiceCallLength(item.durationMs))
         else -> L.voice.agyVoiceTranscript.voiceCallTime(time)
     }
-    com.sonic.super.fast.ai.ui.components.WaveDivider(
+    com.sonic.`super`.fast.ai.ui.components.WaveDivider(
         label = label,
         icon = Icons.Rounded.HeadsetMic,
         tint = if (item.live) GeminiBlue else null,
@@ -101,8 +101,8 @@ fun AgyVoiceTranscriptSheet(record: VoiceChatRecord, onDismiss: () -> Unit) {
                             else -> L.voice.agyVoiceTranscript.tVoiceText(t, l.text)
                         }
                     }
-                    if (com.sonic.super.fast.ai.data.clipboard.SafeClipboard.copy(context, "Voice transcript", text))
-                        com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.voice.agyVoiceTranscript.transcriptCopied, com.sonic.super.fast.ai.ui.components.ChatToastType.SUCCESS)
+                    if (com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(context, "Voice transcript", text))
+                        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.voice.agyVoiceTranscript.transcriptCopied, com.sonic.`super`.fast.ai.ui.components.ChatToastType.SUCCESS)
                 }) { Text(L.common.copy) }
             }
             Spacer(Modifier.height(12.dp))

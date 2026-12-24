@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.privatespace
+package com.sonic.`super`.fast.ai.data.privatespace
 
 import android.net.Uri
 import java.security.SecureRandom

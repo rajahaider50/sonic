@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.data.teams.run
+package com.sonic.`super`.fast.ai.data.teams.run
 
-import com.sonic.super.fast.ai.data.teams.CompanySettings
-import com.sonic.super.fast.ai.data.teams.FreshCard
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.Place
-import com.sonic.super.fast.ai.data.teams.store.TeamsDb
-import com.sonic.super.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.data.teams.CompanySettings
+import com.sonic.`super`.fast.ai.data.teams.FreshCard
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.Place
+import com.sonic.`super`.fast.ai.data.teams.store.TeamsDb
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -87,12 +87,12 @@ object FreshChats {
     fun transcriptOf(messages: List<ChatMessage>, maxChars: Int = 60_000): String {
         val lines = messages.mapNotNull { m ->
             val who = when (m.role) {
-                com.sonic.super.fast.ai.domain.model.MessageRole.USER -> "User"
-                com.sonic.super.fast.ai.domain.model.MessageRole.ASSISTANT -> "Member"
+                com.sonic.`super`.fast.ai.domain.model.MessageRole.USER -> "User"
+                com.sonic.`super`.fast.ai.domain.model.MessageRole.ASSISTANT -> "Member"
                 else -> null
             } ?: return@mapNotNull null
-            val text = if (m.role == com.sonic.super.fast.ai.domain.model.MessageRole.ASSISTANT) FinalText.ofRaw(m.content).text
-                else com.sonic.super.fast.ai.data.remote.PromptExpansion.collapse(m.content).trim()
+            val text = if (m.role == com.sonic.`super`.fast.ai.domain.model.MessageRole.ASSISTANT) FinalText.ofRaw(m.content).text
+                else com.sonic.`super`.fast.ai.data.remote.PromptExpansion.collapse(m.content).trim()
             text.takeIf { it.isNotBlank() }?.let { "$who: $it" }
         }
         val all = lines.joinToString("\n\n")

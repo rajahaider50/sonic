@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.browser.mcp
+package com.sonic.`super`.fast.ai.ui.browser.mcp
 
-import com.sonic.super.fast.ai.ui.components.AppModalBottomSheet
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.super.fast.ai.data.rea.ReaWebBridge
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.data.rea.ReaWebBridge
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -57,7 +57,7 @@ fun CdpEndpointSheet(onDismiss: () -> Unit) {
     LaunchedEffect(Unit) { withContext(Dispatchers.IO) { CdpEndpoint.load(context) } }
     val endpoint by CdpEndpoint.state.collectAsState()
     val bridge by ReaWebBridge.state.collectAsState()
-    val warning = com.sonic.super.fast.ai.theme.AppColors.warning
+    val warning = com.sonic.`super`.fast.ai.theme.AppColors.warning
     val muted = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
 
     AppModalBottomSheet(
@@ -150,7 +150,7 @@ private fun Section(title: String) {
 @Composable
 private fun CopyRow(text: String, secret: Boolean = true) {
     val context = LocalContext.current
-    Surface(shape = RoundedCornerShape(10.dp), color = com.sonic.super.fast.ai.theme.AppColors.fill, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(10.dp), color = com.sonic.`super`.fast.ai.theme.AppColors.fill, modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 12.dp)) {
             Text(
                 text, fontSize = 12.sp, lineHeight = 16.sp, fontFamily = FontFamily.Monospace,

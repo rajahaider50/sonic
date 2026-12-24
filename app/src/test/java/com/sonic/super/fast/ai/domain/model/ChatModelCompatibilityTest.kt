@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.domain.model
+package com.sonic.`super`.fast.ai.domain.model
 
 import exa.language_server_pb.AskQuestionEntry
 import kotlinx.serialization.encodeToString

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.files
+package com.sonic.`super`.fast.ai.data.files
 
 import android.webkit.MimeTypeMap
 import androidx.compose.material.icons.Icons
@@ -7,7 +7,7 @@ import androidx.compose.material.icons.outlined.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** What a file is, which decides its icon, color and how it opens. */
 enum class FileKind(private val labelText: () -> String) {
@@ -92,7 +92,7 @@ object FileKinds {
 
     fun mimeOf(name: String): String {
         val ext = extOf(name)
-        if (ext == "agapp") return com.sonic.super.fast.ai.data.miniapps.MiniAppSigning.MIME
+        if (ext == "agapp") return com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning.MIME
         MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)?.let { return it }
         return when (of(name)) {
             FileKind.CODE, FileKind.TEXT -> "text/plain"

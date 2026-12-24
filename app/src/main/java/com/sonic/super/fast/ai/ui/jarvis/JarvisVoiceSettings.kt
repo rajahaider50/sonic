@@ -1,17 +1,17 @@
-package com.sonic.super.fast.ai.ui.jarvis
+package com.sonic.`super`.fast.ai.ui.jarvis
 
-import com.sonic.super.fast.ai.data.jarvis.JarvisPreferences as P
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences as P
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.runtime.*
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
-import com.sonic.super.fast.ai.data.jarvis.JarvisVoice
-import com.sonic.super.fast.ai.ui.settings.speech.VoiceSettings
-import com.sonic.super.fast.ai.ui.settings.speech.VoiceTest
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisVoice
+import com.sonic.`super`.fast.ai.ui.settings.speech.VoiceSettings
+import com.sonic.`super`.fast.ai.ui.settings.speech.VoiceTest
 
 @Composable
 internal fun VoiceOutput(open: (SettingsSection) -> Unit) {
@@ -39,7 +39,7 @@ internal fun Delivery() {
     SettingsCardRow {
         SearchableSetting(SettingsSection.JARVIS_DELIVERY, L.common.speed, keywords = "voice rate talking fast slow", jarvis = "jarvis_voice_speed") {
             JarvisInset {
-                if (profile.provider == com.sonic.super.fast.ai.data.audio.speech.VoiceProvider.ELEVEN) JarvisHint(L.speech.elevenSpeed)
+                if (profile.provider == com.sonic.`super`.fast.ai.data.audio.speech.VoiceProvider.ELEVEN) JarvisHint(L.speech.elevenSpeed)
                 SettingsSlider(L.common.speed, P.ttsRate.state.collectAsState().value.toFloat(), 0.5f..2f, 0,
                     format = { L.settings.assistants.speedValue("%.1f".format(it)) }, adjustment = .1f, numericButtons = true, onChange = { P.ttsRate.set(it) })
             }

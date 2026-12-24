@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.ide
+package com.sonic.`super`.fast.ai.ui.ide
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -20,9 +20,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
 import java.io.File
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 sealed class DiffLineType {
     object HunkHeader : DiffLineType()
@@ -66,11 +66,11 @@ fun UnifiedDiffViewer(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(com.sonic.super.fast.ai.theme.AppColors.editorBg)
+            .background(com.sonic.`super`.fast.ai.theme.AppColors.editorBg)
     ) {
         // --- 1. Diff Header Toolbar ---
         Surface(
-            color = com.sonic.super.fast.ai.theme.AppColors.editorPanel,
+            color = com.sonic.`super`.fast.ai.theme.AppColors.editorPanel,
             tonalElevation = 2.dp,
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -98,7 +98,7 @@ fun UnifiedDiffViewer(
                             fontSize = 13.5.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            color = com.sonic.super.fast.ai.theme.AppColors.editorText,
+                            color = com.sonic.`super`.fast.ai.theme.AppColors.editorText,
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -106,8 +106,8 @@ fun UnifiedDiffViewer(
                             shape = RoundedCornerShape(4.dp),
                             color = when {
                                 commitHash != null -> ClaudeTerracotta.copy(alpha = 0.25f)
-                                isStaged -> com.sonic.super.fast.ai.theme.AppColors.success.copy(alpha = 0.25f)
-                                else -> com.sonic.super.fast.ai.theme.AppColors.warning.copy(alpha = 0.25f)
+                                isStaged -> com.sonic.`super`.fast.ai.theme.AppColors.success.copy(alpha = 0.25f)
+                                else -> com.sonic.`super`.fast.ai.theme.AppColors.warning.copy(alpha = 0.25f)
                             }
                         ) {
                             Text(
@@ -121,8 +121,8 @@ fun UnifiedDiffViewer(
                                 maxLines = 1,
                                 color = when {
                                     commitHash != null -> ClaudeTerracotta
-                                    isStaged -> com.sonic.super.fast.ai.theme.AppColors.success
-                                    else -> com.sonic.super.fast.ai.theme.AppColors.warning
+                                    isStaged -> com.sonic.`super`.fast.ai.theme.AppColors.success
+                                    else -> com.sonic.`super`.fast.ai.theme.AppColors.warning
                                 },
                                 modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
                             )
@@ -133,7 +133,7 @@ fun UnifiedDiffViewer(
                         fontSize = 11.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        color = com.sonic.super.fast.ai.theme.AppColors.editorMuted
+                        color = com.sonic.`super`.fast.ai.theme.AppColors.editorMuted
                     )
                 }
 
@@ -143,12 +143,12 @@ fun UnifiedDiffViewer(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
-                        .background(com.sonic.super.fast.ai.theme.AppColors.editorBg, RoundedCornerShape(4.dp))
+                        .background(com.sonic.`super`.fast.ai.theme.AppColors.editorBg, RoundedCornerShape(4.dp))
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 ) {
-                    Text(text = "+$additionsCount", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = com.sonic.super.fast.ai.theme.AppColors.success)
+                    Text(text = "+$additionsCount", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = com.sonic.`super`.fast.ai.theme.AppColors.success)
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(text = "-$deletionsCount", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = com.sonic.super.fast.ai.theme.AppColors.danger)
+                    Text(text = "-$deletionsCount", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = com.sonic.`super`.fast.ai.theme.AppColors.danger)
                 }
 
                 Spacer(modifier = Modifier.width(6.dp))
@@ -161,7 +161,7 @@ fun UnifiedDiffViewer(
                     Icon(
                         imageVector = Icons.Default.Edit,
                         contentDescription = L.ide.unifiedDiffViewer.openCurrentFileEditable,
-                        tint = com.sonic.super.fast.ai.theme.AppColors.success,
+                        tint = com.sonic.`super`.fast.ai.theme.AppColors.success,
                         modifier = Modifier.size(17.dp)
                     )
                 }
@@ -187,7 +187,7 @@ fun UnifiedDiffViewer(
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = L.ide.unifiedDiffViewer.closeDiff,
-                        tint = com.sonic.super.fast.ai.theme.AppColors.editorMuted,
+                        tint = com.sonic.`super`.fast.ai.theme.AppColors.editorMuted,
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -232,11 +232,11 @@ fun UnifiedDiffViewer(
 @Composable
 private fun DiffLineRow(line: ParsedDiffLine) {
     val (bgColor, textColor, gutterSign) = when (line.type) {
-        DiffLineType.Addition -> Triple(com.sonic.super.fast.ai.theme.AppColors.editorAddedBg, com.sonic.super.fast.ai.theme.AppColors.editorAddedText, "+")
-        DiffLineType.Deletion -> Triple(com.sonic.super.fast.ai.theme.AppColors.editorRemovedBg, com.sonic.super.fast.ai.theme.AppColors.editorRemovedText, "-")
-        DiffLineType.HunkHeader -> Triple(com.sonic.super.fast.ai.theme.AppColors.editorInfoBg, com.sonic.super.fast.ai.theme.AppColors.editorInfoText, "@")
-        DiffLineType.Meta -> Triple(com.sonic.super.fast.ai.theme.AppColors.editorPanel, com.sonic.super.fast.ai.theme.AppColors.editorMuted, " ")
-        DiffLineType.Context -> Triple(Color.Transparent, com.sonic.super.fast.ai.theme.AppColors.editorText, " ")
+        DiffLineType.Addition -> Triple(com.sonic.`super`.fast.ai.theme.AppColors.editorAddedBg, com.sonic.`super`.fast.ai.theme.AppColors.editorAddedText, "+")
+        DiffLineType.Deletion -> Triple(com.sonic.`super`.fast.ai.theme.AppColors.editorRemovedBg, com.sonic.`super`.fast.ai.theme.AppColors.editorRemovedText, "-")
+        DiffLineType.HunkHeader -> Triple(com.sonic.`super`.fast.ai.theme.AppColors.editorInfoBg, com.sonic.`super`.fast.ai.theme.AppColors.editorInfoText, "@")
+        DiffLineType.Meta -> Triple(com.sonic.`super`.fast.ai.theme.AppColors.editorPanel, com.sonic.`super`.fast.ai.theme.AppColors.editorMuted, " ")
+        DiffLineType.Context -> Triple(Color.Transparent, com.sonic.`super`.fast.ai.theme.AppColors.editorText, " ")
     }
 
     Row(
@@ -250,7 +250,7 @@ private fun DiffLineRow(line: ParsedDiffLine) {
         Row(
             modifier = Modifier
                 .width(68.dp)
-                .background(com.sonic.super.fast.ai.theme.AppColors.editorBg)
+                .background(com.sonic.`super`.fast.ai.theme.AppColors.editorBg)
                 .padding(horizontal = 4.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -258,13 +258,13 @@ private fun DiffLineRow(line: ParsedDiffLine) {
                 text = line.oldLineNum?.toString() ?: "",
                 fontFamily = FontFamily.Monospace,
                 fontSize = 11.sp,
-                color = com.sonic.super.fast.ai.theme.AppColors.editorMuted
+                color = com.sonic.`super`.fast.ai.theme.AppColors.editorMuted
             )
             Text(
                 text = line.newLineNum?.toString() ?: "",
                 fontFamily = FontFamily.Monospace,
                 fontSize = 11.sp,
-                color = com.sonic.super.fast.ai.theme.AppColors.editorMuted
+                color = com.sonic.`super`.fast.ai.theme.AppColors.editorMuted
             )
         }
 

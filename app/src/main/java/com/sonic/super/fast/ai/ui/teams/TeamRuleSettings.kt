@@ -1,21 +1,21 @@
-package com.sonic.super.fast.ai.ui.teams
+package com.sonic.`super`.fast.ai.ui.teams
 
-import com.sonic.super.fast.ai.data.teams.FreshCard
-import com.sonic.super.fast.ai.data.teams.FreshRule
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.health.MemberHealth
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsNavigation
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsVisit
-import com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchDependency
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.data.teams.FreshCard
+import com.sonic.`super`.fast.ai.data.teams.FreshRule
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsNavigation
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsVisit
+import com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
@@ -118,7 +118,7 @@ internal fun ModelRule(vm: ChatViewModel, visit: SettingsVisit, nav: SettingsNav
         val search = LocalSettingsSearchNav.current
         val target = remember(visit.id) { search?.target?.takeIf { it.token == visit.id } }
         searchDependency(true, "settings.assistants.selectRule", label) { true }
-        com.sonic.super.fast.ai.ui.settings.search.missingSearchItem(keys.isEmpty())
+        com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(keys.isEmpty())
         SettingsCardRow {
             if (keys.isEmpty()) Text(L.settings.assistants.noAgents, Modifier.padding(16.dp))
             else {

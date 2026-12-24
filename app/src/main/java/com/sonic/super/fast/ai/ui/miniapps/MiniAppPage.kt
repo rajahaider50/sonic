@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.miniapps
+package com.sonic.`super`.fast.ai.ui.miniapps
 
 import android.annotation.SuppressLint
 import android.content.ClipboardManager
@@ -32,25 +32,25 @@ import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
-import com.sonic.super.fast.ai.data.miniapps.MiniApp
-import com.sonic.super.fast.ai.data.miniapps.MiniAppConsole
-import com.sonic.super.fast.ai.data.miniapps.MiniAppCookies
-import com.sonic.super.fast.ai.data.miniapps.MiniAppScheduler
-import com.sonic.super.fast.ai.data.miniapps.MiniAppIntents
-import com.sonic.super.fast.ai.data.miniapps.MiniAppDeviceStatus
+import com.sonic.`super`.fast.ai.data.miniapps.MiniApp
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppConsole
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppCookies
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppScheduler
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppIntents
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppDeviceStatus
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import com.sonic.super.fast.ai.data.miniapps.MiniAppError
-import com.sonic.super.fast.ai.data.miniapps.MiniAppFs
-import com.sonic.super.fast.ai.data.miniapps.MiniAppNet
-import com.sonic.super.fast.ai.data.miniapps.MiniAppNotify
-import com.sonic.super.fast.ai.data.miniapps.MiniAppPageHandle
-import com.sonic.super.fast.ai.data.miniapps.MiniAppMcpAccess
-import com.sonic.super.fast.ai.data.miniapps.MiniAppPermissions
-import com.sonic.super.fast.ai.data.miniapps.MiniAppRuntime
-import com.sonic.super.fast.ai.data.miniapps.MiniApps
-import com.sonic.super.fast.ai.theme.ThemeManager
-import com.sonic.super.fast.ai.ui.browser.BrowserExtensionManager
-import com.sonic.super.fast.ai.ui.browser.ErudaHelper
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppError
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppFs
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppNet
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppNotify
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppPageHandle
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppMcpAccess
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppPermissions
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppRuntime
+import com.sonic.`super`.fast.ai.data.miniapps.MiniApps
+import com.sonic.`super`.fast.ai.theme.ThemeManager
+import com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager
+import com.sonic.`super`.fast.ai.ui.browser.ErudaHelper
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -67,7 +67,7 @@ import java.io.FileInputStream
 import java.util.Locale
 import java.util.UUID
 import kotlin.coroutines.resume
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * One page of a mini app: a WebView that only renders. Everything else goes through [handle]:
@@ -98,7 +98,7 @@ class MiniAppPage(private val host: MiniAppHost, app: MiniApp, override val path
     @Volatile private var devtools = false
     @Volatile private var destroyed = false
     /** When the user last touched the page (clipboard writes need a tap). */
-    private val touch = com.sonic.super.fast.ai.ui.components.TouchClock()
+    private val touch = com.sonic.`super`.fast.ai.ui.components.TouchClock()
     val webView: WebView = createWebView().also { touch.attach(it) }
 
     init { MiniAppRuntime.attach(ctx, app, this) }
@@ -322,7 +322,7 @@ class MiniAppPage(private val host: MiniAppHost, app: MiniApp, override val path
         // an installed app only ever runs the files its developer signed
         if (app.signed) {
             val rel = f.path.removePrefix(root.path + File.separator)
-            if (!com.sonic.super.fast.ai.data.miniapps.MiniAppInstaller.isIntact(ctx, app, rel, f)) {
+            if (!com.sonic.`super`.fast.ai.data.miniapps.MiniAppInstaller.isIntact(ctx, app, rel, f)) {
                 log("error", "Refused /$rel: it isn't the file ${app.developer} signed (modified after install)")
                 return text("text/plain", 403, "Forbidden", "Modified file")  // i18n: keep (HTTP reason phrase: ASCII only)
             }
@@ -521,15 +521,15 @@ class MiniAppPage(private val host: MiniAppHost, app: MiniApp, override val path
                 throw MiniAppError("NotAllowedError", "device.copy needs a tap by the user right before it (or the clipboard permission)")
             }
             // too big for the clipboard: the user sees the error and the page's promise is rejected
-            if (!com.sonic.super.fast.ai.data.clipboard.SafeClipboard.copy(ctx, app.name, p.optString("text"))) {
-                throw MiniAppError("DataError", "device.copy: the text could not be copied (at most ${com.sonic.super.fast.ai.data.clipboard.SafeClipboard.MAX_CHARS} characters)")
+            if (!com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(ctx, app.name, p.optString("text"))) {
+                throw MiniAppError("DataError", "device.copy: the text could not be copied (at most ${com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.MAX_CHARS} characters)")
             }
             null
         }
         "device.paste" -> {
             require("clipboard")
             // a secret copied from Private Space is never handed to a mini app
-            clipboard().primaryClip?.takeIf { it.itemCount > 0 && !com.sonic.super.fast.ai.data.privatespace.PrivateSpace.isPrivateClip(it.description) }
+            clipboard().primaryClip?.takeIf { it.itemCount > 0 && !com.sonic.`super`.fast.ai.data.privatespace.PrivateSpace.isPrivateClip(it.description) }
                 ?.getItemAt(0)?.coerceToText(ctx)?.toString().orEmpty()
         }
         "device.openUrl" -> { openUrl(p.optString("url")); null }
@@ -616,7 +616,7 @@ class MiniAppPage(private val host: MiniAppHost, app: MiniApp, override val path
         val pick = host.showDialog(NativeDialog.Sheet(title, items)) as? String ?: return JSONObject.NULL
         if (pick == "__android__") {
             when {
-                file != null -> com.sonic.super.fast.ai.ui.miniapps.MiniAppPackages.share(host.context, file, type)
+                file != null -> com.sonic.`super`.fast.ai.ui.miniapps.MiniAppPackages.share(host.context, file, type)
                 action != "share" && url != null -> openUrl(url)
                 else -> host.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
                     .putExtra(Intent.EXTRA_TEXT, listOfNotNull(text, url).joinToString("\n")).putExtra(Intent.EXTRA_SUBJECT, p.optString("title")), title))
@@ -659,7 +659,7 @@ class MiniAppPage(private val host: MiniAppHost, app: MiniApp, override val path
                 val root = app.folder.canonicalFile
                 val f = File(root, src).canonicalFile
                 if (!f.path.startsWith(root.path + File.separator)) throw MiniAppError("NotAllowedError", "$src is outside the app")
-                if (app.signed && !com.sonic.super.fast.ai.data.miniapps.MiniAppInstaller.isIntact(ctx, app, f.path.removePrefix(root.path + File.separator), f))
+                if (app.signed && !com.sonic.`super`.fast.ai.data.miniapps.MiniAppInstaller.isIntact(ctx, app, f.path.removePrefix(root.path + File.separator), f))
                     throw MiniAppError("SecurityError", "$src doesn't match the app's signature")
                 MediaItem(f, null, video, title)
             }
@@ -744,7 +744,7 @@ class MiniAppPage(private val host: MiniAppHost, app: MiniApp, override val path
         val req = JSONObject().put("jsonrpc", "2.0").put("id", 1)
             .put("method", if (list) "tools/list" else "tools/call")
             .put("params", if (list) JSONObject() else JSONObject().put("name", tool).put("arguments", args))
-        val res = withContext(Dispatchers.IO) { com.sonic.super.fast.ai.data.remote.AndroidLocalBridgeServer.instance.callMcpInProcess(ctx, server, req) }
+        val res = withContext(Dispatchers.IO) { com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer.instance.callMcpInProcess(ctx, server, req) }
             ?: throw MiniAppError("NotFoundError", "No MCP server named $server")
         res.optJSONObject("error")?.let { throw MiniAppError("OperationError", it.optString("message")) }
         val result = res.optJSONObject("result") ?: JSONObject()

@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.desktop.session
+package com.sonic.`super`.fast.ai.desktop.session
 
-import com.sonic.super.fast.ai.data.agent.queue.*
-import com.sonic.super.fast.ai.data.devicelink.PeerConnection
-import com.sonic.super.fast.ai.data.devicelink.PeerSubscription
+import com.sonic.`super`.fast.ai.data.agent.queue.*
+import com.sonic.`super`.fast.ai.data.devicelink.PeerConnection
+import com.sonic.`super`.fast.ai.data.devicelink.PeerSubscription
 import kotlinx.coroutines.flow.StateFlow
-import com.sonic.super.fast.ai.desktop.profile.*
-import com.sonic.super.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.desktop.profile.*
+import com.sonic.`super`.fast.ai.domain.model.Conversation
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files

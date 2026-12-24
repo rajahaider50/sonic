@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.agent.claude
+package com.sonic.`super`.fast.ai.data.agent.claude
 
 import android.content.Context
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

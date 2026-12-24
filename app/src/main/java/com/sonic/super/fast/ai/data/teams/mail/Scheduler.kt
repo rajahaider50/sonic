@@ -1,12 +1,12 @@
-package com.sonic.super.fast.ai.data.teams.mail
+package com.sonic.`super`.fast.ai.data.teams.mail
 
 import android.util.Log
-import com.sonic.super.fast.ai.data.teams.Letter
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.Place
-import com.sonic.super.fast.ai.data.teams.participant
-import com.sonic.super.fast.ai.data.teams.chats.ChatTurns
-import com.sonic.super.fast.ai.data.teams.health.MemberHealth
+import com.sonic.`super`.fast.ai.data.teams.Letter
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.Place
+import com.sonic.`super`.fast.ai.data.teams.participant
+import com.sonic.`super`.fast.ai.data.teams.chats.ChatTurns
+import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
@@ -99,7 +99,7 @@ object Scheduler {
         val list = c.db.pendingLetters().filter { isHeld(it) }
         c.db.markDelivered(list.map { it.id })
         list.mapNotNull { l -> l.taskId?.let { c.db.task(it)?.rootId } }.distinct()
-            .forEach { com.sonic.super.fast.ai.data.teams.tasks.TaskEngine.dropTreeQuietly(it, "dropped: Sonic closed while it waited") }
+            .forEach { com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine.dropTreeQuietly(it, "dropped: Sonic closed while it waited") }
         released = true
         _held.value = Held(0, emptyList())
         c.db.addActivity("resume", "You dropped ${list.size} things that waited from before Sonic closed")
@@ -152,8 +152,8 @@ object Scheduler {
             val batch = letters.filter { placeOf(it) == place }
             if (low && !userWork(batch)) continue
             // the daily budget: work the user didn't directly ask for waits (docs/teams/09-safety.md § Budgets)
-            if (!userWork(batch) && com.sonic.super.fast.ai.data.teams.safety.Budget.exhausted()) {
-                com.sonic.super.fast.ai.data.teams.safety.TeamNeeds.add(id = "budget-" + com.sonic.super.fast.ai.data.teams.safety.Budget.today(), kind = "budget",
+            if (!userWork(batch) && com.sonic.`super`.fast.ai.data.teams.safety.Budget.exhausted()) {
+                com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds.add(id = "budget-" + com.sonic.`super`.fast.ai.data.teams.safety.Budget.today(), kind = "budget",
                     memberId = null, taskId = null, chatId = null, itemId = "", tool = "budget",
                     text = "Today's team budget (${c.company.value.dayTurnCap} member turns) is used. Work members started waits until tomorrow; your own chats still answer.",
                     why = "the daily budget in Teams settings")
@@ -166,7 +166,7 @@ object Scheduler {
                     val dmAnswer = first.taskId == null && first.chatId == null && c.db.session(first.replyToSession.orEmpty())?.chatId == null
                     when {
                         dmAnswer -> ChatTurns.run(m, batch)
-                        first.taskId != null -> lock.withLock { com.sonic.super.fast.ai.data.teams.tasks.TaskTurns.run(m, batch) }
+                        first.taskId != null -> lock.withLock { com.sonic.`super`.fast.ai.data.teams.tasks.TaskTurns.run(m, batch) }
                         else -> lock.withLock { ChatTurns.run(m, batch) }
                     }
                 } catch (t: Throwable) {

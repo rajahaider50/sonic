@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.devicelink
+package com.sonic.`super`.fast.ai.data.devicelink
 
 import java.io.DataInputStream
 import java.io.DataOutputStream

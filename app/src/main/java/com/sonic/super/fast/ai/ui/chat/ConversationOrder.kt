@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.ui.drawer.HistoryRef
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.ui.drawer.HistoryRef
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState

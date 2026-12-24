@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.jarvis
+package com.sonic.`super`.fast.ai.ui.jarvis
 
-import com.sonic.super.fast.ai.data.jarvis.JarvisAvatar
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisAvatar
+import com.sonic.`super`.fast.ai.i18n.L
 import android.graphics.Bitmap
 import android.widget.Toast
 import androidx.compose.foundation.Canvas

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.netcap
+package com.sonic.`super`.fast.ai.data.netcap
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,8 +7,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.core.app.NotificationCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -49,7 +49,7 @@ object NetcapPausedNotice {
     fun update(context: Context, count: Int = last.size, alert: Boolean = false) {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
         val first = last.firstOrNull()
-        if (count <= 0 || first == null || com.sonic.super.fast.ai.ui.netcap.NetFloating.anyWindowVisible()) {
+        if (count <= 0 || first == null || com.sonic.`super`.fast.ai.ui.netcap.NetFloating.anyWindowVisible()) {
             nm.cancel(NOTIF_ID)
             return
         }
@@ -61,7 +61,7 @@ object NetcapPausedNotice {
             context, code, Intent(context, NetcapPausedReceiver::class.java).setAction(action).putExtra(EXTRA_ID, first.id), flags
         )
         // Open: that paused item in the window used last
-        val open = PendingIntent.getActivity(context, 33, com.sonic.super.fast.ai.ui.netcap.NetFloating.openIntent(context, pausedId = first.id), flags)
+        val open = PendingIntent.getActivity(context, 33, com.sonic.`super`.fast.ai.ui.netcap.NetFloating.openIntent(context, pausedId = first.id), flags)
         val title = if (first.phase == "response") L.netcap.ui.pausedResponse else L.netcap.ui.pausedRequest
         val n = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notif_sonic)

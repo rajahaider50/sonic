@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.data.files
+package com.sonic.`super`.fast.ai.data.files
 
-import com.sonic.super.fast.ai.data.daemon.FileReadOutcome
-import com.sonic.super.fast.ai.data.daemon.IdeApiClient
-import com.sonic.super.fast.ai.data.daemon.ProjectItem
-import com.sonic.super.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.`super`.fast.ai.data.daemon.FileReadOutcome
+import com.sonic.`super`.fast.ai.data.daemon.IdeApiClient
+import com.sonic.`super`.fast.ai.data.daemon.ProjectItem
+import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Opens bridge files and folders in the IDE, with the size and file-type checks the editor needs. */
 object IdeFileLauncher {

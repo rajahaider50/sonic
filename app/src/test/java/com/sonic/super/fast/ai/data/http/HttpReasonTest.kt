@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.http
+package com.sonic.`super`.fast.ai.data.http
 
-import com.sonic.super.fast.ai.i18n.I18n
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.I18n
+import com.sonic.`super`.fast.ai.i18n.L
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

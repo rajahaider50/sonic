@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.data.agent.claude
+package com.sonic.`super`.fast.ai.data.agent.claude
 
-import com.sonic.super.fast.ai.domain.model.QuotaGroup
-import com.sonic.super.fast.ai.domain.model.QuotaWindowUi
-import com.sonic.super.fast.ai.domain.model.resolveQuotaGroup
+import com.sonic.`super`.fast.ai.domain.model.QuotaGroup
+import com.sonic.`super`.fast.ai.domain.model.QuotaWindowUi
+import com.sonic.`super`.fast.ai.domain.model.resolveQuotaGroup
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Claude's plan limits as quota groups. The 5-hour limit and the weekly limit cover every model ("All models"); a

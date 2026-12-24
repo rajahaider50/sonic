@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.ui.settings.components.settingsScroll
+import com.sonic.`super`.fast.ai.ui.settings.components.settingsScroll
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -28,18 +28,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.memory.AgentMemory
-import com.sonic.super.fast.ai.data.memory.MemoryBridgeClient
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.components.bouncyVerticalScroll
-import com.sonic.super.fast.ai.ui.components.label
+import com.sonic.`super`.fast.ai.data.memory.AgentMemory
+import com.sonic.`super`.fast.ai.data.memory.MemoryBridgeClient
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.components.bouncyVerticalScroll
+import com.sonic.`super`.fast.ai.ui.components.label
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 /** Longer than this, a saved chat is shown read-only (a text field that big is too slow to edit). */
 private const val HISTORY_EDIT_LIMIT = 300_000
@@ -95,7 +95,7 @@ fun AgentHistoryScreen() {
     }
 
     Column(Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(16.dp)) {
-        com.sonic.super.fast.ai.ui.settings.agents.AgentCard {
+        com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard {
             Text(
                 L.settings.agentHistory.chatsSavedForTheAgentsTo,
                 fontSize = 12.5.sp, lineHeight = 17.sp, color = muted
@@ -103,7 +103,7 @@ fun AgentHistoryScreen() {
 
             if (!saveHistory) {
                 Spacer(Modifier.height(12.dp))
-                Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
                     Text(
                         L.settings.agentHistory.chatHistoryIsOffNewMessages,
                         fontSize = 12.5.sp, lineHeight = 17.sp,
@@ -159,7 +159,7 @@ fun AgentHistoryScreen() {
 
         if (chats.isNotEmpty()) {
             Spacer(Modifier.height(16.dp))
-            com.sonic.super.fast.ai.ui.settings.agents.AgentCard {
+            com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard {
                 OutlinedButton(
                     modifier = Modifier.searchableSetting(
                         SettingsSection.AGENT_HISTORY, L.settings.agentHistory.removeAllSavedChats, keywords = "delete clear history"
@@ -229,7 +229,7 @@ private fun HistoryRow(c: MemoryBridgeClient.HistoryChat, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
-        color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(),
+        color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(),
         modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
@@ -300,7 +300,7 @@ private fun HistoryViewer(chat: MemoryBridgeClient.HistoryChat, onSaved: () -> U
     val tooLarge = original.length > HISTORY_EDIT_LIMIT
     val failed = loadError
 
-    val closeEditor = com.sonic.super.fast.ai.ui.settings.agents.rememberEditorClose(
+    val closeEditor = com.sonic.`super`.fast.ai.ui.settings.agents.rememberEditorClose(
         text != original,
         busy, onClose
     )
@@ -337,7 +337,7 @@ private fun HistoryViewer(chat: MemoryBridgeClient.HistoryChat, onSaved: () -> U
                         Spacer(Modifier.height(6.dp))
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(),
+                            color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Box(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()).padding(10.dp)) {

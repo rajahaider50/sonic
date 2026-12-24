@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.attention
+package com.sonic.`super`.fast.ai.ui.attention
 
-import com.sonic.super.fast.ai.data.attention.AgentNotifier
-import com.sonic.super.fast.ai.data.attention.AttentionHub
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.data.attention.AgentNotifier
+import com.sonic.`super`.fast.ai.data.attention.AttentionHub
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.build
+package com.sonic.`super`.fast.ai.build
 
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
@@ -11,9 +11,9 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 
 // App languages: every text the app shows is a key in app/src/main/assets/i18n/en.json (English, the source). This writes
-// com.sonic.super.fast.ai.i18n.L from it: one accessor per key (L.settings.dialog.themes), numbered in the file's order. English is
+// com.sonic.`super`.fast.ai.i18n.L from it: one accessor per key (L.settings.dialog.themes), numbered in the file's order. English is
 // the literal inside the accessor, so in English nothing is looked up; another language is one array read
-// (com.sonic.super.fast.ai.i18n.I18n). Keys: segments of letters and digits, starting lowercase, at least two ("area.name").
+// (com.sonic.`super`.fast.ai.i18n.I18n). Keys: segments of letters and digits, starting lowercase, at least two ("area.name").
 // A value is a text ("Show more ({left} left)": {left} becomes a parameter) or plural forms
 // ({"one": "{count} file", "other": "{count} files"}: a function taking count first). The same en.json ships in the
 // APK: the language editor, language_mcp and the loader of other languages read the keys from it.

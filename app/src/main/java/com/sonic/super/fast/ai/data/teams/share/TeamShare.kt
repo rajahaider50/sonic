@@ -1,12 +1,12 @@
-package com.sonic.super.fast.ai.data.teams.share
+package com.sonic.`super`.fast.ai.data.teams.share
 
-import com.sonic.super.fast.ai.data.teams.Access
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.MemberLook
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.TeamJson
-import com.sonic.super.fast.ai.data.teams.mcp.TeamTools
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.data.teams.Access
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.MemberLook
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.TeamJson
+import com.sonic.`super`.fast.ai.data.teams.mcp.TeamTools
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import kotlinx.serialization.Serializable
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -159,7 +159,7 @@ object TeamShare {
         require(names.map { it.lowercase() }.toSet().size == names.size) { "Two members have the same name" }
         val made = HashMap<String, String>() // plan name (lower) → new member id
         chosen.zip(names).forEach { (p, name) ->
-            val m = c.createMember(com.sonic.super.fast.ai.data.teams.TeamCore.NewMember(
+            val m = c.createMember(com.sonic.`super`.fast.ai.data.teams.TeamCore.NewMember(
                 name = name, agent = p.agent, role = p.plan.role, about = p.plan.about, model = p.model, effort = p.effort,
                 soul = p.plan.soul, access = if (Access.rank(p.plan.access) > Access.rank(Access.EDIT)) Access.EDIT else p.plan.access,
                 look = p.plan.look,
@@ -183,8 +183,8 @@ object TeamShare {
         }
         for (r in plan.routines) {
             val id = made[r.member.lowercase()] ?: continue
-            com.sonic.super.fast.ai.data.teams.timers.Routines.create(com.sonic.super.fast.ai.data.teams.timers.Routines.Draft(id, r.title, r.schedule, r.instructions,
-                notify = r.notify, alsoAtNight = r.alsoAtNight)).onSuccess { com.sonic.super.fast.ai.data.teams.timers.Routines.setPaused(it.id, true) }
+            com.sonic.`super`.fast.ai.data.teams.timers.Routines.create(com.sonic.`super`.fast.ai.data.teams.timers.Routines.Draft(id, r.title, r.schedule, r.instructions,
+                notify = r.notify, alsoAtNight = r.alsoAtNight)).onSuccess { com.sonic.`super`.fast.ai.data.teams.timers.Routines.setPaused(it.id, true) }
         }
         made.values.toList()
     }

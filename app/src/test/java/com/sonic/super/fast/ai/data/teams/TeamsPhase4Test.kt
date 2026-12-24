@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.teams
+package com.sonic.`super`.fast.ai.data.teams
 
-import com.sonic.super.fast.ai.data.teams.safety.Policy
-import com.sonic.super.fast.ai.data.teams.safety.Policy.Decision
+import com.sonic.`super`.fast.ai.data.teams.safety.Policy
+import com.sonic.`super`.fast.ai.data.teams.safety.Policy.Decision
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -55,9 +55,9 @@ class TeamsPhase4Test {
 
     /** The attention feed clips the shown text; the request's whole command is what the policy judges. */
     @Test fun attentionItemsKeepTheWholeCommand() {
-        val item = com.sonic.super.fast.ai.data.attention.AttentionHub.Item("r1", "approval", "Bash", "git add . && git commit -m \"$(cat <<'EOF' …", "", emptyList(), 0L,
+        val item = com.sonic.`super`.fast.ai.data.attention.AttentionHub.Item("r1", "approval", "Bash", "git add . && git commit -m \"$(cat <<'EOF' …", "", emptyList(), 0L,
             full = "git add . && git commit -m \"$(cat <<'EOF'\nx\nEOF\n)\" && git push")
         assertTrue(item.whole.endsWith("git push"))
-        assertEquals("npm test", com.sonic.super.fast.ai.data.attention.AttentionHub.Item("r2", "approval", "Bash", "npm test", "", emptyList(), 0L).whole)
+        assertEquals("npm test", com.sonic.`super`.fast.ai.data.attention.AttentionHub.Item("r2", "approval", "Bash", "npm test", "", emptyList(), 0L).whole)
     }
 }

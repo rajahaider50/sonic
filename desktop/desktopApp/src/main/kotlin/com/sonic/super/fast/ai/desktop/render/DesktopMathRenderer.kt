@@ -1,16 +1,16 @@
-package com.sonic.super.fast.ai.desktop.render
+package com.sonic.`super`.fast.ai.desktop.render
 
-import com.sonic.super.fast.ai.data.render.ChemNotation
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.ChatMono
-import com.sonic.super.fast.ai.theme.LocalChatType
-import com.sonic.super.fast.ai.ui.components.ChatActionIcons
-import com.sonic.super.fast.ai.ui.components.blockMargin
-import com.sonic.super.fast.ai.ui.components.formatLatexToNativeMath
-import com.sonic.super.fast.ai.ui.components.latexTooHeavy
-import com.sonic.super.fast.ai.ui.components.messageInk
-import com.sonic.super.fast.ai.ui.components.messagePanel
-import com.sonic.super.fast.ai.ui.foundation.LocalUiSelectionHost
+import com.sonic.`super`.fast.ai.data.render.ChemNotation
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.ChatMono
+import com.sonic.`super`.fast.ai.theme.LocalChatType
+import com.sonic.`super`.fast.ai.ui.components.ChatActionIcons
+import com.sonic.`super`.fast.ai.ui.components.blockMargin
+import com.sonic.`super`.fast.ai.ui.components.formatLatexToNativeMath
+import com.sonic.`super`.fast.ai.ui.components.latexTooHeavy
+import com.sonic.`super`.fast.ai.ui.components.messageInk
+import com.sonic.`super`.fast.ai.ui.components.messagePanel
+import com.sonic.`super`.fast.ai.ui.foundation.LocalUiSelectionHost
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -567,7 +567,7 @@ internal object DesktopMathParser {
         private fun parseColorName(raw: String): Color? {
             val clean = raw.trim().lowercase()
             NAMED_COLORS[clean]?.let { return it }
-            return com.sonic.super.fast.ai.ui.components.parseHexOrRgbColor(clean)
+            return com.sonic.`super`.fast.ai.ui.components.parseHexOrRgbColor(clean)
         }
     }
 

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.files.storage
+package com.sonic.`super`.fast.ai.data.files.storage
 
 import android.content.Context
 import androidx.work.Constraints

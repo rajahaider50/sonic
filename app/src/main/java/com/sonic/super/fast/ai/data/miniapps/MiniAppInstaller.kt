@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.data.miniapps
+package com.sonic.`super`.fast.ai.data.miniapps
 
 import android.content.Context
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.zip.ZipFile
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Installed (signed) mini apps, with Android's rules:

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.teams.store
+package com.sonic.`super`.fast.ai.data.teams.store
 
 import android.database.sqlite.SQLiteDatabase
 import androidx.test.platform.app.InstrumentationRegistry

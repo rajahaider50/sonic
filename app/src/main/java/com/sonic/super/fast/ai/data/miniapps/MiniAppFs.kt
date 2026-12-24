@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.miniapps
+package com.sonic.`super`.fast.ai.data.miniapps
 
 import android.content.Context
 import android.net.Uri

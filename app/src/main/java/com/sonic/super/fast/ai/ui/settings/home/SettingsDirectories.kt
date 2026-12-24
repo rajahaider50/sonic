@@ -1,14 +1,14 @@
-package com.sonic.super.fast.ai.ui.settings.home
+package com.sonic.`super`.fast.ai.ui.settings.home
 
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.AgentLogo
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.components.SettingsGroupLabel
-import com.sonic.super.fast.ai.ui.settings.components.SettingsList
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsAvailability
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsRoute
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.AgentLogo
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsGroupLabel
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsList
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsAvailability
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsRoute
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.runtime.Composable
@@ -23,7 +23,7 @@ internal fun SettingsDirectory(
     open: (SettingsRoute) -> Unit,
     preview: @Composable () -> Unit = {}
 ) {
-    val color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor()
+    val color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor()
     val accents = homeAccents()
     fun link(id: SettingsSection, icon: ImageVector) = SettingsRowItem(
         icon, accents[id.accentIndex], id.title, id = id.name
@@ -114,7 +114,7 @@ internal fun SettingsDirectory(
                 val rows = listOf("MCP" to Icons.Outlined.Hub, "SKILLS" to Icons.Outlined.Psychology,
                     "PLUGINS" to Icons.Outlined.Extension).mapNotNull { (page, icon) ->
                     val route = SettingsRoute.fromSearch(id, page) ?: return@mapNotNull null
-                    val title = com.sonic.super.fast.ai.ui.settings.search.SettingsSearchData.pageTitle(id, page) ?: return@mapNotNull null
+                    val title = com.sonic.`super`.fast.ai.ui.settings.search.SettingsSearchData.pageTitle(id, page) ?: return@mapNotNull null
                     SettingsRowItem(icon, accents[0], title, id = "${id.name}:$page") { open(route) }
                 }
                 add(id.parent.title to rows)
@@ -124,7 +124,7 @@ internal fun SettingsDirectory(
         else -> emptyList()
     }
     SettingsList {
-        if (section == CONNECTIONS) item("runtime") { preview(); androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(com.sonic.super.fast.ai.ui.settings.components.SettingsGap)) }
+        if (section == CONNECTIONS) item("runtime") { preview(); androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(com.sonic.`super`.fast.ai.ui.settings.components.SettingsGap)) }
         groups.forEachIndexed { index, (heading, rows) ->
             if (heading != null && rows.isNotEmpty()) item("label:$index", "heading") { SettingsGroupLabel(heading) }
             navigationGroup(section.name + index, rows, color)

@@ -1,21 +1,21 @@
-package com.sonic.super.fast.ai.data.agent.dsh
+package com.sonic.`super`.fast.ai.data.agent.dsh
 
-import com.sonic.super.fast.ai.data.agent.opencode.a
-import com.sonic.super.fast.ai.data.agent.opencode.bool
-import com.sonic.super.fast.ai.data.agent.opencode.long
-import com.sonic.super.fast.ai.data.agent.opencode.o
-import com.sonic.super.fast.ai.data.agent.opencode.obj
-import com.sonic.super.fast.ai.data.agent.opencode.str
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.ChoiceOption
-import com.sonic.super.fast.ai.domain.model.ChoiceQuestion
-import com.sonic.super.fast.ai.domain.model.ChoiceQuestionnaire
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.TokenUsage
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.data.agent.opencode.a
+import com.sonic.`super`.fast.ai.data.agent.opencode.bool
+import com.sonic.`super`.fast.ai.data.agent.opencode.long
+import com.sonic.`super`.fast.ai.data.agent.opencode.o
+import com.sonic.`super`.fast.ai.data.agent.opencode.obj
+import com.sonic.`super`.fast.ai.data.agent.opencode.str
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.ChoiceOption
+import com.sonic.`super`.fast.ai.domain.model.ChoiceQuestion
+import com.sonic.`super`.fast.ai.domain.model.ChoiceQuestionnaire
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.TokenUsage
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.domain.model.ToolType
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -23,7 +23,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
 import java.util.TreeMap
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * One DeepSeek Harness chat (session) as the app shows it. dsh describes a chat as an append-only log of session events
@@ -591,7 +591,7 @@ class DshTranscript(var sessionId: String = "") {
         }
         made = nextMade
         for (lp in localPrompts.values) {
-            val (text, files) = com.sonic.super.fast.ai.data.files.AttachedFiles.extract(lp.text, "local_" + lp.clientId)
+            val (text, files) = com.sonic.`super`.fast.ai.data.files.AttachedFiles.extract(lp.text, "local_" + lp.clientId)
             out.add(ChatMessage(id = "local_" + lp.clientId, conversationId = conversationId, role = MessageRole.USER,
                 content = text + attachmentsSuffix(lp.attachmentNames), attachments = lp.images + files, createdAt = lp.created,
                 checkpointKey = lp.clientId))
@@ -649,7 +649,7 @@ class DshTranscript(var sessionId: String = "") {
         val id = d.str("id") ?: "u_$key"
         val parts = d.a("content").orEmpty().mapNotNull { it.obj() }
         // files sent by path are listed in the message's hidden text: shown as cards
-        val (text, files) = com.sonic.super.fast.ai.data.files.AttachedFiles.extract(
+        val (text, files) = com.sonic.`super`.fast.ai.data.files.AttachedFiles.extract(
             parts.filter { it.str("type") == "text" }.joinToString("\n") { it.str("text").orEmpty() }, id
         )
         // pictures sent: dsh keeps them by their sha256 (the bridge serves them back); just sent from here: the app's copy
@@ -684,7 +684,7 @@ class DshTranscript(var sessionId: String = "") {
         val tools = mutableListOf<ToolCall>()
         val seen = HashSet<String>()
         var usage: TokenUsage? = null
-        val calls = mutableListOf<com.sonic.super.fast.ai.domain.model.ApiCallUsage>()
+        val calls = mutableListOf<com.sonic.`super`.fast.ai.domain.model.ApiCallUsage>()
         var model: String? = null
         var bareModel: String? = null
         var lastAt = grp.startedAt
@@ -740,7 +740,7 @@ class DshTranscript(var sessionId: String = "") {
                     DshPreferences.join(src.str("provider"), src.str("model")).ifBlank { null }?.let { model = it }
                     src.str("model")?.let { bareModel = it }
                     d.o("usage")?.let { u ->
-                        calls.add(com.sonic.super.fast.ai.domain.model.ApiCallUsage(
+                        calls.add(com.sonic.`super`.fast.ai.domain.model.ApiCallUsage(
                             input = (u.long("inputTokens") ?: 0).toInt(), output = (u.long("outputTokens") ?: 0).toInt(),
                             cacheRead = (u.long("cacheReadTokens") ?: 0).toInt(), cacheWrite = (u.long("cacheWriteTokens") ?: 0).toInt()
                         ))
@@ -1053,7 +1053,7 @@ class DshTranscript(var sessionId: String = "") {
     private fun answeredQuestion(callId: String, rawArgs: String, res: ToolResult): ToolCall? {
         val qs = args(callId, rawArgs).a("questions").orEmpty().mapNotNull { it.obj() }
         val q = questionnaireOf(Question("", qs)) ?: return null
-        val given = runCatching { com.sonic.super.fast.ai.data.agent.dsh.DshJson.parseToJsonElement(res.text).obj() }.getOrNull()
+        val given = runCatching { com.sonic.`super`.fast.ai.data.agent.dsh.DshJson.parseToJsonElement(res.text).obj() }.getOrNull()
         val byId = given.a("answers").orEmpty().mapNotNull { it.obj() }.associateBy { it.str("id").orEmpty() }
         fun quote(t: String) = "\"" + t.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
         val output = q.questions.joinToString(", ") { cq ->

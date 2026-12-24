@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.agent.claude
+package com.sonic.`super`.fast.ai.data.agent.claude
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -16,7 +16,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Claude Code configuration through the bridge: `~/.claude/settings.json` (defaults, permission rules, everything
@@ -440,7 +440,7 @@ class ClaudeConfigManager(
     /** Called when an install/update/uninstall finishes. */
     var onCliChanged: (action: String, deleteData: Boolean) -> Unit = { _, _ -> }
 
-    suspend fun uninstallInfo(): Result<com.sonic.super.fast.ai.ui.agents.AgentUninstallInfo> = client.uninstallInfo()
+    suspend fun uninstallInfo(): Result<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo> = client.uninstallInfo()
 
     fun startCliJob(action: String, deleteData: Boolean = false) {
         scope.launch {

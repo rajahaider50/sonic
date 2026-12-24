@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.updater
+package com.sonic.`super`.fast.ai.ui.updater
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -6,13 +6,13 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontWeight
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Shown once, on the first start of the stable version that turned beta updates off by itself
- * ([com.sonic.super.fast.ai.data.updater.BetaUpdates.offNoticeDue]): what happened, why, and how to get betas again.
+ * ([com.sonic.`super`.fast.ai.data.updater.BetaUpdates.offNoticeDue]): what happened, why, and how to get betas again.
  */
 @Composable
 fun BetaOffNoticeDialog(onDismiss: () -> Unit) {

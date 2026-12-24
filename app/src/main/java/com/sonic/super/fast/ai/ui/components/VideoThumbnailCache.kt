@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
 import android.os.Build
 import android.util.LruCache
-import com.sonic.super.fast.ai.data.remote.HubMediaResolver
+import com.sonic.`super`.fast.ai.data.remote.HubMediaResolver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.teams
+package com.sonic.`super`.fast.ai.ui.teams
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,9 +33,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.safety.TeamNeeds
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** The Needs-you strip: only when something waits on the user (docs/teams/08-ui.md, no status cards otherwise). */
 @Composable
@@ -150,7 +150,7 @@ internal fun NeedRow(item: TeamNeeds.Item) {
  */
 @Composable
 fun HeldStrip() {
-    val held by com.sonic.super.fast.ai.data.teams.mail.Scheduler.held.collectAsState()
+    val held by com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.held.collectAsState()
     if (held.count == 0) return
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
@@ -162,8 +162,8 @@ fun HeldStrip() {
             maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(L.teams.needsUi.nothingRunsByItselfAfterSonic, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            TextButton(onClick = { com.sonic.super.fast.ai.data.teams.mail.Scheduler.continueHeld() }) { Text(L.teams.needsUi.continueText) }
-            TextButton(onClick = { com.sonic.super.fast.ai.data.teams.mail.Scheduler.dropHeld() }) { Text(L.teams.needsUi.drop) }
+            TextButton(onClick = { com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.continueHeld() }) { Text(L.teams.needsUi.continueText) }
+            TextButton(onClick = { com.sonic.`super`.fast.ai.data.teams.mail.Scheduler.dropHeld() }) { Text(L.teams.needsUi.drop) }
         }
     }
 }

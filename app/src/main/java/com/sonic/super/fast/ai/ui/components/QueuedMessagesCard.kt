@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
@@ -38,9 +38,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.domain.model.QueuedMessage
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.domain.model.QueuedMessage
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -128,7 +128,7 @@ private fun QueuedRow(msg: QueuedMessage, talkBackOn: Boolean, onSendNow: (Strin
         horizontalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         // hidden instructions (Jarvis' note, expanded commands) are not part of what the user wrote
-        val label = com.sonic.super.fast.ai.data.remote.PromptExpansion.collapse(msg.text).trim().ifBlank {
+        val label = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.collapse(msg.text).trim().ifBlank {
             L.components.queuedMessagesCard.attachmentsCount(msg.attachmentCount)
         }
         val cleanLabel = label.replace(Regex("\\s+"), " ").trim()

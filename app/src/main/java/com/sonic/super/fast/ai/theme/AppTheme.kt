@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.theme
+package com.sonic.`super`.fast.ai.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * One app theme: a name, whether it is dark, and its colors by token (see [ThemeTokens]).

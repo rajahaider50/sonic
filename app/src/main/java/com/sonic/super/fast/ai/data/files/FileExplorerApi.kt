@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.files
+package com.sonic.`super`.fast.ai.data.files
 
 import android.util.Log
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -19,7 +19,7 @@ import java.io.InputStream
 import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** One file or folder as the Files screen shows it. */
 data class ExplorerEntry(
@@ -87,11 +87,11 @@ object FileExplorerApi {
     private val OCTET = "application/octet-stream".toMediaType()
 
     private val base: String get() = AuthPreferences.currentBridgeHttpUrl.trimEnd('/')
-    private val client: OkHttpClient get() = com.sonic.super.fast.ai.data.daemon.IdeApiClient.okHttpClient
+    private val client: OkHttpClient get() = com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.okHttpClient
 
     /** For big uploads / downloads: auth header only, nothing that reads bodies into memory. */
     val transferClient: OkHttpClient by lazy {
-        OkHttpClient.Builder().proxySelector(com.sonic.super.fast.ai.data.remote.core.LocalDirectProxySelector)
+        OkHttpClient.Builder().proxySelector(com.sonic.`super`.fast.ai.data.remote.core.LocalDirectProxySelector)
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(10, TimeUnit.MINUTES)
             .writeTimeout(10, TimeUnit.MINUTES)

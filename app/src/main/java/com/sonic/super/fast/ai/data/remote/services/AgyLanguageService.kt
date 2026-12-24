@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.remote.services
+package com.sonic.`super`.fast.ai.data.remote.services
 
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.core.AgyCsrfManager
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.core.AgyCsrfManager
 import exa.language_server_pb.GrpcLanguageServerServiceClient
 import exa.language_server_pb.LanguageServerServiceClient
 
@@ -22,7 +22,7 @@ import java.io.IOException
 /**
  * Single shared typed entrypoint for Antigravity LanguageServerService gRPC APIs.
  * Connects to the active Hub URL using the shared OkHttpClient connection pool, over gRPC (HTTP/2) or, when the user
- * turned it on, the hub's WebSocket ([com.sonic.super.fast.ai.data.remote.core.hubws.HubTransport]).
+ * turned it on, the hub's WebSocket ([com.sonic.`super`.fast.ai.data.remote.core.hubws.HubTransport]).
  */
 val AgyLanguageService: LanguageServerServiceClient by lazy {
     val hubUrl = AuthPreferences.currentHubUrl.ifBlank { AuthPreferences.DEFAULT_HUB_URL }
@@ -32,7 +32,7 @@ val AgyLanguageService: LanguageServerServiceClient by lazy {
         hubUrl
     }.trimEnd('/')
 
-    GrpcLanguageServerServiceClient(com.sonic.super.fast.ai.data.remote.core.hubws.HubTransport.grpcClient(normalizedUrl))
+    GrpcLanguageServerServiceClient(com.sonic.`super`.fast.ai.data.remote.core.hubws.HubTransport.grpcClient(normalizedUrl))
 }
 
 /**

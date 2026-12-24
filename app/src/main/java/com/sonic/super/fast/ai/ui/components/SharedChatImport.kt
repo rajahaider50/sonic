@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.domain.chat.TrajectoryEngine
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.chat.TrajectoryEngine
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
 import android.util.Base64
 import exa.language_server_pb.Step
 import java.io.File

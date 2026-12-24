@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
-import com.sonic.super.fast.ai.data.remote.SlashCommandItem
+import com.sonic.`super`.fast.ai.data.remote.SlashCommandItem
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import org.junit.Assert.*

@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.preferences
+package com.sonic.`super`.fast.ai.data.preferences
 
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

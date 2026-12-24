@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components.pet
+package com.sonic.`super`.fast.ai.ui.components.pet
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect

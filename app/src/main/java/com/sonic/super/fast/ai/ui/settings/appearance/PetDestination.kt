@@ -1,18 +1,18 @@
-package com.sonic.super.fast.ai.ui.settings.appearance
+package com.sonic.`super`.fast.ai.ui.settings.appearance
 
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.PetSession
-import com.sonic.super.fast.ai.ui.components.pet.PetKind
-import com.sonic.super.fast.ai.ui.components.pet.PetSettings
-import com.sonic.super.fast.ai.ui.components.pet.pack.PetPacks
-import com.sonic.super.fast.ai.ui.components.pet.pack.PetStore
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsRoute
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchDependency
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.PetSession
+import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
+import com.sonic.`super`.fast.ai.ui.components.pet.PetSettings
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PetStore
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsRoute
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -131,13 +131,13 @@ private fun PetsPage(prefs: PetPreferences, enabled: Boolean, s: PetSettings, op
             }
         }
         part("pets", "links") {
-            with(com.sonic.super.fast.ai.ui.settings.home.SettingsHomeIcons) {
-                com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks(MY_PETS to Paw, PET_ADD to Add, PET_STORE to Store, open = open)
+            with(com.sonic.`super`.fast.ai.ui.settings.home.SettingsHomeIcons) {
+                com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks(MY_PETS to Paw, PET_ADD to Add, PET_STORE to Store, open = open)
             }
         }
         part("options", "links") {
-            with(com.sonic.super.fast.ai.ui.settings.home.SettingsHomeIcons) {
-                com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks(PET_BEHAVIOR to Appearance, PET_OUTSIDE to Connections,
+            with(com.sonic.`super`.fast.ai.ui.settings.home.SettingsHomeIcons) {
+                com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks(PET_BEHAVIOR to Appearance, PET_OUTSIDE to Connections,
                     PET_POWER to Power, open = open)
             }
         }

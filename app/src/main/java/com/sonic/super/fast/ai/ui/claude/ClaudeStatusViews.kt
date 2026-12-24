@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.claude
+package com.sonic.`super`.fast.ai.ui.claude
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Row
@@ -18,13 +18,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeStatus
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.agents.AgentActionPill
-import com.sonic.super.fast.ai.ui.agents.AgentSetupPrompt
-import com.sonic.super.fast.ai.ui.agents.AgentStatusDot
-import com.sonic.super.fast.ai.ui.components.ClaudeAccent
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.agents.AgentActionPill
+import com.sonic.`super`.fast.ai.ui.agents.AgentSetupPrompt
+import com.sonic.`super`.fast.ai.ui.agents.AgentStatusDot
+import com.sonic.`super`.fast.ai.ui.components.ClaudeAccent
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Empty Claude chat when Claude Code is not ready: what is wrong and the one action that fixes it. */
 @Composable

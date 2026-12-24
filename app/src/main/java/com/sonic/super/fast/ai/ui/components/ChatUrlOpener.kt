@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import android.content.Context
 import android.util.Log
@@ -44,8 +44,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
 
 /**
  * Opens [url] inside Sonic's built-in browser and switches to the Browser view.

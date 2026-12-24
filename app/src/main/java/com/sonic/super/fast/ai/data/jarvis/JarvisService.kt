@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.jarvis
+package com.sonic.`super`.fast.ai.data.jarvis
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -17,8 +17,8 @@ import android.view.KeyEvent
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
-import com.sonic.super.fast.ai.MainActivity
-import com.sonic.super.fast.ai.R
+import com.sonic.`super`.fast.ai.MainActivity
+import com.sonic.`super`.fast.ai.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -27,7 +27,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import java.util.UUID
 
 /**
@@ -38,7 +38,7 @@ import java.util.UUID
 class JarvisService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var job: Job? = null
-    private val wakeLock = com.sonic.super.fast.ai.data.power.CpuLock("Sonic:jarvis")
+    private val wakeLock = com.sonic.`super`.fast.ai.data.power.CpuLock("Sonic:jarvis")
     private var session: MediaSession? = null
     private var clicks = 0
     private var clickJob: Job? = null

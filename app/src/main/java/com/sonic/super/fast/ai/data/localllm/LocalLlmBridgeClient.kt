@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.localllm
+package com.sonic.`super`.fast.ai.data.localllm
 
-import com.sonic.super.fast.ai.data.agent.opencode.OpenCodeJson
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.AgyBridgeService
+import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeJson
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.AgyBridgeService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable

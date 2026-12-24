@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.desktop.transport
+package com.sonic.`super`.fast.ai.desktop.transport
 
-import com.sonic.super.fast.ai.data.devicelink.*
-import com.sonic.super.fast.ai.desktop.profile.*
+import com.sonic.`super`.fast.ai.data.devicelink.*
+import com.sonic.`super`.fast.ai.desktop.profile.*
 import java.io.*
 import java.net.StandardProtocolFamily
 import java.net.UnixDomainSocketAddress

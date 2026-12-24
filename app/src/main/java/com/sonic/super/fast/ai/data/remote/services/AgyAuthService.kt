@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.data.remote.services
+package com.sonic.`super`.fast.ai.data.remote.services
 
 import android.util.Log
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.AgyHubClient.AgyAuthInfo
-import com.sonic.super.fast.ai.data.remote.AgyHubClient.AgyAuthStatus
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthInfo
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthStatus
 import exa.language_server_pb.AuthLogoutRequest
 import exa.language_server_pb.AuthResult
 import exa.language_server_pb.GetAuthStatusRequest
@@ -73,7 +73,7 @@ class AgyAuthService {
                 // There is no Google profile, tier or account session to fetch in key mode.
                 return@withContext Result.success(AgyAuthInfo(
                     status = if (hasValidAuth) AgyAuthStatus.AUTHENTICATED else AgyAuthStatus.UNAUTHENTICATED,
-                    isLoggedIn = hasValidAuth, geminiKey = true, displayName = com.sonic.super.fast.ai.i18n.L.agyProvider.gemini
+                    isLoggedIn = hasValidAuth, geminiKey = true, displayName = com.sonic.`super`.fast.ai.i18n.L.agyProvider.gemini
                 ))
             }
             if (!hasValidAuth) {

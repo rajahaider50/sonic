@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.opencode
+package com.sonic.`super`.fast.ai.ui.opencode
 
-import com.sonic.super.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -90,22 +90,22 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.agent.opencode.OpenCodeAuth
-import com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.ui.claude.ClaudeCard
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
-import com.sonic.super.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.super.fast.ai.ui.components.OpenCodeAccent
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeAuth
+import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.`super`.fast.ai.ui.components.OpenCodeAccent
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 
@@ -165,7 +165,7 @@ fun OpenCodeProvidersPage(backend: OpenCodeChatBackend) {
         backend.client.credentials().onSuccess { credentials = it }
         loading = false
     }
-    if (com.sonic.super.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
+    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
     val byId = integrations.associateBy { it.id }
 
     ClaudeCard(Modifier.searchableSetting(
@@ -276,8 +276,8 @@ fun OpenCodeProvidersPage(backend: OpenCodeChatBackend) {
         Spacer(Modifier.height(8.dp))
         QUICK.filter { it.first in byId }.forEachIndexed { index, (id, title, hint) ->
             val integ = byId.getValue(id)
-            if (index > 0) com.sonic.super.fast.ai.ui.settings.components.SettingsRule(40.dp)
-            com.sonic.super.fast.ai.ui.settings.McpPresetRow(
+            if (index > 0) com.sonic.`super`.fast.ai.ui.settings.components.SettingsRule(40.dp)
+            com.sonic.`super`.fast.ai.ui.settings.McpPresetRow(
                 tag = Modifier, name = title, subtitle = hint, icon = Icons.AutoMirrored.Outlined.Login,
                 added = integ.connected, addedLabel = L.opencode.providers.connectedTapToAddAnother
             ) { signingIn = integ }
@@ -634,7 +634,7 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
     ) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp).padding(bottom = 22.dp).navigationBarsPadding().imePadding()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                com.sonic.super.fast.ai.ui.agents.AgentMark(com.sonic.super.fast.ai.domain.model.AgentKind.OPENCODE, size = 36.dp)
+                com.sonic.`super`.fast.ai.ui.agents.AgentMark(com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE, size = 36.dp)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(integ.name, fontSize = 17.sp, fontWeight = FontWeight.Bold)
@@ -652,7 +652,7 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                         Surface(
                             onClick = { method = opt; failed = null },
                             shape = RoundedCornerShape(14.dp),
-                            color = com.sonic.super.fast.ai.ui.claude.claudeCardColor(),
+                            color = com.sonic.`super`.fast.ai.ui.claude.claudeCardColor(),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -690,7 +690,7 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                                 Text(code, fontSize = 26.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, letterSpacing = 2.sp,
                                     modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
                                 IconButton(onClick = {
-                                    com.sonic.super.fast.ai.data.security.SecretClipboard.copy(context, "Code", code)
+                                    com.sonic.`super`.fast.ai.data.security.SecretClipboard.copy(context, "Code", code)
                                     toast(L.opencode.providers.codeCopied)
                                 }) { Icon(Icons.Outlined.ContentCopy, L.opencode.providers.copyCode, tint = OpenCodeAccent) }
                             }
@@ -702,7 +702,7 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                     }
                     Button(
                         onClick = {
-                            if (code != null) com.sonic.super.fast.ai.data.security.SecretClipboard.copy(context, "Code", code)
+                            if (code != null) com.sonic.`super`.fast.ai.data.security.SecretClipboard.copy(context, "Code", code)
                             runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(a.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                 .onFailure { toast(L.opencode.providers.noBrowserToOpenThePage, ok = false) }
                         },
@@ -821,7 +821,7 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                                             attempt = a
                                             now = System.currentTimeMillis()
                                             // a device code or a browser page: open it right away (the code is copied first)
-                                            a.userCode?.let { c -> com.sonic.super.fast.ai.data.security.SecretClipboard.copy(context, "Code", c) }
+                                            a.userCode?.let { c -> com.sonic.`super`.fast.ai.data.security.SecretClipboard.copy(context, "Code", c) }
                                             if (a.url.isNotBlank() && a.userCode == null) {
                                                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(a.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                             }

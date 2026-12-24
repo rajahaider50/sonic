@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.data.remote
+package com.sonic.`super`.fast.ai.data.remote
 
 import android.util.Log
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.core.AgyCsrfManager
-import com.sonic.super.fast.ai.data.remote.core.BridgeProtocol
-import com.sonic.super.fast.ai.data.remote.core.TransportPolicy
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.TokenUsage
-import com.sonic.super.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.core.AgyCsrfManager
+import com.sonic.`super`.fast.ai.data.remote.core.BridgeProtocol
+import com.sonic.`super`.fast.ai.data.remote.core.TransportPolicy
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.TokenUsage
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
@@ -67,7 +67,7 @@ enum class BridgeConnectionState {
 
 data class AgyHubStatus(
     val status: String = "idle", // "idle", "starting", "online", "error", "stopped", "disconnected"
-    val port: String = com.sonic.super.fast.ai.BuildConfig.HUB_PORT.toString(),
+    val port: String = com.sonic.`super`.fast.ai.BuildConfig.HUB_PORT.toString(),
     val csrfToken: String? = null,
     val error: String? = null,
     val logs: List<String> = emptyList()
@@ -94,7 +94,7 @@ sealed class AgyStreamEvent {
         val activeTools: List<ToolCall> = emptyList()
     ) : AgyStreamEvent()
 
-    data class QuotaUpdate(val quotaSummary: com.sonic.super.fast.ai.domain.model.QuotaSummaryResponse) : AgyStreamEvent()
+    data class QuotaUpdate(val quotaSummary: com.sonic.`super`.fast.ai.domain.model.QuotaSummaryResponse) : AgyStreamEvent()
     data class Completed(
         val tokenUsage: TokenUsage?,
         val conversationId: String? = null,
@@ -116,8 +116,8 @@ class AgyBridgeService(
             chain.proceed(b.build())
         }
         .apply {
-            if (com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled) {
-                addInterceptor(com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorInterceptor("IDE Bridge (HTTP)"))
+            if (com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled) {
+                addInterceptor(com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorInterceptor("IDE Bridge (HTTP)"))
             }
         }
         .build()
@@ -145,8 +145,8 @@ class AgyBridgeService(
             chain.proceed(b.build())
         }
         .apply {
-            if (com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled) {
-                addInterceptor(com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorInterceptor("IDE Bridge (HTTP)"))
+            if (com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled) {
+                addInterceptor(com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorInterceptor("IDE Bridge (HTTP)"))
             }
         }
         .build()
@@ -321,7 +321,7 @@ class AgyBridgeService(
     suspend fun fetchQuotas(
         httpBaseUrl: String = AuthPreferences.currentBridgeHttpUrl,
         force: Boolean = false
-    ): Result<com.sonic.super.fast.ai.domain.model.QuotaSummaryResponse> = withContext(Dispatchers.IO) {
+    ): Result<com.sonic.`super`.fast.ai.domain.model.QuotaSummaryResponse> = withContext(Dispatchers.IO) {
         try {
             if (!awaitBridgeReady()) {
                 return@withContext Result.failure(Exception("IDE Bridge is offline"))
@@ -347,9 +347,9 @@ class AgyBridgeService(
         }
     }
 
-    fun parseQuotaSummary(json: JSONObject): com.sonic.super.fast.ai.domain.model.QuotaSummaryResponse {
+    fun parseQuotaSummary(json: JSONObject): com.sonic.`super`.fast.ai.domain.model.QuotaSummaryResponse {
         val groupsArr = json.optJSONArray("groups") ?: JSONArray()
-        val groupsList = mutableListOf<com.sonic.super.fast.ai.domain.model.ModelQuotaGroup>()
+        val groupsList = mutableListOf<com.sonic.`super`.fast.ai.domain.model.ModelQuotaGroup>()
 
         for (i in 0 until groupsArr.length()) {
             val groupObj = groupsArr.getJSONObject(i)
@@ -375,7 +375,7 @@ class AgyBridgeService(
                 val cd = it.optString("countdown", "").ifBlank {
                     AgyHubClient.formatQuotaResetCountdown(rTime)
                 }
-                com.sonic.super.fast.ai.domain.model.QuotaWindowInfo(
+                com.sonic.`super`.fast.ai.domain.model.QuotaWindowInfo(
                     window = it.optString("window", "5h"),
                     displayName = it.optString("displayName", ""),
                     remainingFraction = it.optDouble("remainingFraction", 1.0).toFloat(),
@@ -393,7 +393,7 @@ class AgyBridgeService(
                 val cd = it.optString("countdown", "").ifBlank {
                     AgyHubClient.formatQuotaResetCountdown(rTime)
                 }
-                com.sonic.super.fast.ai.domain.model.QuotaWindowInfo(
+                com.sonic.`super`.fast.ai.domain.model.QuotaWindowInfo(
                     window = it.optString("window", "weekly"),
                     displayName = it.optString("displayName", ""),
                     remainingFraction = it.optDouble("remainingFraction", 1.0).toFloat(),
@@ -406,7 +406,7 @@ class AgyBridgeService(
             }
 
             groupsList.add(
-                com.sonic.super.fast.ai.domain.model.ModelQuotaGroup(
+                com.sonic.`super`.fast.ai.domain.model.ModelQuotaGroup(
                     groupId = gId,
                     groupName = groupName,
                     description = desc,
@@ -416,7 +416,7 @@ class AgyBridgeService(
             )
         }
 
-        return com.sonic.super.fast.ai.domain.model.QuotaSummaryResponse(
+        return com.sonic.`super`.fast.ai.domain.model.QuotaSummaryResponse(
             groups = groupsList,
             lastUpdated = json.optString("lastUpdated", "")
         )
@@ -438,7 +438,7 @@ class AgyBridgeService(
                     val json = JSONObject(body)
                     val hubObj = json.optJSONObject("hub")
                     val st = hubObj?.let(BridgeProtocol::status) ?: "stopped"
-                    val p = java.net.URI(AuthPreferences.currentHubUrl).port.takeIf { it > 0 }?.toString() ?: com.sonic.super.fast.ai.BuildConfig.HUB_PORT.toString()
+                    val p = java.net.URI(AuthPreferences.currentHubUrl).port.takeIf { it > 0 }?.toString() ?: com.sonic.`super`.fast.ai.BuildConfig.HUB_PORT.toString()
                     val csrf = hubObj?.optString("csrf_token")?.takeIf { it.isNotBlank() }
                     val err = hubObj?.optString("error")?.takeIf { it.isNotBlank() }
                     val logsArr = hubObj?.optJSONArray("logs")
@@ -483,14 +483,14 @@ class AgyBridgeService(
                 _connectionState.value = BridgeConnectionState.CONNECTED_READY
                 recomputeSystemConnectionState()
                 // what every chat waits for, as the bridge knows it now (changes then come on this socket)
-                com.sonic.super.fast.ai.data.attention.AttentionHub.onBridgeConnected()
+                com.sonic.`super`.fast.ai.data.attention.AttentionHub.onBridgeConnected()
             }
 
             override fun onMessage(webSocket: WebSocket, text: String) {
                 try {
                     val root = JSONObject(text)
                     when (root.optString("type")) {
-                        "attention" -> com.sonic.super.fast.ai.data.attention.AttentionHub.onBridgeMessage(root)
+                        "attention" -> com.sonic.`super`.fast.ai.data.attention.AttentionHub.onBridgeMessage(root)
                         "auth_login_url" -> {
                             val url = root.optString("url")
                             if (url.isNotBlank()) {
@@ -501,7 +501,7 @@ class AgyBridgeService(
                         "hub_status" -> {
                             val st = root.optString("status", "idle")
                             val p = root.optString("port").takeIf { it.isNotBlank() }
-                                ?: java.net.URI(AuthPreferences.currentHubUrl).port.takeIf { it > 0 }?.toString() ?: com.sonic.super.fast.ai.BuildConfig.HUB_PORT.toString()
+                                ?: java.net.URI(AuthPreferences.currentHubUrl).port.takeIf { it > 0 }?.toString() ?: com.sonic.`super`.fast.ai.BuildConfig.HUB_PORT.toString()
                             val csrf = root.optString("csrf_token").takeIf { it.isNotBlank() }
                                 ?: root.optString("csrfToken").takeIf { it.isNotBlank() }
                             val err = root.optString("error").takeIf { it.isNotBlank() }
@@ -763,7 +763,7 @@ class AgyBridgeService(
         base64Data: String,
         projectPath: String? = null,
         httpBaseUrl: String = AuthPreferences.currentBridgeHttpUrl
-    ): Result<com.sonic.super.fast.ai.domain.model.ChatAttachment> = withContext(Dispatchers.IO) {
+    ): Result<com.sonic.`super`.fast.ai.domain.model.ChatAttachment> = withContext(Dispatchers.IO) {
         try {
             val payload = JSONObject().apply {
                 put("filename", filename)
@@ -784,7 +784,7 @@ class AgyBridgeService(
                 }
                 val body = response.body?.string() ?: "{}"
                 val obj = JSONObject(body)
-                val att = com.sonic.super.fast.ai.domain.model.ChatAttachment(
+                val att = com.sonic.`super`.fast.ai.domain.model.ChatAttachment(
                     id = obj.optString("id", "att_${System.currentTimeMillis()}"),
                     name = obj.optString("name", filename),
                     path = obj.optString("path", ""),
@@ -823,8 +823,8 @@ class AgyBridgeService(
                     val obj = arr.getJSONObject(i)
                     val roleStr = obj.optString("role", "user")
                     val role =
-                        if (roleStr == "agent" || roleStr == "assistant") com.sonic.super.fast.ai.domain.model.MessageRole.ASSISTANT
-                        else com.sonic.super.fast.ai.domain.model.MessageRole.USER
+                        if (roleStr == "agent" || roleStr == "assistant") com.sonic.`super`.fast.ai.domain.model.MessageRole.ASSISTANT
+                        else com.sonic.`super`.fast.ai.domain.model.MessageRole.USER
                     val content = obj.optString("content", "")
                     val thinking = obj.optString("thinking").takeIf { it.isNotBlank() }
 
@@ -857,7 +857,7 @@ class AgyBridgeService(
                     val contextSummary = obj.optString("contextSummary").takeIf { it.isNotBlank() && it != "null" }
                     val stepIndex = if (obj.has("stepIndex")) obj.optInt("stepIndex") else null
 
-                    var tokenUsage: com.sonic.super.fast.ai.domain.model.TokenUsage? = null
+                    var tokenUsage: com.sonic.`super`.fast.ai.domain.model.TokenUsage? = null
                     val usageObj = obj.optJSONObject("tokenUsage")
                     if (usageObj != null) {
                         val inTok = usageObj.optInt("inputTokens", 0)
@@ -865,7 +865,7 @@ class AgyBridgeService(
                         val cacheTok = usageObj.optInt("cacheReadTokens", 0)
                         val totalTok = usageObj.optInt("totalTokens", inTok + outTok)
                         val dur = (obj.optDouble("durationSeconds", 0.0) * 1000).toLong()
-                        tokenUsage = com.sonic.super.fast.ai.domain.model.TokenUsage(
+                        tokenUsage = com.sonic.`super`.fast.ai.domain.model.TokenUsage(
                             promptTokens = inTok,
                             outputTokens = outTok,
                             cachedTokens = cacheTok,

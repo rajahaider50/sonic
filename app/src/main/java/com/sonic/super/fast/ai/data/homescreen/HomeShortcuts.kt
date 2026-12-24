@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.homescreen
+package com.sonic.`super`.fast.ai.data.homescreen
 
 import android.content.Context
 import android.content.Intent
@@ -10,8 +10,8 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Home-screen shortcuts: one chat, an action (a page, a new chat, …), a script or a web page, each asked from the
@@ -78,7 +78,7 @@ object HomeShortcuts {
         return custom?.let { IconCompat.createWithBitmap(it) } ?: HomeIcons.glyphIcon(
             context,
             if (script.background) 0xFF0F766E.toInt() else 0xFF334155.toInt(),
-            if (script.background) com.sonic.super.fast.ai.R.drawable.ic_home_task else com.sonic.super.fast.ai.R.drawable.ic_home_terminal
+            if (script.background) com.sonic.`super`.fast.ai.R.drawable.ic_home_task else com.sonic.`super`.fast.ai.R.drawable.ic_home_terminal
         )
     }
 
@@ -108,7 +108,7 @@ object HomeShortcuts {
     fun pinWeb(context: Context, title: String, url: String) {
         val sid = "web:${url.hashCode()}"
         val name = title.ifBlank { url }
-        val default = { c: Context -> HomeIcons.glyphIcon(c, 0xFF0EA5E9.toInt(), com.sonic.super.fast.ai.R.drawable.ic_home_browser) }
+        val default = { c: Context -> HomeIcons.glyphIcon(c, 0xFF0EA5E9.toInt(), com.sonic.`super`.fast.ai.R.drawable.ic_home_browser) }
         ShortcutIconPicker.ask(
             context,
             ShortcutIconPicker.Request(sid, name, { default(it) }) { c ->

@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.onboarding
+package com.sonic.`super`.fast.ai.ui.onboarding
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.RepeatMode
@@ -62,7 +62,7 @@ fun MenuTipAnchor(enabled: Boolean, menuOpen: Boolean, content: @Composable () -
     val pending by FirstSetup.menuTip.collectAsState()
     val quiet by StartupGate.quiet.collectAsState()
     // the chat stays composed under the other pages: the tip (a window of its own) only while the chat is the page shown
-    val page by com.sonic.super.fast.ai.data.jarvis.JarvisController.screen.collectAsState()
+    val page by com.sonic.`super`.fast.ai.data.jarvis.JarvisController.screen.collectAsState()
     val onChat = page == "chat"
     var shown by remember { mutableStateOf(false) }
     LaunchedEffect(menuOpen) { if (menuOpen) FirstSetup.dismissMenuTip() }

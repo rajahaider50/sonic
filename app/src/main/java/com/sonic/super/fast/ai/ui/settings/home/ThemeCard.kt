@@ -1,10 +1,10 @@
 // Theme preview approach adapted from Mangi-11/Eta 0fbbd4b,
 // screens/settings/AppearanceSettingsScreen.kt (GPL-3.0). Original Sonic landscape.
-package com.sonic.super.fast.ai.ui.settings.home
+package com.sonic.`super`.fast.ai.ui.settings.home
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.isAppInDarkTheme
-import com.sonic.super.fast.ai.ui.settings.components.settingsFocusRing
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
+import com.sonic.`super`.fast.ai.ui.settings.components.settingsFocusRing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape

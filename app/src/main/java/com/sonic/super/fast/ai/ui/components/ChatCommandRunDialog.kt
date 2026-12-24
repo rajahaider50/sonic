@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -34,10 +34,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.ui.ide.IdeExecutionRequest
-import com.sonic.super.fast.ai.ui.ide.IdeExecutionRunnerSheet
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.ui.ide.IdeExecutionRequest
+import com.sonic.`super`.fast.ai.ui.ide.IdeExecutionRunnerSheet
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Runs a chat bash command in a fresh interactive terminal over the chat. The user first sees (and can edit) the command;
@@ -59,8 +59,8 @@ fun ChatCommandRunDialog(command: String, onDismiss: () -> Unit) {
         if (running != null) {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = com.sonic.super.fast.ai.theme.AppColors.editorBg,
-                border = BorderStroke(1.dp, com.sonic.super.fast.ai.theme.AppColors.editorBorder),
+                color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
+                border = BorderStroke(1.dp, com.sonic.`super`.fast.ai.theme.AppColors.editorBorder),
                 modifier = Modifier
                     .fillMaxWidth(0.97f)
                     .fillMaxHeight(0.92f)
@@ -92,8 +92,8 @@ private fun CommandConfirmCard(initial: String, onCancel: () -> Unit, onRun: (St
 
     Surface(
         shape = RoundedCornerShape(18.dp),
-        color = com.sonic.super.fast.ai.theme.AppColors.editorBg,
-        border = BorderStroke(1.dp, com.sonic.super.fast.ai.theme.AppColors.editorBorder),
+        color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
+        border = BorderStroke(1.dp, com.sonic.`super`.fast.ai.theme.AppColors.editorBorder),
         shadowElevation = 16.dp,
         modifier = Modifier.fillMaxWidth(0.94f).imePadding()
     ) {
@@ -108,13 +108,13 @@ private fun CommandConfirmCard(initial: String, onCancel: () -> Unit, onRun: (St
                 Spacer(Modifier.width(12.dp))
                 Column {
                     Text(L.components.chatCommandRun.runInTerminal, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                    Text(L.components.chatCommandRun.opensANewTerminalSessionEdit, fontSize = 12.sp, color = com.sonic.super.fast.ai.theme.AppColors.editorMuted)
+                    Text(L.components.chatCommandRun.opensANewTerminalSessionEdit, fontSize = 12.sp, color = com.sonic.`super`.fast.ai.theme.AppColors.editorMuted)
                 }
             }
 
             Surface(
                 shape = RoundedCornerShape(10.dp),
-                color = com.sonic.super.fast.ai.theme.AppColors.terminalBg,
+                color = com.sonic.`super`.fast.ai.theme.AppColors.terminalBg,
                 border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.35f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -125,7 +125,7 @@ private fun CommandConfirmCard(initial: String, onCancel: () -> Unit, onRun: (St
                         onValueChange = { value = it },
                         singleLine = singleLine,
                         maxLines = if (singleLine) 1 else 12,
-                        textStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp, lineHeight = 19.sp, color = com.sonic.super.fast.ai.theme.AppColors.onTerminal(com.sonic.super.fast.ai.theme.AppColors.editorText)),
+                        textStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp, lineHeight = 19.sp, color = com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(com.sonic.`super`.fast.ai.theme.AppColors.editorText)),
                         cursorBrush = androidx.compose.ui.graphics.SolidColor(ClaudeTerracotta),
                         keyboardOptions = KeyboardOptions(
                             capitalization = KeyboardCapitalization.None,
@@ -148,11 +148,11 @@ private fun CommandConfirmCard(initial: String, onCancel: () -> Unit, onRun: (St
                 if (singleLine) L.components.chatCommandRun.pressEnterToRunClosingThe
                 else L.components.chatCommandRun.shiftEnterOrRunToStart,
                 fontSize = 11.sp,
-                color = com.sonic.super.fast.ai.theme.AppColors.editorMuted
+                color = com.sonic.`super`.fast.ai.theme.AppColors.editorMuted
             )
 
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onCancel) { Text(L.common.cancel, color = com.sonic.super.fast.ai.theme.AppColors.editorMuted) }
+                TextButton(onClick = onCancel) { Text(L.common.cancel, color = com.sonic.`super`.fast.ai.theme.AppColors.editorMuted) }
                 Spacer(Modifier.width(6.dp))
                 Button(
                     onClick = run,

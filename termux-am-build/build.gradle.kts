@@ -1,4 +1,4 @@
-import com.sonic.super.fast.ai.build.ReleaseConfig
+import com.sonic.`super`.fast.ai.build.ReleaseConfig
 
 // Builds am.apk, the Java code of the Linux system's `am` command, from the termux-am submodule (termux/TermuxAm, left
 // unchanged; its own build.gradle, written for AGP 8, isn't used). Android requires the sender to match the host

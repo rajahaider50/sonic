@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.homescreen
+package com.sonic.`super`.fast.ai.data.homescreen
 
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * The things a home-screen shortcut or a button of the Quick actions widget can do. [color] is the icon's background,

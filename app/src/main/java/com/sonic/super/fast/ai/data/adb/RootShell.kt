@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.adb
+package com.sonic.`super`.fast.ai.data.adb
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
@@ -11,8 +11,8 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.io.SequenceInputStream
 import java.util.concurrent.TimeUnit
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.data.local.waitForCompat
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.local.waitForCompat
 
 /**
  * Root mode: commands run as root through the phone's own `su` (Magisk, KernelSU, APatch). The first `su` makes the

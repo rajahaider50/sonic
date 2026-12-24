@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.homescreen
+package com.sonic.`super`.fast.ai.ui.homescreen
 
 import android.content.Context
 import androidx.compose.runtime.Composable
@@ -29,11 +29,11 @@ import androidx.glance.layout.padding
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
-import com.sonic.super.fast.ai.data.homescreen.HomeAction
-import com.sonic.super.fast.ai.data.homescreen.HomeData
-import com.sonic.super.fast.ai.data.homescreen.HomeIcons
-import com.sonic.super.fast.ai.data.homescreen.HomeSnapshot
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.data.homescreen.HomeAction
+import com.sonic.`super`.fast.ai.data.homescreen.HomeData
+import com.sonic.`super`.fast.ai.data.homescreen.HomeIcons
+import com.sonic.`super`.fast.ai.data.homescreen.HomeSnapshot
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min

@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.ui.components.AgentLogo
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsAvailability
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsRoute
+import com.sonic.`super`.fast.ai.ui.components.AgentLogo
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsAvailability
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsRoute
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.mutableStateOf
@@ -32,7 +32,7 @@ internal fun SetupAgents(access: SettingsAvailability, open: (SettingsRoute) -> 
         SettingsRowItem({ AgentLogo(agent, it) }, section.title, id = section.name) { open(route) }
     }
     if (rows.isNotEmpty()) SettingsRowGroup(rows)
-    else com.sonic.super.fast.ai.ui.settings.components.SettingsCardRow {
-        com.sonic.super.fast.ai.ui.settings.components.SettingsGroupLabel(com.sonic.super.fast.ai.i18n.L.settings.setup.noAgents)
+    else com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow {
+        com.sonic.`super`.fast.ai.ui.settings.components.SettingsGroupLabel(com.sonic.`super`.fast.ai.i18n.L.settings.setup.noAgents)
     }
 }

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.cloud
+package com.sonic.`super`.fast.ai.ui.cloud
 
 import android.annotation.SuppressLint
 import android.net.Uri
@@ -53,12 +53,12 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.agent.agy.AgyCloud
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.theme.GeminiBlue
+import com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.theme.GeminiBlue
 import kotlinx.coroutines.runBlocking
-import com.sonic.super.fast.ai.data.http.HttpReason
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.http.HttpReason
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** The address the preview page is served from; nothing goes to the internet for it (every request is intercepted). */
 private const val PREVIEW_HOST = "preview.cloud.sonic"
@@ -91,7 +91,7 @@ private val DEFAULT_PORTS = listOf(5173, 3000, 8080, 8000, 4200, 5000)
 
 /**
  * Before a preview: which port, and where to show it (in the app, or in the system browser through
- * [com.sonic.super.fast.ai.data.agent.agy.CloudPreviewServer] on this phone).
+ * [com.sonic.`super`.fast.ai.data.agent.agy.CloudPreviewServer] on this phone).
  */
 @Composable
 fun CloudPreviewChooser(
@@ -187,7 +187,7 @@ fun CloudPreviewDialog(conversationId: String, suggestedPorts: List<Int>, initia
                     // the same page in the system browser (served on this phone through the hub)
                     IconButton(onClick = {
                         val p = path.trim().ifBlank { "/" }
-                        uriHandler.openUri(com.sonic.super.fast.ai.data.agent.agy.CloudPreviewServer.urlFor(conversationId, port, p))
+                        uriHandler.openUri(com.sonic.`super`.fast.ai.data.agent.agy.CloudPreviewServer.urlFor(conversationId, port, p))
                     }) { Icon(Icons.Outlined.OpenInBrowser, L.cloud.preview.openInBrowser) }
                     IconButton(onClick = { reloadKey++; open() }) { Icon(Icons.Outlined.Refresh, L.common.reload) }
                 }
@@ -322,7 +322,7 @@ private class SandboxClient(private val conversationId: String, private val onLo
     // all of the app's WebViews share one renderer: a death left unhandled makes Chromium kill the whole app. The view
     // is dropped (opening the preview again builds a new one)
     override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
-        com.sonic.super.fast.ai.ui.components.ChatWebViewCache.onRendererGone(view)
+        com.sonic.`super`.fast.ai.ui.components.ChatWebViewCache.onRendererGone(view)
         return true
     }
 }

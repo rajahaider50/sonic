@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.web
+package com.sonic.`super`.fast.ai.data.web
 
 import android.net.Uri
 import android.util.Log

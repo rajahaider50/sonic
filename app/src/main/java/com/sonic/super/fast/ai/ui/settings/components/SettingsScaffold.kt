@@ -1,14 +1,14 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, ScaffoldPage.kt and AdaptivePageLayout.kt, GPL-3.0.
-package com.sonic.super.fast.ai.ui.settings.components
+package com.sonic.`super`.fast.ai.ui.settings.components
 
-import com.sonic.super.fast.ai.theme.ModernUi
-import com.sonic.super.fast.ai.ui.components.*
-import com.sonic.super.fast.ai.ui.navigation.BackBranch
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsPresented
-import com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav
+import com.sonic.`super`.fast.ai.theme.ModernUi
+import com.sonic.`super`.fast.ai.ui.components.*
+import com.sonic.`super`.fast.ai.ui.navigation.BackBranch
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsReady
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.layout.*

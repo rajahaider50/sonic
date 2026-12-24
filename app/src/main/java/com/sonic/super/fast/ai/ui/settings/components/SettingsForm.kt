@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.settings.components
+package com.sonic.`super`.fast.ai.ui.settings.components
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -50,7 +50,7 @@ internal fun SettingsForm(
     val target = nav?.target
     val index = if (target == null) -1 else parts.indexOfFirst { target.row in it.keys }
     val state = rememberLazyListState(initialFirstVisibleItemIndex = index.coerceAtLeast(0))
-    if (nav != null && target != null && com.sonic.super.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(target, index) {
+    if (nav != null && target != null && com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(target, index) {
         if (index >= 0) state.scrollToItem(index)
         else if (nav.target == target) nav.missing(target)
     }

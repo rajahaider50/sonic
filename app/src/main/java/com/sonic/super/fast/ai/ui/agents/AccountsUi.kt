@@ -1,14 +1,14 @@
-package com.sonic.super.fast.ai.ui.agents
+package com.sonic.`super`.fast.ai.ui.agents
 
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeCliStatus
-import com.sonic.super.fast.ai.data.agent.codex.CodexAccount
-import com.sonic.super.fast.ai.data.remote.AgyHubClient
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.AgentLogo
-import com.sonic.super.fast.ai.ui.components.AppModalBottomSheet
-import com.sonic.super.fast.ai.ui.components.label
-import com.sonic.super.fast.ai.ui.drawer.parseProfileAvatarModel
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeCliStatus
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexAccount
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.AgentLogo
+import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.`super`.fast.ai.ui.components.label
+import com.sonic.`super`.fast.ai.ui.drawer.parseProfileAvatarModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -111,13 +111,13 @@ fun AccountsDialog(
     var confirmSignOut by remember { mutableStateOf<AgentKind?>(null) }
     // Antigravity saved accounts (save / switch / add / delete) in a popup, without going through Settings
     var showAgyAccounts by remember { mutableStateOf(false) }
-    val provider by com.sonic.super.fast.ai.data.agent.agy.AgyProvider.state.collectAsState()
-    val customAgy = (provider.enabled || provider.pending) && com.sonic.super.fast.ai.data.agent.agy.AgyProvider.local()
+    val provider by com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider.state.collectAsState()
+    val customAgy = (provider.enabled || provider.pending) && com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider.local()
     val profiles = listOfNotNull(
         agy?.let { entry ->
             // Only ask the bridge for a CLI version when this provider is enabled.
-            val agyCli by com.sonic.super.fast.ai.data.remote.BridgeInfo.agyCli.collectAsState()
-            LaunchedEffect(Unit) { com.sonic.super.fast.ai.data.remote.BridgeInfo.refreshAgyCli() }
+            val agyCli by com.sonic.`super`.fast.ai.data.remote.BridgeInfo.agyCli.collectAsState()
+            LaunchedEffect(Unit) { com.sonic.`super`.fast.ai.data.remote.BridgeInfo.refreshAgyCli() }
             val agyVersion = agyCli?.takeIf { it.installed }?.version?.let { v ->
                 Regex("\\d+(\\.\\d+)+\\S*").find(v)?.value ?: v.takeIf { it.isNotBlank() }
             }

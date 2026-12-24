@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.ssh
+package com.sonic.`super`.fast.ai.data.ssh
 
 import android.util.Log
 import com.jcraft.jsch.ChannelExec
@@ -400,7 +400,7 @@ object SshSessionManager {
                     count++
                 }
                 channel.disconnect()
-                Result.success(output.toString().ifEmpty { com.sonic.super.fast.ai.i18n.L.settings.dialog.sshConnectionSuccessful })
+                Result.success(output.toString().ifEmpty { com.sonic.`super`.fast.ai.i18n.L.settings.dialog.sshConnectionSuccessful })
             } finally { session.disconnect() }
         } catch (e: Exception) {
             Log.e(TAG, "[SSH] Connection test failed", e)

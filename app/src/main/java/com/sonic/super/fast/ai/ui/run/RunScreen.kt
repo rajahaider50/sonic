@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.run
+package com.sonic.`super`.fast.ai.ui.run
 
-import com.sonic.super.fast.ai.ui.components.pageImePadding
-import com.sonic.super.fast.ai.ui.components.LocalBottomSpace
-import com.sonic.super.fast.ai.ui.components.pageDrawingInsets
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.pageImePadding
+import com.sonic.`super`.fast.ai.ui.components.LocalBottomSpace
+import com.sonic.`super`.fast.ai.ui.components.pageDrawingInsets
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -52,25 +52,25 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.daemon.IdeDaemonManager
-import com.sonic.super.fast.ai.data.ide.RunConfigManager
-import com.sonic.super.fast.ai.data.ide.RunConfiguration
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.run.RunEntry
-import com.sonic.super.fast.ai.data.run.RunManager
-import com.sonic.super.fast.ai.data.run.RunPanel
-import com.sonic.super.fast.ai.data.run.RunStatus
-import com.sonic.super.fast.ai.data.run.RunTemplate
-import com.sonic.super.fast.ai.data.run.RunTemplateGroup
-import com.sonic.super.fast.ai.data.run.RunTemplates
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.ui.components.WorkspaceFolderBrowserDialog
+import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.`super`.fast.ai.data.ide.RunConfigManager
+import com.sonic.`super`.fast.ai.data.ide.RunConfiguration
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.run.RunEntry
+import com.sonic.`super`.fast.ai.data.run.RunManager
+import com.sonic.`super`.fast.ai.data.run.RunPanel
+import com.sonic.`super`.fast.ai.data.run.RunStatus
+import com.sonic.`super`.fast.ai.data.run.RunTemplate
+import com.sonic.`super`.fast.ai.data.run.RunTemplateGroup
+import com.sonic.`super`.fast.ai.data.run.RunTemplates
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.ui.components.WorkspaceFolderBrowserDialog
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import kotlin.math.roundToInt
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** The last folder the Run panel worked in, and the recent ones, kept across app starts. */
 private class RunPanelPrefs(context: Context) {
@@ -114,7 +114,7 @@ fun RunBubbleHost(isRunScreen: Boolean) {
     val runs by RunManager.runs.collectAsState()
     val seen by RunPanel.seen.collectAsState()
     val anyRunning = runs.any { it.status == RunStatus.RUNNING }
-    com.sonic.super.fast.ai.ui.components.KeepScreenOn(anyRunning)
+    com.sonic.`super`.fast.ai.ui.components.KeepScreenOn(anyRunning)
     val showBubble = !isRunScreen && runs.any { it.status == RunStatus.RUNNING || RunPanel.key(it) !in seen }
     if (showBubble) RunBubble(runs, seen)
 }
@@ -174,8 +174,8 @@ private fun RunScreenContent(runs: List<RunEntry>, onClose: () -> Unit, onSendTo
 
     fun start(name: String, command: String, cwd: String?, env: Map<String, String>? = null, args: List<String>? = null) {
         if (cannotRun) {
-            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
-                L.run.screen.thisPcDoesntLetThePhone, com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR
+            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
+                L.run.screen.thisPcDoesntLetThePhone, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
             )
             return
         }
@@ -202,7 +202,7 @@ private fun RunScreenContent(runs: List<RunEntry>, onClose: () -> Unit, onSendTo
                 if (edit.wasGlobal) RunConfigManager.saveGlobal(context, globalConfigs.filterNot { it.name == edit.originalName })
                 else RunConfigManager.saveProject(folder, projectConfigs.filterNot { it.name == edit.originalName })
             }
-            if (!ok) com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.run.screen.couldntSaveTheCommand, com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR)
+            if (!ok) com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.run.screen.couldntSaveTheCommand, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR)
             filter = if (global) CommandFilter.GLOBAL else CommandFilter.PROJECT
             refreshKey++
         }
@@ -262,7 +262,7 @@ private fun RunScreenContent(runs: List<RunEntry>, onClose: () -> Unit, onSendTo
                             scope.launch {
                                 val list = projectConfigs.filterNot { it.name.equals(t.name, ignoreCase = true) }
                                 if (RunConfigManager.saveProject(folder, list + t.toConfig())) {
-                                    com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.run.screen.addedNameToTheProject(t.name))
+                                    com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.run.screen.addedNameToTheProject(t.name))
                                 }
                                 refreshKey++
                             }
@@ -756,7 +756,7 @@ private fun RunsView(
         }
         return
     }
-    com.sonic.super.fast.ai.ui.components.TerminalBottomEdge(com.sonic.super.fast.ai.AppViewMode.RUN)
+    com.sonic.`super`.fast.ai.ui.components.TerminalBottomEdge(com.sonic.`super`.fast.ai.AppViewMode.RUN)
     Column(Modifier.fillMaxSize()) {
         // one tab per run (Metro and a build side by side)
         Row(
@@ -824,7 +824,7 @@ private fun RunsView(
         // the Terminal screen's own terminal (font size, cursor, colors, the two key rows); Enter after the end closes the tab
         Box(Modifier.weight(1f).fillMaxWidth()) {
             key(selected.id, selected.startedAt) {
-                com.sonic.super.fast.ai.ui.components.LocalTerminalContent(
+                com.sonic.`super`.fast.ai.ui.components.LocalTerminalContent(
                     onClose = { RunManager.remove(selected.id) },
                     customSession = selected.session,
                     showFloatingPill = false,

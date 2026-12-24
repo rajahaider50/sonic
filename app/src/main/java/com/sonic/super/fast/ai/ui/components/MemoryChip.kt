@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -39,11 +39,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.memory.AgentMemory
-import com.sonic.super.fast.ai.data.memory.MemoryBridgeClient
+import com.sonic.`super`.fast.ai.data.memory.AgentMemory
+import com.sonic.`super`.fast.ai.data.memory.MemoryBridgeClient
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * An ```sonic-memory block in a reply: a full-width chip instead of the raw block, telling what the bridge did
@@ -199,7 +199,7 @@ fun MemoryChipView(body: String, complete: Boolean, modifier: Modifier = Modifie
                                 error = null
                                 AgentMemory.changed()
                                 // the chat's history file then notes it as undone
-                                com.sonic.super.fast.ai.data.memory.MemorySync.refreshOpenChat()
+                                com.sonic.`super`.fast.ai.data.memory.MemorySync.refreshOpenChat()
                             }
                             .onFailure { error = it.message ?: L.components.memoryChip.undoFailed }
                         busy = false

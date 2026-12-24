@@ -1,17 +1,17 @@
-package com.sonic.super.fast.ai.ui.settings.agents
+package com.sonic.`super`.fast.ai.ui.settings.agents
 
-import com.sonic.super.fast.ai.data.agent.agy.AgyCloud
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.agents.*
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.ui.claude.ClaudeSettingsDeps
-import com.sonic.super.fast.ai.ui.claude.ClaudeSettingsScreen
-import com.sonic.super.fast.ai.ui.codex.CodexSettingsScreen
-import com.sonic.super.fast.ai.ui.dsh.DshSettingsScreen
-import com.sonic.super.fast.ai.ui.opencode.OpenCodeSettingsScreen
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.navigation.*
+import com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.agents.*
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.ui.claude.ClaudeSettingsDeps
+import com.sonic.`super`.fast.ai.ui.claude.ClaudeSettingsScreen
+import com.sonic.`super`.fast.ai.ui.codex.CodexSettingsScreen
+import com.sonic.`super`.fast.ai.ui.dsh.DshSettingsScreen
+import com.sonic.`super`.fast.ai.ui.opencode.OpenCodeSettingsScreen
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.navigation.*
 import androidx.compose.runtime.*
 
 @Composable
@@ -36,23 +36,23 @@ internal fun AgentDestination(
             EGM, EGM_SETUP, EGM_REPORTS, EGM_REVIEW, EGM_INSTRUCTIONS -> EgmScreen(section, nav::open)
             ANTIGRAVITY, CLAUDE, OPENCODE, CODEX, DSH, LOCAL -> AgentDirectory(section, statuses, if (section == LOCAL) vm.localBackend.state.homeValue() else null, nav::open)
             LOCAL_RUNTIME, LOCAL_MODELS, LOCAL_DEFAULTS ->
-                com.sonic.super.fast.ai.ui.local.LocalAgentSettingsScreen(section, nav::open) { vm.localBackend.refreshModels() }
+                com.sonic.`super`.fast.ai.ui.local.LocalAgentSettingsScreen(section, nav::open) { vm.localBackend.refreshModels() }
             AGY_CLI -> AgentColumn {
-                AgentTarget(com.sonic.super.fast.ai.i18n.L.common.antigravity)
+                AgentTarget(com.sonic.`super`.fast.ai.i18n.L.common.antigravity)
                 AgyCliCard()
                 AgyUninstallCard()
             }
             AGY_ACCOUNT, AGY_ACCOUNTS -> AgentColumn {
                 val status = statuses.firstOrNull { it.agent == AgentKind.AGY }
                 val auth = vm.agyAuthInfo.homeValue()
-                AgentTarget(com.sonic.super.fast.ai.i18n.L.common.antigravity)
-                val provider = com.sonic.super.fast.ai.data.agent.agy.AgyProvider.state.homeValue()
-                if ((provider.enabled || provider.pending) && com.sonic.super.fast.ai.data.agent.agy.AgyProvider.local()) {
+                AgentTarget(com.sonic.`super`.fast.ai.i18n.L.common.antigravity)
+                val provider = com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider.state.homeValue()
+                if ((provider.enabled || provider.pending) && com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider.local()) {
                     AgentCard {
                         androidx.compose.material3.Text(when {
-                            provider.busy -> com.sonic.super.fast.ai.i18n.L.common.restarting
-                            provider.pending -> com.sonic.super.fast.ai.i18n.L.agyProvider.failed
-                            else -> com.sonic.super.fast.ai.i18n.L.agyProvider.active
+                            provider.busy -> com.sonic.`super`.fast.ai.i18n.L.common.restarting
+                            provider.pending -> com.sonic.`super`.fast.ai.i18n.L.agyProvider.failed
+                            else -> com.sonic.`super`.fast.ai.i18n.L.agyProvider.active
                         })
                     }
                 } else if (section == AGY_ACCOUNT) AgyAccountCard(status, auth, { vm.logoutFromAgyHub() }, { vm.cancelAgyLogin() })
@@ -65,9 +65,9 @@ internal fun AgentDestination(
                 AgyBrowserAccessCard()
             }
             AGY_CLOUD -> AgentColumn {
-                if (com.sonic.super.fast.ai.data.agent.agy.AgyProvider.state.homeValue().enabled && com.sonic.super.fast.ai.data.agent.agy.AgyProvider.local()) {
-                    AgentCard { androidx.compose.material3.Text(com.sonic.super.fast.ai.i18n.L.agyProvider.cloud) }
-                } else com.sonic.super.fast.ai.ui.cloud.AgyCloudSettingsCard { project ->
+                if (com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider.state.homeValue().enabled && com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider.local()) {
+                    AgentCard { androidx.compose.material3.Text(com.sonic.`super`.fast.ai.i18n.L.agyProvider.cloud) }
+                } else com.sonic.`super`.fast.ai.ui.cloud.AgyCloudSettingsCard { project ->
                     if (nav.visit.id == visit.id && !nav.searchOpen && AgyCloud.enabled.value) {
                         AgyCloud.select(project)
                         vm.startNewChat(AgentKind.AGY, useSharedDraft = true)
@@ -76,12 +76,12 @@ internal fun AgentDestination(
                     }
                 }
             }
-            AGY_VOICE -> AgentColumn { com.sonic.super.fast.ai.ui.voice.AgyVoiceCallSettingsCard() }
+            AGY_VOICE -> AgentColumn { com.sonic.`super`.fast.ai.ui.voice.AgyVoiceCallSettingsCard() }
             COMMANDS, AGY_RULES, AGY_PROJECTS, AGY_APPROVAL -> AgentPermissions(vm, section, nav::open)
             CLAUDE_PAGE -> {
                 val deps = remember(vm) { ClaudeSettingsDeps(vm.claudeAccount, vm.claudeConfig, vm.claudeBackend, vm.claudePrefs) }
                 ClaudeSettingsScreen(deps, (route as SettingsRoute.Claude).page, rea, groups,
-                    onDefaults = { nav.open(SettingsRoute.Claude(com.sonic.super.fast.ai.ui.claude.ClaudeSettingsPage.DEFAULTS)) })
+                    onDefaults = { nav.open(SettingsRoute.Claude(com.sonic.`super`.fast.ai.ui.claude.ClaudeSettingsPage.DEFAULTS)) })
             }
             OPENCODE_PAGE -> OpenCodeSettingsScreen(vm.openCodeBackend, (route as SettingsRoute.OpenCode).page, rea, groups)
             CODEX_PAGE -> CodexSettingsScreen(vm.codexBackend, (route as SettingsRoute.Codex).page, rea, groups)

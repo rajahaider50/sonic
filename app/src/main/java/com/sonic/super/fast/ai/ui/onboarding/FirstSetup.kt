@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.onboarding
+package com.sonic.`super`.fast.ai.ui.onboarding
 
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import android.content.Context
 import android.content.SharedPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,7 +46,7 @@ object FirstSetup {
         if (prefs != null) return
         val p = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (!p.contains(KEY_DONE)) {
-            p.edit().putBoolean(KEY_DONE, com.sonic.super.fast.ai.data.agent.AgentPreferences.hasChosenSync(context)).commit()
+            p.edit().putBoolean(KEY_DONE, com.sonic.`super`.fast.ai.data.agent.AgentPreferences.hasChosenSync(context)).commit()
         }
         prefs = p
         _done.value = p.getBoolean(KEY_DONE, false)
@@ -86,7 +86,7 @@ object FirstSetup {
     val terminalIcon: Boolean get() = prefs?.getBoolean(KEY_TERMINAL_ICON, false) ?: false
 
     val terminalStyle: String
-        get() = prefs?.getString(KEY_TERMINAL_STYLE, null) ?: com.sonic.super.fast.ai.data.preferences.TerminalLauncherManager.STYLE_ANTITERM
+        get() = prefs?.getString(KEY_TERMINAL_STYLE, null) ?: com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager.STYLE_ANTITERM
 
     fun setTerminalIcon(on: Boolean, style: String) {
         prefs?.edit()?.putBoolean(KEY_TERMINAL_ICON, on)?.putString(KEY_TERMINAL_STYLE, style)?.apply()

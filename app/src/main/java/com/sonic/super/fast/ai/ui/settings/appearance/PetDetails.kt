@@ -1,18 +1,18 @@
-package com.sonic.super.fast.ai.ui.settings.appearance
+package com.sonic.`super`.fast.ai.ui.settings.appearance
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.PetPreview
-import com.sonic.super.fast.ai.ui.components.PetPreviewController
-import com.sonic.super.fast.ai.ui.components.pet.PetKind
-import com.sonic.super.fast.ai.ui.components.pet.PetSettings
-import com.sonic.super.fast.ai.ui.components.pet.pack.PackInfo
-import com.sonic.super.fast.ai.ui.components.pet.pack.PackLook
-import com.sonic.super.fast.ai.ui.components.pet.pack.PetPacks
-import com.sonic.super.fast.ai.ui.components.rememberFilePickerLauncher
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.components.pet.pack.PackStates
-import com.sonic.super.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.PetPreview
+import com.sonic.`super`.fast.ai.ui.components.PetPreviewController
+import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
+import com.sonic.`super`.fast.ai.ui.components.pet.PetSettings
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PackInfo
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PackLook
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks
+import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PackStates
+import com.sonic.`super`.fast.ai.ui.settings.components.*
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -253,7 +253,7 @@ internal fun PackEditScreen(packId: String, s: PetSettings, update: PetUpdate, o
             nick = value
             setLook { it.copy(nickname = value) }
         }
-        val target = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+        val target = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
         var mappings by rememberSaveable(packId) { mutableStateOf(target == "settings.alpha.stateAnimations") }
         SettingsCardRow {
             SearchableSetting(SettingsSection.PET_EDIT, L.settings.alpha.stateAnimations, keywords = "pet pack borrowed own mapping") {
@@ -286,7 +286,7 @@ internal fun PackEditScreen(packId: String, s: PetSettings, update: PetUpdate, o
                     SearchableSetting(SettingsSection.PET_EDIT, L.pets.packs.brightness) {
                         SliderRow(L.pets.packs.brightness, look.bright, -0.5f..0.5f, 9, { "${(it * 100).roundToInt()}" }) { v -> setLook { it.copy(bright = (v * 10f).roundToInt() / 10f) } }
                     }
-                    com.sonic.super.fast.ai.ui.settings.search.searchDependency(!look.customColor, "pets.packs.hue", L.pets.packs.hue) {
+                    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!look.customColor, "pets.packs.hue", L.pets.packs.hue) {
                         it == "pets.packs.resetColor"
                     }
                     if (look.customColor) SearchableSetting(SettingsSection.PET_EDIT, L.pets.packs.resetColor) {
@@ -361,7 +361,7 @@ internal fun PackEditScreen(packId: String, s: PetSettings, update: PetUpdate, o
                 TextButton({ confirmDelete = true }, Modifier.fillMaxWidth()) { Text(L.pets.packs.delete, color = MaterialTheme.colorScheme.error) }
             }
         }
-        SettingsRowGroup(listOf(SettingsRowItem(com.sonic.super.fast.ai.ui.settings.home.SettingsHomeIcons.Store, com.sonic.super.fast.ai.ui.settings.home.homeAccents()[3], L.pets.store.title, onClick = store)))
+        SettingsRowGroup(listOf(SettingsRowItem(com.sonic.`super`.fast.ai.ui.settings.home.SettingsHomeIcons.Store, com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[3], L.pets.store.title, onClick = store)))
     }
     if (confirmDelete && LocalSettingsPresented.current) SettingsRemoval(L.pets.packs.deleteConfirm(name), L.pets.packs.deleteSub,
         cancel = { confirmDelete = false }) {

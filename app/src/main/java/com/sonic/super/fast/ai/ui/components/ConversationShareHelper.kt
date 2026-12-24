@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import android.content.ContentValues
 import android.content.Context
@@ -12,9 +12,9 @@ import android.util.Log
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.core.content.FileProvider
-import com.sonic.super.fast.ai.data.remote.AgyHubClient
-import com.sonic.super.fast.ai.domain.chat.TrajectoryEngine
-import com.sonic.super.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
+import com.sonic.`super`.fast.ai.domain.chat.TrajectoryEngine
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
 import exa.language_server_pb.Step
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -24,7 +24,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 object ConversationShareHelper {
     private const val TAG = "ConversationShare"
@@ -40,7 +40,7 @@ object ConversationShareHelper {
     ) = withContext(Dispatchers.IO) {
         try {
             // First attempt to download complete archive from Go bridge server
-            val bridgeArchiveRes = com.sonic.super.fast.ai.data.remote.AgyBridgeService.instance.downloadConversationArchive(conversationId)
+            val bridgeArchiveRes = com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.downloadConversationArchive(conversationId)
             val (bytes, fileName) = if (bridgeArchiveRes.isSuccess && bridgeArchiveRes.getOrNull()?.bytes?.isNotEmpty() == true) {
                 val res = bridgeArchiveRes.getOrThrow()
                 Pair(res.bytes, res.filename)

@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.ui.dsh
+package com.sonic.`super`.fast.ai.ui.dsh
 
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import com.sonic.super.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -57,18 +57,18 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.agent.dsh.DshMcpServer
-import com.sonic.super.fast.ai.data.rea.ReaManager
-import com.sonic.super.fast.ai.data.remote.McpDeviceId
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.McpDeviceIdWarning
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.currentMcpDeviceId
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.ui.claude.ClaudeCard
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.data.agent.dsh.DshMcpServer
+import com.sonic.`super`.fast.ai.data.rea.ReaManager
+import com.sonic.`super`.fast.ai.data.remote.McpDeviceId
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.McpDeviceIdWarning
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.currentMcpDeviceId
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -183,7 +183,7 @@ private fun validateDshMcp(list: List<DshMcpServer>): String? {
  * restarts (by itself, on its next idle use). There is no live per-server state to show.
  */
 @Composable
-fun DshMcpPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend, onOpenRea: () -> Unit = {}, onOpenReaGroups: () -> Unit = {}) {
+fun DshMcpPage(backend: com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend, onOpenRea: () -> Unit = {}, onOpenReaGroups: () -> Unit = {}) {
     val settings = backend.settings
     val scope = rememberCoroutineScope()
     val config by settings.config.collectAsState()
@@ -196,7 +196,7 @@ fun DshMcpPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend, o
     var busy by remember { mutableStateOf<String?>(null) } // the server a save runs for
     var draft by remember { mutableStateOf<DshMcpDraft?>(null) }
     var choosePlugin by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    var showReaDialog by com.sonic.super.fast.ai.ui.settings.rememberReaEditor()
+    var showReaDialog by com.sonic.`super`.fast.ai.ui.settings.rememberReaEditor()
     var toRemove by remember { mutableStateOf<DshMcpServer?>(null) }
 
     suspend fun reload() {
@@ -204,7 +204,7 @@ fun DshMcpPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend, o
         withContext(Dispatchers.IO) { settings.load() }
         loading = false
     }
-    if (com.sonic.super.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
+    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
 
     /** Saves the whole [list]; [done] (main thread) gets the error, or null when saved. */
     fun saveList(list: List<DshMcpServer>, forName: String, done: (String?) -> Unit) {
@@ -254,11 +254,11 @@ fun DshMcpPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend, o
     val serverList = remember { BringIntoViewRequester() }
     val deviceId = currentMcpDeviceId()
     val deviceHeaders = mapOf(McpDeviceId.HEADER to deviceId)
-    val bridge = com.sonic.super.fast.ai.data.remote.AndroidLocalBridgeServer
+    val bridge = com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer
     fun local(name: String, path: String) = DshMcpDraft(name = name, url = "http://127.0.0.1:${bridge.DEFAULT_PORT}$path", headers = dshHeaderLines(deviceHeaders))
     // the Network Interceptor preset only while it is on (Settings → Network Interceptor)
-    val netcapOn by com.sonic.super.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
-    com.sonic.super.fast.ai.ui.settings.search.searchDependency(!netcapOn, "common.quickPresets", L.common.quickPresets) { it == "netcap.preset.title" }
+    val netcapOn by com.sonic.`super`.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
+    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!netcapOn, "common.quickPresets", L.common.quickPresets) { it == "netcap.preset.title" }
     val presets = listOfNotNull(
         DshMcpPreset(Modifier.searchableSetting(SettingsSection.DSH_PAGE, L.common.customPluginMcp, page = "MCP"),
             L.common.customPluginMcp, L.common.pickAnInstalledPlugin, Icons.Outlined.Extension, null),
@@ -297,7 +297,7 @@ fun DshMcpPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend, o
     val reaServers = remember(servers) {
         servers.filter { it.transport == DSH_MCP_STDIO && ReaManager.isReaCommand(it.command) }.associate { it.name to it.env }
     }
-    if (showReaDialog && loaded && !loading) com.sonic.super.fast.ai.ui.settings.ReaServerDialog(
+    if (showReaDialog && loaded && !loading) com.sonic.`super`.fast.ai.ui.settings.ReaServerDialog(
         agent = L.common.deepseekHarness,
         existing = reaServers,
         takenNames = servers.map { it.name }.toSet(),
@@ -317,8 +317,8 @@ fun DshMcpPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend, o
         onOpenRea = onOpenRea,
         onOpenGroups = onOpenReaGroups
     )
-    if (choosePlugin) com.sonic.super.fast.ai.ui.settings.WebViewExtensionMcpPicker(onDismiss = { choosePlugin = false }) { extension ->
-        val m = com.sonic.super.fast.ai.ui.browser.BrowserExtensionManager.instance
+    if (choosePlugin) com.sonic.`super`.fast.ai.ui.settings.WebViewExtensionMcpPicker(onDismiss = { choosePlugin = false }) { extension ->
+        val m = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance
         draft = DshMcpDraft(name = m.mcpServerName(extension.id), url = m.mcpUrl(extension.id), headers = dshHeaderLines(deviceHeaders))
         choosePlugin = false
     }
@@ -330,7 +330,7 @@ fun DshMcpPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend, o
         ClaudeCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    com.sonic.super.fast.ai.ui.settings.ToolTarget(com.sonic.super.fast.ai.domain.model.AgentKind.DSH)
+                    com.sonic.`super`.fast.ai.ui.settings.ToolTarget(com.sonic.`super`.fast.ai.domain.model.AgentKind.DSH)
                     Text(
                         L.dsh.mcp.serversAddedHereAreMountedInto,
                         fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
@@ -340,14 +340,14 @@ fun DshMcpPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend, o
                 else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
             }
             Spacer(Modifier.height(10.dp))
-            com.sonic.super.fast.ai.ui.settings.McpPresets(presets, servers.size, serverList, L.common.quickPresets,
+            com.sonic.`super`.fast.ai.ui.settings.McpPresets(presets, servers.size, serverList, L.common.quickPresets,
                 Modifier.searchableSetting(SettingsSection.DSH_PAGE, L.common.quickPresets,
                     keywords = "add mcp server browser terminal custom local remote headers", page = "MCP")) { p ->
                 val d = p.draft
                 val name = d?.name.orEmpty()
                 val added = if (p.rea) reaServers.isNotEmpty()
                     else name.isNotBlank() && servers.any { it.name == name || (bridge.isDeveloperMcpName(name) && bridge.isDeveloperMcpName(it.name)) }
-                com.sonic.super.fast.ai.ui.settings.McpPresetCell(
+                com.sonic.`super`.fast.ai.ui.settings.McpPresetCell(
                     tag = p.tag,
                     name = p.name, subtitle = p.subtitle, icon = p.icon,
                     added = added, addedLabel = L.common.added,
@@ -380,11 +380,11 @@ fun DshMcpPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend, o
                 Text(L.codex.mcp.noneYetAddOneFromThe, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.padding(top = 4.dp))
             }
             servers.forEachIndexed { i, srv ->
-                if (i > 0) com.sonic.super.fast.ai.ui.settings.components.SettingsRule(0.dp)
+                if (i > 0) com.sonic.`super`.fast.ai.ui.settings.components.SettingsRule(0.dp)
                 val isLocal = srv.transport == DSH_MCP_STDIO
                 val where = if (isLocal) (listOf(srv.command) + srv.args).joinToString(" ") else srv.url
                 val deviceIdOutdated = !isLocal && McpDeviceId.needsUpdate(srv.url, srv.headers, deviceId)
-                com.sonic.super.fast.ai.ui.settings.ConfiguredServer(
+                com.sonic.`super`.fast.ai.ui.settings.ConfiguredServer(
                     srv.name, isLocal, !srv.disabled,
                     when {
                         srv.disabled -> L.dsh.mcp.offNoChatGetsItsTools
@@ -408,7 +408,7 @@ fun DshMcpPage(backend: com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend, o
                 if (deviceIdOutdated) McpDeviceIdWarning(Modifier.padding(top = 4.dp))
             }
         }
-        com.sonic.super.fast.ai.ui.settings.McpSetupLinks()
+        com.sonic.`super`.fast.ai.ui.settings.McpSetupLinks()
     }
 
     toRemove?.let { srv ->
@@ -466,7 +466,7 @@ private fun DshMcpServerDialog(
     val url = d.url.trim()
     val urlOk = url.startsWith("http://") || url.startsWith("https://")
     val ok = name.isNotEmpty() && !nameTaken && !nameBad && if (d.remote) urlOk else splitDshCommand(d.command).isNotEmpty()
-    val dismiss = com.sonic.super.fast.ai.ui.settings.toolDismiss(d != initial, saving, onDismiss)
+    val dismiss = com.sonic.`super`.fast.ai.ui.settings.toolDismiss(d != initial, saving, onDismiss)
     AlertDialog(
         onDismissRequest = dismiss,
         title = { Text(if (initial.isNew) L.codex.mcp.addAnMcpServer else L.codex.mcp.editName(initial.name), fontWeight = FontWeight.Bold) },

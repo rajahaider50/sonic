@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.desktop.render
+package com.sonic.`super`.fast.ai.desktop.render
 
-import com.sonic.super.fast.ai.data.media.DesktopInlineMediaCache
-import com.sonic.super.fast.ai.data.remote.HostFileUri
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.ByteLruCache
-import com.sonic.super.fast.ai.ui.components.ChatActionIcons
-import com.sonic.super.fast.ai.ui.components.SafeLinkPolicy
-import com.sonic.super.fast.ai.ui.components.blockMargin
-import com.sonic.super.fast.ai.ui.components.messageInk
-import com.sonic.super.fast.ai.ui.components.resolveWorkspaceFileLink
-import com.sonic.super.fast.ai.ui.foundation.LocalUiSelectionHost
+import com.sonic.`super`.fast.ai.data.media.DesktopInlineMediaCache
+import com.sonic.`super`.fast.ai.data.remote.HostFileUri
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.ByteLruCache
+import com.sonic.`super`.fast.ai.ui.components.ChatActionIcons
+import com.sonic.`super`.fast.ai.ui.components.SafeLinkPolicy
+import com.sonic.`super`.fast.ai.ui.components.blockMargin
+import com.sonic.`super`.fast.ai.ui.components.messageInk
+import com.sonic.`super`.fast.ai.ui.components.resolveWorkspaceFileLink
+import com.sonic.`super`.fast.ai.ui.foundation.LocalUiSelectionHost
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.homescreen
+package com.sonic.`super`.fast.ai.ui.homescreen
 
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
 import android.os.Build
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -74,24 +74,24 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.sonic.super.fast.ai.data.homescreen.HomeAction
-import com.sonic.super.fast.ai.data.homescreen.HomeChat
-import com.sonic.super.fast.ai.data.homescreen.HomeLinks
-import com.sonic.super.fast.ai.data.homescreen.HomePrefs
-import com.sonic.super.fast.ai.data.homescreen.HomeScripts
-import com.sonic.super.fast.ai.data.homescreen.HomeShortcuts
-import com.sonic.super.fast.ai.data.homescreen.HomeSnapshot
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.chat.ChatViewModelHolder
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.data.homescreen.HomeAction
+import com.sonic.`super`.fast.ai.data.homescreen.HomeChat
+import com.sonic.`super`.fast.ai.data.homescreen.HomeLinks
+import com.sonic.`super`.fast.ai.data.homescreen.HomePrefs
+import com.sonic.`super`.fast.ai.data.homescreen.HomeScripts
+import com.sonic.`super`.fast.ai.data.homescreen.HomeShortcuts
+import com.sonic.`super`.fast.ai.data.homescreen.HomeSnapshot
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 import kotlinx.coroutines.flow.MutableStateFlow
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 /**
  * Settings → Home screen: Sonic's widgets, shortcuts (pages, new chats, one chat, scripts), the app icon's menu and
@@ -161,12 +161,12 @@ internal fun HomeScreenSettingsCard(
                     }
                 }
             }
-            if (section == SettingsSection.HOME_WIDGETS) com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks(
+            if (section == SettingsSection.HOME_WIDGETS) com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks(
                 SettingsSection.HOME_LOOK to Icons.Outlined.Palette, open = open)
         }
         if (section == SettingsSection.HOME_MENU || section == SettingsSection.HOME_CHATS) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                com.sonic.super.fast.ai.ui.components.AppIconImage(contentDescription = null, modifier = Modifier.size(44.dp))
+                com.sonic.`super`.fast.ai.ui.components.AppIconImage(contentDescription = null, modifier = Modifier.size(44.dp))
                 Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
                     Column(Modifier.padding(12.dp)) {
                         Text(L.settings.eta.empty)
@@ -281,7 +281,7 @@ internal fun HomeScreenSettingsCard(
                     TextButton({ HomeShortcuts.setInMenu(context, script, false) }) { Text(L.common.remove) }
                 }
             }
-            com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks(SettingsSection.HOME_SCRIPTS to Icons.Outlined.Terminal, open = open)
+            com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks(SettingsSection.HOME_SCRIPTS to Icons.Outlined.Terminal, open = open)
         }
         if (section == SettingsSection.HOME_SCRIPTS && listing != null) SearchableSetting(SettingsSection.HOME_SCRIPTS, L.homescreen.settings.scriptsShortcuts, hint = L.homescreen.settings.likeTermuxWidgetFilesInShortcuts, keywords = "termux widget bash tasks") {
             Section(Icons.Outlined.Terminal, L.homescreen.settings.scriptsShortcuts) {

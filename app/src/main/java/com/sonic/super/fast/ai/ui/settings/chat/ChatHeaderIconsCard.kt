@@ -1,16 +1,16 @@
-package com.sonic.super.fast.ai.ui.settings.chat
+package com.sonic.`super`.fast.ai.ui.settings.chat
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.ui.components.chatSymbolVector
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.components.chatSymbolVector
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
-import com.sonic.super.fast.ai.ui.components.NewChatIcon
+import com.sonic.`super`.fast.ai.ui.components.NewChatIcon
 import top.yukonga.miuix.kmp.icon.symbol.More
 
 /** The preview includes the fixed More button as well as the configurable shortcuts. */
@@ -50,7 +50,7 @@ internal fun ChatHeaderIconsCard(items: List<String>, onSetItems: (List<String>)
     val all = listOf("newchat", "ide", "terminal", "browser", "notes", "files", "run")
     Column(Modifier.searchableSetting(SettingsSection.CHAT_HEADER, L.settings.dialog.chatHeaderIcons,
         hint = L.settings.dialog.shortcutButtonsInTheChatsTop, keywords = "top bar toolbar buttons shortcuts more chat menu overflow")) {
-        com.sonic.super.fast.ai.ui.settings.components.SettingsGroupLabel(L.settings.dialog.chatHeaderIcons)
+        com.sonic.`super`.fast.ai.ui.settings.components.SettingsGroupLabel(L.settings.dialog.chatHeaderIcons)
         OrderGroups(items.filter { it in all }, all, minShown = 0, save = onSetItems) { itemId ->
                 val target = when (itemId) {
                     "newchat" -> Modifier.searchableSetting(SettingsSection.CHAT_HEADER, L.settings.dialog.newChat)

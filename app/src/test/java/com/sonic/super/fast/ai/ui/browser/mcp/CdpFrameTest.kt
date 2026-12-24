@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.browser.mcp
+package com.sonic.`super`.fast.ai.ui.browser.mcp
 
 import java.io.IOException
 import org.junit.Assert.assertEquals

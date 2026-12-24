@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.models
+package com.sonic.`super`.fast.ai.ui.models
 
-import com.sonic.super.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.AiModel
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

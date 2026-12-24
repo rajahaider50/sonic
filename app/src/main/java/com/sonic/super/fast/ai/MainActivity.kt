@@ -1,16 +1,16 @@
-package com.sonic.super.fast.ai
+package com.sonic.`super`.fast.ai
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import com.sonic.super.fast.ai.ui.navigation.*
-import com.sonic.super.fast.ai.ui.onboarding.AlphaPreviewScreen
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.data.local.TermuxSystemUpdate
-import com.sonic.super.fast.ai.ui.settings.terminal.LocalUpdateView
-import com.sonic.super.fast.ai.ui.settings.terminal.UpdateView
-import com.sonic.super.fast.ai.ui.settings.terminal.TermuxUpdatePrompt
-import com.sonic.super.fast.ai.ui.settings.terminal.dueTermuxUpdatePeriod
+import com.sonic.`super`.fast.ai.ui.navigation.*
+import com.sonic.`super`.fast.ai.ui.onboarding.AlphaPreviewScreen
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.data.local.TermuxSystemUpdate
+import com.sonic.`super`.fast.ai.ui.settings.terminal.LocalUpdateView
+import com.sonic.`super`.fast.ai.ui.settings.terminal.UpdateView
+import com.sonic.`super`.fast.ai.ui.settings.terminal.TermuxUpdatePrompt
+import com.sonic.`super`.fast.ai.ui.settings.terminal.dueTermuxUpdatePeriod
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
@@ -28,35 +28,35 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.luminance
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.theme.LocalBaseScheme
-import com.sonic.super.fast.ai.theme.LocalChatScheme
-import com.sonic.super.fast.ai.theme.ThemeTerminal
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.ui.teams.usesChatSurface
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.theme.LocalBaseScheme
+import com.sonic.`super`.fast.ai.theme.LocalChatScheme
+import com.sonic.`super`.fast.ai.theme.ThemeTerminal
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.ui.teams.usesChatSurface
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.theme.GeminiTheme
-import com.sonic.super.fast.ai.ui.chat.ChatScreen
-import com.sonic.super.fast.ai.ui.browser.BrowserScreen
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.ui.chat.ChatViewModelHolder
-import com.sonic.super.fast.ai.data.service.BackgroundRecovery
-import com.sonic.super.fast.ai.ui.ide.IdeScreen
-import com.sonic.super.fast.ai.ui.components.pageSnapshotSource
-import com.sonic.super.fast.ai.ui.components.LocalBottomBar
-import com.sonic.super.fast.ai.ui.components.LocalChatPinActions
-import com.sonic.super.fast.ai.ui.components.rememberChatPinActions
-import com.sonic.super.fast.ai.ui.components.EmbeddedNavigation
-import com.sonic.super.fast.ai.ui.components.LocalEmbeddedNavigation
-import com.sonic.super.fast.ai.ui.components.LocalBottomSpace
-import com.sonic.super.fast.ai.ui.components.BottomNavigationBar
-import com.sonic.super.fast.ai.ui.components.rememberBottomBar
-import com.sonic.super.fast.ai.ui.components.overviewPage
+import com.sonic.`super`.fast.ai.theme.GeminiTheme
+import com.sonic.`super`.fast.ai.ui.chat.ChatScreen
+import com.sonic.`super`.fast.ai.ui.browser.BrowserScreen
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder
+import com.sonic.`super`.fast.ai.data.service.BackgroundRecovery
+import com.sonic.`super`.fast.ai.ui.ide.IdeScreen
+import com.sonic.`super`.fast.ai.ui.components.pageSnapshotSource
+import com.sonic.`super`.fast.ai.ui.components.LocalBottomBar
+import com.sonic.`super`.fast.ai.ui.components.LocalChatPinActions
+import com.sonic.`super`.fast.ai.ui.components.rememberChatPinActions
+import com.sonic.`super`.fast.ai.ui.components.EmbeddedNavigation
+import com.sonic.`super`.fast.ai.ui.components.LocalEmbeddedNavigation
+import com.sonic.`super`.fast.ai.ui.components.LocalBottomSpace
+import com.sonic.`super`.fast.ai.ui.components.BottomNavigationBar
+import com.sonic.`super`.fast.ai.ui.components.rememberBottomBar
+import com.sonic.`super`.fast.ai.ui.components.overviewPage
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
-import com.sonic.super.fast.ai.ui.components.hiddenWhileOffscreen
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.hiddenWhileOffscreen
+import com.sonic.`super`.fast.ai.i18n.L
 
 class MainActivity : ComponentActivity() {
 
@@ -67,7 +67,7 @@ class MainActivity : ComponentActivity() {
             get() = instanceRef?.get()?.takeIf { !it.isFinishing && !it.isDestroyed }
 
         fun showToast(message: String) {
-            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(message)
+            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(message)
         }
     }
 
@@ -77,7 +77,7 @@ class MainActivity : ComponentActivity() {
     private val twoFingerTaps = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     @Volatile private var twoFingerTapEnabled = false
     private val twoFingerTapDetector by lazy {
-        com.sonic.super.fast.ai.ui.components.TwoFingerTapDetector(android.view.ViewConfiguration.get(this).scaledTouchSlop.toFloat())
+        com.sonic.`super`.fast.ai.ui.components.TwoFingerTapDetector(android.view.ViewConfiguration.get(this).scaledTouchSlop.toFloat())
     }
 
     // The first finger of a two-finger tap was lifted: the page got a cancel, the rest of this touch is kept from it
@@ -117,8 +117,8 @@ class MainActivity : ComponentActivity() {
 
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(newBase)
-        appFontScaleSaved = com.sonic.super.fast.ai.theme.AppFontScale.read(newBase)
-        appFontScale = com.sonic.super.fast.ai.theme.AppFontScale.applyTo(this, newBase)
+        appFontScaleSaved = com.sonic.`super`.fast.ai.theme.AppFontScale.read(newBase)
+        appFontScale = com.sonic.`super`.fast.ai.theme.AppFontScale.applyTo(this, newBase)
     }
 
     private var mainReady by mutableStateOf(false)
@@ -127,15 +127,15 @@ class MainActivity : ComponentActivity() {
     private fun prepareMain(savedInstanceState: Bundle?) {
         BackgroundRecovery.onUserOpened(this)
         instanceRef = java.lang.ref.WeakReference(this)
-        com.sonic.super.fast.ai.data.jarvis.JarvisPreferences.init(this)
+        com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences.init(this)
         // new user (the first-launch setup shows) or not: read before the first frame
-        com.sonic.super.fast.ai.ui.onboarding.FirstSetup.init(this)
-        com.sonic.super.fast.ai.data.context.GlobalContext.init(this)
-        com.sonic.super.fast.ai.data.memory.AgentMemory.init(this)
-        com.sonic.super.fast.ai.data.egm.EgmManager.init(this)
-        com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled =
+        com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup.init(this)
+        com.sonic.`super`.fast.ai.data.context.GlobalContext.init(this)
+        com.sonic.`super`.fast.ai.data.memory.AgentMemory.init(this)
+        com.sonic.`super`.fast.ai.data.egm.EgmManager.init(this)
+        com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled =
             chatViewModel.authPreferences.getNetworkInspectorEnabledSync()
-        com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorManager.isFloatingBubbleEnabled =
+        com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager.isFloatingBubbleEnabled =
             chatViewModel.authPreferences.getFloatingNetworkInspectorEnabledSync()
 
         try {
@@ -143,63 +143,63 @@ class MainActivity : ComponentActivity() {
         } catch (_: Exception) {
         }
         // web data in a spare folder because an old Sonic process is stuck closing: says so once
-        com.sonic.super.fast.ai.ui.browser.WebViewDataDir.noticeIfSpare(this)
+        com.sonic.`super`.fast.ai.ui.browser.WebViewDataDir.noticeIfSpare(this)
 
-        com.sonic.super.fast.ai.data.service.SonicService.startForChatScreen(this)
-        com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.init(this)
-        com.sonic.super.fast.ai.ui.browser.BrowserSessionManager.instance.init(this)
-        com.sonic.super.fast.ai.data.local.LocalTerminalBridge.instance.init(this)
-        com.sonic.super.fast.ai.data.notes.NotesRepository.init(this)
-        com.sonic.super.fast.ai.data.files.ExplorerPrefs.init(this)
+        com.sonic.`super`.fast.ai.data.service.SonicService.startForChatScreen(this)
+        com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.init(this)
+        com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager.instance.init(this)
+        com.sonic.`super`.fast.ai.data.local.LocalTerminalBridge.instance.init(this)
+        com.sonic.`super`.fast.ai.data.notes.NotesRepository.init(this)
+        com.sonic.`super`.fast.ai.data.files.ExplorerPrefs.init(this)
         // temporary video / attachment / share copies left from earlier runs
-        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { com.sonic.super.fast.ai.data.files.CacheJanitor.trimAll(applicationContext, force = true) }
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { com.sonic.`super`.fast.ai.data.files.CacheJanitor.trimAll(applicationContext, force = true) }
         resetTerminalLauncherOnce()
-        com.sonic.super.fast.ai.data.preferences.TerminalLauncherManager.restoreTerminalActivity(this)
+        com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager.restoreTerminalActivity(this)
         // the Network Interceptor's on/off switch (its page, MCP presets and switcher item follow it)
-        com.sonic.super.fast.ai.data.netcap.NetcapFeature.init(this)
-        com.sonic.super.fast.ai.data.remote.AndroidLocalBridgeServer.instance.start(this)
-        com.sonic.super.fast.ai.data.jarvis.JarvisController.attach(application, chatViewModel)
-        com.sonic.super.fast.ai.data.teams.TeamCore.attach(application, chatViewModel)
+        com.sonic.`super`.fast.ai.data.netcap.NetcapFeature.init(this)
+        com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer.instance.start(this)
+        com.sonic.`super`.fast.ai.data.jarvis.JarvisController.attach(application, chatViewModel)
+        com.sonic.`super`.fast.ai.data.teams.TeamCore.attach(application, chatViewModel)
         // Jarvis over other apps (Settings → Jarvis → Screen & look → Float over other apps)
-        com.sonic.super.fast.ai.ui.jarvis.JarvisFloating.attach(this)
+        com.sonic.`super`.fast.ai.ui.jarvis.JarvisFloating.attach(this)
         // the pet over other apps (Settings → Pets → Outside Sonic)
-        com.sonic.super.fast.ai.ui.components.pet.PetFloating.attach(this, chatViewModel)
-        com.sonic.super.fast.ai.data.agent.ChatCompletionMonitor.start(application, chatViewModel)
+        com.sonic.`super`.fast.ai.ui.components.pet.PetFloating.attach(this, chatViewModel)
+        com.sonic.`super`.fast.ai.data.agent.ChatCompletionMonitor.start(application, chatViewModel)
         // notifications and the in-app banner when a chat needs you or finishes (Settings → Agents)
-        com.sonic.super.fast.ai.data.attention.AgentNotifier.start(application, chatViewModel)
-        com.sonic.super.fast.ai.data.memory.MemorySync.start(chatViewModel)
+        com.sonic.`super`.fast.ai.data.attention.AgentNotifier.start(application, chatViewModel)
+        com.sonic.`super`.fast.ai.data.memory.MemorySync.start(chatViewModel)
         handleIncomingFileIntent(intent)
         handleJarvisIntent(intent)
         handleVoiceCallIntent(intent)
         // the capture notification's tap: the Network page (also on a cold start, through the first page shown)
-        if (com.sonic.super.fast.ai.ui.netcap.NetFloating.handleIntent(intent)) chatViewModel.requestViewMode("NETWORK")
-        if (com.sonic.super.fast.ai.data.media.YouTubeMediaSessionManager.handleNotificationIntent(intent)) chatViewModel.requestViewMode("BROWSER")
+        if (com.sonic.`super`.fast.ai.ui.netcap.NetFloating.handleIntent(intent)) chatViewModel.requestViewMode("NETWORK")
+        if (com.sonic.`super`.fast.ai.data.media.YouTubeMediaSessionManager.handleNotificationIntent(intent)) chatViewModel.requestViewMode("BROWSER")
         // Home-screen shortcuts and widgets: the chat / page / script they asked for (not again when recreated); the
         // chat list they show is kept up to date from here on
-        if (savedInstanceState == null) com.sonic.super.fast.ai.data.homescreen.HomeRouter.handle(this, chatViewModel, intent)
-        com.sonic.super.fast.ai.data.homescreen.HomeSnapshot.start(application, chatViewModel)
+        if (savedInstanceState == null) com.sonic.`super`.fast.ai.data.homescreen.HomeRouter.handle(this, chatViewModel, intent)
+        com.sonic.`super`.fast.ai.data.homescreen.HomeSnapshot.start(application, chatViewModel)
         // links are signed one by one now: shortcuts and widgets made before get their signature once
-        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { com.sonic.super.fast.ai.data.homescreen.HomeLinks.resignOnce(applicationContext) }
-        com.sonic.super.fast.ai.ui.homescreen.HomeWidgets.publishPreviews(this)
-        com.sonic.super.fast.ai.ui.homescreen.HomeWidgets.redrawOncePerVersion(this)
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { com.sonic.`super`.fast.ai.data.homescreen.HomeLinks.resignOnce(applicationContext) }
+        com.sonic.`super`.fast.ai.ui.homescreen.HomeWidgets.publishPreviews(this)
+        com.sonic.`super`.fast.ai.ui.homescreen.HomeWidgets.redrawOncePerVersion(this)
         // Voice call tile / shortcut: the floating call window stays away while this screen is up; the long-press menu
         // of the app icon gets "Voice call"
         lifecycle.addObserver(androidx.lifecycle.LifecycleEventObserver { _, event ->
             when (event) {
                 androidx.lifecycle.Lifecycle.Event.ON_START -> {
-                    com.sonic.super.fast.ai.data.voice.VoiceCallLauncher.setAppVisible(true)
-                    com.sonic.super.fast.ai.data.attention.AttentionHub.setAppVisible(true)
+                    com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher.setAppVisible(true)
+                    com.sonic.`super`.fast.ai.data.attention.AttentionHub.setAppVisible(true)
                 }
                 androidx.lifecycle.Lifecycle.Event.ON_STOP -> {
-                    com.sonic.super.fast.ai.data.voice.VoiceCallLauncher.setAppVisible(false)
-                    com.sonic.super.fast.ai.data.attention.AttentionHub.setAppVisible(false)
+                    com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher.setAppVisible(false)
+                    com.sonic.`super`.fast.ai.data.attention.AttentionHub.setAppVisible(false)
                 }
                 else -> Unit
             }
         })
-        com.sonic.super.fast.ai.data.voice.AgyVoicePreferences.init(this)
-        com.sonic.super.fast.ai.data.voice.VoiceCallLauncher.publishShortcut(this)
-        com.sonic.super.fast.ai.ui.voice.AgyVoiceBubble.attach(this)
+        com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences.init(this)
+        com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher.publishShortcut(this)
+        com.sonic.`super`.fast.ai.ui.voice.AgyVoiceBubble.attach(this)
 
         // Back that no screen handles (the chat root) puts the app in the background instead of closing it, on every
         // Android version. Registered before the main screens compose so their own BackHandlers run first.
@@ -240,14 +240,14 @@ class MainActivity : ComponentActivity() {
             }
             val initialThemeMode = remember { chatViewModel.authPreferences.getThemeModeSync() }
             val themeMode by chatViewModel.themeMode.collectAsState(initial = initialThemeMode)
-            val isSystemDark = com.sonic.super.fast.ai.theme.isSystemInDarkThemeRobust()
+            val isSystemDark = com.sonic.`super`.fast.ai.theme.isSystemInDarkThemeRobust()
             val useDarkTheme = when (themeMode) {
                 "DARK" -> true
                 "LIGHT" -> false
                 else -> isSystemDark
             }
             // the startup splash follows the app's own light / dark mode
-            LaunchedEffect(themeMode) { com.sonic.super.fast.ai.theme.ThemeManager.syncSystemNightMode(themeMode) }
+            LaunchedEffect(themeMode) { com.sonic.`super`.fast.ai.theme.ThemeManager.syncSystemNightMode(themeMode) }
 
             val requestedMode by chatViewModel.requestedViewMode.collectAsState()
             val initialViewMode = remember {
@@ -259,7 +259,7 @@ class MainActivity : ComponentActivity() {
                     "FILES" -> AppViewMode.FILES
                     "RUN" -> AppViewMode.RUN
                     "TEAMS" -> AppViewMode.TEAMS
-                    "NETWORK" -> if (com.sonic.super.fast.ai.data.netcap.NetcapFeature.isActive(this@MainActivity)) AppViewMode.NETWORK else AppViewMode.CHAT
+                    "NETWORK" -> if (com.sonic.`super`.fast.ai.data.netcap.NetcapFeature.isActive(this@MainActivity)) AppViewMode.NETWORK else AppViewMode.CHAT
                     else -> AppViewMode.CHAT
                 }
             }
@@ -269,7 +269,7 @@ class MainActivity : ComponentActivity() {
             val history = rememberWindowHistory(initialViewMode)
             val nav = rememberWindowNavigation(history, chatViewModel, onRoot = { moveTaskToBack(true) }) { left ->
                 if (!showPageOverview && chatViewModel.authPreferences.isPageOverviewInUseSync()) {
-                    com.sonic.super.fast.ai.ui.components.PageSnapshots.capture(this@MainActivity, left)
+                    com.sonic.`super`.fast.ai.ui.components.PageSnapshots.capture(this@MainActivity, left)
                 }
             }
             val currentViewMode = history.pane
@@ -277,7 +277,7 @@ class MainActivity : ComponentActivity() {
             val visibleMode = history.activeMode.takeUnless { showPageOverview }
             LaunchedEffect(visitId) {
                 showPageOverview = false
-                com.sonic.super.fast.ai.crash.CrashBreadcrumbs.add("page " + (history.activeMode?.name ?: "SETTINGS"))
+                com.sonic.`super`.fast.ai.crash.CrashBreadcrumbs.add("page " + (history.activeMode?.name ?: "SETTINGS"))
             }
             val chatLink by chatViewModel.requestedMainChat.collectAsState()
             LaunchedEffect(chatLink) {
@@ -287,7 +287,7 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(requestedMode) {
                 val requested = requestedMode ?: return@LaunchedEffect
                 val mode = AppViewMode.entries.find { it.name == requested }
-                if (mode != null && (mode != AppViewMode.NETWORK || com.sonic.super.fast.ai.data.netcap.NetcapFeature.isActive(this@MainActivity))) {
+                if (mode != null && (mode != AppViewMode.NETWORK || com.sonic.`super`.fast.ai.data.netcap.NetcapFeature.isActive(this@MainActivity))) {
                     nav.open(mode)
                 }
                 chatViewModel.requestedViewMode.compareAndSet(requested, null)
@@ -297,13 +297,13 @@ class MainActivity : ComponentActivity() {
             val savedSwitcherItems by chatViewModel.floatingSwitcherItems.collectAsState()
             // the Network page shows in the switcher and the page overview only while the Network Interceptor is on
             // (Settings → Network Interceptor) and its engine is on the phone
-            val networkActive by com.sonic.super.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
+            val networkActive by com.sonic.`super`.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
             val floatingSwitcherItems = remember(savedSwitcherItems, networkActive) {
                 if (networkActive) savedSwitcherItems else savedSwitcherItems.filter { it != "network" }
             }
             LaunchedEffect(networkActive) {
                 // just turned on (and downloaded): the page joins the switcher once (the user can take it out again)
-                if (networkActive && com.sonic.super.fast.ai.data.netcap.NetcapFeature.takeAddToSwitcher(this@MainActivity)) {
+                if (networkActive && com.sonic.`super`.fast.ai.data.netcap.NetcapFeature.takeAddToSwitcher(this@MainActivity)) {
                     val cur = chatViewModel.authPreferences.getFloatingSwitcherItemsSync()
                     if ("network" !in cur) chatViewModel.setFloatingSwitcherItems(cur + "network")
                 }
@@ -335,7 +335,7 @@ class MainActivity : ComponentActivity() {
                 .collectAsState(initial = switcherPrefs.getFloatingSwitcherLongPressLockSync())
             val switcherLongPressLockMs by switcherPrefs.floatingSwitcherLongPressLockMs
                 .collectAsState(initial = switcherPrefs.getFloatingSwitcherLongPressLockMsSync())
-            val pillMode = com.sonic.super.fast.ai.data.preferences.PillMode.from(pageOverviewMode)
+            val pillMode = com.sonic.`super`.fast.ai.data.preferences.PillMode.from(pageOverviewMode)
             val switcherTapOpensOverview = !pillMode.hasPanel
             val overviewPillEnabled = pillMode.separateOverview
             val overviewPillScale by switcherPrefs.overviewPillScale
@@ -360,17 +360,17 @@ class MainActivity : ComponentActivity() {
             val isFloatingNetworkInspectorEnabled by chatViewModel.isFloatingNetworkInspectorEnabled.collectAsState()
             var showNetworkInspectorDialog by remember { mutableStateOf(false) }
 
-            var pendingUpdateInfo by remember { mutableStateOf<com.sonic.super.fast.ai.data.updater.AppUpdateInfo?>(null) }
-            val updateManager = remember { com.sonic.super.fast.ai.data.updater.AppUpdateManager(this@MainActivity) }
+            var pendingUpdateInfo by remember { mutableStateOf<com.sonic.`super`.fast.ai.data.updater.AppUpdateInfo?>(null) }
+            val updateManager = remember { com.sonic.`super`.fast.ai.data.updater.AppUpdateManager(this@MainActivity) }
 
             var appUpdateCheckDone by remember { mutableStateOf(false) }
             // beta updates turned off by themselves with this stable version: told once, after the app's update dialog
             var showBetaOffNotice by remember { mutableStateOf(false) }
             // the settings file was found damaged and rebuilt (AuthPreferences.rebuildSettings): told once, after the update notices
-            val settingsResetNotice by com.sonic.super.fast.ai.data.preferences.AuthPreferences.settingsResetNotice.collectAsState()
+            val settingsResetNotice by com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.settingsResetNotice.collectAsState()
 
             LaunchedEffect(Unit) {
-                showBetaOffNotice = com.sonic.super.fast.ai.data.updater.BetaUpdates.offNoticeDue(this@MainActivity)
+                showBetaOffNotice = com.sonic.`super`.fast.ai.data.updater.BetaUpdates.offNoticeDue(this@MainActivity)
                 updateManager.checkForUpdates().onSuccess { info ->
                     pendingUpdateInfo = info
                 }
@@ -380,23 +380,23 @@ class MainActivity : ComponentActivity() {
             // The app in a community language: its update is looked for in the background each time the app comes to the
             // foreground (at most every 30 minutes), and offered through the start-up queue below (one dialog at a time)
             androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_START) {
-                com.sonic.super.fast.ai.i18n.LanguageUpdateCheck.start(this@MainActivity)
+                com.sonic.`super`.fast.ai.i18n.LanguageUpdateCheck.start(this@MainActivity)
             }
-            val languageUpdateOffer = com.sonic.super.fast.ai.i18n.LanguageUpdateCheck.offer
+            val languageUpdateOffer = com.sonic.`super`.fast.ai.i18n.LanguageUpdateCheck.offer
             // the first-launch setup is done (or was never needed): until then it is the only thing on screen
-            val setupDone by com.sonic.super.fast.ai.ui.onboarding.FirstSetup.done.collectAsState()
+            val setupDone by com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup.done.collectAsState()
 
             LaunchedEffect(isFloatingDiagnosticsEnabled) {
                 if (isFloatingDiagnosticsEnabled) {
-                    com.sonic.super.fast.ai.data.remote.core.SonicLiveDiagnostics.start()
+                    com.sonic.`super`.fast.ai.data.remote.core.SonicLiveDiagnostics.start()
                 } else {
-                    com.sonic.super.fast.ai.data.remote.core.SonicLiveDiagnostics.stop()
+                    com.sonic.`super`.fast.ai.data.remote.core.SonicLiveDiagnostics.stop()
                 }
             }
 
             // Jarvis (voice mode) needs to know which screen the user is on
             LaunchedEffect(currentViewMode) {
-                com.sonic.super.fast.ai.data.jarvis.JarvisController.screen.value = currentViewMode.name.lowercase()
+                com.sonic.`super`.fast.ai.data.jarvis.JarvisController.screen.value = currentViewMode.name.lowercase()
             }
 
             // A two-finger tap opens the overview only while it is in use (Settings: the switcher pill or its own pill)
@@ -404,7 +404,7 @@ class MainActivity : ComponentActivity() {
             // Overview turned off in Settings: free its page pictures
             LaunchedEffect(pageOverviewInUse) {
                 if (!pageOverviewInUse) {
-                    com.sonic.super.fast.ai.ui.components.PageSnapshots.shots.clear()
+                    com.sonic.`super`.fast.ai.ui.components.PageSnapshots.shots.clear()
                     showPageOverview = false
                 }
             }
@@ -412,12 +412,12 @@ class MainActivity : ComponentActivity() {
             val context = androidx.compose.ui.platform.LocalContext.current
             val view = androidx.compose.ui.platform.LocalView.current
             var showPermissionsDialog by remember {
-                mutableStateOf(!com.sonic.super.fast.ai.ui.components.PermissionUtils.hasNotificationPermission(context))
+                mutableStateOf(!com.sonic.`super`.fast.ai.ui.components.PermissionUtils.hasNotificationPermission(context))
             }
 
             var isInstalledState by remember {
                 mutableStateOf(
-                    com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.isInstalled(
+                    com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.isInstalled(
                         context
                     )
                 )
@@ -428,16 +428,16 @@ class MainActivity : ComponentActivity() {
             // something else in the setup (skip, a server, a PC). Remote mode runs everything on the server: nothing to
             // install on the phone.
             val showFullScreenInstaller = setupDone && !isInstalledState && !hasSkippedInstaller &&
-                !com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode && com.sonic.super.fast.ai.ui.onboarding.FirstSetup.linux == null
+                !com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode && com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup.linux == null
             // the welcome page's "newer version" card opened the update dialog
             var setupUpdateOpen by remember { mutableStateOf(false) }
 
             // TalkBack on: small buttons get a 48dp touch target (LocalTalkBackOn; nothing changes while it's off)
-            val talkBackOnRoot = com.sonic.super.fast.ai.ui.components.rememberTalkBackOn()
+            val talkBackOnRoot = com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn()
             // chat messages divide the app text size out again (Settings → Appearance; see AppFontScale)
             androidx.compose.runtime.CompositionLocalProvider(
-                com.sonic.super.fast.ai.theme.LocalAppFontScale provides appFontScale,
-                com.sonic.super.fast.ai.ui.components.LocalTalkBackOn provides talkBackOnRoot
+                com.sonic.`super`.fast.ai.theme.LocalAppFontScale provides appFontScale,
+                com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn provides talkBackOnRoot
             ) {
             GeminiTheme(darkTheme = useDarkTheme) {
                 val mode = history.activeMode
@@ -484,32 +484,32 @@ class MainActivity : ComponentActivity() {
                         targetState = setupDone,
                         transitionSpec = {
                             (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(420, delayMillis = 140)) +
-                                androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(520, delayMillis = 100, easing = com.sonic.super.fast.ai.ui.onboarding.EnterEasing), initialScale = 1.06f)) togetherWith
+                                androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(520, delayMillis = 100, easing = com.sonic.`super`.fast.ai.ui.onboarding.EnterEasing), initialScale = 1.06f)) togetherWith
                                 (androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(260)) +
-                                    androidx.compose.animation.scaleOut(androidx.compose.animation.core.tween(300, easing = com.sonic.super.fast.ai.ui.onboarding.ExitEasing), targetScale = 0.92f))
+                                    androidx.compose.animation.scaleOut(androidx.compose.animation.core.tween(300, easing = com.sonic.`super`.fast.ai.ui.onboarding.ExitEasing), targetScale = 0.92f))
                         },
                         label = "setupToApp"
                     ) { appReady ->
                     if (!appReady) {
-                        com.sonic.super.fast.ai.ui.onboarding.OnboardingHost(
+                        com.sonic.`super`.fast.ai.ui.onboarding.OnboardingHost(
                             viewModel = chatViewModel,
                             updateInfo = pendingUpdateInfo,
                             onOpenUpdate = { setupUpdateOpen = true },
                             onFinished = { linux ->
                                 // what the setup did: notifications allowed, Linux installed (or another choice made)
-                                showPermissionsDialog = !com.sonic.super.fast.ai.ui.components.PermissionUtils.hasNotificationPermission(context)
-                                isInstalledState = com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.isInstalled(context)
+                                showPermissionsDialog = !com.sonic.`super`.fast.ai.ui.components.PermissionUtils.hasNotificationPermission(context)
+                                isInstalledState = com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.isInstalled(context)
                                 hasSkippedInstaller = true
                                 when (linux) {
-                                    com.sonic.super.fast.ai.ui.onboarding.FirstSetup.Linux.SERVER -> chatViewModel.requestSettingsSection("SERVERS")
-                                    com.sonic.super.fast.ai.ui.onboarding.FirstSetup.Linux.PC -> chatViewModel.requestSettingsSection("CONNECT_PC")
+                                    com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup.Linux.SERVER -> chatViewModel.requestSettingsSection("SERVERS")
+                                    com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup.Linux.PC -> chatViewModel.requestSettingsSection("CONNECT_PC")
                                     else -> Unit
                                 }
                             }
                         )
                         // a newer app version during the setup: from the welcome page's card, or at once when it is critical
                         pendingUpdateInfo?.takeIf { setupUpdateOpen || it.isCritical }?.let { updateInfo ->
-                            com.sonic.super.fast.ai.ui.updater.AppUpdateDialog(
+                            com.sonic.`super`.fast.ai.ui.updater.AppUpdateDialog(
                                 updateInfo = updateInfo,
                                 onDismiss = {
                                     setupUpdateOpen = false
@@ -518,43 +518,43 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     } else if (showPermissionsDialog) {
-                        com.sonic.super.fast.ai.ui.components.AppPermissionsDialog(
+                        com.sonic.`super`.fast.ai.ui.components.AppPermissionsDialog(
                             onDismissOrCompleted = {
                                 showPermissionsDialog = false
-                                com.sonic.super.fast.ai.data.service.SonicService.start(context, fromForeground = true)
-                                com.sonic.super.fast.ai.data.local.LocalServerManager.autoStartOnAppLaunch(context)
+                                com.sonic.`super`.fast.ai.data.service.SonicService.start(context, fromForeground = true)
+                                com.sonic.`super`.fast.ai.data.local.LocalServerManager.autoStartOnAppLaunch(context)
                             }
                         )
                     } else if (showFullScreenInstaller) {
-                        com.sonic.super.fast.ai.ui.onboarding.LinuxInstallScreen(
+                        com.sonic.`super`.fast.ai.ui.onboarding.LinuxInstallScreen(
                             authPreferences = chatViewModel.authPreferences,
                             onFinished = { linux ->
-                                isInstalledState = com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.isInstalled(context)
+                                isInstalledState = com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.isInstalled(context)
                                 hasSkippedInstaller = true
-                                com.sonic.super.fast.ai.ui.onboarding.FirstSetup.setLinux(linux)
+                                com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup.setLinux(linux)
                                 when (linux) {
-                                    com.sonic.super.fast.ai.ui.onboarding.FirstSetup.Linux.SERVER -> chatViewModel.requestSettingsSection("SERVERS")
-                                    com.sonic.super.fast.ai.ui.onboarding.FirstSetup.Linux.PC -> chatViewModel.requestSettingsSection("CONNECT_PC")
+                                    com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup.Linux.SERVER -> chatViewModel.requestSettingsSection("SERVERS")
+                                    com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup.Linux.PC -> chatViewModel.requestSettingsSection("CONNECT_PC")
                                     else -> Unit
                                 }
                                 // installed now: the server starts (the agents were chosen before)
-                                if (isInstalledState && com.sonic.super.fast.ai.data.local.LocalServerManager.hasServerScript(context) &&
-                                    com.sonic.super.fast.ai.data.agent.AgentPreferences.hasChosenSync(context)
+                                if (isInstalledState && com.sonic.`super`.fast.ai.data.local.LocalServerManager.hasServerScript(context) &&
+                                    com.sonic.`super`.fast.ai.data.agent.AgentPreferences.hasChosenSync(context)
                                 ) {
-                                    com.sonic.super.fast.ai.data.local.LocalServerManager.startServer(context, forceRestart = false)
+                                    com.sonic.`super`.fast.ai.data.local.LocalServerManager.startServer(context, forceRestart = false)
                                 }
                             },
                             // Back: not now (asked again at the next start)
                             onLater = { hasSkippedInstaller = true }
                         )
                     } else {
-                        val terminalSessions by com.sonic.super.fast.ai.data.local.LocalTerminalManager.sessions.collectAsState()
+                        val terminalSessions by com.sonic.`super`.fast.ai.data.local.LocalTerminalManager.sessions.collectAsState()
                         var hasEverOpenedTerminal by remember { mutableStateOf(false) }
                         if (currentViewMode == AppViewMode.TERMINAL) {
                             hasEverOpenedTerminal = true
                         }
 
-                        val focusCoordinator = remember { com.sonic.super.fast.ai.ui.components.AppFocusCoordinator() }
+                        val focusCoordinator = remember { com.sonic.`super`.fast.ai.ui.components.AppFocusCoordinator() }
                         val density = androidx.compose.ui.platform.LocalDensity.current
                         val imeInsets = androidx.compose.foundation.layout.WindowInsets.ime
 
@@ -578,7 +578,7 @@ class MainActivity : ComponentActivity() {
                         var showSwitcherToolsInstall by remember { mutableStateOf(false) }
                         val openTerminalFromSwitcher: () -> Unit = {
                             val ready = switcherUseSsh ||
-                                com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode ||
+                                com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode ||
                                 (switcherToolsInstalled && switcherToolsEnabled)
                             when {
                                 ready -> {
@@ -602,7 +602,7 @@ class MainActivity : ComponentActivity() {
                                 showPageOverview = false
                             } else {
                                 allPages = showAll
-                                com.sonic.super.fast.ai.ui.components.PageSnapshots.capture(this@MainActivity, currentViewMode)
+                                com.sonic.`super`.fast.ai.ui.components.PageSnapshots.capture(this@MainActivity, currentViewMode)
                                 showPageOverview = true
                             }
                         }
@@ -636,19 +636,19 @@ class MainActivity : ComponentActivity() {
                             onOpen = openTab, onOverview = { toggleOverview(true) }
                         )
                         // The native views only need to leave TalkBack while covered.
-                        val talkBackOn = com.sonic.super.fast.ai.ui.components.LocalTalkBackOn.current
+                        val talkBackOn = com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn.current
                         CompositionLocalProvider(
                             LocalChatPinActions provides chatPins,
                             LocalBottomBar provides bottomBar,
                             LocalBottomSpace provides (bottomBar?.space ?: 0.dp),
-                            com.sonic.super.fast.ai.ui.components.LocalAppFocusCoordinator provides focusCoordinator,
-                            com.sonic.super.fast.ai.ui.components.LocalNavigationGlass provides
-                                com.sonic.super.fast.ai.ui.components.rememberNavigationGlass(
+                            com.sonic.`super`.fast.ai.ui.components.LocalAppFocusCoordinator provides focusCoordinator,
+                            com.sonic.`super`.fast.ai.ui.components.LocalNavigationGlass provides
+                                com.sonic.`super`.fast.ai.ui.components.rememberNavigationGlass(
                                     mode, showPageOverview || mode == null || (!bottomNavigation.showPills && (mode == AppViewMode.CHAT || bottomBar?.space == 0.dp)),
                                     surface = pageSurface
                                 ),
                             // the page overview covers the pages: their native views (terminal, editor, WebView) leave TalkBack too
-                            com.sonic.super.fast.ai.ui.components.LocalCoveredForTalkBack provides ((showPageOverview || history.top.isSettings) && talkBackOn)
+                            com.sonic.`super`.fast.ai.ui.components.LocalCoveredForTalkBack provides ((showPageOverview || history.top.isSettings) && talkBackOn)
                         ) {
                             WindowContent(nav, chatViewModel, covered = showPageOverview) {
                             Box(modifier = Modifier.fillMaxSize()) {
@@ -730,7 +730,7 @@ class MainActivity : ComponentActivity() {
                                         .hiddenWhileOffscreen(visibleMode == AppViewMode.TERMINAL)
                                 ) {
                                     if (currentViewMode == AppViewMode.TERMINAL || (hasEverOpenedTerminal && terminalSessions.isNotEmpty())) {
-                                        com.sonic.super.fast.ai.ui.components.LocalTerminalContent(
+                                        com.sonic.`super`.fast.ai.ui.components.LocalTerminalContent(
                                             onClose = { if (history.activeMode == AppViewMode.TERMINAL) nav.back(visitId) },
                                             isVisible = visibleMode == AppViewMode.TERMINAL
                                         )
@@ -766,7 +766,7 @@ class MainActivity : ComponentActivity() {
                                         // hidden or under the page overview: out of TalkBack's and the keyboard's reach (draws the same)
                                         .hiddenWhileOffscreen(visibleMode == AppViewMode.NOTES)
                                 ) {
-                                    com.sonic.super.fast.ai.ui.notes.NotesScreen(
+                                    com.sonic.`super`.fast.ai.ui.notes.NotesScreen(
                                         isVisible = visibleMode == AppViewMode.NOTES,
                                         onClose = { if (history.activeMode == AppViewMode.NOTES) nav.back(visitId) }
                                     )
@@ -785,7 +785,7 @@ class MainActivity : ComponentActivity() {
                                         .hiddenWhileOffscreen(visibleMode == AppViewMode.FILES)
                                 ) {
                                     if (hasEverOpenedFiles) {
-                                        com.sonic.super.fast.ai.ui.files.FileExplorer(
+                                        com.sonic.`super`.fast.ai.ui.files.FileExplorer(
                                             stateKey = "screen",
                                             // server / PC: a "This phone" tab too, to copy and move files between them
                                             allowPhoneTab = true,
@@ -795,12 +795,12 @@ class MainActivity : ComponentActivity() {
                                                 nav.open(AppViewMode.IDE)
                                             },
                                             onOpenFolderInIde = { folder ->
-                                                com.sonic.super.fast.ai.data.files.IdeFileLauncher.openFolderAsProject(folder)
+                                                com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.openFolderAsProject(folder)
                                                 chatViewModel.onProjectChanged(folder)
                                                 nav.open(AppViewMode.IDE)
                                             },
                                             onProjectCreated = { proj ->
-                                                com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.setActiveProject(proj)
+                                                com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.setActiveProject(proj)
                                                 chatViewModel.onProjectChanged(proj.path)
                                                 nav.open(AppViewMode.IDE)
                                             }
@@ -812,11 +812,11 @@ class MainActivity : ComponentActivity() {
                                 var hasEverOpenedRun by remember { mutableStateOf(false) }
                                 if (currentViewMode == AppViewMode.RUN) hasEverOpenedRun = true
                                 LaunchedEffect(visibleMode) {
-                                    com.sonic.super.fast.ai.data.run.RunPanel.setVisible(visibleMode == AppViewMode.RUN)
+                                    com.sonic.`super`.fast.ai.data.run.RunPanel.setVisible(visibleMode == AppViewMode.RUN)
                                 }
                                 // the chat header's Run icon, the IDE's "Open Run panel" and the bubble ask for it
                                 LaunchedEffect(Unit) {
-                                    com.sonic.super.fast.ai.data.run.RunPanel.openRequests.collect {
+                                    com.sonic.`super`.fast.ai.data.run.RunPanel.openRequests.collect {
                                         if (history.activeMode != AppViewMode.RUN) {
                                             nav.open(AppViewMode.RUN)
                                         }
@@ -834,7 +834,7 @@ class MainActivity : ComponentActivity() {
                                         .hiddenWhileOffscreen(visibleMode == AppViewMode.RUN)
                                 ) {
                                     if (hasEverOpenedRun) {
-                                        com.sonic.super.fast.ai.ui.run.RunScreen(
+                                        com.sonic.`super`.fast.ai.ui.run.RunScreen(
                                             isVisible = visibleMode == AppViewMode.RUN,
                                             onClose = { if (history.activeMode == AppViewMode.RUN) nav.back(visitId) },
                                             onSendToChat = {
@@ -854,13 +854,13 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                                 if (currentViewMode == AppViewMode.NETWORK && networkActive) hasEverOpenedNetwork = true
-                                val networkPageWanted by com.sonic.super.fast.ai.ui.netcap.NetFloating.pageWanted.collectAsState()
+                                val networkPageWanted by com.sonic.`super`.fast.ai.ui.netcap.NetFloating.pageWanted.collectAsState()
                                 LaunchedEffect(networkPageWanted) {
                                     if (networkPageWanted) {
                                         if (history.activeMode != AppViewMode.NETWORK && networkActive) {
                                             nav.open(AppViewMode.NETWORK)
                                         }
-                                        com.sonic.super.fast.ai.ui.netcap.NetFloating.pageShown()
+                                        com.sonic.`super`.fast.ai.ui.netcap.NetFloating.pageShown()
                                     }
                                 }
                                 val networkScope = rememberCoroutineScope()
@@ -868,32 +868,32 @@ class MainActivity : ComponentActivity() {
                                     networkScope.launch {
                                         val f = java.io.File(path)
                                         val textual = f.extension.lowercase() in setOf("json", "txt", "html", "xml", "js", "css", "http", "md", "csv", "svg")
-                                        when (val r = com.sonic.super.fast.ai.data.files.IdeFileLauncher.openLocal(path, f.name, f.length(), textual)) {
-                                            is com.sonic.super.fast.ai.data.files.IdeFileLauncher.Outcome.Opened -> {
+                                        when (val r = com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.openLocal(path, f.name, f.length(), textual)) {
+                                            is com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.Outcome.Opened -> {
                                                 nav.open(AppViewMode.IDE)
                                             }
-                                            is com.sonic.super.fast.ai.data.files.IdeFileLauncher.Outcome.Failed -> showToast(r.message)
-                                            is com.sonic.super.fast.ai.data.files.IdeFileLauncher.Outcome.NeedsConfirm -> showToast(com.sonic.super.fast.ai.i18n.L.netcap.ui.notTextFile)
+                                            is com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.Outcome.Failed -> showToast(r.message)
+                                            is com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.Outcome.NeedsConfirm -> showToast(com.sonic.`super`.fast.ai.i18n.L.netcap.ui.notTextFile)
                                         }
                                     }
                                 }
                                 val askAiFromNetwork: (String) -> Unit = { text ->
-                                    com.sonic.super.fast.ai.data.run.RunPanel.chatHandoff.value = text
+                                    com.sonic.`super`.fast.ai.data.run.RunPanel.chatHandoff.value = text
                                     nav.open(AppViewMode.CHAT)
                                 }
                                 val openNetworkSettings: (Boolean) -> Unit = { cert ->
-                                    if (cert) com.sonic.super.fast.ai.ui.netcap.NetSettingsJump.toCert()
+                                    if (cert) com.sonic.`super`.fast.ai.ui.netcap.NetSettingsJump.toCert()
                                     nav.settings(SettingsSection.NETWORK_INTERCEPTOR)
                                 }
                                 // the separate Interceptor window asks for the IDE, the chat or Settings here
-                                val handoff by com.sonic.super.fast.ai.ui.netcap.NetHandoff.req.collectAsState()
+                                val handoff by com.sonic.`super`.fast.ai.ui.netcap.NetHandoff.req.collectAsState()
                                 LaunchedEffect(handoff) {
                                     when (val h = handoff ?: return@LaunchedEffect) {
-                                        is com.sonic.super.fast.ai.ui.netcap.NetHandoff.Req.Ide -> openNetworkFileInIde(h.path)
-                                        is com.sonic.super.fast.ai.ui.netcap.NetHandoff.Req.AskAi -> askAiFromNetwork(h.text)
-                                        is com.sonic.super.fast.ai.ui.netcap.NetHandoff.Req.Settings -> openNetworkSettings(h.cert)
+                                        is com.sonic.`super`.fast.ai.ui.netcap.NetHandoff.Req.Ide -> openNetworkFileInIde(h.path)
+                                        is com.sonic.`super`.fast.ai.ui.netcap.NetHandoff.Req.AskAi -> askAiFromNetwork(h.text)
+                                        is com.sonic.`super`.fast.ai.ui.netcap.NetHandoff.Req.Settings -> openNetworkSettings(h.cert)
                                     }
-                                    com.sonic.super.fast.ai.ui.netcap.NetHandoff.consume()
+                                    com.sonic.`super`.fast.ai.ui.netcap.NetHandoff.consume()
                                 }
                                 PaneBox(visibleMode == AppViewMode.NETWORK,
                                     modifier = Modifier
@@ -905,23 +905,23 @@ class MainActivity : ComponentActivity() {
                                         .hiddenWhileOffscreen(visibleMode == AppViewMode.NETWORK)
                                 ) {
                                     if (hasEverOpenedNetwork) {
-                                        com.sonic.super.fast.ai.ui.netcap.NetworkScreen(
+                                        com.sonic.`super`.fast.ai.ui.netcap.NetworkScreen(
                                             isVisible = visibleMode == AppViewMode.NETWORK,
                                             onClose = { if (history.activeMode == AppViewMode.NETWORK) nav.back(visitId) },
                                             onOpenInIde = openNetworkFileInIde,
                                             onAskAi = askAiFromNetwork,
                                             onOpenSettings = openNetworkSettings,
                                             onMinimize = { explicit ->
-                                                com.sonic.super.fast.ai.ui.netcap.NetFloating.minimize(this@MainActivity, com.sonic.super.fast.ai.ui.netcap.NetHostKind.MAIN, explicit)
+                                                com.sonic.`super`.fast.ai.ui.netcap.NetFloating.minimize(this@MainActivity, com.sonic.`super`.fast.ai.ui.netcap.NetHostKind.MAIN, explicit)
                                             }
                                         )
                                     }
                                 }
 
-                                val teamsWanted by com.sonic.super.fast.ai.ui.teams.TeamsNav.request.collectAsState()
+                                val teamsWanted by com.sonic.`super`.fast.ai.ui.teams.TeamsNav.request.collectAsState()
                                 LaunchedEffect(teamsWanted) {
                                     val target = teamsWanted ?: return@LaunchedEffect
-                                    if (com.sonic.super.fast.ai.ui.teams.TeamsNav.consume(target)) nav.open(AppViewMode.TEAMS, teams = target)
+                                    if (com.sonic.`super`.fast.ai.ui.teams.TeamsNav.consume(target)) nav.open(AppViewMode.TEAMS, teams = target)
                                 }
                                 val teamsVisit = history.teamsVisit
                                 val teamStates = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
@@ -938,7 +938,7 @@ class MainActivity : ComponentActivity() {
                                                 if (history.stack.none { it.id == teamsVisit.id }) teamStates.removeState(teamsVisit.id)
                                             }
                                         }
-                                        com.sonic.super.fast.ai.ui.teams.TeamsScreen(
+                                        com.sonic.`super`.fast.ai.ui.teams.TeamsScreen(
                                             vm = chatViewModel,
                                             visit = teamsVisit,
                                             isVisible = visibleMode == AppViewMode.TEAMS,
@@ -958,7 +958,7 @@ class MainActivity : ComponentActivity() {
                                         .background(pageSurface)
                                         .padding(bottom = LocalBottomSpace.current)
                                         .hiddenWhileOffscreen(!showPageOverview)) {
-                                        com.sonic.super.fast.ai.ui.privatespace.PrivateSpaceScreen(
+                                        com.sonic.`super`.fast.ai.ui.privatespace.PrivateSpaceScreen(
                                             onClose = { if (history.activeMode == AppViewMode.PRIVATE_SPACE) nav.back(visitId) }
                                         )
                                     }
@@ -971,7 +971,7 @@ class MainActivity : ComponentActivity() {
 
                                 // Chat and Browser measure the tabs inside their own footers.
                                 if (bottomBar != null && mode != null && mode != AppViewMode.CHAT && mode != AppViewMode.BROWSER) {
-                                    com.sonic.super.fast.ai.theme.EtaSurface(scheme) {
+                                    com.sonic.`super`.fast.ai.theme.EtaSurface(scheme) {
                                         BottomNavigationBar(
                                             config = bottomNavigation,
                                             pins = pins,
@@ -984,7 +984,7 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                                 val pageOverviewScope = rememberCoroutineScope()
-                                com.sonic.super.fast.ai.ui.components.PageOverview(
+                                com.sonic.`super`.fast.ai.ui.components.PageOverview(
                                     visible = showPageOverview,
                                     currentViewMode = history.activeMode,
                                     items = if (allPages) bottomNavigation.overview.filter { networkActive || it != "network" }
@@ -1005,7 +1005,7 @@ class MainActivity : ComponentActivity() {
                                     onDismiss = { showPageOverview = false },
                                     keepScroll = pageOverviewKeepScroll
                                 )
-                                if (bottomNavigation.showPills && mode != null) com.sonic.super.fast.ai.ui.components.FloatingSwitcherWidget(
+                                if (bottomNavigation.showPills && mode != null) com.sonic.`super`.fast.ai.ui.components.FloatingSwitcherWidget(
                                     currentViewMode = history.activeMode,
                                     orientation = floatingSwitcherOrientation,
                                     items = floatingSwitcherItems,
@@ -1065,15 +1065,15 @@ class MainActivity : ComponentActivity() {
                                 // The overview pill: a second pill that only opens the page overview (Settings → Appearance)
                                 if (bottomNavigation.showPills && mode != null && overviewPillEnabled) {
                                     val overviewPillScope = rememberCoroutineScope()
-                                    com.sonic.super.fast.ai.ui.components.FloatingSwitcherWidget(
+                                    com.sonic.`super`.fast.ai.ui.components.FloatingSwitcherWidget(
                                         currentViewMode = history.activeMode,
                                         orientation = floatingSwitcherOrientation,
                                         items = floatingSwitcherItems,
                                         autoCollapseTimeoutSec = 0,
                                         savedPosXRatio = overviewPillPosX,
                                         savedPosYRatio = overviewPillPosY,
-                                        handleIconOverride = com.sonic.super.fast.ai.ui.components.PageOverviewPillIcon,
-                                        appearance = com.sonic.super.fast.ai.data.preferences.SwitcherAppearance(pillScale = overviewPillScale),
+                                        handleIconOverride = com.sonic.`super`.fast.ai.ui.components.PageOverviewPillIcon,
+                                        appearance = com.sonic.`super`.fast.ai.data.preferences.SwitcherAppearance(pillScale = overviewPillScale),
                                         tapOpensOverview = true,
                                         onOpenOverview = togglePageOverview,
                                         positionLocked = switcherLocked,
@@ -1097,7 +1097,7 @@ class MainActivity : ComponentActivity() {
                                     )
                                 }
                                 if (showSwitcherToolsInstall) {
-                                    com.sonic.super.fast.ai.ui.settings.LocalToolsInstallDialog(
+                                    com.sonic.`super`.fast.ai.ui.settings.LocalToolsInstallDialog(
                                         authPreferences = chatViewModel.authPreferences,
                                         onOpenTerminal = {
                                             showSwitcherToolsInstall = false
@@ -1108,56 +1108,56 @@ class MainActivity : ComponentActivity() {
                                 }
 
                                 // Commands running: the screen stays on, and on other screens a bubble shows them (tap → Run)
-                                com.sonic.super.fast.ai.ui.run.RunBubbleHost(isRunScreen = visibleMode == AppViewMode.RUN)
+                                com.sonic.`super`.fast.ai.ui.run.RunBubbleHost(isRunScreen = visibleMode == AppViewMode.RUN)
 
                                 // the built-in video player, full screen (from chat videos, tapped paths and Files)
-                                com.sonic.super.fast.ai.ui.components.FullscreenVideoHost()
+                                com.sonic.`super`.fast.ai.ui.components.FullscreenVideoHost()
 
                                 // Files shared or opened from other apps: ask what to do (open in the editor, save to a folder)
-                                val incomingFiles by com.sonic.super.fast.ai.data.files.IncomingShare.pending.collectAsState()
+                                val incomingFiles by com.sonic.`super`.fast.ai.data.files.IncomingShare.pending.collectAsState()
                                 val shareScope = rememberCoroutineScope()
                                 incomingFiles?.let { items ->
-                                    com.sonic.super.fast.ai.ui.files.IncomingShareDialog(
+                                    com.sonic.`super`.fast.ai.ui.files.IncomingShareDialog(
                                         items = items,
                                         onOpenInEditor = { item -> openIncomingInEditor(item) },
                                         onPreviewMarkdown = { item -> item.uri?.let { chatViewModel.loadMarkdownFromUri(context, it) } },
                                         onOpenSavedInIde = { path, name, size ->
                                             shareScope.launch {
-                                                when (val r = com.sonic.super.fast.ai.data.files.IdeFileLauncher.open(path, name, size)) {
-                                                    is com.sonic.super.fast.ai.data.files.IdeFileLauncher.Outcome.Opened -> {
+                                                when (val r = com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.open(path, name, size)) {
+                                                    is com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.Outcome.Opened -> {
                                                         nav.open(AppViewMode.IDE)
                                                     }
-                                                    is com.sonic.super.fast.ai.data.files.IdeFileLauncher.Outcome.Failed ->
-                                                        com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(r.message, com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR)
-                                                    is com.sonic.super.fast.ai.data.files.IdeFileLauncher.Outcome.NeedsConfirm -> {
-                                                        com.sonic.super.fast.ai.data.files.ExplorerNav.open("screen", path.substringBeforeLast('/'))
+                                                    is com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.Outcome.Failed ->
+                                                        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(r.message, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR)
+                                                    is com.sonic.`super`.fast.ai.data.files.IdeFileLauncher.Outcome.NeedsConfirm -> {
+                                                        com.sonic.`super`.fast.ai.data.files.ExplorerNav.open("screen", path.substringBeforeLast('/'))
                                                         nav.open(AppViewMode.FILES)
                                                     }
                                                 }
                                             }
                                         },
                                         onShowInFiles = { folder ->
-                                            com.sonic.super.fast.ai.data.files.ExplorerNav.open("screen", folder)
+                                            com.sonic.`super`.fast.ai.data.files.ExplorerNav.open("screen", folder)
                                             nav.open(AppViewMode.FILES)
                                         },
-                                        onDismiss = { com.sonic.super.fast.ai.data.files.IncomingShare.clear() }
+                                        onDismiss = { com.sonic.`super`.fast.ai.data.files.IncomingShare.clear() }
                                     )
                                 }
 
                                 // Floating Video Player Overlay for active background/in-app playback controls
-                                com.sonic.super.fast.ai.ui.components.FloatingVideoPlayerOverlay()
+                                com.sonic.`super`.fast.ai.ui.components.FloatingVideoPlayerOverlay()
 
                                 // Jarvis: voice orb (only when Jarvis is turned on in Settings)
-                                com.sonic.super.fast.ai.ui.jarvis.JarvisOverlay()
+                                com.sonic.`super`.fast.ai.ui.jarvis.JarvisOverlay()
 
                                 // questions only the user may answer (Jarvis' looser approval modes, the AI reply language…)
-                                com.sonic.super.fast.ai.ui.components.UserConfirmHost()
+                                com.sonic.`super`.fast.ai.ui.components.UserConfirmHost()
                                 // "Add to home screen" anywhere: the icon dialog first (Settings, chats, browser, mini apps)
-                                com.sonic.super.fast.ai.ui.homescreen.ShortcutIconHost(fallback = true)
+                                com.sonic.`super`.fast.ai.ui.homescreen.ShortcutIconHost(fallback = true)
 
                                 // Real-time floating live diagnostics overlay (JVM Threads, OkHttp queues, connections, lag)
                                 if (isFloatingDiagnosticsEnabled) {
-                                    com.sonic.super.fast.ai.ui.components.FloatingDiagnosticsOverlay(
+                                    com.sonic.`super`.fast.ai.ui.components.FloatingDiagnosticsOverlay(
                                         onDismiss = {
                                             chatViewModel.setFloatingDiagnosticsEnabled(false)
                                         }
@@ -1165,20 +1165,20 @@ class MainActivity : ComponentActivity() {
                                 }
 
                                 // Developer options → CPU & processes (nothing at all while it is off)
-                                if (com.sonic.super.fast.ai.data.debug.PerfMeter.enabled) {
-                                    com.sonic.super.fast.ai.ui.components.PerfMeterOverlay()
+                                if (com.sonic.`super`.fast.ai.data.debug.PerfMeter.enabled) {
+                                    com.sonic.`super`.fast.ai.ui.components.PerfMeterOverlay()
                                 }
 
                                 // Floating Network Inspector Bubble (In-app draggable bubble across all screens)
                                 if (isNetworkInspectorEnabled && isFloatingNetworkInspectorEnabled) {
-                                    com.sonic.super.fast.ai.ui.components.FloatingNetworkInspectorBubble(
+                                    com.sonic.`super`.fast.ai.ui.components.FloatingNetworkInspectorBubble(
                                         onClick = { showNetworkInspectorDialog = true }
                                     )
                                 }
 
                                 // The floating pet (Gemmy and friends: drag/fling, tap, double-tap, long-press menu; reacts to the
                                 // agent working). Shown after its one-time intro was answered and while on in Settings → Pets.
-                                com.sonic.super.fast.ai.ui.components.PetOverlay(
+                                com.sonic.`super`.fast.ai.ui.components.PetOverlay(
                                     prefs = chatViewModel.authPreferences,
                                     agentWorking = chatViewModel.isCurrentChatActivelyRunning,
                                     onOpenSettings = {
@@ -1187,18 +1187,18 @@ class MainActivity : ComponentActivity() {
                                 )
 
                                 // another chat needs you or has finished: a small banner at the top
-                                com.sonic.super.fast.ai.ui.attention.AttentionBanner()
+                                com.sonic.`super`.fast.ai.ui.attention.AttentionBanner()
 
                                 // the "Is Sonic being good to you?" ask (Settings → Donate): after a reply finishes, days
                                 // into using the app, at most twice in all; nothing at start-up
-                                com.sonic.super.fast.ai.ui.donate.DonateAskHost(
+                                com.sonic.`super`.fast.ai.ui.donate.DonateAskHost(
                                     prefs = chatViewModel.authPreferences,
                                     working = chatViewModel.isCurrentChatActivelyRunning
                                 )
 
                                 // Global Network Inspector Dialog
                                 if (showNetworkInspectorDialog) {
-                                    com.sonic.super.fast.ai.ui.components.NetworkInspectorDialog(
+                                    com.sonic.`super`.fast.ai.ui.components.NetworkInspectorDialog(
                                         onDismiss = { showNetworkInspectorDialog = false }
                                     )
                                 }
@@ -1218,7 +1218,7 @@ class MainActivity : ComponentActivity() {
                                 val securityReviewDone by prefsForNotices.hasCompletedSecurityReview.collectAsState(initial = true)
                                 val launcherQuestionDone by prefsForNotices.hasSeenTerminalLauncherOnboarding.collectAsState(initial = true)
                                 val savedLauncherStyle by prefsForNotices.terminalLauncherStyle.collectAsState(
-                                    initial = com.sonic.super.fast.ai.data.preferences.TerminalLauncherManager.STYLE_ANTITERM
+                                    initial = com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager.STYLE_ANTITERM
                                 )
                                 val gemmyIntroDone by prefsForNotices.hasSeenGemmyIntro.collectAsState(initial = true)
                                 // "Meet Gemmy" isn't asked after the setup any more (new users pick it on the setup's "Make it
@@ -1259,7 +1259,7 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                                 SideEffect {
-                                    com.sonic.super.fast.ai.ui.onboarding.StartupGate.set(appUpdateCheckDone && dueNotice == null && shownNotice == null && !otherDialogOpen)
+                                    com.sonic.`super`.fast.ai.ui.onboarding.StartupGate.set(appUpdateCheckDone && dueNotice == null && shownNotice == null && !otherDialogOpen)
                                 }
                                 when (shownNotice) {
                                     "termux_update" -> if (linuxDue && !linuxUpdate.running && !otherDialogOpen) {
@@ -1274,39 +1274,39 @@ class MainActivity : ComponentActivity() {
                                         )
                                     }
                                     "update" -> pendingUpdateInfo?.let { updateInfo ->
-                                        com.sonic.super.fast.ai.ui.updater.AppUpdateDialog(
+                                        com.sonic.`super`.fast.ai.ui.updater.AppUpdateDialog(
                                             updateInfo = updateInfo,
                                             onDismiss = { pendingUpdateInfo = null }
                                         )
                                     }
                                     // beta updates turned off by this stable version (once)
-                                    "beta_off" -> com.sonic.super.fast.ai.ui.updater.BetaOffNoticeDialog(onDismiss = {
-                                        com.sonic.super.fast.ai.data.updater.BetaUpdates.offNoticeShown(this@MainActivity)
+                                    "beta_off" -> com.sonic.`super`.fast.ai.ui.updater.BetaOffNoticeDialog(onDismiss = {
+                                        com.sonic.`super`.fast.ai.data.updater.BetaUpdates.offNoticeShown(this@MainActivity)
                                         showBetaOffNotice = false
                                     })
                                     // the settings file was damaged and rebuilt (once)
-                                    "settings_reset" -> com.sonic.super.fast.ai.ui.components.SettingsResetNoticeDialog(onDismiss = {
+                                    "settings_reset" -> com.sonic.`super`.fast.ai.ui.components.SettingsResetNoticeDialog(onDismiss = {
                                         prefsForNotices.dismissSettingsResetNotice()
                                     })
                                     // a newer version of the community language on screen
                                     "language" -> languageUpdateOffer?.let { offer ->
-                                        com.sonic.super.fast.ai.ui.updater.LanguageUpdateDialog(
+                                        com.sonic.`super`.fast.ai.ui.updater.LanguageUpdateDialog(
                                             offer = offer,
-                                            onNotNow = { com.sonic.super.fast.ai.i18n.LanguageUpdateCheck.notNow(this@MainActivity) },
-                                            onDone = { com.sonic.super.fast.ai.i18n.LanguageUpdateCheck.clear() }
+                                            onNotNow = { com.sonic.`super`.fast.ai.i18n.LanguageUpdateCheck.notNow(this@MainActivity) },
+                                            onDone = { com.sonic.`super`.fast.ai.i18n.LanguageUpdateCheck.clear() }
                                         )
                                     }
-                                    "security" -> com.sonic.super.fast.ai.ui.onboarding.SecurityReviewDialog(
+                                    "security" -> com.sonic.`super`.fast.ai.ui.onboarding.SecurityReviewDialog(
                                         onComplete = {
                                             answeredNotices = answeredNotices + "security"
                                             noticeScope.launch { prefsForNotices.setHasCompletedSecurityReview(true) }
                                         }
                                     )
                                     // the separate Terminal icon became opt-in: asked again once, "hidden" preselected
-                                    "terminal_icon" -> com.sonic.super.fast.ai.ui.onboarding.TerminalLauncherOnboardingDialog(
-                                        initialEnabled = remember { com.sonic.super.fast.ai.data.preferences.TerminalLauncherManager.isLauncherEnabled(this@MainActivity) },
+                                    "terminal_icon" -> com.sonic.`super`.fast.ai.ui.onboarding.TerminalLauncherOnboardingDialog(
+                                        initialEnabled = remember { com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager.isLauncherEnabled(this@MainActivity) },
                                         initialStyle = remember(savedLauncherStyle) {
-                                            com.sonic.super.fast.ai.data.preferences.TerminalLauncherManager.getLauncherStyle(this@MainActivity, savedLauncherStyle)
+                                            com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager.getLauncherStyle(this@MainActivity, savedLauncherStyle)
                                         },
                                         onConfirm = { enabled, style ->
                                             answeredNotices = answeredNotices + "terminal_icon"
@@ -1314,7 +1314,7 @@ class MainActivity : ComponentActivity() {
                                                 prefsForNotices.setTerminalLauncherEnabled(enabled)
                                                 prefsForNotices.setTerminalLauncherStyle(style)
                                                 prefsForNotices.setHasSeenTerminalLauncherOnboarding(true)
-                                                com.sonic.super.fast.ai.data.preferences.TerminalLauncherManager.applyLauncherSetting(this@MainActivity, enabled, style)
+                                                com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager.applyLauncherSetting(this@MainActivity, enabled, style)
                                             }
                                         },
                                         onDismiss = {
@@ -1329,13 +1329,13 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                     }
-                    com.sonic.super.fast.ai.ui.vscreen.VScreenOverlay()
+                    com.sonic.`super`.fast.ai.ui.vscreen.VScreenOverlay()
                 }
             }
             }
         }
         // Guards Android's copy/paste bar bug (crash in LocalFloatingToolbarPopup), see SafeActionModeLayout
-        com.sonic.super.fast.ai.ui.components.SafeActionModeLayout.wrapContent(this)
+        com.sonic.`super`.fast.ai.ui.components.SafeActionModeLayout.wrapContent(this)
     }
 
 
@@ -1352,7 +1352,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (mainReady) com.sonic.super.fast.ai.data.local.LocalServerManager.onChatVisible(applicationContext)
+        if (mainReady) com.sonic.`super`.fast.ai.data.local.LocalServerManager.onChatVisible(applicationContext)
     }
 
     override fun onResume() {
@@ -1360,13 +1360,13 @@ class MainActivity : ComponentActivity() {
         if (!mainReady) return
         instanceRef = java.lang.ref.WeakReference(this)
         // the app text size was changed in the floating chat's Settings: start again with it
-        if (com.sonic.super.fast.ai.theme.AppFontScale.read(this) != appFontScaleSaved) {
+        if (com.sonic.`super`.fast.ai.theme.AppFontScale.read(this) != appFontScaleSaved) {
             recreate()
             return
         }
-        com.sonic.super.fast.ai.data.service.SonicService.startForChatScreen(this)
+        com.sonic.`super`.fast.ai.data.service.SonicService.startForChatScreen(this)
         // the chroot's DNS: a network switch the callback missed while Sonic was in the background (no root call when unchanged)
-        val chroot = com.sonic.super.fast.ai.data.local.chroot.ChrootManager
+        val chroot = com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
         if (chroot.isActiveNow()) chroot.scope.launch { chroot.refreshDns(applicationContext) }
     }
 
@@ -1381,9 +1381,9 @@ class MainActivity : ComponentActivity() {
         handleJarvisIntent(intent)
         handleVoiceCallIntent(intent)
         // the capture notification's tap: the Network page (also on a cold start, through the first page shown)
-        if (com.sonic.super.fast.ai.ui.netcap.NetFloating.handleIntent(intent)) chatViewModel.requestViewMode("NETWORK")
-        if (com.sonic.super.fast.ai.data.media.YouTubeMediaSessionManager.handleNotificationIntent(intent)) chatViewModel.requestViewMode("BROWSER")
-        com.sonic.super.fast.ai.data.homescreen.HomeRouter.handle(this, chatViewModel, intent)
+        if (com.sonic.`super`.fast.ai.ui.netcap.NetFloating.handleIntent(intent)) chatViewModel.requestViewMode("NETWORK")
+        if (com.sonic.`super`.fast.ai.data.media.YouTubeMediaSessionManager.handleNotificationIntent(intent)) chatViewModel.requestViewMode("BROWSER")
+        com.sonic.`super`.fast.ai.data.homescreen.HomeRouter.handle(this, chatViewModel, intent)
     }
 
     /**
@@ -1394,7 +1394,7 @@ class MainActivity : ComponentActivity() {
     private fun resetTerminalLauncherOnce() {
         val prefs = chatViewModel.authPreferences
         if (!prefs.takeTerminalLauncherResetSync()) return
-        val launcher = com.sonic.super.fast.ai.data.preferences.TerminalLauncherManager
+        val launcher = com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager
         if (!launcher.isLauncherEnabled(this)) return
         val previousStyle = launcher.getLauncherStyle(this)
         launcher.applyLauncherSetting(this, enabled = false, style = previousStyle)
@@ -1410,20 +1410,20 @@ class MainActivity : ComponentActivity() {
      * the app signed: this screen is exported, and another app must not switch the microphone on.
      */
     private fun handleJarvisIntent(intent: Intent?) {
-        if (intent?.getBooleanExtra(com.sonic.super.fast.ai.data.jarvis.JarvisTileService.EXTRA_TALK, false) != true) return
-        intent.removeExtra(com.sonic.super.fast.ai.data.jarvis.JarvisTileService.EXTRA_TALK)
-        if (!com.sonic.super.fast.ai.data.security.AppIntentKey.isTrusted(this, intent, com.sonic.super.fast.ai.data.security.AppIntentKey.JARVIS_TALK)) return
+        if (intent?.getBooleanExtra(com.sonic.`super`.fast.ai.data.jarvis.JarvisTileService.EXTRA_TALK, false) != true) return
+        intent.removeExtra(com.sonic.`super`.fast.ai.data.jarvis.JarvisTileService.EXTRA_TALK)
+        if (!com.sonic.`super`.fast.ai.data.security.AppIntentKey.isTrusted(this, intent, com.sonic.`super`.fast.ai.data.security.AppIntentKey.JARVIS_TALK)) return
         window.decorView.postDelayed({
-            if (com.sonic.super.fast.ai.data.jarvis.JarvisController.isAttached) com.sonic.super.fast.ai.data.jarvis.JarvisController.startListening()
+            if (com.sonic.`super`.fast.ai.data.jarvis.JarvisController.isAttached) com.sonic.`super`.fast.ai.data.jarvis.JarvisController.startListening()
         }, 700)
     }
 
     /** The Voice call tile or shortcut opened the app: the chat screen starts the call once the server is up (signed only). */
     private fun handleVoiceCallIntent(intent: Intent?) {
-        if (intent?.getBooleanExtra(com.sonic.super.fast.ai.data.voice.VoiceCallLauncher.EXTRA_START_CALL, false) != true) return
-        intent.removeExtra(com.sonic.super.fast.ai.data.voice.VoiceCallLauncher.EXTRA_START_CALL)
-        if (!com.sonic.super.fast.ai.data.security.AppIntentKey.isTrusted(this, intent, com.sonic.super.fast.ai.data.security.AppIntentKey.VOICE_CALL)) return
-        com.sonic.super.fast.ai.data.voice.VoiceCallLauncher.requestStart()
+        if (intent?.getBooleanExtra(com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher.EXTRA_START_CALL, false) != true) return
+        intent.removeExtra(com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher.EXTRA_START_CALL)
+        if (!com.sonic.`super`.fast.ai.data.security.AppIntentKey.isTrusted(this, intent, com.sonic.`super`.fast.ai.data.security.AppIntentKey.VOICE_CALL)) return
+        com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher.requestStart()
     }
 
     private var incomingFileJob: kotlinx.coroutines.Job? = null
@@ -1436,12 +1436,12 @@ class MainActivity : ComponentActivity() {
         if (intent == null) return
         val action = intent.action
         if (action != Intent.ACTION_VIEW && action != Intent.ACTION_SEND && action != Intent.ACTION_SEND_MULTIPLE) return
-        val share = com.sonic.super.fast.ai.data.files.IncomingShare
+        val share = com.sonic.`super`.fast.ai.data.files.IncomingShare
         // links (OAuth callbacks, web pages) are not files
         val fileUris = share.urisOf(intent).filter { it.scheme == "content" || it.scheme == "file" }
         // another app can't make Sonic open Sonic's own private files (logins, keys, settings) for it
-        val uris = fileUris.filter { com.sonic.super.fast.ai.data.files.IncomingUriGuard.allowed(this, intent, it) }
-        if (uris.size < fileUris.size) com.sonic.super.fast.ai.data.files.IncomingUriGuard.toastRefused(this)
+        val uris = fileUris.filter { com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.allowed(this, intent, it) }
+        if (uris.size < fileUris.size) com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.toastRefused(this)
         if (fileUris.isNotEmpty() && uris.isEmpty()) return
         if (uris.isEmpty()) {
             if (action == Intent.ACTION_SEND) {
@@ -1463,18 +1463,18 @@ class MainActivity : ComponentActivity() {
                     return@launch
                 }
                 // a mini app package opened with / shared to "Sonic" instead of "Mini app installer": install it
-                if (lower.endsWith(".agapp") || intent.type == com.sonic.super.fast.ai.data.miniapps.MiniAppSigning.MIME) {
-                    val install = Intent(this@MainActivity, com.sonic.super.fast.ai.ui.miniapps.MiniAppInstallActivity::class.java).setAction(Intent.ACTION_VIEW)
-                        .setDataAndType(item.uri, com.sonic.super.fast.ai.data.miniapps.MiniAppSigning.MIME).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                if (lower.endsWith(".agapp") || intent.type == com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning.MIME) {
+                    val install = Intent(this@MainActivity, com.sonic.`super`.fast.ai.ui.miniapps.MiniAppInstallActivity::class.java).setAction(Intent.ACTION_VIEW)
+                        .setDataAndType(item.uri, com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning.MIME).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     // a private uri got here only from Sonic itself (checked above): the installer may open it too
-                    if (com.sonic.super.fast.ai.data.files.IncomingUriGuard.isSonicPrivate(this@MainActivity, item.uri!!)) com.sonic.super.fast.ai.data.files.IncomingUriGuard.signOwn(this@MainActivity, install)
+                    if (com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.isSonicPrivate(this@MainActivity, item.uri!!)) com.sonic.`super`.fast.ai.data.files.IncomingUriGuard.signOwn(this@MainActivity, install)
                     startActivity(install)
                     return@launch
                 }
                 // exported trajectories can arrive without the .sonic name: peek at the header
                 val kind = item.kind
-                if (kind == com.sonic.super.fast.ai.data.files.FileKind.DATA || kind == com.sonic.super.fast.ai.data.files.FileKind.TEXT ||
-                    kind == com.sonic.super.fast.ai.data.files.FileKind.BINARY
+                if (kind == com.sonic.`super`.fast.ai.data.files.FileKind.DATA || kind == com.sonic.`super`.fast.ai.data.files.FileKind.TEXT ||
+                    kind == com.sonic.`super`.fast.ai.data.files.FileKind.BINARY
                 ) {
                     val header = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                         runCatching {
@@ -1496,11 +1496,11 @@ class MainActivity : ComponentActivity() {
     }
 
     /** "Open in code editor" from the share dialog. */
-    private fun openIncomingInEditor(item: com.sonic.super.fast.ai.data.files.IncomingItem) {
+    private fun openIncomingInEditor(item: com.sonic.`super`.fast.ai.data.files.IncomingItem) {
         val uri = item.uri
         when {
             item.text != null -> {
-                com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.openOrSelectTab(
+                com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.openOrSelectTab(
                     path = "shared-text:${System.currentTimeMillis()}/${item.name}",
                     name = item.name,
                     content = item.text,
@@ -1509,18 +1509,18 @@ class MainActivity : ComponentActivity() {
                 chatViewModel.requestViewMode("IDE")
             }
             // the IDE's image viewer reads a file path: keep a private copy for it
-            item.kind == com.sonic.super.fast.ai.data.files.FileKind.IMAGE && uri != null -> lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            item.kind == com.sonic.`super`.fast.ai.data.files.FileKind.IMAGE && uri != null -> lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
                 try {
                     val dir = java.io.File(cacheDir, "shared_open").apply { mkdirs() }
                     val dest = java.io.File(dir, item.name)
                     contentResolver.openInputStream(uri)?.use { input -> dest.outputStream().use { input.copyTo(it) } }
                     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                        com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.openOrSelectTab(dest.absolutePath, item.name, "")
+                        com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.openOrSelectTab(dest.absolutePath, item.name, "")
                         chatViewModel.requestViewMode("IDE")
                     }
                 } catch (e: Exception) {
                     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                        com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.app.mainActivity.couldNotOpenName(item.name), com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR)
+                        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.app.mainActivity.couldNotOpenName(item.name), com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR)
                     }
                 }
             }

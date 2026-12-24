@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.teams
+package com.sonic.`super`.fast.ai.ui.teams
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
@@ -17,7 +17,7 @@ val TeamsAccent = Color(0xFFF59E0B)
 
 /**
  * Clean geometric Teams emblem: a crisp central figure flanked by two companion figures in a balanced
- * collaborative arc, designed to sit beside [com.sonic.super.fast.ai.ui.components.AgentLogo] and JarvisBotIcon.
+ * collaborative arc, designed to sit beside [com.sonic.`super`.fast.ai.ui.components.AgentLogo] and JarvisBotIcon.
  */
 @Composable
 fun TeamsEmblemIcon(

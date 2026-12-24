@@ -1,12 +1,12 @@
-package com.sonic.super.fast.ai.data.agent.opencode
+package com.sonic.`super`.fast.ai.data.agent.opencode
 
-import com.sonic.super.fast.ai.data.memory.memoryPage
-import com.sonic.super.fast.ai.data.memory.readChatPage
-import com.sonic.super.fast.ai.ui.chat.ChatPerf
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.AgyBridgeService
-import com.sonic.super.fast.ai.data.remote.McpDeviceId
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.memory.memoryPage
+import com.sonic.`super`.fast.ai.data.memory.readChatPage
+import com.sonic.`super`.fast.ai.ui.chat.ChatPerf
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.AgyBridgeService
+import com.sonic.`super`.fast.ai.data.remote.McpDeviceId
+import com.sonic.`super`.fast.ai.i18n.L
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -110,8 +110,8 @@ private data class SimpleResponse(val success: Boolean = false, val error: Strin
 class OpenCodeBridgeClient(private val bridge: AgyBridgeService = AgyBridgeService.instance) {
     private val jsonType = "application/json".toMediaType()
 
-    internal fun commands(chat: String) = com.sonic.super.fast.ai.data.agent.watchBridgeCommands(
-        streamClient, url("/commands"), com.sonic.super.fast.ai.domain.model.AgentKind.OPENCODE, chat
+    internal fun commands(chat: String) = com.sonic.`super`.fast.ai.data.agent.watchBridgeCommands(
+        streamClient, url("/commands"), com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE, chat
     )
 
     private fun url(path: String) = AuthPreferences.currentBridgeHttpUrl.trimEnd('/') + "/api/opencode" + path
@@ -252,9 +252,9 @@ class OpenCodeBridgeClient(private val bridge: AgyBridgeService = AgyBridgeServi
     }
 
     /** Inspects what uninstalling OpenCode will remove (binary size/paths and optional dot/XDG data). */
-    suspend fun uninstallInfo(): Result<com.sonic.super.fast.ai.ui.agents.AgentUninstallInfo> = runCatching {
+    suspend fun uninstallInfo(): Result<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo> = runCatching {
         val text = execute(Request.Builder().url(url("/cli/uninstall-info")).get().build())
-        val info = OpenCodeJson.decodeFromString<com.sonic.super.fast.ai.ui.agents.AgentUninstallInfo>(text)
+        val info = OpenCodeJson.decodeFromString<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo>(text)
         if (info.success && !info.installed && info.reason.isBlank() && info.method.isBlank()) {
             error("The bridge is older than the app (no OpenCode uninstall). Update the bridge.")
         }

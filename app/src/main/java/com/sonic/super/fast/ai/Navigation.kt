@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai
+package com.sonic.`super`.fast.ai
 
-import com.sonic.super.fast.ai.ui.chat.ChatScreen
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.ui.navigation.*
+import com.sonic.`super`.fast.ai.ui.chat.ChatScreen
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.ui.navigation.*
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 

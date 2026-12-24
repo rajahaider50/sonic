@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.desktop.render
+package com.sonic.`super`.fast.ai.desktop.render
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.ChatMono
-import com.sonic.super.fast.ai.ui.components.ChatActionIcons
-import com.sonic.super.fast.ai.ui.components.messageInk
-import com.sonic.super.fast.ai.ui.components.messagePanel
-import com.sonic.super.fast.ai.ui.foundation.LocalUiSelectionHost
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.ChatMono
+import com.sonic.`super`.fast.ai.ui.components.ChatActionIcons
+import com.sonic.`super`.fast.ai.ui.components.messageInk
+import com.sonic.`super`.fast.ai.ui.components.messagePanel
+import com.sonic.`super`.fast.ai.ui.foundation.LocalUiSelectionHost
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*

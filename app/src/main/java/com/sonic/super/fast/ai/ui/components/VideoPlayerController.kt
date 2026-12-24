@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import android.content.Context
 import android.content.Intent
@@ -14,8 +14,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.FileProvider
-import com.sonic.super.fast.ai.data.files.FileOpener
-import com.sonic.super.fast.ai.data.remote.HubMediaResolver
+import com.sonic.`super`.fast.ai.data.files.FileOpener
+import com.sonic.`super`.fast.ai.data.remote.HubMediaResolver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -26,7 +26,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.File
 import java.lang.ref.WeakReference
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Which view shows the picture: the chat card or the full-screen player (full screen wins while it is open). */
 enum class VideoSlot { INLINE, FULLSCREEN }

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.agents
+package com.sonic.`super`.fast.ai.ui.agents
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.EditNote
@@ -9,12 +9,12 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material.icons.outlined.TravelExplore
-import com.sonic.super.fast.ai.data.remote.dto.PermissionScopes
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.domain.model.ToolType
-import com.sonic.super.fast.ai.ui.chat.PendingToolApproval
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.remote.dto.PermissionScopes
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.ui.chat.PendingToolApproval
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Antigravity's pending tool approvals as approval-panel items: allow once, always allow (conversation /

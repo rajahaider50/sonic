@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.desktop.session
+package com.sonic.`super`.fast.ai.desktop.session
 
-import com.sonic.super.fast.ai.data.devicelink.*
-import com.sonic.super.fast.ai.data.agent.AgentChatBackend
-import com.sonic.super.fast.ai.data.agent.ChatSessionStore
-import com.sonic.super.fast.ai.data.agent.queue.*
-import com.sonic.super.fast.ai.desktop.profile.*
-import com.sonic.super.fast.ai.desktop.transport.Connection
-import com.sonic.super.fast.ai.desktop.transport.OwnerService
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.data.devicelink.*
+import com.sonic.`super`.fast.ai.data.agent.AgentChatBackend
+import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
+import com.sonic.`super`.fast.ai.data.agent.queue.*
+import com.sonic.`super`.fast.ai.desktop.profile.*
+import com.sonic.`super`.fast.ai.desktop.transport.Connection
+import com.sonic.`super`.fast.ai.desktop.transport.OwnerService
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.Conversation
 import java.io.IOException
 import java.nio.channels.FileChannel
 import java.nio.channels.OverlappingFileLockException

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.domain.model
+package com.sonic.`super`.fast.ai.domain.model
 
 import kotlinx.serialization.Serializable
 import java.util.UUID

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.opencode
+package com.sonic.`super`.fast.ai.ui.opencode
 
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -53,22 +53,22 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.agent.opencode.OpenCodeBridgeClient
-import com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend
-import com.sonic.super.fast.ai.data.agent.opencode.a
-import com.sonic.super.fast.ai.data.agent.opencode.o
-import com.sonic.super.fast.ai.data.agent.opencode.str
-import com.sonic.super.fast.ai.data.remote.McpDeviceId
-import com.sonic.super.fast.ai.ui.claude.ClaudeCard
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeBridgeClient
+import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend
+import com.sonic.`super`.fast.ai.data.agent.opencode.a
+import com.sonic.`super`.fast.ai.data.agent.opencode.o
+import com.sonic.`super`.fast.ai.data.agent.opencode.str
+import com.sonic.`super`.fast.ai.data.remote.McpDeviceId
+import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonPrimitive
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.McpDeviceIdWarning
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.currentMcpDeviceId
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.McpDeviceIdWarning
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.currentMcpDeviceId
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 /** A server being added or edited: remote (URL + headers) or local (a command OpenCode starts). */
 private data class McpDraft(
@@ -123,7 +123,7 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
     var draft by remember { mutableStateOf<McpDraft?>(null) }
     var toggling by remember { mutableStateOf<String?>(null) } // server being turned off or on
     var choosePlugin by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    var showReaDialog by com.sonic.super.fast.ai.ui.settings.rememberReaEditor()
+    var showReaDialog by com.sonic.`super`.fast.ai.ui.settings.rememberReaEditor()
 
     var pendingRemove by remember { mutableStateOf<String?>(null) }
     var loadedServers by remember { mutableStateOf(false) }
@@ -133,16 +133,16 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
         loadedServers = error == null
         loading = false
     }
-    if (com.sonic.super.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
+    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { reload() }
 
     val serverList = remember { BringIntoViewRequester() }
     val deviceId = currentMcpDeviceId()
     val deviceHeaders = mapOf(McpDeviceId.HEADER to deviceId)
-    val bridge = com.sonic.super.fast.ai.data.remote.AndroidLocalBridgeServer
+    val bridge = com.sonic.`super`.fast.ai.data.remote.AndroidLocalBridgeServer
     fun local(name: String, path: String) = McpDraft(name = name, url = "http://127.0.0.1:${bridge.DEFAULT_PORT}$path", headers = lines(deviceHeaders))
     // the Network Interceptor preset only while it is on (Settings → Network Interceptor)
-    val netcapOn by com.sonic.super.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
-    com.sonic.super.fast.ai.ui.settings.search.searchDependency(!netcapOn, "common.quickPresets", L.common.quickPresets) { it == "netcap.preset.title" }
+    val netcapOn by com.sonic.`super`.fast.ai.data.netcap.NetcapFeature.active.collectAsState()
+    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!netcapOn, "common.quickPresets", L.common.quickPresets) { it == "netcap.preset.title" }
     val presets = listOfNotNull(
         OpenCodeMcpPreset(Modifier.searchableSetting(SettingsSection.OPENCODE_PAGE, L.common.customPluginMcp, page = "MCP"),
             L.common.customPluginMcp, L.common.pickAnInstalledPlugin, Icons.Outlined.Extension, null),
@@ -181,10 +181,10 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
     val reaServers = servers.mapNotNull { srv ->
         val c = srv.config ?: return@mapNotNull null
         val command = c.a("command")?.firstOrNull()?.let { (it as? JsonPrimitive)?.content }
-        if (c.str("type") != "local" || !com.sonic.super.fast.ai.data.rea.ReaManager.isReaCommand(command)) return@mapNotNull null
+        if (c.str("type") != "local" || !com.sonic.`super`.fast.ai.data.rea.ReaManager.isReaCommand(command)) return@mapNotNull null
         srv.name to c.o("environment")?.mapValues { (it.value as? JsonPrimitive)?.content.orEmpty() }.orEmpty()
     }.toMap()
-    if (showReaDialog && loadedServers && !loading) com.sonic.super.fast.ai.ui.settings.ReaServerDialog(
+    if (showReaDialog && loadedServers && !loading) com.sonic.`super`.fast.ai.ui.settings.ReaServerDialog(
         agent = SettingsSection.OPENCODE.title,
         existing = reaServers,
         takenNames = servers.map { it.name }.toSet(),
@@ -193,7 +193,7 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
         onSave = { name, env ->
             showReaDialog = false
             scope.launch {
-                backend.client.addLocalMcp(name, listOf(com.sonic.super.fast.ai.data.rea.ReaManager.LAUNCHER), env)
+                backend.client.addLocalMcp(name, listOf(com.sonic.`super`.fast.ai.data.rea.ReaManager.LAUNCHER), env)
                     .onSuccess { AppToastHelper.showToast(L.settings.agents.saved(name), ChatToastType.SUCCESS); reload() }
                     .onFailure { AppToastHelper.showToast(L.opencode.mcp.couldNotSaveMessage(it.message), ChatToastType.ERROR) }
             }
@@ -201,8 +201,8 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
         onOpenRea = onOpenRea,
         onOpenGroups = onOpenReaGroups
     )
-    if (choosePlugin) com.sonic.super.fast.ai.ui.settings.WebViewExtensionMcpPicker(onDismiss = { choosePlugin = false }) { extension ->
-        val m = com.sonic.super.fast.ai.ui.browser.BrowserExtensionManager.instance
+    if (choosePlugin) com.sonic.`super`.fast.ai.ui.settings.WebViewExtensionMcpPicker(onDismiss = { choosePlugin = false }) { extension ->
+        val m = com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager.instance
         draft = McpDraft(name = m.mcpServerName(extension.id), url = m.mcpUrl(extension.id), headers = lines(deviceHeaders))
         choosePlugin = false
     }
@@ -210,7 +210,7 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
     ClaudeCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                com.sonic.super.fast.ai.ui.settings.ToolTarget(com.sonic.super.fast.ai.domain.model.AgentKind.OPENCODE)
+                com.sonic.`super`.fast.ai.ui.settings.ToolTarget(com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE)
                 Text(
                     L.opencode.mcp.serversAddedHereWorkInEvery,
                     fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
@@ -220,7 +220,7 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
             else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
         }
         Spacer(Modifier.height(10.dp))
-        com.sonic.super.fast.ai.ui.settings.McpPresets(presets, servers.size, serverList, L.common.quickPresets,
+        com.sonic.`super`.fast.ai.ui.settings.McpPresets(presets, servers.size, serverList, L.common.quickPresets,
             Modifier.searchableSetting(SettingsSection.OPENCODE_PAGE, L.common.quickPresets,
                 keywords = "add mcp server browser terminal custom local remote headers", page = "MCP")) { p ->
             val d = p.draft
@@ -228,7 +228,7 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
             val isRea = p.icon == Icons.Outlined.BugReport && d == null
             val added = if (isRea) reaServers.isNotEmpty()
                 else name.isNotBlank() && servers.any { it.name == name || (bridge.isDeveloperMcpName(name) && bridge.isDeveloperMcpName(it.name)) }
-            com.sonic.super.fast.ai.ui.settings.McpPresetCell(
+            com.sonic.`super`.fast.ai.ui.settings.McpPresetCell(
                 tag = p.tag,
                 name = p.name, subtitle = p.subtitle, icon = p.icon,
                 added = added, addedLabel = L.common.added,
@@ -251,7 +251,7 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
             Text(L.opencode.mcp.noneYetAddOneFromThe, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.padding(top = 4.dp))
         }
         servers.forEachIndexed { i, srv ->
-            if (i > 0) com.sonic.super.fast.ai.ui.settings.components.SettingsRule(0.dp)
+            if (i > 0) com.sonic.`super`.fast.ai.ui.settings.components.SettingsRule(0.dp)
             val c = srv.config
             val url = c.str("url")
             val headers = c.o("headers")?.mapValues { (it.value as? JsonPrimitive)?.content.orEmpty() }.orEmpty()
@@ -267,7 +267,7 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
                 else -> status to MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
             }
             val where = url ?: c.a("command")?.joinToString(" ") { (it as? JsonPrimitive)?.content.orEmpty() }
-            com.sonic.super.fast.ai.ui.settings.ConfiguredServer(
+            com.sonic.`super`.fast.ai.ui.settings.ConfiguredServer(
                 srv.name, url == null, srv.status != "disabled", label + if (!srv.saved) L.opencode.mcp.fromYourOpencodeConfig else "", color,
                 where, srv.error, toggling == srv.name, toggling == null && !loading, { on ->
                     toggling = srv.name
@@ -300,10 +300,10 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
         }
     }
 
-    com.sonic.super.fast.ai.ui.settings.McpSetupLinks()
+    com.sonic.`super`.fast.ai.ui.settings.McpSetupLinks()
 
     pendingRemove?.let { name ->
-        com.sonic.super.fast.ai.ui.settings.ConfirmToolRemoval(name, L.settings.extensions.disconnect(name), { pendingRemove = null }) {
+        com.sonic.`super`.fast.ai.ui.settings.ConfirmToolRemoval(name, L.settings.extensions.disconnect(name), { pendingRemove = null }) {
             pendingRemove = null
             scope.launch {
                 backend.client.removeMcp(name)
@@ -342,7 +342,7 @@ private fun McpServerDialog(initial: McpDraft, onDismiss: () -> Unit, onSave: (M
     var saving by remember { mutableStateOf(false) }
     val nameOk = Regex("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$").matches(d.name.trim())
     val ok = nameOk && if (d.remote) d.url.trim().let { it.startsWith("http://") || it.startsWith("https://") } else splitCommand(d.command).isNotEmpty()
-    val dismiss = com.sonic.super.fast.ai.ui.settings.toolDismiss(d != initial, saving, onDismiss)
+    val dismiss = com.sonic.`super`.fast.ai.ui.settings.toolDismiss(d != initial, saving, onDismiss)
     AlertDialog(
         onDismissRequest = dismiss,
         title = { Text(if (initial.isNew) L.opencode.mcp.addAnMcpServer else L.opencode.mcp.editName(initial.name), fontWeight = FontWeight.Bold) },

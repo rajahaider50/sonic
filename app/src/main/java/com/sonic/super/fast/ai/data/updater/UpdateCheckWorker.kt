@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.updater
+package com.sonic.`super`.fast.ai.data.updater
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -15,10 +15,10 @@ import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.R
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.R
 import java.util.concurrent.TimeUnit
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 private const val WORK_NAME = "app_update_check"
 private const val CHANNEL_ID = "app_updates"

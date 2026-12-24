@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.settings.components
+package com.sonic.`super`.fast.ai.ui.settings.components
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -10,11 +10,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
-import com.sonic.super.fast.ai.ui.components.ChatDropdownMenu
-import com.sonic.super.fast.ai.ui.components.ChatMenuRow
-import com.sonic.super.fast.ai.ui.components.chatAnchor
-import com.sonic.super.fast.ai.ui.components.chatAnchorValue
-import com.sonic.super.fast.ai.ui.components.rememberChatAnchor
+import com.sonic.`super`.fast.ai.ui.components.ChatDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
+import com.sonic.`super`.fast.ai.ui.components.chatAnchor
+import com.sonic.`super`.fast.ai.ui.components.chatAnchorValue
+import com.sonic.`super`.fast.ai.ui.components.rememberChatAnchor
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -56,7 +56,7 @@ internal fun <T> SettingsChoice(title: String, value: T, options: List<Pair<T, S
 @Composable
 internal fun <T> SettingsChoice(title: String, value: T, options: List<Pair<T, String>>, fallback: String, onChoose: (T) -> Unit) {
     val anchor = rememberChatAnchor(title)
-    val visible = com.sonic.super.fast.ai.ui.settings.LocalSettingsPresented.current
+    val visible = com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented.current
     val sheet = inSettingsPage() && options.size > 6
     val feedback = LocalHapticFeedback.current
     var open by remember(anchor) { mutableStateOf(false) }

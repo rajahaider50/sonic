@@ -1,16 +1,16 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsLeaveDialog
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsLeaveDialog
 import androidx.compose.material3.MaterialTheme
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsAvailability
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsLaunch
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsNavigation
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsRoute
-import com.sonic.super.fast.ai.ui.settings.search.*
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsAvailability
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsLaunch
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsNavigation
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsRoute
+import com.sonic.`super`.fast.ai.ui.settings.search.*
 import android.widget.Toast
-import com.sonic.super.fast.ai.ui.navigation.BackBranch
+import com.sonic.`super`.fast.ai.ui.navigation.BackBranch
 import android.os.Bundle
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.runtime.saveable.Saver
@@ -32,10 +32,10 @@ internal fun SettingsScreen(
     mcpNames: @Composable () -> List<String>,
     windowVisible: Boolean,
     onDismiss: () -> Unit,
-    serverDrafts: MutableMap<Long, com.sonic.super.fast.ai.ui.settings.connections.ServerDraft>? = null,
-    terminalDrafts: MutableMap<Long, com.sonic.super.fast.ai.ui.settings.terminal.TerminalDraft>? = null,
-    teamRules: MutableMap<Long, com.sonic.super.fast.ai.ui.teams.TeamRuleDraft>? = null,
-    content: @Composable (com.sonic.super.fast.ai.ui.settings.navigation.SettingsVisit, SettingsNavigation) -> Unit,
+    serverDrafts: MutableMap<Long, com.sonic.`super`.fast.ai.ui.settings.connections.ServerDraft>? = null,
+    terminalDrafts: MutableMap<Long, com.sonic.`super`.fast.ai.ui.settings.terminal.TerminalDraft>? = null,
+    teamRules: MutableMap<Long, com.sonic.`super`.fast.ai.ui.teams.TeamRuleDraft>? = null,
+    content: @Composable (com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsVisit, SettingsNavigation) -> Unit,
 ) {
     val context = LocalContext.current
     val presented = windowVisible && LocalSettingsPresented.current && launch != null
@@ -79,7 +79,7 @@ internal fun SettingsScreen(
     val current = nav.current
     if (presented && !canVisit(current.section)) LaunchedEffect(current) { nav.invalidate() }
     if (presented && nav.confirmingLeave) SettingsLeaveDialog(nav)
-    val window = com.sonic.super.fast.ai.ui.navigation.LocalWindowNavigation.current
+    val window = com.sonic.`super`.fast.ai.ui.navigation.LocalWindowNavigation.current
     val windowVisit = window.visitId
     val activeVisit = nav.visit
     val searching = nav.searchOpen

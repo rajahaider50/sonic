@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.agent.opencode
+package com.sonic.`super`.fast.ai.data.agent.opencode
 
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put

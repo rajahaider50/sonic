@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.local.chroot
+package com.sonic.`super`.fast.ai.data.local.chroot
 
 /** Shell scripts run as root inside the chroot (by `chrootctl exec --as-root`, with /bin/sh = dash). */
 object ChrootScripts {

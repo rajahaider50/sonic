@@ -1,10 +1,10 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentWorkProcess.kt, AgentChatBody.kt
 // and ChatMessageItem.kt, GPL-3.0, 2026-12-15.
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.ui.components.*
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.ui.components.*
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring

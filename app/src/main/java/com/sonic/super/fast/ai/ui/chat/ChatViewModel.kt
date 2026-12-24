@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
 import android.app.Application
 import android.content.Context
@@ -8,24 +8,24 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.sonic.super.fast.ai.data.agent.queue.*
-import com.sonic.super.fast.ai.data.agent.RunningCommand
-import com.sonic.super.fast.ai.data.agent.afterCommandDelay
-import com.sonic.super.fast.ai.data.context.GlobalContext
-import com.sonic.super.fast.ai.data.context.PromptVariables
-import com.sonic.super.fast.ai.data.daemon.IdeDaemonManager
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.power.WorkPower
-import com.sonic.super.fast.ai.data.remote.AgyHubClient
-import com.sonic.super.fast.ai.data.remote.SonicGuide
-import com.sonic.super.fast.ai.data.remote.PromptExpansion
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ModelQuota
+import com.sonic.`super`.fast.ai.data.agent.queue.*
+import com.sonic.`super`.fast.ai.data.agent.RunningCommand
+import com.sonic.`super`.fast.ai.data.agent.afterCommandDelay
+import com.sonic.`super`.fast.ai.data.context.GlobalContext
+import com.sonic.`super`.fast.ai.data.context.PromptVariables
+import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.power.WorkPower
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
+import com.sonic.`super`.fast.ai.data.remote.SonicGuide
+import com.sonic.`super`.fast.ai.data.remote.PromptExpansion
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ModelQuota
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CoroutineStart
@@ -37,13 +37,13 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.NonCancellable
-import com.sonic.super.fast.ai.ui.components.SharedConversationData
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.components.ChatToastType
-import com.sonic.super.fast.ai.ui.components.label
-import com.sonic.super.fast.ai.ui.components.archiveTitle
-import com.sonic.super.fast.ai.ui.components.stageSharedChat
-import com.sonic.super.fast.ai.data.security.UserConfirm
+import com.sonic.`super`.fast.ai.ui.components.SharedConversationData
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.components.ChatToastType
+import com.sonic.`super`.fast.ai.ui.components.label
+import com.sonic.`super`.fast.ai.ui.components.archiveTitle
+import com.sonic.`super`.fast.ai.ui.components.stageSharedChat
+import com.sonic.`super`.fast.ai.data.security.UserConfirm
 import java.io.File
 import okio.buffer
 import okio.source
@@ -58,11 +58,11 @@ import kotlinx.serialization.encodeToString
 import android.util.Log
 import org.json.JSONObject
 import java.util.UUID
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsLaunch
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsLaunch
 
 data class PendingToolApproval(
-    val toolCall: com.sonic.super.fast.ai.domain.model.ToolCall,
+    val toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall,
     val messageId: String
 )
 
@@ -70,8 +70,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     val authPreferences = AuthPreferences(application)
     private val authPrefs get() = authPreferences
-    private val store = com.sonic.super.fast.ai.data.agent.ChatSessionStore()
-    val agyBackend: com.sonic.super.fast.ai.data.agent.agy.AgyChatBackend = com.sonic.super.fast.ai.data.agent.agy.AgyChatBackend(
+    private val store = com.sonic.`super`.fast.ai.data.agent.ChatSessionStore()
+    val agyBackend: com.sonic.`super`.fast.ai.data.agent.agy.AgyChatBackend = com.sonic.`super`.fast.ai.data.agent.agy.AgyChatBackend(
         application = application,
         backendScope = viewModelScope,
         authPrefs = authPrefs,
@@ -81,41 +81,41 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         // long tool outputs as previews (read whole when a card is opened), as for the other agents below
         toolPreviews = true
     )
-    private val mcpManager = com.sonic.super.fast.ai.data.agent.agy.AgyMcpManager(viewModelScope, agyBackend.agyHubClient, application)
-    private val pluginsManager = com.sonic.super.fast.ai.data.agent.agy.AgyPluginsManager(viewModelScope, agyBackend.agyHubClient, store, mcpManager)
-    private val securityManager = com.sonic.super.fast.ai.data.agent.agy.AgySecuritySettingsManager(viewModelScope, agyBackend.agyHubClient, authPrefs, store)
+    private val mcpManager = com.sonic.`super`.fast.ai.data.agent.agy.AgyMcpManager(viewModelScope, agyBackend.agyHubClient, application)
+    private val pluginsManager = com.sonic.`super`.fast.ai.data.agent.agy.AgyPluginsManager(viewModelScope, agyBackend.agyHubClient, store, mcpManager)
+    private val securityManager = com.sonic.`super`.fast.ai.data.agent.agy.AgySecuritySettingsManager(viewModelScope, agyBackend.agyHubClient, authPrefs, store)
     private val agyHubClient get() = agyBackend.agyHubClient
     private val agyBridgeService get() = agyBackend.agyBridgeService
 
     // ==================== AGENT ROUTING (Antigravity / Claude Code) ====================
 
-    val claudePrefs = com.sonic.super.fast.ai.data.agent.claude.ClaudePreferences(application)
-    private val claudeClient = com.sonic.super.fast.ai.data.agent.claude.ClaudeBridgeClient()
+    val claudePrefs = com.sonic.`super`.fast.ai.data.agent.claude.ClaudePreferences(application)
+    private val claudeClient = com.sonic.`super`.fast.ai.data.agent.claude.ClaudeBridgeClient()
     // the chat screen's Claude chats come with previews of big tool outputs (read whole when a card is opened)
-    val claudeBackend = com.sonic.super.fast.ai.data.agent.claude.ClaudeChatBackend(application, viewModelScope, store, claudePrefs, claudeClient, toolPreviews = true)
+    val claudeBackend = com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend(application, viewModelScope, store, claudePrefs, claudeClient, toolPreviews = true)
     /** Claude account: sign-in state, plan usage, login / logout. */
-    val claudeAccount = com.sonic.super.fast.ai.data.agent.claude.ClaudeAccountManager(viewModelScope, claudeClient)
+    val claudeAccount = com.sonic.`super`.fast.ai.data.agent.claude.ClaudeAccountManager(viewModelScope, claudeClient)
     /** Claude configuration: settings.json, permission rules, MCP, plugins, memory, CLI install. */
-    val claudeConfig = com.sonic.super.fast.ai.data.agent.claude.ClaudeConfigManager(viewModelScope, claudeClient)
+    val claudeConfig = com.sonic.`super`.fast.ai.data.agent.claude.ClaudeConfigManager(viewModelScope, claudeClient)
     /** Dictation for Claude chats (Claude's speech-to-text through the bridge). */
-    val claudeVoice = com.sonic.super.fast.ai.data.agent.claude.ClaudeVoiceTranscriber(claudeClient) { claudePrefs.voiceLanguage.value }
+    val claudeVoice = com.sonic.`super`.fast.ai.data.agent.claude.ClaudeVoiceTranscriber(claudeClient) { claudePrefs.voiceLanguage.value }
 
     /** OpenCode: one `opencode serve` on the bridge for all its chats (any provider, OpenAI-compatible ones included). */
-    val openCodePrefs = com.sonic.super.fast.ai.data.agent.opencode.OpenCodePreferences(application)
-    val openCodeBackend = com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend(application, viewModelScope, store, openCodePrefs, toolPreviews = true)
+    val openCodePrefs = com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodePreferences(application)
+    val openCodeBackend = com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend(application, viewModelScope, store, openCodePrefs, toolPreviews = true)
 
     /** Codex: one `codex app-server` on the bridge for all its chats (OpenAI's Codex CLI, ChatGPT sign-in). */
-    val codexPrefs = com.sonic.super.fast.ai.data.agent.codex.CodexPreferences(application)
-    val codexBackend = com.sonic.super.fast.ai.data.agent.codex.androidCodexBackend(application, viewModelScope, store, codexPrefs, toolPreviews = true)
+    val codexPrefs = com.sonic.`super`.fast.ai.data.agent.codex.CodexPreferences(application)
+    val codexBackend = com.sonic.`super`.fast.ai.data.agent.codex.androidCodexBackend(application, viewModelScope, store, codexPrefs, toolPreviews = true)
     /** Dictation for Codex chats: the phone's own speech recognizer, in the device's language (Codex has none of its own). */
-    val codexVoice = com.sonic.super.fast.ai.data.jarvis.AndroidSpeechTranscriber(application) { java.util.Locale.getDefault().toLanguageTag() }
+    val codexVoice = com.sonic.`super`.fast.ai.data.jarvis.AndroidSpeechTranscriber(application) { java.util.Locale.getDefault().toLanguageTag() }
 
     /** Local: on-device models run by the app (LiteRT-LM), plain chat without tools or app context. */
-    val localBackend = com.sonic.super.fast.ai.data.agent.local.LocalChatBackend(application, viewModelScope, store)
+    val localBackend = com.sonic.`super`.fast.ai.data.agent.local.LocalChatBackend(application, viewModelScope, store)
 
     /** DeepSeek Harness: one `dsh` on the bridge for all its chats (installed by the bridge; any provider, custom ones too). */
-    val dshPrefs = com.sonic.super.fast.ai.data.agent.dsh.DshPreferences(application)
-    val dshBackend = com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend(application, viewModelScope, store, dshPrefs, toolPreviews = true)
+    val dshPrefs = com.sonic.`super`.fast.ai.data.agent.dsh.DshPreferences(application)
+    val dshBackend = com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend(application, viewModelScope, store, dshPrefs, toolPreviews = true)
 
     /** Agent of the conversation on screen; chat actions go to that agent's backend. */
     val activeAgent: StateFlow<AgentKind> = store.activeAgent(viewModelScope, AgentKind.AGY)
@@ -125,11 +125,11 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         ChatTails.init(application)
         // an opened card whose output came cut (a preview, an Antigravity step without its detail): the open chat's
         // agent reads it whole
-        com.sonic.super.fast.ai.domain.model.ToolDetailRequests.handler = { tc -> backendOf(store.currentConversation.value?.agent).requestToolDetail(tc) }
+        com.sonic.`super`.fast.ai.domain.model.ToolDetailRequests.handler = { tc -> backendOf(store.currentConversation.value?.agent).requestToolDetail(tc) }
         // the open chat's agent, for the crash report (only when it changes)
         viewModelScope.launch {
             store.currentConversation.map { it?.agent?.name ?: "none" }.distinctUntilChanged()
-                .collect { com.sonic.super.fast.ai.crash.CrashBreadcrumbs.chatAgent = it }
+                .collect { com.sonic.`super`.fast.ai.crash.CrashBreadcrumbs.chatAgent = it }
         }
     }
 
@@ -142,7 +142,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     /** Agent used for new chats, picked on the empty chat screen (remembered). */
     val newChatAgent: StateFlow<AgentKind> = claudePrefs.newChatAgent
 
-    private val agentPrefs = com.sonic.super.fast.ai.data.agent.AgentPreferences(application)
+    private val agentPrefs = com.sonic.`super`.fast.ai.data.agent.AgentPreferences(application)
     /** Agents the app runs (Antigravity only until the user chooses). */
     val enabledAgents: StateFlow<Set<AgentKind>> = agentPrefs.enabled
     /** The first-launch agent choice was made. */
@@ -183,11 +183,11 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         if (firstChoice) {
             // first launch: the server waited for this choice and now starts with it. If something started it already
             // (with the default agents, i.e. Antigravity only), restart it so the chosen agents run.
-            val server = com.sonic.super.fast.ai.data.local.LocalServerManager
+            val server = com.sonic.`super`.fast.ai.data.local.LocalServerManager
             val alreadyUp = server.status.value.let {
-                it is com.sonic.super.fast.ai.data.local.LocalServerStatus.Running || it is com.sonic.super.fast.ai.data.local.LocalServerStatus.Starting
+                it is com.sonic.`super`.fast.ai.data.local.LocalServerStatus.Running || it is com.sonic.`super`.fast.ai.data.local.LocalServerStatus.Starting
             }
-            if (alreadyUp && !com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) {
+            if (alreadyUp && !com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode) {
                 server.startServer(getApplication(), forceRestart = true)
             } else {
                 server.autoStartOnAppLaunch(getApplication())
@@ -197,7 +197,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             // stop the server completely, then restart the app: it starts the server again with the new agents
             viewModelScope.launch {
                 _isApplyingAgents.value = true
-                runCatching { com.sonic.super.fast.ai.data.local.LocalServerManager.stopServerCompletely() }
+                runCatching { com.sonic.`super`.fast.ai.data.local.LocalServerManager.stopServerCompletely() }
                 val app = getApplication<Application>()
                 app.packageManager.getLaunchIntentForPackage(app.packageName)?.component?.let { component ->
                     app.startActivity(android.content.Intent.makeRestartActivityTask(component))
@@ -222,7 +222,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, agy.value)
 
-    private val noQueued = MutableStateFlow<List<com.sonic.super.fast.ai.domain.model.QueuedMessage>>(emptyList())
+    private val noQueued = MutableStateFlow<List<com.sonic.`super`.fast.ai.domain.model.QueuedMessage>>(emptyList())
 
     private fun agentOf(conversationId: String): AgentKind =
         allConversations.value.find { it.id == conversationId }?.agent
@@ -230,28 +230,28 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             ?: AgentKind.AGY
 
     private fun claudeNotSupported(action: String) {
-        com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.actionIsNotAvailableInClaude(action), com.sonic.super.fast.ai.ui.components.ChatToastType.INFO)
+        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.actionIsNotAvailableInClaude(action), com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
     }
 
     private fun openCodeNotSupported(action: String) {
-        com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.actionIsNotAvailableInOpencode(action), com.sonic.super.fast.ai.ui.components.ChatToastType.INFO)
+        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.actionIsNotAvailableInOpencode(action), com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
     }
 
     private fun dshNotSupported(action: String) {
-        com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.actionIsNotAvailableInDeepseek(action), com.sonic.super.fast.ai.ui.components.ChatToastType.INFO)
+        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.actionIsNotAvailableInDeepseek(action), com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
     }
 
     private fun codexNotSupported(action: String) {
-        com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.actionIsNotAvailableInCodex(action), com.sonic.super.fast.ai.ui.components.ChatToastType.INFO)
+        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.actionIsNotAvailableInCodex(action), com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
     }
 
     /** Returns true when the fresh chat on screen was started again with [agent] (a new chat id: the screen moves the typed text along). */
     fun setNewChatAgent(agent: AgentKind): Boolean {
         val cur = store.currentConversation.value
-        val teams = com.sonic.super.fast.ai.data.teams.TeamCore
+        val teams = com.sonic.`super`.fast.ai.data.teams.TeamCore
         val linked = cur?.let { teams.pending.value[it.id] }
         if (linked != null && agent == AgentKind.LOCAL) {
-            com.sonic.super.fast.ai.ui.teams.TeamsNav.showUnsupportedAgent()
+            com.sonic.`super`.fast.ai.ui.teams.TeamsNav.showUnsupportedAgent()
             return false
         }
         claudePrefs.setNewChatAgent(agent)
@@ -293,13 +293,13 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             claudeBackend.selectedModelId,
             claudeBackend.rateLimits,
             claudeAccount.usage,
-            com.sonic.super.fast.ai.domain.model.ModelGroupPrefs.overrides(com.sonic.super.fast.ai.domain.model.QuotaAgent.CLAUDE),
-            com.sonic.super.fast.ai.domain.model.ModelGroupPrefs.pillWindow(com.sonic.super.fast.ai.domain.model.QuotaAgent.CLAUDE)
+            com.sonic.`super`.fast.ai.domain.model.ModelGroupPrefs.overrides(com.sonic.`super`.fast.ai.domain.model.QuotaAgent.CLAUDE),
+            com.sonic.`super`.fast.ai.domain.model.ModelGroupPrefs.pillWindow(com.sonic.`super`.fast.ai.domain.model.QuotaAgent.CLAUDE)
         ) { modelId, live, usage, overrides, pill ->
             // plan limits belong to Claude's own models; a custom provider's model has none
-            if (com.sonic.super.fast.ai.data.agent.claude.ClaudeChatBackend.providerOf(modelId).isNotEmpty()) return@combine emptyList()
-            val groups = com.sonic.super.fast.ai.data.agent.claude.ClaudeQuotaGroups.groups(usage, live)
-            val group = com.sonic.super.fast.ai.data.agent.claude.ClaudeQuotaGroups.groupOf(modelId, claudeBackend.modelLabel(modelId), groups, overrides)
+            if (com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend.providerOf(modelId).isNotEmpty()) return@combine emptyList()
+            val groups = com.sonic.`super`.fast.ai.data.agent.claude.ClaudeQuotaGroups.groups(usage, live)
+            val group = com.sonic.`super`.fast.ai.data.agent.claude.ClaudeQuotaGroups.groupOf(modelId, claudeBackend.modelLabel(modelId), groups, overrides)
             listOfNotNull(group?.toModelQuota(modelId, pill))
         }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     /** Codex's plan limits as the model pill's quota (the account's limits apply to every model). */
@@ -352,19 +352,19 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     fun logoutFromAgyHub() = agyBackend.logoutFromAgyHub()
     val activeInstances = agyBackend.activeInstances
     /** An Antigravity voice call is on (it keeps the screen on, minimized too). */
-    private val voiceCallActive = com.sonic.super.fast.ai.data.voice.AgyVoiceCall.state.map { it.active }.distinctUntilChanged()
+    private val voiceCallActive = com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.state.map { it.active }.distinctUntilChanged()
     private val activeWork = observeActiveWork()
         .onEach { WorkPower.running(it.ids) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val screenAwakeReasons: StateFlow<List<String>> = combine(
-        activeWork, WorkPower.display, com.sonic.super.fast.ai.data.jarvis.JarvisController.keepScreenAwake, voiceCallActive
+        activeWork, WorkPower.display, com.sonic.`super`.fast.ai.data.jarvis.JarvisController.keepScreenAwake, voiceCallActive
     ) { work, display, jarvis, call ->
         buildList {
             if (call) add(L.chat.viewModel.aVoiceCallWithAntigravityIs)
             if (display && work != null) addAll(work.reasons())
             if (jarvis) add(
-                when (com.sonic.super.fast.ai.data.jarvis.JarvisPreferences.keepScreenOn.value) {
+                when (com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences.keepScreenOn.value) {
                     "active" -> L.chat.viewModel.jarvisIsActiveJarvisSettingKeep
                     else -> L.chat.viewModel.jarvisIsOnJarvisSettingKeep
                 }
@@ -391,7 +391,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         if (isClaudeEnabled) {
             claudeBackend.onAppForegrounded()
             // the CLI may have been installed or signed in from a terminal meanwhile
-            if (claudeAccount.state.value != com.sonic.super.fast.ai.data.agent.claude.ClaudeStatus.READY) claudeAccount.refreshStatus()
+            if (claudeAccount.state.value != com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus.READY) claudeAccount.refreshStatus()
             // back after a while: the login may have expired meanwhile, which `auth status` alone does not notice
             else if (System.currentTimeMillis() - claudeAccount.usageUpdatedAt.value > 30 * 60_000L)
                 claudeAccount.refreshUsage(force = true, recheckSignIn = true)
@@ -547,7 +547,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val handoff = dmHandoff.value ?: return@launch
             if (!handoff.canOpen(currentConversation.value, requestId)) return@launch
-            if (com.sonic.super.fast.ai.ui.teams.TeamsNav.mainChatId.value != null) {
+            if (com.sonic.`super`.fast.ai.ui.teams.TeamsNav.mainChatId.value != null) {
                 _dmHandoff.value = null
                 return@launch
             }
@@ -607,9 +607,9 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         val current = currentConversation.value
         if (current?.id == id && current.agent == agent) return true
         if (agent !in enabledAgents.value) {
-            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
-                L.chat.viewModel.agentlabelIsTurnedOffTurnIt(com.sonic.super.fast.ai.data.homescreen.HomeIcons.agentLabel(agent)),
-                com.sonic.super.fast.ai.ui.components.ChatToastType.INFO
+            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
+                L.chat.viewModel.agentlabelIsTurnedOffTurnIt(com.sonic.`super`.fast.ai.data.homescreen.HomeIcons.agentLabel(agent)),
+                com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO
             )
             return false
         }
@@ -620,7 +620,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             return true
         }
         if (!listed && chats.any { it.agent == agent }) {
-            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.previousChatUnavailable)
+            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.previousChatUnavailable)
             return false
         }
         openChatFromOutside(id, agent)
@@ -634,9 +634,9 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun openChatFromOutside(id: String, agent: AgentKind) {
         if (agent !in enabledAgents.value) {
-            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
-                L.chat.viewModel.agentlabelIsTurnedOffTurnIt(com.sonic.super.fast.ai.data.homescreen.HomeIcons.agentLabel(agent)),
-                com.sonic.super.fast.ai.ui.components.ChatToastType.INFO
+            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
+                L.chat.viewModel.agentlabelIsTurnedOffTurnIt(com.sonic.`super`.fast.ai.data.homescreen.HomeIcons.agentLabel(agent)),
+                com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO
             )
             return
         }
@@ -664,9 +664,9 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             withTimeoutOrNull(4_000L) { currentConversation.first { it != null } }
             val usable = agent?.takeIf { it in enabledAgents.value }
             if (agent != null && usable == null) {
-                com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
-                    L.chat.viewModel.agentlabelIsTurnedOffStartingA(com.sonic.super.fast.ai.data.homescreen.HomeIcons.agentLabel(agent)),
-                    com.sonic.super.fast.ai.ui.components.ChatToastType.INFO
+                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
+                    L.chat.viewModel.agentlabelIsTurnedOffStartingA(com.sonic.`super`.fast.ai.data.homescreen.HomeIcons.agentLabel(agent)),
+                    com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO
                 )
             }
             if (usable == null) startNewChat() else startNewChat(usable, useSharedDraft = true)
@@ -694,7 +694,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     suspend fun prepareVoiceCallInLastCallChat(): Pair<String, Int> {
         openLastCallChat()
         agyBackend.currentConversation.value?.title?.takeIf { it.isNotBlank() && it != "New Chat" }
-            ?.let { com.sonic.super.fast.ai.data.voice.AgyVoiceCall.retitle(it) }
+            ?.let { com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.retitle(it) }
         return agyBackend.prepareVoiceCall()
     }
 
@@ -709,17 +709,17 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             withTimeoutOrNull(8_000) { agyBackend.conversations.first { it.isNotEmpty() } } ?: emptyList()
         }
         val local = all.filter { it.agent == AgentKind.AGY && !it.isCloud }
-        com.sonic.super.fast.ai.data.voice.AgyVoicePreferences.callChats(hub)
+        com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences.callChats(hub)
             .firstNotNullOfOrNull { id -> local.firstOrNull { it.id == id } }
             ?.let { return it }
         val recent = local.sortedByDescending { it.updatedAt }.take(20)
         val lastCallAt = coroutineScope {
             recent.map { c ->
-                async { c to com.sonic.super.fast.ai.data.voice.AgyVoiceChats.fetch(c.id)?.maxOfOrNull { it.startedAtMs ?: 0L } }
+                async { c to com.sonic.`super`.fast.ai.data.voice.AgyVoiceChats.fetch(c.id)?.maxOfOrNull { it.startedAtMs ?: 0L } }
             }.awaitAll()
         }
         val found = lastCallAt.mapNotNull { (c, at) -> at?.let { c to it } }.maxByOrNull { it.second }?.first ?: return null
-        com.sonic.super.fast.ai.data.voice.AgyVoicePreferences.rememberCallChat(hub, found.id)
+        com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences.rememberCallChat(hub, found.id)
         return found
     }
 
@@ -749,14 +749,14 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             AgentKind.AGY -> agyBackend.deleteConversation(id)
         }
         // files the app copied for this chat go with it (never the user's own files picked in Files)
-        val copies = com.sonic.super.fast.ai.data.files.AttachedFiles.takeCopiesOf(getApplication(), id)
-        if (copies.isNotEmpty()) viewModelScope.launch(Dispatchers.IO) { com.sonic.super.fast.ai.data.files.FileExplorerApi.delete(copies) }
+        val copies = com.sonic.`super`.fast.ai.data.files.AttachedFiles.takeCopiesOf(getApplication(), id)
+        if (copies.isNotEmpty()) viewModelScope.launch(Dispatchers.IO) { com.sonic.`super`.fast.ai.data.files.FileExplorerApi.delete(copies) }
         // Jarvis forgets it too: a deleted Jarvis chat is replaced by a new one on the next message
-        com.sonic.super.fast.ai.data.jarvis.JarvisController.onChatDeleted(id)
+        com.sonic.`super`.fast.ai.data.jarvis.JarvisController.onChatDeleted(id)
         // Agent memory: its history file goes too (memories it saved stay)
-        com.sonic.super.fast.ai.data.memory.MemorySync.onChatDeleted(id)
+        com.sonic.`super`.fast.ai.data.memory.MemorySync.onChatDeleted(id)
         // its home-screen shortcut is greyed out, and it leaves the app icon's menu
-        com.sonic.super.fast.ai.data.homescreen.HomeShortcuts.onChatDeleted(getApplication(), id)
+        com.sonic.`super`.fast.ai.data.homescreen.HomeShortcuts.onChatDeleted(getApplication(), id)
         // its kept newest part (shown while a chat opened before loads) goes too, in memory and on disk
         ChatTails.forget(id)
     }
@@ -834,8 +834,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         // enqueue an empty path, even when a shortcut bypasses the composer.
         if (attachments.any { it.reference && it.path.isBlank() }) {
             delivery?.rejected()
-            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
-                L.common.failed + " · " + L.common.retry, com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR
+            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
+                L.common.failed + " · " + L.common.retry, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
             )
             return false
         }
@@ -847,11 +847,11 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         }
         if (delivery == null) when (messageQueue.enqueueIfNeeded(content, attachments)) {
             QueueDecision.FULL -> {
-                com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.queue.full, com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR)
+                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.queue.full, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR)
                 return false
             }
             QueueDecision.QUEUED -> {
-                rememberCopies(destination?.chat, com.sonic.super.fast.ai.data.files.AttachedFiles.refsOf(attachments))
+                rememberCopies(destination?.chat, com.sonic.`super`.fast.ai.data.files.AttachedFiles.refsOf(attachments))
                 _attachments.value = emptyList()
                 return true
             }
@@ -860,7 +860,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         val question = SonicGuide.question(content)
         if (_contextSend.value != null || (memoryWait != null && (question != null || PromptVariables.config.value.enabled) && delivery == null)) {
             if (delivery == null) {
-                com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.chat.screen.preparingContext, com.sonic.super.fast.ai.ui.components.ChatToastType.INFO)
+                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.screen.preparingContext, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
             } else delivery.defer()
             return false
         }
@@ -881,7 +881,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             }
             return true
         }
-        val jarvis = com.sonic.super.fast.ai.data.jarvis.JarvisController
+        val jarvis = com.sonic.`super`.fast.ai.data.jarvis.JarvisController
         val typed = PromptExpansion.expand(content, jarvis = jarvis.isAttached && jarvis.isJarvisTarget(currentConversation.value?.id))
         return sendExpanded(content, typed, attachments, delivery, destination)
     }
@@ -901,19 +901,19 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     private fun sendExpanded(
         content: String, typed: String, attachments: List<ChatAttachment>, delivery: QueueDelivery?, destination: QueueKey?
     ): Boolean {
-        val refs = com.sonic.super.fast.ai.data.files.AttachedFiles.refsOf(attachments)
+        val refs = com.sonic.`super`.fast.ai.data.files.AttachedFiles.refsOf(attachments)
         // an Antigravity cloud chat runs in Google's cloud, where these paths mean nothing: its files go with the
         // message itself (AgyChatBackend.sendMessage), so its text gets no file list
         val listed = if (currentConversation.value?.isCloud == true) emptyList() else refs
-        val jarvis = com.sonic.super.fast.ai.data.jarvis.JarvisController
+        val jarvis = com.sonic.`super`.fast.ai.data.jarvis.JarvisController
         val chatId = currentConversation.value?.id
         val expanded = if (listed.isEmpty()) typed
-            else listOf(typed, com.sonic.super.fast.ai.data.files.AttachedFiles.block(listed)).filter { it.isNotBlank() }.joinToString("\n\n")
+            else listOf(typed, com.sonic.`super`.fast.ai.data.files.AttachedFiles.block(listed)).filter { it.isNotBlank() }.joinToString("\n\n")
         // a Jarvis chat on screen: its message carries Jarvis' hidden note (or goes to the voice Jarvis chat as a typed turn)
         val jarvisIntercepted = (if (jarvis.isAttached) jarvis.interceptScreenMessage(chatId, expanded) else expanded) ?: return true
         // a Teams member's chat: its turn notes go in front (no global context or Agent Memory: members have their own),
         // or the Team core sends it itself (a new DM's first message, a fresh start) and opens the chat
-        val intercepted = (if (jarvisIntercepted === expanded) com.sonic.super.fast.ai.data.teams.TeamCore.interceptScreenMessage(chatId, expanded) else jarvisIntercepted)
+        val intercepted = (if (jarvisIntercepted === expanded) com.sonic.`super`.fast.ai.data.teams.TeamCore.interceptScreenMessage(chatId, expanded) else jarvisIntercepted)
             ?: run { _attachments.value = emptyList(); return true }
         // a normal chat (a Jarvis chat carries its own guide instead): the app's global context goes in front
         val normal = intercepted === expanded
@@ -938,7 +938,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 if (delivery == null) rememberCopies(chatId, refs, attachments)
                 context?.fingerprint?.let { stampGlobalContext(chatId, it) }
-                if (memory != null) com.sonic.super.fast.ai.data.memory.AgentMemory.markSent(chatId ?: currentConversation.value?.id)
+                if (memory != null) com.sonic.`super`.fast.ai.data.memory.AgentMemory.markSent(chatId ?: currentConversation.value?.id)
                 val backend = backendOf(currentConversation.value?.agent)
                 if (deferred) {
                     withSendAttachments(attachments, delivery) { backend.sendMessage(prepared, delivery) }
@@ -971,7 +971,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         val conv = currentConversation.value
         val hasEarlier = messages.value.any { m -> m.role == MessageRole.USER }
         // (not an Antigravity cloud chat: it runs in Google's cloud and cannot read the memory files)
-        if (!normal || conv == null || conv.cloudProjectId != null || !com.sonic.super.fast.ai.data.memory.AgentMemory.wants(conv.agent, chatId, hasEarlier)) {
+        if (!normal || conv == null || conv.cloudProjectId != null || !com.sonic.`super`.fast.ai.data.memory.AgentMemory.wants(conv.agent, chatId, hasEarlier)) {
             send(null)
             return true
         }
@@ -985,8 +985,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         memoryWait = wait
         messageQueue.refresh()
         wait.job = viewModelScope.launch {
-            val memory = kotlinx.coroutines.withTimeoutOrNull(com.sonic.super.fast.ai.data.memory.AgentMemory.waitMs() + 500) {
-                com.sonic.super.fast.ai.data.memory.AgentMemory.contextFor(conv.agent, conv.workspaceUri, content)
+            val memory = kotlinx.coroutines.withTimeoutOrNull(com.sonic.`super`.fast.ai.data.memory.AgentMemory.waitMs() + 500) {
+                com.sonic.`super`.fast.ai.data.memory.AgentMemory.contextFor(conv.agent, conv.workspaceUri, content)
             }
             finishMemoryWait(wait, memory)
         }
@@ -1092,20 +1092,20 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     /** The copies a sent message uses are kept under its chat (a new chat once it has its id), so deleting the chat deletes them. */
     private fun rememberCopies(
         chatId: String?,
-        refs: List<com.sonic.super.fast.ai.data.files.AttachedFiles.Ref>,
+        refs: List<com.sonic.`super`.fast.ai.data.files.AttachedFiles.Ref>,
         attachments: List<ChatAttachment> = _attachments.value
     ) {
         // sent: these copies now belong to the chat, not to chips that could still be removed
         uploadFolders.keys.removeAll(attachments.map { it.id }.toSet())
-        if (refs.none { com.sonic.super.fast.ai.data.files.AttachedFiles.isUploadCopy(it.path) }) return
+        if (refs.none { com.sonic.`super`.fast.ai.data.files.AttachedFiles.isUploadCopy(it.path) }) return
         val app = getApplication<Application>()
         if (!chatId.isNullOrBlank()) {
-            com.sonic.super.fast.ai.data.files.AttachedFiles.rememberCopies(app, chatId, refs)
+            com.sonic.`super`.fast.ai.data.files.AttachedFiles.rememberCopies(app, chatId, refs)
             return
         }
         viewModelScope.launch {
             withTimeoutOrNull(120_000) { currentConversation.first { !it?.id.isNullOrBlank() } }
-                ?.id?.let { com.sonic.super.fast.ai.data.files.AttachedFiles.rememberCopies(app, it, refs) }
+                ?.id?.let { com.sonic.`super`.fast.ai.data.files.AttachedFiles.rememberCopies(app, it, refs) }
         }
     }
     /**
@@ -1123,7 +1123,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         val text = typed.trimStart()
         if (!text.startsWith("/")) return HiddenPlacement.FRONT
         val name = LEADING_COMMAND.find(text)?.groupValues?.get(1) ?: return HiddenPlacement.FRONT
-        fun hold(list: List<com.sonic.super.fast.ai.data.remote.SlashCommandItem>, commandsOnly: Boolean) =
+        fun hold(list: List<com.sonic.`super`.fast.ai.data.remote.SlashCommandItem>, commandsOnly: Boolean) =
             if (list.any { it.name.equals(name, ignoreCase = true) && (!commandsOnly || it.type == "command") }) HiddenPlacement.HOLD else HiddenPlacement.FRONT
         return when {
             isClaudeActive -> hold(claudeBackend.slashCommands.value, commandsOnly = false)
@@ -1133,10 +1133,10 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             // dsh runs a command or a skill ("/name …") only as the message's whole text
             isDshActive -> hold(dshBackend.slashCommands.value, commandsOnly = false)
             else -> {
-                val (commands, rest) = com.sonic.super.fast.ai.data.remote.SlashCommandsCache.leadingCommands(text) ?: return HiddenPlacement.FRONT
+                val (commands, rest) = com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.leadingCommands(text) ?: return HiddenPlacement.FRONT
                 when {
                     // the summary replaces the history, and the context is sent again after it anyway
-                    commands.any { it.name.equals(com.sonic.super.fast.ai.data.remote.SlashCommandsCache.COMPACT, ignoreCase = true) } -> HiddenPlacement.HOLD
+                    commands.any { it.name.equals(com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.COMPACT, ignoreCase = true) } -> HiddenPlacement.HOLD
                     // any text after a bare command would be a message for the agent to answer
                     rest.isBlank() -> HiddenPlacement.HOLD
                     else -> HiddenPlacement.AFTER
@@ -1148,12 +1148,12 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     /** A held-back message: the Agent memory text goes with the chat's next message (a new chat once it has its id). */
     private fun resendMemoryLater(chatId: String?) {
         if (!chatId.isNullOrBlank()) {
-            com.sonic.super.fast.ai.data.memory.AgentMemory.forget(chatId)
+            com.sonic.`super`.fast.ai.data.memory.AgentMemory.forget(chatId)
             return
         }
         viewModelScope.launch {
             withTimeoutOrNull(120_000) { currentConversation.first { !it?.id.isNullOrBlank() } }
-                ?.id?.let { com.sonic.super.fast.ai.data.memory.AgentMemory.forget(it) }
+                ?.id?.let { com.sonic.`super`.fast.ai.data.memory.AgentMemory.forget(it) }
         }
     }
 
@@ -1181,8 +1181,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         if (firstUser.id != targetId) return null
         val chatId = currentConversation.value?.id?.takeIf { it.isNotBlank() } ?: return null
         return {
-            com.sonic.super.fast.ai.data.context.GlobalContext.restart(chatId)
-            com.sonic.super.fast.ai.data.memory.AgentMemory.forget(chatId)
+            com.sonic.`super`.fast.ai.data.context.GlobalContext.restart(chatId)
+            com.sonic.`super`.fast.ai.data.memory.AgentMemory.forget(chatId)
         }
     }
 
@@ -1222,7 +1222,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             restart?.invoke()
             restoreAttachedFiles(it)
             val text = editableText(it)
-            com.sonic.super.fast.ai.data.memory.MemorySync.onRewind(targetMsg.conversationId)
+            com.sonic.`super`.fast.ai.data.memory.MemorySync.onRewind(targetMsg.conversationId)
             restoredText = text
             onRestored(text)
         }
@@ -1249,7 +1249,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     fun editClaudeMessage(targetMsg: ChatMessage, restoreCode: Boolean, onRestored: (String) -> Unit) {
         val restart = restartIfFirst(targetMsg.id)
         val restored: (String) -> Unit = {
-            com.sonic.super.fast.ai.data.memory.MemorySync.onRewind(targetMsg.conversationId)
+            com.sonic.`super`.fast.ai.data.memory.MemorySync.onRewind(targetMsg.conversationId)
             restart?.invoke()
             restoreAttachedFiles(it)
             onRestored(editableText(it))
@@ -1289,7 +1289,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     fun renameConversation(id: String, title: String) {
         viewModelScope.launch {
             authPreferences.editBottomNavigation { nav ->
-                val chat = nav.chats[com.sonic.super.fast.ai.data.preferences.NavigationChat.keyFor(id)]
+                val chat = nav.chats[com.sonic.`super`.fast.ai.data.preferences.NavigationChat.keyFor(id)]
                 if (chat == null) nav else nav.withChat(chat.copy(title = title))
             }
         }
@@ -1328,7 +1328,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     val queuedMessages = byAgent(agyBackend.queuedMessages, claudeBackend.queuedMessages, noQueued, codexBackend.queuedMessages, noQueued, dshBackend.queuedMessages)
     fun sendQueuedNow(id: String) { if (isDshActive) dshBackend.sendQueuedNow(id) else if (isCodexActive) codexBackend.sendQueuedNow(id) else if (isClaudeActive) claudeBackend.sendQueuedNow(id) else if (!isOpenCodeActive && !isLocalActive) agyBackend.sendQueuedNow(id) }
     fun deleteQueued(id: String) { if (isDshActive) dshBackend.deleteQueued(id) else if (isCodexActive) codexBackend.deleteQueued(id) else if (!isClaudeActive && !isOpenCodeActive && !isLocalActive) agyBackend.deleteQueued(id) }
-    fun applyQuotaSummary(summary: com.sonic.super.fast.ai.domain.model.QuotaSummaryResponse) = agyBackend.applyQuotaSummary(summary)
+    fun applyQuotaSummary(summary: com.sonic.`super`.fast.ai.domain.model.QuotaSummaryResponse) = agyBackend.applyQuotaSummary(summary)
     fun refreshQuotas(force: Boolean = true, showToastFeedback: Boolean = false) {
         if (isLocalActive) {
             localBackend.refreshModels()
@@ -1346,21 +1346,21 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             agyBackend.refreshQuotas(force, showToastFeedback)
         }
     }
-    fun approveAndExecuteTerminalTool(toolCall: com.sonic.super.fast.ai.domain.model.ToolCall, messageId: String, scope: String? = null) = if (isDshActive) dshBackend.approveTool(toolCall) else if (isCodexActive) codexBackend.approveTool(toolCall) else if (isOpenCodeActive) openCodeBackend.approveTool(toolCall) else if (isClaudeActive) claudeBackend.approveTool(toolCall) else agyBackend.approveAndExecuteTerminalTool(toolCall, messageId, scope)
-    fun rejectTerminalTool(toolCall: com.sonic.super.fast.ai.domain.model.ToolCall, messageId: String, reason: String? = null) = if (isDshActive) dshBackend.rejectTool(toolCall, reason) else if (isCodexActive) codexBackend.rejectTool(toolCall, reason) else if (isOpenCodeActive) openCodeBackend.rejectTool(toolCall, reason) else if (isClaudeActive) claudeBackend.rejectTool(toolCall, reason) else agyBackend.rejectTerminalTool(toolCall, messageId, reason)
+    fun approveAndExecuteTerminalTool(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall, messageId: String, scope: String? = null) = if (isDshActive) dshBackend.approveTool(toolCall) else if (isCodexActive) codexBackend.approveTool(toolCall) else if (isOpenCodeActive) openCodeBackend.approveTool(toolCall) else if (isClaudeActive) claudeBackend.approveTool(toolCall) else agyBackend.approveAndExecuteTerminalTool(toolCall, messageId, scope)
+    fun rejectTerminalTool(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall, messageId: String, reason: String? = null) = if (isDshActive) dshBackend.rejectTool(toolCall, reason) else if (isCodexActive) codexBackend.rejectTool(toolCall, reason) else if (isOpenCodeActive) openCodeBackend.rejectTool(toolCall, reason) else if (isClaudeActive) claudeBackend.rejectTool(toolCall, reason) else agyBackend.rejectTerminalTool(toolCall, messageId, reason)
     fun approveAllPendingTools(list: List<PendingToolApproval>) = if (isDshActive) list.forEach { dshBackend.approveTool(it.toolCall) } else if (isCodexActive) list.forEach { codexBackend.approveTool(it.toolCall) } else if (isOpenCodeActive) list.forEach { openCodeBackend.approveTool(it.toolCall) } else if (isClaudeActive) list.forEach { claudeBackend.approveTool(it.toolCall) } else agyBackend.approveAllPendingTools(list)
     fun rejectAllPendingTools(list: List<PendingToolApproval>, reason: String? = null) = if (isDshActive) list.forEach { dshBackend.rejectTool(it.toolCall, reason) } else if (isCodexActive) list.forEach { codexBackend.rejectTool(it.toolCall, reason) } else if (isOpenCodeActive) list.forEach { openCodeBackend.rejectTool(it.toolCall, reason) } else if (isClaudeActive) list.forEach { claudeBackend.rejectTool(it.toolCall, reason) } else agyBackend.rejectAllPendingTools(list, reason)
-    fun terminateRunningTerminalTool(toolCall: com.sonic.super.fast.ai.domain.model.ToolCall, messageId: String) = if (isDshActive) dshBackend.stopStreaming() else if (isCodexActive) codexBackend.stopStreaming() else if (isOpenCodeActive) openCodeBackend.stopStreaming() else if (isClaudeActive) claudeBackend.stopStreaming() else agyBackend.terminateRunningTerminalTool(toolCall, messageId)
-    fun proceedAfterTermination(toolCall: com.sonic.super.fast.ai.domain.model.ToolCall, messageId: String, userInstructions: String?) {
+    fun terminateRunningTerminalTool(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall, messageId: String) = if (isDshActive) dshBackend.stopStreaming() else if (isCodexActive) codexBackend.stopStreaming() else if (isOpenCodeActive) openCodeBackend.stopStreaming() else if (isClaudeActive) claudeBackend.stopStreaming() else agyBackend.terminateRunningTerminalTool(toolCall, messageId)
+    fun proceedAfterTermination(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall, messageId: String, userInstructions: String?) {
         if (isClaudeActive || isOpenCodeActive || isCodexActive || isLocalActive || isDshActive) {
             store.terminatedToolDialog.value = null
             return
         }
         agyBackend.proceedAfterTermination(toolCall, messageId, userInstructions)
     }
-    fun submitUserChoices(toolCall: com.sonic.super.fast.ai.domain.model.ToolCall, messageId: String, responses: List<com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto>, summaryDisplay: String) = if (isDshActive) dshBackend.submitChoices(toolCall, responses) else if (isCodexActive) codexBackend.submitChoices(toolCall, responses) else if (isOpenCodeActive) openCodeBackend.submitChoices(toolCall, responses) else if (isClaudeActive) claudeBackend.submitChoices(toolCall, responses, summaryDisplay) else agyBackend.submitUserChoices(toolCall, messageId, responses, summaryDisplay)
-    fun skipUserChoices(toolCall: com.sonic.super.fast.ai.domain.model.ToolCall, messageId: String, responses: List<com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto> = emptyList()) = if (isDshActive) dshBackend.cancelChoices(toolCall) else if (isCodexActive) codexBackend.cancelChoices(toolCall) else if (isOpenCodeActive) openCodeBackend.cancelChoices(toolCall) else if (isClaudeActive) claudeBackend.skipChoices(toolCall) else agyBackend.skipUserChoices(toolCall, messageId, responses)
-    fun cancelUserChoices(toolCall: com.sonic.super.fast.ai.domain.model.ToolCall, messageId: String) = if (isDshActive) dshBackend.cancelChoices(toolCall) else if (isCodexActive) codexBackend.cancelChoices(toolCall) else if (isOpenCodeActive) openCodeBackend.cancelChoices(toolCall) else if (isClaudeActive) claudeBackend.cancelChoices(toolCall) else agyBackend.cancelUserChoices(toolCall, messageId)
+    fun submitUserChoices(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall, messageId: String, responses: List<com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto>, summaryDisplay: String) = if (isDshActive) dshBackend.submitChoices(toolCall, responses) else if (isCodexActive) codexBackend.submitChoices(toolCall, responses) else if (isOpenCodeActive) openCodeBackend.submitChoices(toolCall, responses) else if (isClaudeActive) claudeBackend.submitChoices(toolCall, responses, summaryDisplay) else agyBackend.submitUserChoices(toolCall, messageId, responses, summaryDisplay)
+    fun skipUserChoices(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall, messageId: String, responses: List<com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto> = emptyList()) = if (isDshActive) dshBackend.cancelChoices(toolCall) else if (isCodexActive) codexBackend.cancelChoices(toolCall) else if (isOpenCodeActive) openCodeBackend.cancelChoices(toolCall) else if (isClaudeActive) claudeBackend.skipChoices(toolCall) else agyBackend.skipUserChoices(toolCall, messageId, responses)
+    fun cancelUserChoices(toolCall: com.sonic.`super`.fast.ai.domain.model.ToolCall, messageId: String) = if (isDshActive) dshBackend.cancelChoices(toolCall) else if (isCodexActive) codexBackend.cancelChoices(toolCall) else if (isOpenCodeActive) openCodeBackend.cancelChoices(toolCall) else if (isClaudeActive) claudeBackend.cancelChoices(toolCall) else agyBackend.cancelUserChoices(toolCall, messageId)
 
     val mcpServers = mcpManager.mcpServers
     val isMcpLoading = mcpManager.isMcpLoading
@@ -1375,10 +1375,10 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     fun loadMcpServers() = mcpManager.loadMcpServers()
     fun refreshMcpServers(targetServer: String? = null) = mcpManager.refreshMcpServers(targetServer)
     fun toggleMcpServer(serverName: String, enabled: Boolean) = mcpManager.toggleMcpServer(serverName, enabled)
-    fun saveMcpServer(spec: com.sonic.super.fast.ai.domain.model.McpServerSpec, rawJsonString: String? = null) = mcpManager.saveMcpServer(spec, rawJsonString)
+    fun saveMcpServer(spec: com.sonic.`super`.fast.ai.domain.model.McpServerSpec, rawJsonString: String? = null) = mcpManager.saveMcpServer(spec, rawJsonString)
     fun deleteMcpServer(serverName: String) = mcpManager.deleteMcpServer(serverName)
     fun loadAvailableCascadePlugins(query: String = "") = mcpManager.loadAvailableCascadePlugins(query)
-    fun installCascadeMcpPlugin(plugin: com.sonic.super.fast.ai.data.remote.dto.AvailableCascadePluginDto) = mcpManager.installCascadeMcpPlugin(plugin)
+    fun installCascadeMcpPlugin(plugin: com.sonic.`super`.fast.ai.data.remote.dto.AvailableCascadePluginDto) = mcpManager.installCascadeMcpPlugin(plugin)
 
     val allSkills = pluginsManager.allSkills
     val isSkillsLoading = pluginsManager.isSkillsLoading
@@ -1413,8 +1413,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     fun updateGlobalCustomTerminalPolicy(policy: String) = securityManager.updateGlobalCustomTerminalPolicy(policy)
     fun updateGlobalCustomFileAccessPolicy(policy: String) = securityManager.updateGlobalCustomFileAccessPolicy(policy)
     fun updateGlobalTerminalSandbox(enabled: Boolean) = securityManager.updateGlobalTerminalSandbox(enabled)
-    fun setProjectInheritGlobal(project: com.sonic.super.fast.ai.data.remote.AgyHubClient.ProjectItem) = securityManager.setProjectInheritGlobal(project)
-    fun updateProjectPreset(project: com.sonic.super.fast.ai.data.remote.AgyHubClient.ProjectItem, autoExec: String, fileAccess: String, artifactReview: String? = null) = securityManager.updateProjectPreset(project, autoExec, fileAccess, artifactReview)
+    fun setProjectInheritGlobal(project: com.sonic.`super`.fast.ai.data.remote.AgyHubClient.ProjectItem) = securityManager.setProjectInheritGlobal(project)
+    fun updateProjectPreset(project: com.sonic.`super`.fast.ai.data.remote.AgyHubClient.ProjectItem, autoExec: String, fileAccess: String, artifactReview: String? = null) = securityManager.updateProjectPreset(project, autoExec, fileAccess, artifactReview)
     fun setCommandAutoExecutionPolicy(policy: String) = securityManager.setCommandAutoExecutionPolicy(policy)
     fun setCommandSandboxEnabled(enabled: Boolean) = securityManager.setCommandSandboxEnabled(enabled)
 
@@ -1454,11 +1454,11 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
      */
     val conversations: StateFlow<List<Conversation>> = combine(
         // Teams' own chats (a member's seat in a group, side chats, tasks) are not listed; DMs the user opened are
-        combine(allConversations, com.sonic.super.fast.ai.data.agent.HiddenChats.hiddenFromList) { all, hidden ->
+        combine(allConversations, com.sonic.`super`.fast.ai.data.agent.HiddenChats.hiddenFromList) { all, hidden ->
             if (hidden.isEmpty()) all else all.filter { it.id !in hidden }
         },
-        com.sonic.super.fast.ai.data.jarvis.JarvisPreferences.chatIds, com.sonic.super.fast.ai.data.jarvis.JarvisPreferences.enabled.state,
-        com.sonic.super.fast.ai.data.jarvis.JarvisPreferences.jarvisInAll.state, com.sonic.super.fast.ai.data.jarvis.JarvisManagers.managers
+        com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences.chatIds, com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences.enabled.state,
+        com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences.jarvisInAll.state, com.sonic.`super`.fast.ai.data.jarvis.JarvisManagers.managers
     ) { all, jarvisIds, jarvisOn, inAll, managers ->
         when {
             !jarvisOn || jarvisIds.isEmpty() || inAll == "all" -> all
@@ -1469,7 +1469,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     /** The Jarvis filter in the sidebar: the chats Jarvis opened. */
     val jarvisConversations: StateFlow<List<Conversation>> = combine(
-        allConversations, com.sonic.super.fast.ai.data.jarvis.JarvisPreferences.chatIds, com.sonic.super.fast.ai.data.jarvis.JarvisPreferences.enabled.state
+        allConversations, com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences.chatIds, com.sonic.`super`.fast.ai.data.jarvis.JarvisPreferences.enabled.state
     ) { all, jarvisIds, jarvisOn ->
         if (!jarvisOn) emptyList() else all.filter { it.id in jarvisIds }
     }.stateIn(historyScope, SharingStarted.Eagerly, emptyList())
@@ -1491,8 +1491,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     suspend fun killRunningCommand(command: RunningCommand): Boolean =
         backendOf(command.agent).killRunningCommand(command)
 
-    private val _sharedConversationPreview = MutableStateFlow<com.sonic.super.fast.ai.ui.components.SharedConversationData?>(null)
-    val sharedConversationPreview: StateFlow<com.sonic.super.fast.ai.ui.components.SharedConversationData?> = _sharedConversationPreview.asStateFlow()
+    private val _sharedConversationPreview = MutableStateFlow<com.sonic.`super`.fast.ai.ui.components.SharedConversationData?>(null)
+    val sharedConversationPreview: StateFlow<com.sonic.`super`.fast.ai.ui.components.SharedConversationData?> = _sharedConversationPreview.asStateFlow()
 
     private val _isSharedConversationLoading = MutableStateFlow(false)
     val isSharedConversationLoading: StateFlow<Boolean> = _isSharedConversationLoading.asStateFlow()
@@ -1500,7 +1500,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     private val _incomingMarkdownPreview = MutableStateFlow<Pair<String, String>?>(null)
     val incomingMarkdownPreview: StateFlow<Pair<String, String>?> = _incomingMarkdownPreview.asStateFlow()
 
-    internal val requestedMainChat = MutableStateFlow<com.sonic.super.fast.ai.ui.navigation.ChatTarget?>(null)
+    internal val requestedMainChat = MutableStateFlow<com.sonic.`super`.fast.ai.ui.navigation.ChatTarget?>(null)
     val requestedViewMode = MutableStateFlow<String?>(null)
 
     fun requestViewMode(mode: String) {
@@ -1579,7 +1579,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     /** The agent of chat [id], looked up in the open chat first (read by the chat screen on every update). */
     private fun openAgentOf(id: String): AgentKind = store.currentConversation.value?.takeIf { it.id == id }?.agent ?: agentOf(id)
 
-    private fun backendOf(agent: AgentKind?): com.sonic.super.fast.ai.data.agent.AgentChatBackend = when (agent) {
+    private fun backendOf(agent: AgentKind?): com.sonic.`super`.fast.ai.data.agent.AgentChatBackend = when (agent) {
         AgentKind.CLAUDE -> claudeBackend
         AgentKind.OPENCODE -> openCodeBackend
         AgentKind.CODEX -> codexBackend
@@ -1589,8 +1589,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /** Project checkpoints of the open chat's messages, by message id (empty while checkpoints are off). */
-    val messageCheckpoints: StateFlow<Map<String, com.sonic.super.fast.ai.data.checkpoint.CheckpointSummary>> =
-        combine(store.currentConversation, messages, com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.byKey) { conv, msgs, byKey ->
+    val messageCheckpoints: StateFlow<Map<String, com.sonic.`super`.fast.ai.data.checkpoint.CheckpointSummary>> =
+        combine(store.currentConversation, messages, com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.byKey) { conv, msgs, byKey ->
             if (conv == null || byKey.isEmpty()) emptyMap()
             else {
                 val backend = backendOf(conv.agent)
@@ -1608,18 +1608,18 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     fun runningChatsInProject(path: String): Int {
         val open = store.currentConversation.value?.id
         return allConversations.value.count {
-            it.id != open && (it.isRunning || it.notFullyIdle) && com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.pathOf(it.workspaceUri) == path
+            it.id != open && (it.isRunning || it.notFullyIdle) && com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.pathOf(it.workspaceUri) == path
         }
     }
 
     init {
         // the open chat's checkpoints are looked up whenever its messages (or the checkpoints) change
         viewModelScope.launch(Dispatchers.Default) {
-            com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.refreshSettings()
+            com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.refreshSettings()
             combine(
                 store.currentConversation, messages,
-                com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.settings,
-                com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.changes
+                com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.settings,
+                com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.changes
             ) { conv, msgs, settings, changes ->
                 if (conv == null || conv.isCloud || settings?.isOn != true) null
                 else {
@@ -1629,14 +1629,14 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             }.distinctUntilChanged().collectLatest { req ->
                 if (req == null) return@collectLatest
                 delay(300)
-                com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.warm(req.first)
-                if (req.second.isNotEmpty()) com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.lookup(req.first, req.second)
+                com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.warm(req.first)
+                if (req.second.isNotEmpty()) com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.lookup(req.first, req.second)
             }
         }
     }
 
-    private val _thinkingPreference = MutableStateFlow(com.sonic.super.fast.ai.domain.model.ThinkingPreference())
-    val thinkingPreference: StateFlow<com.sonic.super.fast.ai.domain.model.ThinkingPreference> = _thinkingPreference.asStateFlow()
+    private val _thinkingPreference = MutableStateFlow(com.sonic.`super`.fast.ai.domain.model.ThinkingPreference())
+    val thinkingPreference: StateFlow<com.sonic.`super`.fast.ai.domain.model.ThinkingPreference> = _thinkingPreference.asStateFlow()
 
     private val _userEmail = store.userEmail
     val userEmail: StateFlow<String?> = _userEmail.asStateFlow()
@@ -1669,7 +1669,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     val postponedThreshold: StateFlow<Int?> = _postponedThreshold.asStateFlow()
 
     private val _attachments = store.attachments
-    val attachments: StateFlow<List<com.sonic.super.fast.ai.domain.model.ChatAttachment>> = _attachments.asStateFlow()
+    val attachments: StateFlow<List<com.sonic.`super`.fast.ai.domain.model.ChatAttachment>> = _attachments.asStateFlow()
 
     private val _isUploadingAttachment = MutableStateFlow(false)
     /** True while picked images are being prepared (shrunk); sending waits for it. */
@@ -1750,12 +1750,12 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     /**
      * True (with a toast) for a file an Antigravity cloud chat can't take: the hub sends it files up to
-     * [com.sonic.super.fast.ai.data.agent.agy.AgyCloud.MAX_FILE_BYTES]. Always false in other chats, and when the size is unknown.
+     * [com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.MAX_FILE_BYTES]. Always false in other chats, and when the size is unknown.
      */
     private fun DraftFiles.tooLargeForCloud(fileName: String, size: Long): Boolean {
-        if (size <= com.sonic.super.fast.ai.data.agent.agy.AgyCloud.MAX_FILE_BYTES || !cloud) return false
-        com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
-            L.chat.viewModel.filenameIsTooLargeCloudAgents(fileName), com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR
+        if (size <= com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.MAX_FILE_BYTES || !cloud) return false
+        com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
+            L.chat.viewModel.filenameIsTooLargeCloudAgents(fileName), com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
         )
         return true
     }
@@ -1782,12 +1782,12 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                 ?: "application/octet-stream"
 
             if (mimeType.startsWith("image/")) {
-                val shrunk = withContext(Dispatchers.IO) { com.sonic.super.fast.ai.data.files.ImageShrinker.fromUri(context, uri, mimeType, fileSize) }
+                val shrunk = withContext(Dispatchers.IO) { com.sonic.`super`.fast.ai.data.files.ImageShrinker.fromUri(context, uri, mimeType, fileSize) }
                 if (deleted) return
                 if (shrunk != null) {
                     items.value = items.value + ChatAttachment(
                         id = newAttachmentId(),
-                        name = com.sonic.super.fast.ai.data.files.ImageShrinker.nameFor(fileName, shrunk),
+                        name = com.sonic.`super`.fast.ai.data.files.ImageShrinker.nameFor(fileName, shrunk),
                         path = "",
                         isImage = true,
                         localUri = uri.toString(),
@@ -1804,9 +1804,9 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         } catch (t: Throwable) {
             if (t is kotlinx.coroutines.CancellationException) throw t
             Log.e("ChatViewModel", "Failed to add attachment from uri $uri: ${t.message}")
-            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
+            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
                 L.chat.viewModel.couldNotAttachFilenameValue(fileName, t.message ?: t.javaClass.simpleName),
-                com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR
+                com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
             )
         }
     }
@@ -1825,7 +1825,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         mimeType: String, retryId: String? = null
     ) {
         val id = retryId ?: newAttachmentId()
-        val folder = "${com.sonic.super.fast.ai.data.files.AttachedFiles.UPLOADS_DIR}/${UUID.randomUUID().toString().replace("-", "").take(16)}"
+        val folder = "${com.sonic.`super`.fast.ai.data.files.AttachedFiles.UPLOADS_DIR}/${UUID.randomUUID().toString().replace("-", "").take(16)}"
         val safeName = fileName.replace('/', '_').replace('\u0000', '_').trim().ifBlank { "attachment" }.take(200)
         if (retryId == null) items.value = items.value + ChatAttachment(
             id = id,
@@ -1841,7 +1841,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         val job = viewModelScope.launch {
             var sentTotal = 0L
             var lastPercent = -1
-            val result = com.sonic.super.fast.ai.data.files.FileExplorerApi.upload(
+            val result = com.sonic.`super`.fast.ai.data.files.FileExplorerApi.upload(
                 input = { context.contentResolver.openInputStream(uri) ?: throw java.io.IOException("the file cannot be read") },
                 length = -1,
                 targetPath = "$folder/$safeName"
@@ -1862,12 +1862,12 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             } else if (isActive) {
                 uploadFolders.remove(id)?.let { failedFolder ->
                     viewModelScope.launch(Dispatchers.IO) {
-                        com.sonic.super.fast.ai.data.files.FileExplorerApi.delete(listOf(failedFolder))
+                        com.sonic.`super`.fast.ai.data.files.FileExplorerApi.delete(listOf(failedFolder))
                     }
                 }
-                com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
+                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
                     L.chat.viewModel.couldNotCopyFilenameToThe(fileName, result.error ?: L.chat.viewModel.unknownError),
-                    com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR
+                    com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
                 )
             }
         }
@@ -1882,7 +1882,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
      * Files picked in the app's Files screen: they are already on the agent's machine, so nothing is copied and the
      * agent opens the originals. An image also goes to the model as a shrunk copy, so the model sees it right away.
      */
-    fun addExplorerFiles(entries: List<com.sonic.super.fast.ai.data.files.ExplorerEntry>) {
+    fun addExplorerFiles(entries: List<com.sonic.`super`.fast.ai.data.files.ExplorerEntry>) {
         val files = entries.filter { !it.isDir }
         if (files.isEmpty()) return
         val draft = activeFiles
@@ -1892,14 +1892,14 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 for (e in files) {
                     if (draft.items.value.any { it.reference && it.path == e.path }) continue
-                    val mime = com.sonic.super.fast.ai.data.files.AttachedFiles.mimeOf(e.name)
+                    val mime = com.sonic.`super`.fast.ai.data.files.AttachedFiles.mimeOf(e.name)
                     var att = ChatAttachment(
                         id = newAttachmentId(),
                         name = e.name,
                         path = e.path,
                         size = e.size,
                         mimeType = mime,
-                        url = com.sonic.super.fast.ai.data.files.FileExplorerApi.rawUrl(e.path),
+                        url = com.sonic.`super`.fast.ai.data.files.FileExplorerApi.rawUrl(e.path),
                         reference = true
                     )
                     if (mime.startsWith("image/")) {
@@ -1925,15 +1925,15 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /** The shrunk copy of an image on the bridge machine: read in place when this phone can, else downloaded (streamed) first. */
-    private suspend fun shrinkBridgeImage(e: com.sonic.super.fast.ai.data.files.ExplorerEntry, mime: String): com.sonic.super.fast.ai.data.files.ImageShrinker.Shrunk? =
+    private suspend fun shrinkBridgeImage(e: com.sonic.`super`.fast.ai.data.files.ExplorerEntry, mime: String): com.sonic.`super`.fast.ai.data.files.ImageShrinker.Shrunk? =
         withContext(Dispatchers.IO) {
-            val api = com.sonic.super.fast.ai.data.files.FileExplorerApi
-            if (api.isLocallyReadable(e.path)) return@withContext com.sonic.super.fast.ai.data.files.ImageShrinker.fromFile(java.io.File(e.path), mime)
+            val api = com.sonic.`super`.fast.ai.data.files.FileExplorerApi
+            if (api.isLocallyReadable(e.path)) return@withContext com.sonic.`super`.fast.ai.data.files.ImageShrinker.fromFile(java.io.File(e.path), mime)
             if (e.size > MAX_IMAGE_DOWNLOAD_BYTES) return@withContext null
             val dir = java.io.File(getApplication<Application>().cacheDir, "attach-images").apply { mkdirs() }
             val tmp = java.io.File(dir, UUID.randomUUID().toString())
             try {
-                if (!api.download(e.path, tmp).ok) null else com.sonic.super.fast.ai.data.files.ImageShrinker.fromFile(tmp, mime)
+                if (!api.download(e.path, tmp).ok) null else com.sonic.`super`.fast.ai.data.files.ImageShrinker.fromFile(tmp, mime)
             } finally {
                 tmp.delete()
             }
@@ -1941,14 +1941,14 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Editing a sent message puts its files back as chips. */
     private fun restoreAttachedFiles(raw: String) {
-        val refs = com.sonic.super.fast.ai.data.files.AttachedFiles.parse(raw)
+        val refs = com.sonic.`super`.fast.ai.data.files.AttachedFiles.parse(raw)
         if (refs.isEmpty()) return
-        addExplorerFiles(refs.map { com.sonic.super.fast.ai.data.files.ExplorerEntry(name = it.path.trimEnd('/').substringAfterLast('/'), path = it.path, isDir = false, size = it.size) })
+        addExplorerFiles(refs.map { com.sonic.`super`.fast.ai.data.files.ExplorerEntry(name = it.path.trimEnd('/').substringAfterLast('/'), path = it.path, isDir = false, size = it.size) })
     }
 
     /** The text of a sent message as the user typed it (no hidden instructions, no file list). */
     private fun editableText(raw: String): String =
-        PromptExpansion.collapse(com.sonic.super.fast.ai.data.files.AttachedFiles.extract(raw, "edit").first)
+        PromptExpansion.collapse(com.sonic.`super`.fast.ai.data.files.AttachedFiles.extract(raw, "edit").first)
 
     fun addProjectFileAttachment(filePath: String, fileName: String) {
         viewModelScope.launch {
@@ -1961,7 +1961,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                 android.util.Base64.encodeToString(file.readBytes(), android.util.Base64.NO_WRAP)
             } else ""
 
-            val att = com.sonic.super.fast.ai.domain.model.ChatAttachment(
+            val att = com.sonic.`super`.fast.ai.domain.model.ChatAttachment(
                 id = "att_${System.currentTimeMillis()}_${(0..999).random()}",
                 name = fileName,
                 path = filePath,
@@ -1996,7 +1996,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         job?.cancel()
         if (target.reference) {
             val folder = uploadFolders.remove(target.id) ?: return
-            val delete: () -> Unit = { viewModelScope.launch(Dispatchers.IO) { com.sonic.super.fast.ai.data.files.FileExplorerApi.delete(listOf(folder)) } }
+            val delete: () -> Unit = { viewModelScope.launch(Dispatchers.IO) { com.sonic.`super`.fast.ai.data.files.FileExplorerApi.delete(listOf(folder)) } }
             // a running copy is removed once it has stopped (the bridge drops the partial file itself)
             if (job != null) job.invokeOnCompletion { delete() } else delete()
             return
@@ -2012,7 +2012,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     val isDevModeEnabled: StateFlow<Boolean> = _isDevModeEnabled.asStateFlow()
 
     private val _terminatedToolDialog = store.terminatedToolDialog
-    val terminatedToolDialog: StateFlow<Pair<com.sonic.super.fast.ai.domain.model.ToolCall, String>?> = _terminatedToolDialog.asStateFlow()
+    val terminatedToolDialog: StateFlow<Pair<com.sonic.`super`.fast.ai.domain.model.ToolCall, String>?> = _terminatedToolDialog.asStateFlow()
 
     fun dismissTerminatedToolDialog() {
         _terminatedToolDialog.value = null
@@ -2136,7 +2136,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    /** Fold runs of agent steps into pills: see [com.sonic.super.fast.ai.ui.chat.StepGroups]. */
+    /** Fold runs of agent steps into pills: see [com.sonic.`super`.fast.ai.ui.chat.StepGroups]. */
     val groupAgentSteps: StateFlow<Boolean> = authPrefs.groupAgentSteps
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), authPrefs.getGroupAgentStepsSync())
 
@@ -2221,7 +2221,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     fun forwardLoginCallback(browserUrl: String, callbackUrl: String, onResult: (Result<String>) -> Unit) {
         if (pendingLoginUrl.value != browserUrl) return
         viewModelScope.launch {
-            val result = com.sonic.super.fast.ai.data.remote.AgyBridgeService.instance.forwardLoginCallback(callbackUrl)
+            val result = com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.forwardLoginCallback(callbackUrl)
             if (pendingLoginUrl.value != browserUrl) return@launch
             if (result.isSuccess) agyBackend.onLoginCallbackForwarded()
             onResult(result)
@@ -2266,7 +2266,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Settings → Appearance → App text size; the caller restarts the activity right after (AppFontScale.restart). */
     fun setAppFontScale(scale: Float) {
-        val v = scale.coerceIn(com.sonic.super.fast.ai.theme.AppFontScale.MIN, com.sonic.super.fast.ai.theme.AppFontScale.MAX)
+        val v = scale.coerceIn(com.sonic.`super`.fast.ai.theme.AppFontScale.MIN, com.sonic.`super`.fast.ai.theme.AppFontScale.MAX)
         authPrefs.saveAppFontScaleSync(v)
         viewModelScope.launch {
             authPrefs.saveAppFontScale(v)
@@ -2338,7 +2338,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun setThinkingPreference(pref: com.sonic.super.fast.ai.domain.model.ThinkingPreference) {
+    fun setThinkingPreference(pref: com.sonic.`super`.fast.ai.domain.model.ThinkingPreference) {
         _thinkingPreference.value = pref
     }
 
@@ -2388,22 +2388,22 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     /** A fresh snapshot from the selected backend. Combined UI flows may still describe the previous chat. */
     private fun queueTarget(): QueueTarget? {
         val c = store.currentConversation.value ?: return null
-        if (c.readOnly || c.agent !in enabledAgents.value || com.sonic.super.fast.ai.data.agent.HiddenChats.isQuiet(c.id) ||
-            com.sonic.super.fast.ai.data.jarvis.JarvisController.isJarvisTarget(c.id) ||
-            com.sonic.super.fast.ai.data.teams.TeamCore.memberOfListedChat(c.id) != null) return null
+        if (c.readOnly || c.agent !in enabledAgents.value || com.sonic.`super`.fast.ai.data.agent.HiddenChats.isQuiet(c.id) ||
+            com.sonic.`super`.fast.ai.data.jarvis.JarvisController.isJarvisTarget(c.id) ||
+            com.sonic.`super`.fast.ai.data.teams.TeamCore.memberOfListedChat(c.id) != null) return null
         val backend = backendOf(c.agent)
         val turn = backend.queueTurn.value?.takeIf { it.chat == c.id }
         val available = when (c.agent) {
             AgentKind.AGY -> systemConnectionState.value.canSend && !agyBackend.isReconnecting.value && !agyBackend.readFailed.value
             AgentKind.CLAUDE -> claudeAccount.state.value.withCustomModels(
-                com.sonic.super.fast.ai.data.agent.claude.ClaudeChatBackend.providerOf(claudeBackend.selectedModelId.value).isNotBlank()
-            ) == com.sonic.super.fast.ai.data.agent.claude.ClaudeStatus.READY
+                com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend.providerOf(claudeBackend.selectedModelId.value).isNotBlank()
+            ) == com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus.READY
             AgentKind.CODEX -> codexBackend.state.value.withCustomModels(
-                com.sonic.super.fast.ai.data.agent.codex.codexProviderOf(codexBackend.selectedModelId.value).isNotBlank()
-            ) == com.sonic.super.fast.ai.data.agent.codex.CodexState.READY
-            AgentKind.OPENCODE -> openCodeBackend.state.value == com.sonic.super.fast.ai.data.agent.opencode.OpenCodeState.READY
-            AgentKind.DSH -> dshBackend.state.value == com.sonic.super.fast.ai.data.agent.dsh.DshState.READY
-            AgentKind.LOCAL -> localBackend.state.value == com.sonic.super.fast.ai.data.agent.local.LocalState.READY &&
+                com.sonic.`super`.fast.ai.data.agent.codex.codexProviderOf(codexBackend.selectedModelId.value).isNotBlank()
+            ) == com.sonic.`super`.fast.ai.data.agent.codex.CodexState.READY
+            AgentKind.OPENCODE -> openCodeBackend.state.value == com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeState.READY
+            AgentKind.DSH -> dshBackend.state.value == com.sonic.`super`.fast.ai.data.agent.dsh.DshState.READY
+            AgentKind.LOCAL -> localBackend.state.value == com.sonic.`super`.fast.ai.data.agent.local.LocalState.READY &&
                 (!localBackend.engineBusy.value || turn != null)
         }
         val waiting = when (c.agent) {
@@ -2446,7 +2446,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             backendOf(key.agent).interruptForQueue(turn, message)
         },
         storageError = {
-            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.queue.storageError, com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR)
+            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.queue.storageError, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR)
         }
     )
 
@@ -2502,7 +2502,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         // the "/" menus follow skill and plugin changes (Settings → each agent's Skills and Plugins pages)
         claudeConfig.onPluginsChanged = { claudeBackend.refreshInfo(force = true) }
         viewModelScope.launch {
-            com.sonic.super.fast.ai.data.skills.AgentSkillsClient.changes.collect { agent ->
+            com.sonic.`super`.fast.ai.data.skills.AgentSkillsClient.changes.collect { agent ->
                 when (agent) {
                     AgentKind.CLAUDE -> {
                         claudeBackend.refreshInfo(force = true)
@@ -2510,7 +2510,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                         claudeConfig.loadSettings()
                     }
                     AgentKind.CODEX -> codexBackend.refreshSkills()
-                    AgentKind.AGY -> com.sonic.super.fast.ai.data.remote.SlashCommandsCache.refresh()
+                    AgentKind.AGY -> com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.refresh()
                     AgentKind.OPENCODE -> openCodeBackend.refreshSlashCommands()
                     AgentKind.LOCAL -> {}
                     AgentKind.DSH -> dshBackend.refreshSkills()
@@ -2518,7 +2518,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
         claudeConfig.onCliChanged = { action, deleteData ->
-            com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.ensureClaudeWrapper(getApplication())
+            com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.ensureClaudeWrapper(getApplication())
             claudeAccount.refreshStatus()
             if (action != "uninstall") {
                 claudeBackend.refreshInfo(force = true)
@@ -2552,7 +2552,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         }
         // models and slash commands could not load before Claude was reachable and signed in
         viewModelScope.launch {
-            claudeAccount.state.map { it == com.sonic.super.fast.ai.data.agent.claude.ClaudeStatus.READY }.distinctUntilChanged().filter { it }
+            claudeAccount.state.map { it == com.sonic.`super`.fast.ai.data.agent.claude.ClaudeStatus.READY }.distinctUntilChanged().filter { it }
                 .collect { claudeBackend.refreshInfo(force = false) }
         }
 
@@ -2607,7 +2607,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         AgentKind.LOCAL -> loadLocalMessages(chat.id)
         AgentKind.AGY -> {
             val steps = agyHubClient.getCascadeTrajectorySteps(chat.id).getOrThrow()
-            com.sonic.super.fast.ai.domain.chat.TrajectoryEngine().ingestStepsDirect(steps, chat.id)
+            com.sonic.`super`.fast.ai.domain.chat.TrajectoryEngine().ingestStepsDirect(steps, chat.id)
         }
     }
 
@@ -2746,7 +2746,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         val ready = withTimeoutOrNull(180_000) { systemConnectionState.first { it.isReady } } != null
         if (!ready) {
             withContext(Dispatchers.Main) {
-                com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.antigravityHasNotStartedYetThe, com.sonic.super.fast.ai.ui.components.ChatToastType.INFO)
+                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.antigravityHasNotStartedYetThe, com.sonic.`super`.fast.ai.ui.components.ChatToastType.INFO)
             }
             return
         }
@@ -2796,12 +2796,12 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                 val content = context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
                 _incomingMarkdownPreview.value = resolvedName to content
                 withContext(Dispatchers.Main) {
-                    com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.openedResolvedname(resolvedName), com.sonic.super.fast.ai.ui.components.ChatToastType.SUCCESS)
+                    com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.openedResolvedname(resolvedName), com.sonic.`super`.fast.ai.ui.components.ChatToastType.SUCCESS)
                 }
             } catch (e: Exception) {
                 Log.e("ChatViewModel", "Failed to load markdown from URI $uri: ${e.message}", e)
                 withContext(Dispatchers.Main) {
-                    com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.failedToLoadMarkdownFile, com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR)
+                    com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.failedToLoadMarkdownFile, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR)
                 }
             }
         }
@@ -2827,7 +2827,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                 val resolvedPath = if (uri.scheme == "file") uri.path ?: resolvedName else uri.toString()
                 val content = context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
 
-                com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.openOrSelectTab(
+                com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.openOrSelectTab(
                     path = resolvedPath,
                     name = resolvedName,
                     content = content,
@@ -2835,12 +2835,12 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                 )
                 requestViewMode("IDE")
                 withContext(Dispatchers.Main) {
-                    com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.openedResolvednameInIde(resolvedName), com.sonic.super.fast.ai.ui.components.ChatToastType.SUCCESS)
+                    com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.openedResolvednameInIde(resolvedName), com.sonic.`super`.fast.ai.ui.components.ChatToastType.SUCCESS)
                 }
             } catch (e: Exception) {
                 Log.e("ChatViewModel", "Failed to open file in IDE from URI $uri: ${e.message}", e)
                 withContext(Dispatchers.Main) {
-                    com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.failedToOpenFileInIde, com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR)
+                    com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.chat.viewModel.failedToOpenFileInIde, com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR)
                 }
             }
         }

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import android.Manifest
 import android.media.MediaRecorder
@@ -62,20 +62,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
-import com.sonic.super.fast.ai.data.agent.queue.canSteerMessage
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.ModelFamily
-import com.sonic.super.fast.ai.domain.model.ModelQuota
-import com.sonic.super.fast.ai.domain.model.ThinkingPreference
-import com.sonic.super.fast.ai.theme.*
+import com.sonic.`super`.fast.ai.data.agent.queue.canSteerMessage
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.ModelFamily
+import com.sonic.`super`.fast.ai.domain.model.ModelQuota
+import com.sonic.`super`.fast.ai.domain.model.ThinkingPreference
+import com.sonic.`super`.fast.ai.theme.*
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.UUID
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Elegant 4-bar audio waveform icon matching Claude's signature voice mode button.
@@ -116,7 +116,7 @@ fun LiveAudioWaveform(
     amplitudes: List<Float>,
     isPaused: Boolean,
     modifier: Modifier = Modifier,
-    barColor: Color = com.sonic.super.fast.ai.theme.AppColors.danger
+    barColor: Color = com.sonic.`super`.fast.ai.theme.AppColors.danger
 ) {
     Canvas(modifier = modifier) {
         val count = amplitudes.size.coerceAtLeast(1)
@@ -161,7 +161,7 @@ private fun Modifier.pastedFilesReceiver(onUris: (List<Uri>) -> Unit): Modifier 
 @Composable
 fun ChatInputBar(
     selectedModel: AiModel,
-    agent: com.sonic.super.fast.ai.domain.model.AgentKind,
+    agent: com.sonic.`super`.fast.ai.domain.model.AgentKind,
     quota: ModelQuota?,
     thinkingPreference: ThinkingPreference,
     /** The typed text; the keyboard edits it directly, so typing never waits on the screen redrawing. */
@@ -188,7 +188,7 @@ fun ChatInputBar(
     onPasteUris: ((List<Uri>) -> Unit)? = null,
     onTranscribeAudioFile: ((File, onDone: (String) -> Unit, onError: (String) -> Unit) -> Unit)? = null,
     isTranscribingAudio: Boolean = false,
-    speechManager: com.sonic.super.fast.ai.data.audio.SpeechTranscriber? = null,
+    speechManager: com.sonic.`super`.fast.ai.data.audio.SpeechTranscriber? = null,
     cascadeId: String = "",
     isOnline: Boolean = true,
     isAuth: Boolean = true,
@@ -207,8 +207,8 @@ fun ChatInputBar(
     voiceNotesEnabled: Boolean = true,
     focusRequester: FocusRequester = remember { FocusRequester() },
     /** Messages sent while the agent was working, waiting to be delivered (card above the box). */
-    messageQueue: com.sonic.super.fast.ai.data.agent.queue.MessageQueueManager? = null,
-    queuedMessages: List<com.sonic.super.fast.ai.domain.model.QueuedMessage> = emptyList(),
+    messageQueue: com.sonic.`super`.fast.ai.data.agent.queue.MessageQueueManager? = null,
+    queuedMessages: List<com.sonic.`super`.fast.ai.domain.model.QueuedMessage> = emptyList(),
     onSendQueuedNow: (String) -> Unit = {},
     onDeleteQueued: (String) -> Unit = {},
     /** Antigravity chats: start a live voice call with the agent (null = no call button). */

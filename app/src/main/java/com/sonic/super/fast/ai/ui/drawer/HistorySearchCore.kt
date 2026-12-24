@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.drawer
+package com.sonic.`super`.fast.ai.ui.drawer
 
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.Conversation
 
 /** Short single-line snippet around the first case-insensitive hit for [query]. */
 internal fun messageMatch(text: String, query: String): String? {

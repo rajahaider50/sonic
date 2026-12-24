@@ -1,18 +1,18 @@
-package com.sonic.super.fast.ai.ui.onboarding
+package com.sonic.`super`.fast.ai.ui.onboarding
 
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.preferences.TerminalLauncherManager
-import com.sonic.super.fast.ai.data.updater.AppUpdateInfo
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.EtaSurface
-import com.sonic.super.fast.ai.theme.LocalChatScheme
-import com.sonic.super.fast.ai.theme.ModernUi
-import com.sonic.super.fast.ai.ui.components.capturePage
-import com.sonic.super.fast.ai.ui.components.hiddenWhileOffscreen
-import com.sonic.super.fast.ai.ui.components.rememberPane
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.ui.components.PermissionUtils
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.preferences.TerminalLauncherManager
+import com.sonic.`super`.fast.ai.data.updater.AppUpdateInfo
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.EtaSurface
+import com.sonic.`super`.fast.ai.theme.LocalChatScheme
+import com.sonic.`super`.fast.ai.theme.ModernUi
+import com.sonic.`super`.fast.ai.ui.components.capturePage
+import com.sonic.`super`.fast.ai.ui.components.hiddenWhileOffscreen
+import com.sonic.`super`.fast.ai.ui.components.rememberPane
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.ui.components.PermissionUtils
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -194,8 +194,8 @@ fun OnboardingHost(
 
                             SetupStep.PERMISSIONS -> PermissionsStep {
                                 // as when the old permissions screen closed: the background service may run now
-                                com.sonic.super.fast.ai.data.service.SonicService.start(context, fromForeground = true)
-                                com.sonic.super.fast.ai.data.local.LocalServerManager.autoStartOnAppLaunch(context)
+                                com.sonic.`super`.fast.ai.data.service.SonicService.start(context, fromForeground = true)
+                                com.sonic.`super`.fast.ai.data.local.LocalServerManager.autoStartOnAppLaunch(context)
                                 go(SetupStep.LINUX)
                             }
 

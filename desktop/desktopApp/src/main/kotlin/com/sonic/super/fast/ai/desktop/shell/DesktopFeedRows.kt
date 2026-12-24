@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.desktop.shell
+package com.sonic.`super`.fast.ai.desktop.shell
 
-import com.sonic.super.fast.ai.data.agent.PromptText
-import com.sonic.super.fast.ai.desktop.render.buildMessageContentForMarkdown
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.ui.chat.FeedRow
-import com.sonic.super.fast.ai.ui.chat.FeedWindow
-import com.sonic.super.fast.ai.ui.chat.OLDER_LOADER_KEY
-import com.sonic.super.fast.ai.ui.components.MarkdownBlock
-import com.sonic.super.fast.ai.ui.components.MemoryBlocks
-import com.sonic.super.fast.ai.ui.components.parseMarkdownBlocks
+import com.sonic.`super`.fast.ai.data.agent.PromptText
+import com.sonic.`super`.fast.ai.desktop.render.buildMessageContentForMarkdown
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.ui.chat.FeedRow
+import com.sonic.`super`.fast.ai.ui.chat.FeedWindow
+import com.sonic.`super`.fast.ai.ui.chat.OLDER_LOADER_KEY
+import com.sonic.`super`.fast.ai.ui.components.MarkdownBlock
+import com.sonic.`super`.fast.ai.ui.components.MemoryBlocks
+import com.sonic.`super`.fast.ai.ui.components.parseMarkdownBlocks
 import androidx.compose.runtime.Immutable
 
 private val THOUGHT_BLOCK = Regex("""<!-- thought(?::streaming)? -->[\s\S]*?<!-- /thought -->""")

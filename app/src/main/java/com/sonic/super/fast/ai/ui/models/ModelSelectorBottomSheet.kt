@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.models
+package com.sonic.`super`.fast.ai.ui.models
 
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.BorderStroke
@@ -35,23 +35,23 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.AgyQuotaGroups
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ModelFamily
-import com.sonic.super.fast.ai.domain.model.ModelGroupPrefs
-import com.sonic.super.fast.ai.domain.model.ModelQuota
-import com.sonic.super.fast.ai.domain.model.QuotaWindowUi
-import com.sonic.super.fast.ai.domain.model.QuotaAgent
-import com.sonic.super.fast.ai.domain.model.QuotaGroup
-import com.sonic.super.fast.ai.domain.model.QuotaSummaryResponse
-import com.sonic.super.fast.ai.theme.QuotaAmber
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.theme.QuotaRed
-import com.sonic.super.fast.ai.ui.components.AgyAccent
-import com.sonic.super.fast.ai.ui.components.ClaudeAccent
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AgyQuotaGroups
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ModelFamily
+import com.sonic.`super`.fast.ai.domain.model.ModelGroupPrefs
+import com.sonic.`super`.fast.ai.domain.model.ModelQuota
+import com.sonic.`super`.fast.ai.domain.model.QuotaWindowUi
+import com.sonic.`super`.fast.ai.domain.model.QuotaAgent
+import com.sonic.`super`.fast.ai.domain.model.QuotaGroup
+import com.sonic.`super`.fast.ai.domain.model.QuotaSummaryResponse
+import com.sonic.`super`.fast.ai.theme.QuotaAmber
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.theme.QuotaRed
+import com.sonic.`super`.fast.ai.ui.components.AgyAccent
+import com.sonic.`super`.fast.ai.ui.components.ClaudeAccent
 import kotlin.math.roundToInt
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Group tiers under the base model name and carry the compatible tier on selection. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -67,7 +67,7 @@ fun AgyModelPicker(
     onSelectModel: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val confirmChoice = com.sonic.super.fast.ai.ui.components.rememberChatConfirmation()
+    val confirmChoice = com.sonic.`super`.fast.ai.ui.components.rememberChatConfirmation()
     val context = LocalContext.current
     remember { ModelGroupPrefs.init(context) }
     val overrides by ModelGroupPrefs.overrides(QuotaAgent.AGY).collectAsState()
@@ -113,7 +113,7 @@ fun AgyModelPicker(
         ?: quotaById[selectedModelId]?.let { ModelUsage(current?.baseName ?: L.claude.chatControls.usage, it.pickerWindows()) }
     ModelPickerPanel(
         agent = AgentKind.AGY, search = search,
-        detail = if (com.sonic.super.fast.ai.data.agent.agy.AgyProvider.enabled()) L.agyProvider.active
+        detail = if (com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider.enabled()) L.agyProvider.active
             else if (availableModels.isNotEmpty()) L.models.quotaGroupUi.countModels(families.size) else L.models.modelSelectorBottom.noModelsLoaded,
         refreshing = isRefreshing,
         onRefresh = onRefresh
@@ -162,7 +162,7 @@ private fun agyGroupColor(g: QuotaGroup): Color = when {
 private fun NoModelsCard() {
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = com.sonic.super.fast.ai.theme.AppColors.card,
+        color = com.sonic.`super`.fast.ai.theme.AppColors.card,
         modifier = Modifier.fillMaxWidth().padding(top = 14.dp)
     ) {
         Column(Modifier.padding(18.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {

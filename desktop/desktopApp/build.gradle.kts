@@ -1,4 +1,4 @@
-import com.sonic.super.fast.ai.build.bridgeVersion
+import com.sonic.`super`.fast.ai.build.bridgeVersion
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 
 plugins {

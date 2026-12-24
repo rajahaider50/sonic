@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.data.agent
+package com.sonic.`super`.fast.ai.data.agent
 
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeChatBackend
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeControlRequest
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeControlRequestBody
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeJson
-import com.sonic.super.fast.ai.data.agent.codex.CodexChatBackend
-import com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend
-import com.sonic.super.fast.ai.data.agent.dsh.DshTranscript
-import com.sonic.super.fast.ai.data.agent.dsh.DshTranscript.ModelSelection
-import com.sonic.super.fast.ai.data.agent.dsh.DshTranscriptPage
-import com.sonic.super.fast.ai.data.agent.opencode.OpenCodeChatBackend
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeControlRequest
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeControlRequestBody
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeJson
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend
+import com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend
+import com.sonic.`super`.fast.ai.data.agent.dsh.DshTranscript
+import com.sonic.`super`.fast.ai.data.agent.dsh.DshTranscript.ModelSelection
+import com.sonic.`super`.fast.ai.data.agent.dsh.DshTranscriptPage
+import com.sonic.`super`.fast.ai.data.agent.opencode.OpenCodeChatBackend
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull

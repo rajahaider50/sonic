@@ -1,16 +1,16 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.data.agent.AgentPreferences
-import com.sonic.super.fast.ai.data.local.ChatBackups
-import com.sonic.super.fast.ai.data.local.ChatBackups.Agent
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.local.StoragePaths
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.data.agent.AgentPreferences
+import com.sonic.`super`.fast.ai.data.local.ChatBackups
+import com.sonic.`super`.fast.ai.data.local.ChatBackups.Agent
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.local.StoragePaths
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
 import android.net.Uri
 import android.util.Log
-import com.sonic.super.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement

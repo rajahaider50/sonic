@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.data.remote.core.hubws
+package com.sonic.`super`.fast.ai.data.remote.core.hubws
 
-import com.sonic.super.fast.ai.data.remote.core.AgyOkHttpClient
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorManager
-import com.sonic.super.fast.ai.data.remote.inspector.NetworkLogEntry
+import com.sonic.`super`.fast.ai.data.remote.core.AgyOkHttpClient
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager
+import com.sonic.`super`.fast.ai.data.remote.inspector.NetworkLogEntry
 import com.squareup.wire.GrpcStatus
 import android.content.Context
 import android.content.SharedPreferences

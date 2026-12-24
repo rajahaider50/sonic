@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.components.pet
+package com.sonic.`super`.fast.ai.ui.components.pet
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Every pet. [id] is what Settings saves; [emoji] follows its name in "I'm …!", [treatEmoji] is on the menu's Treat chip. */
 enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, val specialEmoji: String) {

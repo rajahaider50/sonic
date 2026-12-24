@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.browser.mcp
+package com.sonic.`super`.fast.ai.ui.browser.mcp
 
 import android.view.KeyEvent
 

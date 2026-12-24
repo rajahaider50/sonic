@@ -1,17 +1,17 @@
-package com.sonic.super.fast.ai.domain.chat
+package com.sonic.`super`.fast.ai.domain.chat
 
-import com.sonic.super.fast.ai.data.media.InlineMediaCache
-import com.sonic.super.fast.ai.domain.model.ApiCallUsage
-import com.sonic.super.fast.ai.domain.model.ArtifactSnapshot
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.ChoiceQuestionnaire
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.ChatTurn
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.TokenUsage
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.domain.model.ToolType
-import com.sonic.super.fast.ai.domain.model.TurnBlock
+import com.sonic.`super`.fast.ai.data.media.InlineMediaCache
+import com.sonic.`super`.fast.ai.domain.model.ApiCallUsage
+import com.sonic.`super`.fast.ai.domain.model.ArtifactSnapshot
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.ChoiceQuestionnaire
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.ChatTurn
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.TokenUsage
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.domain.model.TurnBlock
 import exa.language_server_pb.AgentMessage
 import exa.language_server_pb.AgentStateUpdate
 import exa.language_server_pb.CascadeRunStatus
@@ -31,7 +31,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Deterministic State Engine for AGY Hub Conversations.

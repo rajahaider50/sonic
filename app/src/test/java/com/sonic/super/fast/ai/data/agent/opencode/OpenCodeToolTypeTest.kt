@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.agent.opencode
+package com.sonic.`super`.fast.ai.data.agent.opencode
 
-import com.sonic.super.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.domain.model.ToolType
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

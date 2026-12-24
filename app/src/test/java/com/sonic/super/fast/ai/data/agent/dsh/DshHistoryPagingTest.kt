@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.agent.dsh
+package com.sonic.`super`.fast.ai.data.agent.dsh
 
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put

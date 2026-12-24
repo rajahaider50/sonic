@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.claude
+package com.sonic.`super`.fast.ai.ui.claude
 
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -80,36 +80,36 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeChatBackend
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeFetchRaw
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeModelsMapping
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeRawKey
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeProvider
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeProviderModel
-import com.sonic.super.fast.ai.data.agent.claude.ClaudeProviderTestResult
-import com.sonic.super.fast.ai.data.agent.claude.contextLabel
-import com.sonic.super.fast.ai.data.agent.claude.limitsOf
-import com.sonic.super.fast.ai.data.agent.claude.thinkingLabel
-import com.sonic.super.fast.ai.data.agent.claude.tokenLabel
-import com.sonic.super.fast.ai.theme.QuotaAmber
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.theme.QuotaRed
-import com.sonic.super.fast.ai.ui.components.ClaudeAccent
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.agents.ProviderPart
-import com.sonic.super.fast.ai.ui.settings.agents.ProviderParts
-import com.sonic.super.fast.ai.ui.settings.agents.rememberEditorClose
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeChatBackend
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeFetchRaw
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeModelsMapping
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeRawKey
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeProvider
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeProviderModel
+import com.sonic.`super`.fast.ai.data.agent.claude.ClaudeProviderTestResult
+import com.sonic.`super`.fast.ai.data.agent.claude.contextLabel
+import com.sonic.`super`.fast.ai.data.agent.claude.limitsOf
+import com.sonic.`super`.fast.ai.data.agent.claude.thinkingLabel
+import com.sonic.`super`.fast.ai.data.agent.claude.tokenLabel
+import com.sonic.`super`.fast.ai.theme.QuotaAmber
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.theme.QuotaRed
+import com.sonic.`super`.fast.ai.ui.components.ClaudeAccent
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.agents.ProviderPart
+import com.sonic.`super`.fast.ai.ui.settings.agents.ProviderParts
+import com.sonic.`super`.fast.ai.ui.settings.agents.rememberEditorClose
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
 
 private const val OPENROUTER_BASE_URL = "https://openrouter.ai/api"
 
@@ -171,7 +171,7 @@ fun ProvidersPage(deps: ClaudeSettingsDeps) {
     var restarting by remember { mutableStateOf(false) }
     val testing = remember { mutableStateMapOf<String, Boolean>() }
     val results = remember { mutableStateMapOf<String, ClaudeProviderTestResult>() }
-    if (com.sonic.super.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
+    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) {
         backend.refreshProviders()
         deps.config.loadSettings()
     }
@@ -182,7 +182,7 @@ fun ProvidersPage(deps: ClaudeSettingsDeps) {
         L.claude.providers.openrouterKimiDeepseekZAiTheir,
         fontSize = 11.5.sp, color = muted
     )
-    com.sonic.super.fast.ai.ui.agents.AgentTimeoutCard(
+    com.sonic.`super`.fast.ai.ui.agents.AgentTimeoutCard(
         seconds = deps.config.apiTimeoutSec(claudeSettings),
         presets = listOf(0, 90, 180, 300, 900, 1800),
         zeroLabel = L.agents.timeout.default10Min,
@@ -199,7 +199,7 @@ fun ProvidersPage(deps: ClaudeSettingsDeps) {
         )
     )
     // Claude Code speaks only Anthropic's API: other providers work better in OpenCode
-    val oc = com.sonic.super.fast.ai.ui.components.OpenCodeAccent
+    val oc = com.sonic.`super`.fast.ai.ui.components.OpenCodeAccent
     Surface(shape = RoundedCornerShape(12.dp), color = oc.copy(alpha = 0.08f), border = BorderStroke(1.dp, oc.copy(alpha = 0.35f))) {
         Column(Modifier.padding(12.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(L.claude.providers.thirdPartyModelsWorkBetterIn, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = oc)

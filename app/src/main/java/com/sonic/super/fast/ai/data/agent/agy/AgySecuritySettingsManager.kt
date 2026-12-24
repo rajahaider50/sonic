@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.agent.agy
+package com.sonic.`super`.fast.ai.data.agent.agy
 
 import android.app.Application
 import android.content.Context
@@ -8,14 +8,14 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.AgyHubClient
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ModelQuota
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ModelQuota
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -31,9 +31,9 @@ import kotlinx.serialization.encodeToString
 import android.util.Log
 import org.json.JSONObject
 import java.util.UUID
-import com.sonic.super.fast.ai.data.agent.ChatSessionStore
+import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
 import kotlinx.coroutines.CoroutineScope
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Antigravity global security settings, permission grants and project presets. Moved out of ChatViewModel unchanged. */
 class AgySecuritySettingsManager(
@@ -89,7 +89,7 @@ class AgySecuritySettingsManager(
     fun addGlobalPermissionGrant(action: String, pattern: String, decision: String) {
         backendScope.launch {
             val hubUrl = AuthPreferences.currentHubUrl
-            val cur = _globalSecuritySettings.value ?: com.sonic.super.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
+            val cur = _globalSecuritySettings.value ?: com.sonic.`super`.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
             val curGrants = cur.globalPermissionGrants
 
             val cleanAction = action.trim().lowercase()
@@ -108,7 +108,7 @@ class AgySecuritySettingsManager(
                 else -> newAllow.add(ruleStr)
             }
 
-            val updatedGrants = com.sonic.super.fast.ai.data.remote.AgyHubClient.GlobalPermissionGrants(
+            val updatedGrants = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.GlobalPermissionGrants(
                 allow = newAllow,
                 deny = newDeny,
                 ask = newAsk
@@ -136,7 +136,7 @@ class AgySecuritySettingsManager(
             val newDeny = curGrants.deny.filterNot { it.equals(rawRule, ignoreCase = true) }
             val newAsk = curGrants.ask.filterNot { it.equals(rawRule, ignoreCase = true) }
 
-            val updatedGrants = com.sonic.super.fast.ai.data.remote.AgyHubClient.GlobalPermissionGrants(
+            val updatedGrants = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.GlobalPermissionGrants(
                 allow = newAllow,
                 deny = newDeny,
                 ask = newAsk
@@ -170,7 +170,7 @@ class AgySecuritySettingsManager(
                 "ASK" -> newAsk.add(rawRule)
             }
 
-            val updatedGrants = com.sonic.super.fast.ai.data.remote.AgyHubClient.GlobalPermissionGrants(
+            val updatedGrants = com.sonic.`super`.fast.ai.data.remote.AgyHubClient.GlobalPermissionGrants(
                 allow = newAllow,
                 deny = newDeny,
                 ask = newAsk
@@ -191,7 +191,7 @@ class AgySecuritySettingsManager(
     fun updateGlobalArtifactReviewMode(mode: String) {
         backendScope.launch {
             val hubUrl = AuthPreferences.currentHubUrl
-            val cur = _globalSecuritySettings.value ?: com.sonic.super.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
+            val cur = _globalSecuritySettings.value ?: com.sonic.`super`.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
             _globalSecuritySettings.value = cur.copy(artifactReviewMode = mode)
             agyHubClient.writeGlobalUserSettings(
                 artifactReviewMode = mode,
@@ -206,7 +206,7 @@ class AgySecuritySettingsManager(
     ) {
         backendScope.launch {
             val hubUrl = AuthPreferences.currentHubUrl
-            val cur = _globalSecuritySettings.value ?: com.sonic.super.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
+            val cur = _globalSecuritySettings.value ?: com.sonic.`super`.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
             _globalSecuritySettings.value = cur.copy(
                 autoExecutionPolicy = autoExec,
                 nonWorkspaceFileAccessPolicy = fileAccess
@@ -223,7 +223,7 @@ class AgySecuritySettingsManager(
     fun updateGlobalCustomTerminalPolicy(policy: String) {
         backendScope.launch {
             val hubUrl = AuthPreferences.currentHubUrl
-            val cur = _globalSecuritySettings.value ?: com.sonic.super.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
+            val cur = _globalSecuritySettings.value ?: com.sonic.`super`.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
             _globalSecuritySettings.value = cur.copy(autoExecutionPolicy = policy)
             authPrefs.setCommandAutoExecutionPolicy(policy)
             agyHubClient.writeGlobalUserSettings(
@@ -236,7 +236,7 @@ class AgySecuritySettingsManager(
     fun updateGlobalCustomFileAccessPolicy(policy: String) {
         backendScope.launch {
             val hubUrl = AuthPreferences.currentHubUrl
-            val cur = _globalSecuritySettings.value ?: com.sonic.super.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
+            val cur = _globalSecuritySettings.value ?: com.sonic.`super`.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
             _globalSecuritySettings.value = cur.copy(nonWorkspaceFileAccessPolicy = policy)
             agyHubClient.writeGlobalUserSettings(
                 nonWorkspaceFileAccessPolicy = policy,
@@ -248,7 +248,7 @@ class AgySecuritySettingsManager(
     fun updateGlobalTerminalSandbox(enabled: Boolean) {
         backendScope.launch {
             val hubUrl = AuthPreferences.currentHubUrl
-            val cur = _globalSecuritySettings.value ?: com.sonic.super.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
+            val cur = _globalSecuritySettings.value ?: com.sonic.`super`.fast.ai.data.remote.AgyHubClient.GlobalUserSettings()
             _globalSecuritySettings.value = cur.copy(enableTerminalSandbox = enabled)
             authPrefs.setCommandSandboxEnabled(enabled)
             agyHubClient.writeGlobalUserSettings(
@@ -258,7 +258,7 @@ class AgySecuritySettingsManager(
         }
     }
 
-    fun setProjectInheritGlobal(project: com.sonic.super.fast.ai.data.remote.AgyHubClient.ProjectItem) {
+    fun setProjectInheritGlobal(project: com.sonic.`super`.fast.ai.data.remote.AgyHubClient.ProjectItem) {
         backendScope.launch {
             val hubUrl = AuthPreferences.currentHubUrl
             val res = agyHubClient.updateProjectSettings(
@@ -277,7 +277,7 @@ class AgySecuritySettingsManager(
     }
 
     fun updateProjectPreset(
-        project: com.sonic.super.fast.ai.data.remote.AgyHubClient.ProjectItem,
+        project: com.sonic.`super`.fast.ai.data.remote.AgyHubClient.ProjectItem,
         autoExec: String,
         fileAccess: String,
         artifactReview: String? = null

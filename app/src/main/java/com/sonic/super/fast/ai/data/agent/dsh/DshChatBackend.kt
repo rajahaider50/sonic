@@ -1,33 +1,33 @@
-package com.sonic.super.fast.ai.data.agent.dsh
+package com.sonic.`super`.fast.ai.data.agent.dsh
 
 import android.app.Application
 import android.util.Log
-import com.sonic.super.fast.ai.data.agent.queue.QueueDelivery
-import com.sonic.super.fast.ai.data.agent.queue.PendingMessage
-import com.sonic.super.fast.ai.data.agent.queue.QueueTurn
-import com.sonic.super.fast.ai.data.agent.AgentChatBackend
-import com.sonic.super.fast.ai.data.agent.RunningCommand
-import com.sonic.super.fast.ai.data.agent.RunningCommandKillScope
-import com.sonic.super.fast.ai.data.agent.canStop
-import com.sonic.super.fast.ai.data.agent.ChatSessionStore
-import com.sonic.super.fast.ai.data.agent.claude.isBridgeUnreachable
-import com.sonic.super.fast.ai.data.agent.opencode.a
-import com.sonic.super.fast.ai.data.agent.opencode.bool
-import com.sonic.super.fast.ai.data.agent.opencode.long
-import com.sonic.super.fast.ai.data.agent.opencode.o
-import com.sonic.super.fast.ai.data.agent.opencode.obj
-import com.sonic.super.fast.ai.data.agent.opencode.str
-import com.sonic.super.fast.ai.data.memory.MemoryPageTooLarge
-import com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto
-import com.sonic.super.fast.ai.domain.chat.BridgeEventCursor
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.domain.model.ModelFamily
-import com.sonic.super.fast.ai.domain.model.QueuedMessage
-import com.sonic.super.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.data.agent.queue.QueueDelivery
+import com.sonic.`super`.fast.ai.data.agent.queue.PendingMessage
+import com.sonic.`super`.fast.ai.data.agent.queue.QueueTurn
+import com.sonic.`super`.fast.ai.data.agent.AgentChatBackend
+import com.sonic.`super`.fast.ai.data.agent.RunningCommand
+import com.sonic.`super`.fast.ai.data.agent.RunningCommandKillScope
+import com.sonic.`super`.fast.ai.data.agent.canStop
+import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
+import com.sonic.`super`.fast.ai.data.agent.claude.isBridgeUnreachable
+import com.sonic.`super`.fast.ai.data.agent.opencode.a
+import com.sonic.`super`.fast.ai.data.agent.opencode.bool
+import com.sonic.`super`.fast.ai.data.agent.opencode.long
+import com.sonic.`super`.fast.ai.data.agent.opencode.o
+import com.sonic.`super`.fast.ai.data.agent.opencode.obj
+import com.sonic.`super`.fast.ai.data.agent.opencode.str
+import com.sonic.`super`.fast.ai.data.memory.MemoryPageTooLarge
+import com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto
+import com.sonic.`super`.fast.ai.domain.chat.BridgeEventCursor
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.ModelFamily
+import com.sonic.`super`.fast.ai.domain.model.QueuedMessage
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -48,7 +48,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import java.util.UUID
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Whether DeepSeek Harness can be used, as the chat screen and the settings show it. */
 enum class DshState(private val labelText: () -> String) {
@@ -211,7 +211,7 @@ class DshChatBackend(
 
     private val _slashCommands = MutableStateFlow(BUILTIN_COMMANDS)
     /** dsh's commands and the app's, for the "/" menu of a dsh chat. */
-    val slashCommands: StateFlow<List<com.sonic.super.fast.ai.data.remote.SlashCommandItem>> = _slashCommands.asStateFlow()
+    val slashCommands: StateFlow<List<com.sonic.`super`.fast.ai.data.remote.SlashCommandItem>> = _slashCommands.asStateFlow()
 
     private val _cliJob = MutableStateFlow<DshCliJob?>(null)
     /** The last install / update / remove of dsh started from the app. */
@@ -379,12 +379,12 @@ class DshChatBackend(
     suspend fun refreshStatus(showProgress: Boolean = false) {
         if (showProgress && _state.value != DshState.READY) _state.value = DshState.CHECKING
         var result = client.status()
-        while (result.exceptionOrNull()?.isBridgeUnreachable() == true && com.sonic.super.fast.ai.data.agent.claude.BridgeStartup.isStartingUp()) {
+        while (result.exceptionOrNull()?.isBridgeUnreachable() == true && com.sonic.`super`.fast.ai.data.agent.claude.BridgeStartup.isStartingUp()) {
             if (_state.value != DshState.READY) _state.value = DshState.CHECKING
             delay(2_000)
             result = client.status()
         }
-        if (result.isSuccess) com.sonic.super.fast.ai.data.agent.claude.BridgeStartup.markReached()
+        if (result.isSuccess) com.sonic.`super`.fast.ai.data.agent.claude.BridgeStartup.markReached()
         result
             .onSuccess { st ->
                 _status.value = st
@@ -405,7 +405,7 @@ class DshChatBackend(
             }
     }
 
-    suspend fun uninstallInfo(): Result<com.sonic.super.fast.ai.ui.agents.AgentUninstallInfo> = client.uninstallInfo()
+    suspend fun uninstallInfo(): Result<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo> = client.uninstallInfo()
 
     /** Installs ([action] "install"), updates ("update") or removes ("remove" / "uninstall") dsh on the server and follows the log. */
     fun startCliJob(action: String, deleteData: Boolean = false) {
@@ -479,10 +479,10 @@ class DshChatBackend(
     fun refreshSkills() {
         if (skillsJob?.isActive == true) return
         skillsJob = backendScope.launch {
-            val list = com.sonic.super.fast.ai.data.skills.AgentSkillsClient.list(AgentKind.DSH).getOrNull() ?: return@launch
+            val list = com.sonic.`super`.fast.ai.data.skills.AgentSkillsClient.list(AgentKind.DSH).getOrNull() ?: return@launch
             _slashCommands.value = BUILTIN_COMMANDS + list.skills.filter { it.enabled && it.kind == "skill" }.map { sk ->
                 val n = sk.name.ifBlank { sk.id }
-                com.sonic.super.fast.ai.data.remote.SlashCommandItem(name = n, command = "/$n", description = sk.description, type = "skill",
+                com.sonic.`super`.fast.ai.data.remote.SlashCommandItem(name = n, command = "/$n", description = sk.description, type = "skill",
                     argumentHint = L.agent.codexChatBackend.whatToDo)
             }
         }
@@ -679,7 +679,7 @@ class DshChatBackend(
     }
 
     private fun conversationOf(s: DshSession): Conversation {
-        val title = com.sonic.super.fast.ai.data.remote.PromptExpansion.cleanTitle(s.title).lines().firstOrNull { it.isNotBlank() }?.trim()
+        val title = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.cleanTitle(s.title).lines().firstOrNull { it.isNotBlank() }?.trim()
             ?.let { if (it.length > 80) it.take(80) + "…" else it }
             // ("New Chat" means a fresh chat to the chat screen: a listed chat whose title was all hidden text is not one)
             ?: if (s.turns > 0) L.agent.dshChatBackend.deepseekHarnessChat else "New Chat"
@@ -808,7 +808,7 @@ class DshChatBackend(
         }
         synchronized(known) { known.add(id) }
         transcript.loadHistory(page, active = id in running)
-        com.sonic.super.fast.ai.ui.chat.ChatPerf.mark("history applied", "has_more=${page.has_more}", id)
+        com.sonic.`super`.fast.ai.ui.chat.ChatPerf.mark("history applied", "has_more=${page.has_more}", id)
         val cached = sessionModels[id]
         val selection = if (cached != null && cached.observedAt > requestedAt) cached.selection
             else transcript.modelSelection(cached?.selection)
@@ -956,7 +956,7 @@ class DshChatBackend(
         val command = commandOf(text)
         if (command != null && _status.value?.running != true) _toasts.tryEmit(L.agent.dshChatBackend.startingFirst)
         val title = if (command == null && (conv.title == "New Chat" || conv.title.isBlank())) {
-            val first = com.sonic.super.fast.ai.data.remote.PromptExpansion.collapse(text.ifBlank { L.agent.dshChatBackend.attachment }).lines().firstOrNull { it.isNotBlank() } ?: L.agent.dshChatBackend.chat
+            val first = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.collapse(text.ifBlank { L.agent.dshChatBackend.attachment }).lines().firstOrNull { it.isNotBlank() } ?: L.agent.dshChatBackend.chat
             first.take(40) + if (first.length > 40) "..." else ""
         } else conv.title
         val updated = conv.copy(title = title, updatedAt = System.currentTimeMillis(), modelId = _selectedModelId.value)
@@ -987,7 +987,7 @@ class DshChatBackend(
 
     /** dsh's own command at the start of [text] ("/compact", "/plan …"), as typed; null when it is not one. */
     private fun commandOf(text: String): String? {
-        val t = com.sonic.super.fast.ai.data.remote.PromptExpansion.collapse(text).trim()
+        val t = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.collapse(text).trim()
         val name = t.substringBefore(' ').substringBefore('\n').lowercase()
         return if (name in DSH_COMMANDS) t else null
     }
@@ -1036,7 +1036,7 @@ class DshChatBackend(
             publishConversations()
         }
         // project checkpoint (when on): the files right before dsh gets the message
-        val checkpoint = if (command == null) com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.beforePrompt(
+        val checkpoint = if (command == null) com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.beforePrompt(
             AgentKind.DSH, id, conv.workspaceUri, clientId, text, delivery?.immediate == true
         ) else null
         if (delivery?.immediate == true && (delivery.result.isCompleted || attachedId != id ||
@@ -1087,7 +1087,7 @@ class DshChatBackend(
             else -> res.str("messageId")?.let { messageId ->
                 transcript.bindLocalPrompt(clientId, messageId)
                 if (checkpoint != null) backendScope.launch {
-                    checkpoint.await()?.let { com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints.bind(conv.workspaceUri, it, messageId) }
+                    checkpoint.await()?.let { com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints.bind(conv.workspaceUri, it, messageId) }
                 }
             }
         }
@@ -1132,10 +1132,10 @@ class DshChatBackend(
     }
 
     private suspend fun attachmentBlock(a: ChatAttachment, project: String, media: MutableList<JsonObject>, notes: MutableList<String>) {
-        val b64 = com.sonic.super.fast.ai.data.media.InlineMediaStore.base64Of(a)
+        val b64 = com.sonic.`super`.fast.ai.data.media.InlineMediaStore.base64Of(a)
         // a file by path is already listed in the message's text; only an image's shrunk copy is sent itself
         if (a.reference && b64.isNullOrBlank()) return
-        val mime = (a.mimeType ?: com.sonic.super.fast.ai.data.files.AttachedFiles.mimeOf(a.name)).orEmpty().lowercase()
+        val mime = (a.mimeType ?: com.sonic.`super`.fast.ai.data.files.AttachedFiles.mimeOf(a.name)).orEmpty().lowercase()
         if (!b64.isNullOrBlank() && (a.isImage || mime.startsWith("image/")) && mime in IMAGE_TYPES) {
             media.add(buildJsonObject { put("type", "image"); put("data", b64); put("mimeType", mime); put("name", a.name) })
             return
@@ -1378,7 +1378,7 @@ class DshChatBackend(
         val list = _messages.value
         val i = list.indexOfFirst { it.id == assistantMessageId }
         if (i < 0) return null
-        val user = list.subList(0, i).lastOrNull { it.role == com.sonic.super.fast.ai.domain.model.MessageRole.USER } ?: return null
+        val user = list.subList(0, i).lastOrNull { it.role == com.sonic.`super`.fast.ai.domain.model.MessageRole.USER } ?: return null
         return transcript.promptText(user.id) ?: user.content
     }
 
@@ -1704,7 +1704,7 @@ class DshChatBackend(
 
     private fun applyTitle(id: String, title: String, force: Boolean = false) {
         if (!force && id in customTitles) return
-        val clean = com.sonic.super.fast.ai.data.remote.PromptExpansion.cleanTitle(title).trim().take(80).ifBlank { return }
+        val clean = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.cleanTitle(title).trim().take(80).ifBlank { return }
         lastServerList = lastServerList.map { if (it.id == id) it.copy(title = clean) else it }
         localConversations[id]?.let { localConversations[id] = it.copy(title = clean) }
         publishConversations()
@@ -1749,7 +1749,7 @@ class DshChatBackend(
         val question = mine.firstOrNull { it.isQuestion && !it.isPlanReview }?.let { q ->
             DshTranscript.Question(q.key, q.params.a("questions").orEmpty().mapNotNull { it.obj() })
         }
-        _messages.value = com.sonic.super.fast.ai.ui.chat.ChatPerf.emit { transcript.toChatMessages(id, awaiting, question) }
+        _messages.value = com.sonic.`super`.fast.ai.ui.chat.ChatPerf.emit { transcript.toChatMessages(id, awaiting, question) }
         _pendingApprovals.value = approvals
         _isStreaming.value = transcript.isTurnActive
         _queueTurn.value = transcript.activeTurnSeq?.takeIf { mine.isEmpty() }?.let { QueueTurn(id, it.toString()) }
@@ -1759,7 +1759,7 @@ class DshChatBackend(
     // ------------------------------------------------------------------ helpers
 
     private fun defaultWorkspaceUri(): String {
-        val path = com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path.orEmpty()
+        val path = com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path.orEmpty()
         return if (path.isBlank()) "" else if (path.startsWith("file://")) path else "file://$path"
     }
 
@@ -1805,14 +1805,14 @@ class DshChatBackend(
 
         /** dsh's commands and the app's in the "/" menu of a dsh chat. */
         val BUILTIN_COMMANDS get() = listOf(
-            com.sonic.super.fast.ai.data.remote.SlashCommandItem("compact", "/compact", L.agent.dshChatBackend.summarizeTheChatSoFarTo, "command"),
-            com.sonic.super.fast.ai.data.remote.SlashCommandItem("plan", "/plan", L.agent.dshChatBackend.planModePlanAndAskFor, "command"),
+            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("compact", "/compact", L.agent.dshChatBackend.summarizeTheChatSoFarTo, "command"),
+            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("plan", "/plan", L.agent.dshChatBackend.planModePlanAndAskFor, "command"),
             // (takes the goal after it: never run on a tap)
-            com.sonic.super.fast.ai.data.remote.SlashCommandItem("goal", "/goal", L.agent.dshChatBackend.setTheChatsGoalDshWorks, "command", argumentHint = L.agent.codexChatBackend.whatToDo),
-            com.sonic.super.fast.ai.data.remote.SlashCommandItem("model", "/model", L.agent.dshChatBackend.pickTheModel, "app"),
-            com.sonic.super.fast.ai.data.remote.SlashCommandItem("settings", "/settings", L.agent.dshChatBackend.providersKeysMcpServersAndPlugins, "app"),
-            com.sonic.super.fast.ai.data.remote.SlashCommandItem("mcp", "/mcp", L.agent.dshChatBackend.mcpServersDeepseekHarnessCanUse, "app"),
-            com.sonic.super.fast.ai.data.remote.SlashCommandItem("new", "/new", L.agent.dshChatBackend.startANewDeepseekHarnessChat, "app")
+            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("goal", "/goal", L.agent.dshChatBackend.setTheChatsGoalDshWorks, "command", argumentHint = L.agent.codexChatBackend.whatToDo),
+            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("model", "/model", L.agent.dshChatBackend.pickTheModel, "app"),
+            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("settings", "/settings", L.agent.dshChatBackend.providersKeysMcpServersAndPlugins, "app"),
+            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("mcp", "/mcp", L.agent.dshChatBackend.mcpServersDeepseekHarnessCanUse, "app"),
+            com.sonic.`super`.fast.ai.data.remote.SlashCommandItem("new", "/new", L.agent.dshChatBackend.startANewDeepseekHarnessChat, "app")
         )
     }
 }

@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
 import androidx.compose.ui.platform.LocalContext
-import com.sonic.super.fast.ai.ui.settings.components.SettingsCardRow
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -249,7 +249,7 @@ internal fun SetupStep(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val holder = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
-    val target = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target
+    val target = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target
     var open by rememberSaveable { mutableStateOf(initiallyOpen) }
     LaunchedEffect(target?.token, reveal) {
         if (reveal || target?.title == title) open = true

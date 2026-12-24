@@ -1,20 +1,20 @@
-package com.sonic.super.fast.ai.ui.teams
+package com.sonic.`super`.fast.ai.ui.teams
 
-import com.sonic.super.fast.ai.ui.components.LocalBottomSpace
-import com.sonic.super.fast.ai.theme.ChatType
-import com.sonic.super.fast.ai.theme.EtaSurface
-import com.sonic.super.fast.ai.theme.LocalChatScheme
-import com.sonic.super.fast.ai.ui.chat.chatDrawingInsets
-import com.sonic.super.fast.ai.ui.components.ChatDropdownMenu
-import com.sonic.super.fast.ai.ui.components.ChatMenuDivider
-import com.sonic.super.fast.ai.ui.components.ChatMenuRow
-import com.sonic.super.fast.ai.ui.components.ChatSymbolButton
-import com.sonic.super.fast.ai.ui.components.ChatWindow
-import com.sonic.super.fast.ai.ui.components.LocalChatPage
-import com.sonic.super.fast.ai.ui.components.chatAnchor
-import com.sonic.super.fast.ai.ui.components.chatAnchorContent
-import com.sonic.super.fast.ai.ui.components.navigationPillGlass
-import com.sonic.super.fast.ai.ui.components.rememberChatAnchor
+import com.sonic.`super`.fast.ai.ui.components.LocalBottomSpace
+import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.`super`.fast.ai.theme.EtaSurface
+import com.sonic.`super`.fast.ai.theme.LocalChatScheme
+import com.sonic.`super`.fast.ai.ui.chat.chatDrawingInsets
+import com.sonic.`super`.fast.ai.ui.components.ChatDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuDivider
+import com.sonic.`super`.fast.ai.ui.components.ChatMenuRow
+import com.sonic.`super`.fast.ai.ui.components.ChatSymbolButton
+import com.sonic.`super`.fast.ai.ui.components.ChatWindow
+import com.sonic.`super`.fast.ai.ui.components.LocalChatPage
+import com.sonic.`super`.fast.ai.ui.components.chatAnchor
+import com.sonic.`super`.fast.ai.ui.components.chatAnchorContent
+import com.sonic.`super`.fast.ai.ui.components.navigationPillGlass
+import com.sonic.`super`.fast.ai.ui.components.rememberChatAnchor
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
@@ -59,9 +59,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import com.sonic.super.fast.ai.ui.navigation.BackBranch
-import com.sonic.super.fast.ai.ui.navigation.ChatTarget
-import com.sonic.super.fast.ai.ui.navigation.WindowVisit
+import com.sonic.`super`.fast.ai.ui.navigation.BackBranch
+import com.sonic.`super`.fast.ai.ui.navigation.ChatTarget
+import com.sonic.`super`.fast.ai.ui.navigation.WindowVisit
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -74,13 +74,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.TeamSession
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.TeamSession
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 
 /** Where the Teams page is (a small stack: back goes one step). */
@@ -93,7 +93,7 @@ sealed interface TeamsRoute {
     data class TaskRoute(val id: String) : TeamsRoute
     data object Routines : TeamsRoute
     /** A team from a template (null) or an imported file, for the user to review. */
-    data class Plan(val imported: com.sonic.super.fast.ai.data.teams.share.TeamPlan?) : TeamsRoute
+    data class Plan(val imported: com.sonic.`super`.fast.ai.data.teams.share.TeamPlan?) : TeamsRoute
 }
 
 internal val TeamsRoute.usesChatSurface: Boolean
@@ -129,7 +129,7 @@ internal fun TeamsScreen(
         }
         return
     }
-    val navigation = com.sonic.super.fast.ai.ui.navigation.LocalWindowNavigation.current
+    val navigation = com.sonic.`super`.fast.ai.ui.navigation.LocalWindowNavigation.current
     val stack = requireNotNull(visit.teamsHistory)
     val step = stack.top
     val visible by rememberUpdatedState(isVisible)
@@ -173,7 +173,7 @@ internal fun TeamsScreen(
                                 vm = vm, onClose = back, onNeeds = { stack.needs = true },
                                 onMember = { push(TeamsRoute.MemberPage(it)) },
                                 onNewMember = { push(TeamsRoute.Edit(null)) },
-                                onSettings = { if (active) navigation.settings(com.sonic.super.fast.ai.ui.settings.SettingsSection.TEAMS) },
+                                onSettings = { if (active) navigation.settings(com.sonic.`super`.fast.ai.ui.settings.SettingsSection.TEAMS) },
                                 onOpenChat = openChat, onNewChat = newChat,
                                 onTeam = { push(TeamsRoute.TeamRoute(it)) }, onChatRoute = { push(TeamsRoute.ChatRoute(it)) },
                                 onTask = { push(TeamsRoute.TaskRoute(it)) }, onRoutines = { push(TeamsRoute.Routines) },
@@ -222,15 +222,15 @@ internal fun TeamsScreen(
 private fun TeamsHome(
     vm: ChatViewModel, onClose: () -> Unit, onNeeds: () -> Unit, onMember: (String) -> Unit, onNewMember: () -> Unit, onSettings: () -> Unit,
     onOpenChat: (TeamSession) -> Unit, onNewChat: (Member) -> Unit, onTeam: (String) -> Unit, onChatRoute: (String) -> Unit,
-    onTask: (String) -> Unit, onRoutines: () -> Unit, onPlan: (com.sonic.super.fast.ai.data.teams.share.TeamPlan?) -> Unit
+    onTask: (String) -> Unit, onRoutines: () -> Unit, onPlan: (com.sonic.`super`.fast.ai.data.teams.share.TeamPlan?) -> Unit
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var exportAll by remember { mutableStateOf(false) }
     // Import a team: the file is only read here; the review page makes nothing until Create
     val importer = rememberFilePickerLauncher(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) runCatching { context.contentResolver.openInputStream(uri)?.use { String(it.readBytes()) } ?: error("empty") }
-            .mapCatching { com.sonic.super.fast.ai.data.teams.share.TeamShare.parse(it).getOrThrow() }
-            .fold({ onPlan(it) }, { com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.teams.screen.couldntReadItError(it.message ?: ""), com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR) })
+            .mapCatching { com.sonic.`super`.fast.ai.data.teams.share.TeamShare.parse(it).getOrThrow() }
+            .fold({ onPlan(it) }, { com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.teams.screen.couldntReadItError(it.message ?: ""), com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR) })
     }
     if (exportAll) ExportDialog(emptyList(), L.teams.screen.everyone) { exportAll = false }
     val members by TeamCore.members.collectAsState()

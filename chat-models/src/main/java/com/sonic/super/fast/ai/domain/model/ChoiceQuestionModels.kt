@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.domain.model
+package com.sonic.`super`.fast.ai.domain.model
 
 import exa.language_server_pb.AskQuestionEntry
 import kotlinx.serialization.Serializable
 import java.util.UUID
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 @Serializable
 data class ChoiceOption(

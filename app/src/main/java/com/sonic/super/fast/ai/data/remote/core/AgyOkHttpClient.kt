@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.remote.core
+package com.sonic.`super`.fast.ai.data.remote.core
 
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 import okhttp3.OkHttpClient
 
 /**
@@ -21,8 +21,8 @@ object AgyOkHttpClient {
 
         val builder = TransportPolicy.hub(hubIsTls, hubIsRemote)
 
-        if (com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled) {
-            builder.addInterceptor(com.sonic.super.fast.ai.data.remote.inspector.NetworkInspectorInterceptor("AGY Daemon (gRPC)"))
+        if (com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorManager.isEnabled) {
+            builder.addInterceptor(com.sonic.`super`.fast.ai.data.remote.inspector.NetworkInspectorInterceptor("AGY Daemon (gRPC)"))
         }
 
         builder.addInterceptor { chain ->
@@ -60,7 +60,7 @@ object AgyOkHttpClient {
         if (token.isBlank()) {
             try {
                 val status = kotlinx.coroutines.runBlocking(kotlinx.coroutines.Dispatchers.IO) {
-                    com.sonic.super.fast.ai.data.remote.AgyBridgeService.instance.fetchServerStatus(AuthPreferences.currentBridgeHttpUrl)
+                    com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.fetchServerStatus(AuthPreferences.currentBridgeHttpUrl)
                 }
                 if (!status?.csrfToken.isNullOrBlank()) {
                     token = status.csrfToken
@@ -71,7 +71,7 @@ object AgyOkHttpClient {
             // App launch: the hub is (nearly) up but its token has not arrived yet. Sending without it is
             // always rejected (the CSRF errors shown at launch), so wait a moment for it instead. Not when
             // the hub is down or failed: then the request fails right away as before.
-            val hubState = com.sonic.super.fast.ai.data.remote.AgyBridgeService.instance.hubStatus.value.status
+            val hubState = com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.hubStatus.value.status
             if (hubState == "starting" || hubState == "online" || hubState == "idle") {
                 token = try {
                     kotlinx.coroutines.runBlocking { AgyCsrfManager.instance.awaitToken(CSRF_WAIT_MS) }

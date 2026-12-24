@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.netcap
+package com.sonic.`super`.fast.ai.ui.netcap
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -28,13 +28,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.netcap.NetApps
-import com.sonic.super.fast.ai.data.netcap.NetFlow
-import com.sonic.super.fast.ai.data.netcap.NetStore
-import com.sonic.super.fast.ai.data.netcap.NetcapApi
-import com.sonic.super.fast.ai.data.netcap.objects
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.data.netcap.NetApps
+import com.sonic.`super`.fast.ai.data.netcap.NetFlow
+import com.sonic.`super`.fast.ai.data.netcap.NetStore
+import com.sonic.`super`.fast.ai.data.netcap.NetcapApi
+import com.sonic.`super`.fast.ai.data.netcap.objects
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.AppColors
 import kotlinx.coroutines.launch
 
 internal enum class DetailTab { OVERVIEW, REQUEST, RESPONSE, MESSAGES }

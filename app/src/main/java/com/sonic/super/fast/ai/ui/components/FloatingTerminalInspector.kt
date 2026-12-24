@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
 import android.widget.Toast
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -32,12 +32,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.ssh.*
-import com.sonic.super.fast.ai.theme.*
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.ssh.*
+import com.sonic.`super`.fast.ai.theme.*
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Floating Dockable Terminal HUD & Multi-Tab Inspector for Termux SSH sessions.
@@ -67,7 +67,7 @@ fun FloatingTerminalInspector(
         Surface(
             onClick = { isInspectorOpen = true },
             shape = RoundedCornerShape(20.dp),
-            color = com.sonic.super.fast.ai.theme.AppColors.editorBg.copy(alpha = 0.94f),
+            color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg.copy(alpha = 0.94f),
             border = androidx.compose.foundation.BorderStroke(
                 1.dp,
                 if (runningCommandsCount > 0) ClaudeTerracotta.copy(alpha = 0.8f) else Color.White.copy(alpha = 0.15f)
@@ -199,7 +199,7 @@ private fun TerminalInspectorDialogContent(
             .fillMaxSize()
             .padding(12.dp),
         shape = RoundedCornerShape(18.dp),
-        color = com.sonic.super.fast.ai.theme.AppColors.editorBg,
+        color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
         tonalElevation = 8.dp,
         border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))
     ) {
@@ -208,7 +208,7 @@ private fun TerminalInspectorDialogContent(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(com.sonic.super.fast.ai.theme.AppColors.editorPanel)
+                    .background(com.sonic.`super`.fast.ai.theme.AppColors.editorPanel)
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -247,7 +247,7 @@ private fun TerminalInspectorDialogContent(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(com.sonic.super.fast.ai.theme.AppColors.editorBg)
+                    .background(com.sonic.`super`.fast.ai.theme.AppColors.editorBg)
                     .horizontalScroll(rememberScrollState())
                     .padding(horizontal = 10.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -262,7 +262,7 @@ private fun TerminalInspectorDialogContent(
                             .padding(end = 6.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .clickable { onSelectTab(tab.id) },
-                        color = if (isSelected) com.sonic.super.fast.ai.theme.AppColors.editorLine else com.sonic.super.fast.ai.theme.AppColors.editorBg,
+                        color = if (isSelected) com.sonic.`super`.fast.ai.theme.AppColors.editorLine else com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
                         shape = RoundedCornerShape(8.dp),
                         border = androidx.compose.foundation.BorderStroke(
                             1.dp,
@@ -316,7 +316,7 @@ private fun TerminalInspectorDialogContent(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
                         .clickable { onCreateTab() },
-                    color = com.sonic.super.fast.ai.theme.AppColors.editorPanel,
+                    color = com.sonic.`super`.fast.ai.theme.AppColors.editorPanel,
                     shape = RoundedCornerShape(8.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))
                 ) {
@@ -339,7 +339,7 @@ private fun TerminalInspectorDialogContent(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(com.sonic.super.fast.ai.theme.AppColors.editorPanel)
+                        .background(com.sonic.`super`.fast.ai.theme.AppColors.editorPanel)
                         .padding(horizontal = 12.dp, vertical = 5.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -381,7 +381,7 @@ private fun TerminalInspectorDialogContent(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .background(com.sonic.super.fast.ai.theme.AppColors.terminalBg)
+                    .background(com.sonic.`super`.fast.ai.theme.AppColors.terminalBg)
                     .padding(8.dp)
             ) {
                 if (activeTab == null || activeTab.commands.isEmpty()) {
@@ -427,7 +427,7 @@ private fun TerminalInspectorDialogContent(
             // Interactive Manual Command Execution Bar
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                color = com.sonic.super.fast.ai.theme.AppColors.editorBg,
+                color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
                 border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.08f))
             ) {
                 Row(
@@ -452,12 +452,12 @@ private fun TerminalInspectorDialogContent(
                         modifier = Modifier.weight(1f),
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = com.sonic.super.fast.ai.theme.AppColors.onTerminal(Color.White),
-                            unfocusedTextColor = com.sonic.super.fast.ai.theme.AppColors.onTerminal(Color.White),
+                            focusedTextColor = com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(Color.White),
+                            unfocusedTextColor = com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(Color.White),
                             focusedBorderColor = ClaudeTerracotta,
-                            unfocusedBorderColor = com.sonic.super.fast.ai.theme.AppColors.onTerminal(Color.White.copy(alpha = 0.15f)),
-                            focusedContainerColor = com.sonic.super.fast.ai.theme.AppColors.terminalBg,
-                            unfocusedContainerColor = com.sonic.super.fast.ai.theme.AppColors.terminalBg
+                            unfocusedBorderColor = com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(Color.White.copy(alpha = 0.15f)),
+                            focusedContainerColor = com.sonic.`super`.fast.ai.theme.AppColors.terminalBg,
+                            unfocusedContainerColor = com.sonic.`super`.fast.ai.theme.AppColors.terminalBg
                         )
                     )
 
@@ -529,7 +529,7 @@ private fun TerminalCommandCard(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(8.dp),
-        color = com.sonic.super.fast.ai.theme.AppColors.editorBg,
+        color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
             when {
@@ -615,7 +615,7 @@ private fun TerminalCommandCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(com.sonic.super.fast.ai.theme.AppColors.terminalBg)
+                    .background(com.sonic.`super`.fast.ai.theme.AppColors.terminalBg)
                     .padding(6.dp)
             ) {
                 if (command.output.isEmpty()) {
@@ -631,7 +631,7 @@ private fun TerminalCommandCard(
                         fontFamily = FontFamily.Monospace,
                         fontSize = 11.sp,
                         lineHeight = 15.sp,
-                        color = com.sonic.super.fast.ai.theme.AppColors.onTerminal(com.sonic.super.fast.ai.theme.AppColors.editorText),
+                        color = com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(com.sonic.`super`.fast.ai.theme.AppColors.editorText),
                         modifier = Modifier
                             .fillMaxWidth()
                             .horizontalScroll(rememberScrollState())

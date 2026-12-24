@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.settings.connections
+package com.sonic.`super`.fast.ai.ui.settings.connections
 
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.i18n.L
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -48,7 +48,7 @@ internal suspend fun probeHub(url: String, edge: Pair<String, String>? = null): 
 
 /** Health + token check of the bridge, using the token typed in the field (even before it is saved). */
 internal suspend fun probeBridge(base: String, token: String, edge: Pair<String, String>? = null): Pair<Boolean, String> = withContext(Dispatchers.IO) {
-    val client = OkHttpClient.Builder().proxySelector(com.sonic.super.fast.ai.data.remote.core.LocalDirectProxySelector)
+    val client = OkHttpClient.Builder().proxySelector(com.sonic.`super`.fast.ai.data.remote.core.LocalDirectProxySelector)
         .followRedirects(false)
         .connectTimeout(10, TimeUnit.SECONDS).readTimeout(10, TimeUnit.SECONDS).callTimeout(15, TimeUnit.SECONDS)
         .build()

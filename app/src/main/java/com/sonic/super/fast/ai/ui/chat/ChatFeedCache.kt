@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
 import androidx.compose.runtime.Immutable
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ToolType
-import com.sonic.super.fast.ai.ui.components.MarkdownBlock
-import com.sonic.super.fast.ai.ui.components.parseMarkdownBlocks
-import com.sonic.super.fast.ai.ui.components.CodeBlockCache
-import com.sonic.super.fast.ai.ui.components.MarkdownTextCache
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.ui.components.MarkdownBlock
+import com.sonic.`super`.fast.ai.ui.components.parseMarkdownBlocks
+import com.sonic.`super`.fast.ai.ui.components.CodeBlockCache
+import com.sonic.`super`.fast.ai.ui.components.MarkdownTextCache
 import java.util.concurrent.ConcurrentHashMap
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 @Immutable
 sealed class ChatFeedItem(override val key: String, override val contentType: String) : FeedRow {
@@ -49,7 +49,7 @@ sealed class ChatFeedItem(override val key: String, override val contentType: St
         val startedAt: Long,
         val durationMs: Long?,
         val live: Boolean,
-        val record: com.sonic.super.fast.ai.data.voice.VoiceChatRecord?
+        val record: com.sonic.`super`.fast.ai.data.voice.VoiceChatRecord?
     ) : ChatFeedItem("voicecall_$id", "VOICE_CALL")
     /**
      * A run of a reply's thinking and tool steps folded into one pill (Settings → Appearance → Agent steps: Group).
@@ -276,11 +276,11 @@ object ChatFeedCache {
                 msgItems.add(ChatFeedItem.Summary(msg))
             }
             MessageRole.USER -> {
-                if (com.sonic.super.fast.ai.data.jarvis.JarvisEvents.isEventMessage(msg.content)) {
+                if (com.sonic.`super`.fast.ai.data.jarvis.JarvisEvents.isEventMessage(msg.content)) {
                     msgItems.add(ChatFeedItem.JarvisEvent(msg))
                 } else {
                     // Show the slash command the user typed, not the instructions it expanded to
-                    val shown = com.sonic.super.fast.ai.data.remote.PromptExpansion.collapse(msg.content)
+                    val shown = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.collapse(msg.content)
                     // (the full text stays along for "View full prompt")
                     msgItems.add(ChatFeedItem.User(if (shown === msg.content) msg else msg.copy(content = shown, sentContent = msg.content)))
                 }
@@ -317,10 +317,10 @@ object ChatFeedCache {
      * The last parse of a reply that is still coming in: the list is often rebuilt while that reply did not change
      * (another state changed), and then its text is not parsed again.
      */
-    private class StreamingParse(val messageId: String, val text: String, val toolCalls: List<com.sonic.super.fast.ai.domain.model.ToolCall>, val blocks: List<MarkdownBlock>)
+    private class StreamingParse(val messageId: String, val text: String, val toolCalls: List<com.sonic.`super`.fast.ai.domain.model.ToolCall>, val blocks: List<MarkdownBlock>)
     @Volatile private var lastStreamingParse: StreamingParse? = null
 
-    private fun parseStreaming(messageId: String, text: String, toolCalls: List<com.sonic.super.fast.ai.domain.model.ToolCall>): List<MarkdownBlock> {
+    private fun parseStreaming(messageId: String, text: String, toolCalls: List<com.sonic.`super`.fast.ai.domain.model.ToolCall>): List<MarkdownBlock> {
         val last = lastStreamingParse
         if (last != null && last.messageId == messageId && last.text == text && last.toolCalls == toolCalls) return last.blocks
         return parseMarkdownBlocks(text, toolCalls, isStreaming = true).also { lastStreamingParse = StreamingParse(messageId, text, toolCalls, it) }

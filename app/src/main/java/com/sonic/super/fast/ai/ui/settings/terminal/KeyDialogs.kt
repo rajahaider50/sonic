@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.ui.settings.terminal
+package com.sonic.`super`.fast.ai.ui.settings.terminal
 
-import com.sonic.super.fast.ai.data.local.TerminalExtraKeys
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.terminalKeySpokenName
-import com.sonic.super.fast.ai.ui.settings.components.SettingsSwitch
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.data.local.TerminalExtraKeys
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.terminalKeySpokenName
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsSwitch
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll

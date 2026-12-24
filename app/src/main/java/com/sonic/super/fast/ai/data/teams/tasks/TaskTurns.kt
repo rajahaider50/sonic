@@ -1,20 +1,20 @@
-package com.sonic.super.fast.ai.data.teams.tasks
+package com.sonic.`super`.fast.ai.data.teams.tasks
 
-import com.sonic.super.fast.ai.data.remote.PromptExpansion
-import com.sonic.super.fast.ai.data.teams.Letter
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.Place
-import com.sonic.super.fast.ai.data.teams.TaskStatus
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.TeamSession
-import com.sonic.super.fast.ai.data.teams.TeamTask
-import com.sonic.super.fast.ai.data.teams.TeamTurns
-import com.sonic.super.fast.ai.data.teams.run.FreshChats
-import com.sonic.super.fast.ai.data.teams.run.TurnNotes
-import com.sonic.super.fast.ai.data.teams.run.TurnRunner
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.data.remote.PromptExpansion
+import com.sonic.`super`.fast.ai.data.teams.Letter
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.Place
+import com.sonic.`super`.fast.ai.data.teams.TaskStatus
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.TeamSession
+import com.sonic.`super`.fast.ai.data.teams.TeamTask
+import com.sonic.`super`.fast.ai.data.teams.TeamTurns
+import com.sonic.`super`.fast.ai.data.teams.run.FreshChats
+import com.sonic.`super`.fast.ai.data.teams.run.TurnNotes
+import com.sonic.`super`.fast.ai.data.teams.run.TurnRunner
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ToolType
 import java.util.UUID
 
 /**
@@ -30,7 +30,7 @@ object TaskTurns {
         if (letters.any { it.kind == "review" } && t.reviewer == m.id) reviewTurn(m, t) else ownerTurn(m, t, letters)
     }
 
-    private suspend fun sessionFor(m: Member, t: TeamTask, work: Boolean): Triple<TeamSession, com.sonic.super.fast.ai.data.teams.engine.EngineSession, Boolean>? {
+    private suspend fun sessionFor(m: Member, t: TeamTask, work: Boolean): Triple<TeamSession, com.sonic.`super`.fast.ai.data.teams.engine.EngineSession, Boolean>? {
         val h = TeamTurns.healthy(m)
         if (!h.ok) return null
         val activeSessions = c.db.sessions(m.id).filter { it.taskId == t.id && it.place == Place.TASK && !it.archived }
@@ -100,7 +100,7 @@ object TaskTurns {
             letters.filter { it.kind != "task" || !first }.map { it.text }.filter { it.isNotBlank() && !it.startsWith("Start task") }
                 .takeIf { it.isNotEmpty() }?.let { appendLine(); appendLine("News:"); it.forEach { n -> appendLine(n) } }
             TurnNotes.sinceLastHere(c.db.lifeSince(m.id, row.lastLifeSeq, 50, exceptSession = row.id))?.let { appendLine(); appendLine(it) }
-            com.sonic.super.fast.ai.data.teams.growth.Growth.feedbackFor(m)?.let { appendLine(); appendLine(it) }
+            com.sonic.`super`.fast.ai.data.teams.growth.Growth.feedbackFor(m)?.let { appendLine(); appendLine(it) }
             appendLine()
             append(if (t.routineId != null) ROUTINE_RULES else TASK_RULES)
         }

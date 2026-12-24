@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.render
+package com.sonic.`super`.fast.ai.data.render
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * The parts of chat rendering that can be turned on: chemistry `\ce{}` (native, always available) and the blocks

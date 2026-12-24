@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.data.agent.opencode
+package com.sonic.`super`.fast.ai.data.agent.opencode
 
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.ChoiceOption
-import com.sonic.super.fast.ai.domain.model.ChoiceQuestion
-import com.sonic.super.fast.ai.domain.model.ChoiceQuestionnaire
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.TokenUsage
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.ChoiceOption
+import com.sonic.`super`.fast.ai.domain.model.ChoiceQuestion
+import com.sonic.`super`.fast.ai.domain.model.ChoiceQuestionnaire
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.TokenUsage
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.domain.model.ToolType
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -20,7 +20,7 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.put
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 val OpenCodeJson = Json { ignoreUnknownKeys = true; explicitNulls = false; encodeDefaults = true; isLenient = true }
 
@@ -60,7 +60,7 @@ class OpenCodeTranscript(var sessionId: String = "") {
         /** What the tool's metadata tells beyond its text (stored and live alike): see [ToolMeta]. */
         var toolMeta: ToolMeta? = null
         /** Pictures in the result (an image read), kept as files. */
-        var toolImages: List<com.sonic.super.fast.ai.domain.model.ChatAttachment> = emptyList()
+        var toolImages: List<com.sonic.`super`.fast.ai.domain.model.ChatAttachment> = emptyList()
         /** A notice about another chat (a subagent's result): its card links there. */
         var linkedSession: String? = null
         /**
@@ -95,7 +95,7 @@ class OpenCodeTranscript(var sessionId: String = "") {
         var text: String = ""
         var attachmentNames: List<String> = emptyList()
         /** Images sent with the prompt, shown as previews (OpenCode keeps their data with the message). */
-        var images: List<com.sonic.super.fast.ai.domain.model.ChatAttachment> = emptyList()
+        var images: List<com.sonic.`super`.fast.ai.domain.model.ChatAttachment> = emptyList()
         // assistant
         val parts = mutableListOf<Part>()
         var model: String? = null
@@ -263,12 +263,12 @@ class OpenCodeTranscript(var sessionId: String = "") {
                     val mime = f.str("mime").orEmpty()
                     val data = f.str("data").orEmpty()
                     if (!mime.startsWith("image/") || data.isBlank()) null
-                    else com.sonic.super.fast.ai.domain.model.ChatAttachment(
+                    else com.sonic.`super`.fast.ai.domain.model.ChatAttachment(
                         id = "${id}_img_$i", name = f.str("name") ?: "image", path = "", isImage = true, mimeType = mime, base64 = data
                     )
                 }
                 // their data is kept as files: the message holds only the paths for the rest of the chat
-                msg.images = com.sonic.super.fast.ai.data.media.InlineMediaStore.stored(images)
+                msg.images = com.sonic.`super`.fast.ai.data.media.InlineMediaStore.stored(images)
                 msg.attachmentNames = files.filter { f -> !(f.str("mime").orEmpty().startsWith("image/") && !f.str("data").isNullOrBlank()) }
                     .mapNotNull { it.str("name") ?: it.str("uri")?.substringAfterLast('/') }
                 messages[id] = msg
@@ -359,7 +359,7 @@ class OpenCodeTranscript(var sessionId: String = "") {
     // ------------------------------------------------------------------ live events
 
     /** The prompt was sent from the app: shown at once (OpenCode confirms it with the same id). */
-    fun addLocalPrompt(id: String, text: String, attachmentNames: List<String>, images: List<com.sonic.super.fast.ai.domain.model.ChatAttachment> = emptyList()) {
+    fun addLocalPrompt(id: String, text: String, attachmentNames: List<String>, images: List<com.sonic.`super`.fast.ai.domain.model.ChatAttachment> = emptyList()) {
         val msg = Msg(id, "user", System.currentTimeMillis())
         msg.text = text
         msg.attachmentNames = attachmentNames
@@ -824,7 +824,7 @@ class OpenCodeTranscript(var sessionId: String = "") {
                     flush()
                     out.add(reuse(m.id, fingerprint(listOf(m))) {
                         // files sent by path are listed in the message's hidden text: shown as cards
-                        val (text, files) = com.sonic.super.fast.ai.data.files.AttachedFiles.extract(m.text, m.id)
+                        val (text, files) = com.sonic.`super`.fast.ai.data.files.AttachedFiles.extract(m.text, m.id)
                         ChatMessage(
                             id = m.id,
                             conversationId = conversationId,
@@ -905,7 +905,7 @@ class OpenCodeTranscript(var sessionId: String = "") {
         // (a set: a long reply has hundreds of calls, and the newest reply is made again on every streaming update)
         val shownToolIds = HashSet<String>()
         var usage = TokenUsage()
-        val calls = ArrayList<com.sonic.super.fast.ai.domain.model.ApiCallUsage>()
+        val calls = ArrayList<com.sonic.`super`.fast.ai.domain.model.ApiCallUsage>()
         var cost = 0.0
         var model: String? = null
         // only the reply after the newest prompt streams: right after a new prompt (before its reply has a step) the
@@ -957,7 +957,7 @@ class OpenCodeTranscript(var sessionId: String = "") {
             cost += step.cost
             // each step with tokens is one API call of the reply
             if (step.inputTokens + step.outputTokens + step.cacheRead > 0) {
-                calls.add(com.sonic.super.fast.ai.domain.model.ApiCallUsage(step.inputTokens.toInt(), (step.outputTokens + step.reasoningTokens).toInt(), step.cacheRead.toInt(), step.cacheWrite.toInt(), cost = step.cost.takeIf { it > 0 }))
+                calls.add(com.sonic.`super`.fast.ai.domain.model.ApiCallUsage(step.inputTokens.toInt(), (step.outputTokens + step.reasoningTokens).toInt(), step.cacheRead.toInt(), step.cacheWrite.toInt(), cost = step.cost.takeIf { it > 0 }))
             }
         }
         if (calls.size > 1) usage = usage.copy(apiCalls = calls)
@@ -1083,7 +1083,7 @@ class OpenCodeTranscript(var sessionId: String = "") {
             name = p.toolName.ifBlank { "tool" },
             toolType = toolTypeFor(p.toolName),
             command = describeTool(p.toolName, p.toolInput) +
-                (if (readFirst != null && partialRead) com.sonic.super.fast.ai.domain.chat.NumberedLines.range(readFirst, p.readLineCount) else ""),
+                (if (readFirst != null && partialRead) com.sonic.`super`.fast.ai.domain.chat.NumberedLines.range(readFirst, p.readLineCount) else ""),
             status = shownStatus,
             output = output,
             exitCode = p.exitCode,
@@ -1231,7 +1231,7 @@ class OpenCodeTranscript(var sessionId: String = "") {
 
         /** A read's numbered text as (first line number, text); null when it is not numbered lines. */
         internal fun readLines(output: String): Pair<Int, String>? =
-            com.sonic.super.fast.ai.domain.chat.NumberedLines.strip(output.replace(READ_HEADER, "").replace(READ_FOOTER, ""))
+            com.sonic.`super`.fast.ai.domain.chat.NumberedLines.strip(output.replace(READ_HEADER, "").replace(READ_FOOTER, ""))
 
         private val SKILL_TAG = Regex("(?s)^\\s*<skill_content[^>]*>\\s*(.*?)\\s*(?:</skill_content>\\s*)?$")
         private val BACKGROUND_SUBAGENT = Regex("^The subagent is working in the background \\(sessionID: ([^)\\s]+)\\)")
@@ -1292,7 +1292,7 @@ class OpenCodeTranscript(var sessionId: String = "") {
             content: JsonArray?,
             idBase: String,
             detailPending: Boolean = false
-        ): List<com.sonic.super.fast.ai.domain.model.ChatAttachment> =
+        ): List<com.sonic.`super`.fast.ai.domain.model.ChatAttachment> =
             content.orEmpty().mapIndexedNotNull { i, c ->
                 val o = c.obj() ?: return@mapIndexedNotNull null
                 if (o.str("type") != "file") return@mapIndexedNotNull null
@@ -1308,17 +1308,17 @@ class OpenCodeTranscript(var sessionId: String = "") {
                     previewOmitted -> if (detailPending) {
                         // The bridge omitted or preview-cut this inline image; keep a lightweight placeholder
                         // (no bytes in RAM) so the collapsed card keeps its picture badge and loads on expand.
-                        com.sonic.super.fast.ai.domain.model.ChatAttachment(id = id, name = name, path = "", isImage = true, mimeType = mime)
+                        com.sonic.`super`.fast.ai.domain.model.ChatAttachment(id = id, name = name, path = "", isImage = true, mimeType = mime)
                     } else null
-                    uri.startsWith("data:") && uri.contains(";base64,") -> com.sonic.super.fast.ai.data.media.InlineMediaStore.stored(
-                        com.sonic.super.fast.ai.domain.model.ChatAttachment(
+                    uri.startsWith("data:") && uri.contains(";base64,") -> com.sonic.`super`.fast.ai.data.media.InlineMediaStore.stored(
+                        com.sonic.`super`.fast.ai.domain.model.ChatAttachment(
                             id = id, name = name, path = "", isImage = true, mimeType = mime, base64 = uri.substringAfter(";base64,")
                         )
                     )
                     uri.startsWith("file://") || uri.startsWith("http://") || uri.startsWith("https://") ->
-                        com.sonic.super.fast.ai.domain.model.ChatAttachment(id = id, name = name, path = "", isImage = true, mimeType = mime, localUri = uri)
+                        com.sonic.`super`.fast.ai.domain.model.ChatAttachment(id = id, name = name, path = "", isImage = true, mimeType = mime, localUri = uri)
                     uri.startsWith("/") ->
-                        com.sonic.super.fast.ai.domain.model.ChatAttachment(id = id, name = name, path = "", isImage = true, mimeType = mime, localUri = "file://$uri")
+                        com.sonic.`super`.fast.ai.domain.model.ChatAttachment(id = id, name = name, path = "", isImage = true, mimeType = mime, localUri = "file://$uri")
                     else -> null
                 }
             }

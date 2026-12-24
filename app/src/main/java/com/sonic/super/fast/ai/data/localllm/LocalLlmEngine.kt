@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.localllm
+package com.sonic.`super`.fast.ai.data.localllm
 
 import android.util.Log
 import com.google.ai.edge.litertlm.Backend

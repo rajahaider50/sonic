@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.claude
+package com.sonic.`super`.fast.ai.ui.claude
 
-import com.sonic.super.fast.ai.ui.components.ChatPickerSheet
+import com.sonic.`super`.fast.ai.ui.components.ChatPickerSheet
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -44,19 +44,19 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.agents.AgentSheetHeader
-import com.sonic.super.fast.ai.ui.components.ClaudeAccent
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.agents.AgentSheetHeader
+import com.sonic.`super`.fast.ai.ui.components.ClaudeAccent
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Color of a permission mode (chip, picker icon). */
 @Composable
 fun permissionModeColor(mode: String): Color = when (mode) {
-    "plan" -> com.sonic.super.fast.ai.theme.AppColors.accentTeal
-    "acceptEdits" -> com.sonic.super.fast.ai.theme.AppColors.success
-    "auto" -> com.sonic.super.fast.ai.theme.AppColors.accentAlt
-    "bypassPermissions" -> com.sonic.super.fast.ai.theme.AppColors.danger
-    "dontAsk" -> com.sonic.super.fast.ai.theme.AppColors.warning
+    "plan" -> com.sonic.`super`.fast.ai.theme.AppColors.accentTeal
+    "acceptEdits" -> com.sonic.`super`.fast.ai.theme.AppColors.success
+    "auto" -> com.sonic.`super`.fast.ai.theme.AppColors.accentAlt
+    "bypassPermissions" -> com.sonic.`super`.fast.ai.theme.AppColors.danger
+    "dontAsk" -> com.sonic.`super`.fast.ai.theme.AppColors.warning
     else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
 }
 
@@ -76,7 +76,7 @@ internal fun ClaudePickerSheet(title: String, detail: String, onDismiss: () -> U
     ChatPickerSheet(
         onDismissRequest = onDismiss,
         // full height while TalkBack is on (half height as before otherwise)
-        sheetState = com.sonic.super.fast.ai.ui.components.rememberSheetStateFullUnderTalkBack()
+        sheetState = com.sonic.`super`.fast.ai.ui.components.rememberSheetStateFullUnderTalkBack()
     ) {
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp).padding(bottom = 22.dp).navigationBarsPadding()
@@ -201,7 +201,7 @@ fun ClaudeEffortSheet(
     color: Color = ClaudeAccent,
     detail: String = L.claude.modeSheets.howMuchWorkClaudePutsInto
 ) {
-    val confirmChoice = com.sonic.super.fast.ai.ui.components.rememberChatConfirmation()
+    val confirmChoice = com.sonic.`super`.fast.ai.ui.components.rememberChatConfirmation()
     ClaudePickerSheet(L.claude.modeSheets.effort, detail, onDismiss, agent = agent) {
         (listOf<String?>(null) + levels).forEachIndexed { index, level ->
             PickerOption(

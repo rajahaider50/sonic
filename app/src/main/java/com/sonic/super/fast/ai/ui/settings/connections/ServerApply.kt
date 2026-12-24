@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.ui.settings.connections
+package com.sonic.`super`.fast.ai.ui.settings.connections
 
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.navigation.*
-import com.sonic.super.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.super.fast.ai.data.pc.PcConnect
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.navigation.*
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.`super`.fast.ai.data.pc.PcConnect
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.FocusRequester
-import com.sonic.super.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
 import android.content.Intent
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -38,13 +38,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.ssh.SshSessionFactory
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.ssh.SshSessionFactory
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 private val LocalInvalid = compositionLocalOf<String?> { null }
 
@@ -216,7 +216,7 @@ internal fun HttpWarning(host: String, cancel: () -> Unit, confirm: () -> Unit) 
     var typed by remember(host) { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = cancel,
-        title = { com.sonic.super.fast.ai.ui.components.FilterObscuredTouches(); Text(L.settings.serversSettings.sendTheBridgeSecretUnencrypted) },
+        title = { com.sonic.`super`.fast.ai.ui.components.FilterObscuredTouches(); Text(L.settings.serversSettings.sendTheBridgeSecretUnencrypted) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(if (tailscale) L.settings.serversSettings.addressIsInTailscalesRangeThe(host) else L.settings.serversSettings.addressIsAPlainHttpAddress(host))

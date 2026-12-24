@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.settings.search
+package com.sonic.`super`.fast.ai.ui.settings.search
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.components.SettingsCardRow
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -105,7 +105,7 @@ internal fun SettingsSearchScreen(
         onOpen(e)
     }
 
-    val talkBackOn = com.sonic.super.fast.ai.ui.components.rememberTalkBackOn()
+    val talkBackOn = com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn()
     val view = LocalView.current
     val waiting = index == null || hits == null || (query.isBlank() && state.recents == null)
     LaunchedEffect(submit, waiting) {
@@ -121,7 +121,7 @@ internal fun SettingsSearchScreen(
         listScope.launch {
             withFrameNanos { }
             focus.requestFocus()
-            if (talkBackOn) com.sonic.super.fast.ai.ui.components.moveTalkBackFocus(view, FIELD_MARK)
+            if (talkBackOn) com.sonic.`super`.fast.ai.ui.components.moveTalkBackFocus(view, FIELD_MARK)
         }
     }
     LaunchedEffect(Unit) {
@@ -137,7 +137,7 @@ internal fun SettingsSearchScreen(
         if (position == null) {
             focus.requestFocus()
             keyboard?.hide()
-            if (talkBackOn) com.sonic.super.fast.ai.ui.components.moveTalkBackFocus(view, FIELD_MARK)
+            if (talkBackOn) com.sonic.`super`.fast.ai.ui.components.moveTalkBackFocus(view, FIELD_MARK)
         } else {
             if (placed != id) {
                 if (state.list.layoutInfo.visibleItemsInfo.none { it.index == position }) state.list.scrollToItem(position)
@@ -150,7 +150,7 @@ internal fun SettingsSearchScreen(
                 return@LaunchedEffect
             }
             returnFocus.requestFocus()
-            if (talkBackOn) com.sonic.super.fast.ai.ui.components.moveTalkBackFocus(view, resultMark(id))
+            if (talkBackOn) com.sonic.`super`.fast.ai.ui.components.moveTalkBackFocus(view, resultMark(id))
         }
         restore = null
         navigation.backToResults = false
@@ -297,7 +297,7 @@ internal fun SettingsSearchScreen(
                 // one card per top page, in the order of each page's best result
                 for ((top, list) in groups) {
                     item(key = "group:${top.name}", contentType = "heading") {
-                        com.sonic.super.fast.ai.ui.settings.components.SettingsGroupLabel(top.title)
+                        com.sonic.`super`.fast.ai.ui.settings.components.SettingsGroupLabel(top.title)
                     }
                     itemsIndexed(list, key = { _, hit -> "result:${hit.entry.id}" },
                         contentType = { _, _ -> "result" }) { i, hit ->

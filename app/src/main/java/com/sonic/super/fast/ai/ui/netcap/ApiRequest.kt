@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.netcap
+package com.sonic.`super`.fast.ai.ui.netcap
 
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.super.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -40,16 +40,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.sonic.super.fast.ai.data.netcap.ApiClient
-import com.sonic.super.fast.ai.data.netcap.ApiDraft
-import com.sonic.super.fast.ai.data.netcap.ApiRow
-import com.sonic.super.fast.ai.data.netcap.NetFlow
-import com.sonic.super.fast.ai.data.netcap.NetcapApi
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
-import com.sonic.super.fast.ai.ui.ide.CodeEditorView
-import com.sonic.super.fast.ai.ui.ide.EditorThemeColors
+import com.sonic.`super`.fast.ai.data.netcap.ApiClient
+import com.sonic.`super`.fast.ai.data.netcap.ApiDraft
+import com.sonic.`super`.fast.ai.data.netcap.ApiRow
+import com.sonic.`super`.fast.ai.data.netcap.NetFlow
+import com.sonic.`super`.fast.ai.data.netcap.NetcapApi
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.ui.ide.CodeEditorView
+import com.sonic.`super`.fast.ai.ui.ide.EditorThemeColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -419,7 +419,7 @@ private suspend fun importPicked(context: android.content.Context, uri: android.
         val name = context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
             if (c.moveToFirst()) c.getString(0) else null
         } ?: "file.bin"
-        val dir = File(com.sonic.super.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context), ".sonic/apis/files").apply { mkdirs() }
+        val dir = File(com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager.getHomeDir(context), ".sonic/apis/files").apply { mkdirs() }
         val dst = File(dir, System.currentTimeMillis().toString(36) + "-" + name.replace(Regex("[^A-Za-z0-9._-]"), "_"))
         context.contentResolver.openInputStream(uri)?.use { input -> dst.outputStream().use { input.copyTo(it) } } ?: return@runCatching null
         dst.absolutePath

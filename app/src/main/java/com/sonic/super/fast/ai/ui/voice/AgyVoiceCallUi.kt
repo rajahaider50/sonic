@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.voice
+package com.sonic.`super`.fast.ai.ui.voice
 
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
@@ -124,18 +124,18 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import com.sonic.super.fast.ai.data.voice.AgyVoice
-import com.sonic.super.fast.ai.data.voice.AgyVoiceCall
-import com.sonic.super.fast.ai.data.voice.AgyVoiceCall.AudioOutput
-import com.sonic.super.fast.ai.data.voice.AgyVoiceCall.Phase
-import com.sonic.super.fast.ai.data.voice.AgyVoicePreferences
+import com.sonic.`super`.fast.ai.data.voice.AgyVoice
+import com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall
+import com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.AudioOutput
+import com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall.Phase
+import com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.sin
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 private fun rgb(v: Int) = Color(0xFF000000.toInt() or v)
 private val CallRed = Color(0xFFE5484D)
@@ -215,7 +215,7 @@ private fun CallContent(
     val showLog = panel == CallPanel.LOG
 
     // a call keeps the screen on; a light tap when the agent picks up and when the call drops
-    com.sonic.super.fast.ai.ui.components.KeepScreenOn(st.active)
+    com.sonic.`super`.fast.ai.ui.components.KeepScreenOn(st.active)
     val haptics = LocalHapticFeedback.current
     var wasLive by remember { mutableStateOf(false) }
     LaunchedEffect(st.phase) {
@@ -699,9 +699,9 @@ private fun VoicePanel(callVoice: String, callLanguage: String, inCall: Boolean,
     var marked by remember(callVoice) { mutableStateOf(callVoice) }
     var markedLanguage by remember(callLanguage) { mutableStateOf(callLanguage) }
     val speed by AgyVoicePreferences.speed.collectAsState()
-    val samplePlaying by com.sonic.super.fast.ai.data.voice.AgyVoicePreview.playing.collectAsState()
-    val sampleLoading by com.sonic.super.fast.ai.data.voice.AgyVoicePreview.loading.collectAsState()
-    DisposableEffect(Unit) { onDispose { com.sonic.super.fast.ai.data.voice.AgyVoicePreview.stop() } }
+    val samplePlaying by com.sonic.`super`.fast.ai.data.voice.AgyVoicePreview.playing.collectAsState()
+    val sampleLoading by com.sonic.`super`.fast.ai.data.voice.AgyVoicePreview.loading.collectAsState()
+    DisposableEffect(Unit) { onDispose { com.sonic.`super`.fast.ai.data.voice.AgyVoicePreview.stop() } }
     Surface(
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
         color = Color(0xFF14161C),
@@ -731,7 +731,7 @@ private fun VoicePanel(callVoice: String, callLanguage: String, inCall: Boolean,
                         Surface(
                             onClick = {
                                 marked = v.name
-                                com.sonic.super.fast.ai.data.voice.AgyVoicePreview.play(context, v.name)
+                                com.sonic.`super`.fast.ai.data.voice.AgyVoicePreview.play(context, v.name)
                             },
                             shape = RoundedCornerShape(14.dp),
                             color = if (on) rgb(v.core).copy(alpha = 0.22f) else Color.White.copy(alpha = 0.05f),
@@ -868,8 +868,8 @@ private fun CallLogPanel(log: List<String>, onClose: () -> Unit) {
                 Text(
                     L.common.copy, color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp, fontWeight = FontWeight.Medium,
                     modifier = Modifier.clip(RoundedCornerShape(50)).clickable(role = Role.Button) {
-                        if (com.sonic.super.fast.ai.data.clipboard.SafeClipboard.copy(context, "Voice call log", "Sonic voice call log\n" + log.joinToString("\n")))
-                            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.voice.agyVoiceCallUi.callLogCopied, com.sonic.super.fast.ai.ui.components.ChatToastType.SUCCESS)
+                        if (com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(context, "Voice call log", "Sonic voice call log\n" + log.joinToString("\n")))
+                            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.voice.agyVoiceCallUi.callLogCopied, com.sonic.`super`.fast.ai.ui.components.ChatToastType.SUCCESS)
                     }.padding(horizontal = 8.dp, vertical = 4.dp)
                 )
             }

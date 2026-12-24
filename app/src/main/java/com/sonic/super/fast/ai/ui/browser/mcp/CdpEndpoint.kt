@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.browser.mcp
+package com.sonic.`super`.fast.ai.ui.browser.mcp
 
-import com.sonic.super.fast.ai.data.rea.ReaWebBridge
+import com.sonic.`super`.fast.ai.data.rea.ReaWebBridge
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.audio.speech
+package com.sonic.`super`.fast.ai.data.audio.speech
 
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertArrayEquals

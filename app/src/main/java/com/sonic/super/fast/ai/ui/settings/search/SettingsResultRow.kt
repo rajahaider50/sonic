@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.settings.search
+package com.sonic.`super`.fast.ai.ui.settings.search
 
-import com.sonic.super.fast.ai.data.jarvis.JarvisMcp
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.talkBackFocusMark
-import com.sonic.super.fast.ai.ui.settings.components.settingsFocusRing
-import com.sonic.super.fast.ai.ui.settings.home.homeSummary
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisMcp
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.talkBackFocusMark
+import com.sonic.`super`.fast.ai.ui.settings.components.settingsFocusRing
+import com.sonic.`super`.fast.ai.ui.settings.home.homeSummary
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons

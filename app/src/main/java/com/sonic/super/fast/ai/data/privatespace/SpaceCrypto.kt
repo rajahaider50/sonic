@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.privatespace
+package com.sonic.`super`.fast.ai.data.privatespace
 
 import android.util.Base64
 import org.bouncycastle.crypto.generators.Argon2BytesGenerator

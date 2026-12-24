@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.dsh
+package com.sonic.`super`.fast.ai.ui.dsh
 
-import com.sonic.super.fast.ai.data.agent.dsh.DshChatBackend
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.agent.dsh.DshChatBackend
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -36,8 +36,8 @@ private object DshReinstallPrompt {
  */
 @Composable
 fun DshReinstallDialog(backend: DshChatBackend) {
-    if (!com.sonic.super.fast.ai.ui.navigation.LocalBranchActive.current) return
-    val window = com.sonic.super.fast.ai.ui.navigation.LocalWindowNavigation.current
+    if (!com.sonic.`super`.fast.ai.ui.navigation.LocalBranchActive.current) return
+    val window = com.sonic.`super`.fast.ai.ui.navigation.LocalWindowNavigation.current
     val status by backend.status.collectAsState()
     val job by backend.cliJob.collectAsState()
     val st = status ?: return

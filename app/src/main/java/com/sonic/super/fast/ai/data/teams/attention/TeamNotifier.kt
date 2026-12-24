@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.teams.attention
+package com.sonic.`super`.fast.ai.data.teams.attention
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -9,16 +9,16 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
 import androidx.core.app.RemoteInput
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.data.attention.AttentionActionReceiver
-import com.sonic.super.fast.ai.data.attention.AttentionHub
-import com.sonic.super.fast.ai.data.homescreen.HomeLinks
-import com.sonic.super.fast.ai.data.teams.ChatKind
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.TeamChat
-import com.sonic.super.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.data.attention.AttentionActionReceiver
+import com.sonic.`super`.fast.ai.data.attention.AttentionHub
+import com.sonic.`super`.fast.ai.data.homescreen.HomeLinks
+import com.sonic.`super`.fast.ai.data.teams.ChatKind
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.TeamChat
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
 import java.util.concurrent.ConcurrentHashMap
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Teams' own notifications (docs/teams/06-notifications.md): only level-2 lines (a member answering the user, the host or
@@ -83,7 +83,7 @@ object TeamNotifier {
         if (TeamCore.member(m.id)?.notify == "off") return
         // the app is open: the chat's dot and the pet show it, never a system notification (06 § Being-there rule)
         if (AttentionHub.appVisible.value) {
-            com.sonic.super.fast.ai.data.attention.AgentNotifier.teamPet(com.sonic.super.fast.ai.data.attention.AgentNotifier.PetCue.DONE, "${m.name}: ${text.take(60)}")
+            com.sonic.`super`.fast.ai.data.attention.AgentNotifier.teamPet(com.sonic.`super`.fast.ai.data.attention.AgentNotifier.PetCue.DONE, "${m.name}: ${text.take(60)}")
             return
         }
         if (isQuiet()) { heldUpdates++; return }
@@ -167,9 +167,9 @@ object TeamNotifier {
     private const val CH_NEEDS = "teams_needs_you"
     private const val ID_NEEDS = 7804
 
-    fun onNeeds(item: com.sonic.super.fast.ai.data.teams.safety.TeamNeeds.Item) {
+    fun onNeeds(item: com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds.Item) {
         val name = item.memberId?.let { TeamCore.member(it)?.name } ?: L.teams.teamNotifier.teams
-        com.sonic.super.fast.ai.data.attention.AgentNotifier.teamPet(com.sonic.super.fast.ai.data.attention.AgentNotifier.PetCue.NEEDS_YOU, L.teams.teamNotifier.nameNeedsYou(name))
+        com.sonic.`super`.fast.ai.data.attention.AgentNotifier.teamPet(com.sonic.`super`.fast.ai.data.attention.AgentNotifier.PetCue.NEEDS_YOU, L.teams.teamNotifier.nameNeedsYou(name))
         if (TeamCore.company.value.notifyMode == "off") return
         if (AttentionHub.appVisible.value) return
         if (isQuiet() && !TeamCore.company.value.quiet.stillBlocked) { heldNeeds++; return }
@@ -233,7 +233,7 @@ object TeamNotifier {
         val app = runCatching { TeamCore.app }.getOrNull() ?: return
         val cal = java.util.Calendar.getInstance()
         val nowMin = cal.get(java.util.Calendar.HOUR_OF_DAY) * 60 + cal.get(java.util.Calendar.MINUTE)
-        val at = com.sonic.super.fast.ai.data.teams.timers.RoutineSchedule.minuteOf(ms.at) ?: return
+        val at = com.sonic.`super`.fast.ai.data.teams.timers.RoutineSchedule.minuteOf(ms.at) ?: return
         if (nowMin < at || nowMin > at + 120) return
         val today = cal.get(java.util.Calendar.YEAR) * 10_000L + (cal.get(java.util.Calendar.MONTH) + 1) * 100 + cal.get(java.util.Calendar.DAY_OF_MONTH)
         val db = TeamCore.db
@@ -241,9 +241,9 @@ object TeamNotifier {
         db.setSeen("morning:day", today)
         val since = db.seen("morning:last").takeIf { it > 0 } ?: (System.currentTimeMillis() - 24 * 3_600_000L)
         db.setSeen("morning:last", System.currentTimeMillis())
-        val done = db.tasks("status = ? AND doneAt > ?", arrayOf(com.sonic.super.fast.ai.data.teams.TaskStatus.DONE, since.toString())).size
-        val failed = db.tasks("status = ? AND updatedAt > ?", arrayOf(com.sonic.super.fast.ai.data.teams.TaskStatus.FAILED, since.toString())).size
-        val needs = com.sonic.super.fast.ai.data.teams.safety.TeamNeeds.items.value.size
+        val done = db.tasks("status = ? AND doneAt > ?", arrayOf(com.sonic.`super`.fast.ai.data.teams.TaskStatus.DONE, since.toString())).size
+        val failed = db.tasks("status = ? AND updatedAt > ?", arrayOf(com.sonic.`super`.fast.ai.data.teams.TaskStatus.FAILED, since.toString())).size
+        val needs = com.sonic.`super`.fast.ai.data.teams.safety.TeamNeeds.items.value.size
         val unread = TeamCore.chats().sumOf { TeamCore.unread(it) }
         val parts = listOfNotNull(
             done.takeIf { it > 0 }?.let { L.teams.teamNotifier.countTasksDone(it) },

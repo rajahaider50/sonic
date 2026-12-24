@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.domain.chat
+package com.sonic.`super`.fast.ai.domain.chat
 
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ToolType
-import com.sonic.super.fast.ai.ui.components.MarkdownBlock
-import com.sonic.super.fast.ai.ui.components.parseMarkdownBlocks
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.ui.components.MarkdownBlock
+import com.sonic.`super`.fast.ai.ui.components.parseMarkdownBlocks
 import exa.language_server_pb.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull

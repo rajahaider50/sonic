@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.files
+package com.sonic.`super`.fast.ai.ui.files
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -36,16 +36,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.SubcomposeAsyncImage
 import coil.request.ImageRequest
-import com.sonic.super.fast.ai.data.files.ExplorerEntry
-import com.sonic.super.fast.ai.data.files.FileExplorerApi
-import com.sonic.super.fast.ai.data.files.FileKind
-import com.sonic.super.fast.ai.data.files.FileKinds
+import com.sonic.`super`.fast.ai.data.files.ExplorerEntry
+import com.sonic.`super`.fast.ai.data.files.FileExplorerApi
+import com.sonic.`super`.fast.ai.data.files.FileKind
+import com.sonic.`super`.fast.ai.data.files.FileKinds
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
@@ -107,7 +107,7 @@ internal fun EntryIcon(entry: ExplorerEntry, size: Dp, thumbnails: Boolean, corn
         if (showThumb) {
             val context = LocalContext.current
             // the phone tab's files are read here, not through the bridge
-            val onPhone = LocalExplorerSide.current == com.sonic.super.fast.ai.data.files.ExplorerSide.PHONE
+            val onPhone = LocalExplorerSide.current == com.sonic.`super`.fast.ai.data.files.ExplorerSide.PHONE
             val model = remember(entry.path, entry.modTime) {
                 val src: Any = if (onPhone || FileExplorerApi.isLocallyReadable(entry.path)) File(entry.path) else FileExplorerApi.rawUrl(entry.path)
                 ImageRequest.Builder(context).data(src).size(256).crossfade(true).build()
@@ -350,7 +350,7 @@ internal fun BreadcrumbBar(
         ) {
             Row(
                 Modifier
-                    .horizontalScroll(scroll, overscrollEffect = com.sonic.super.fast.ai.ui.components.rememberBouncyOverscrollEffect())
+                    .horizontalScroll(scroll, overscrollEffect = com.sonic.`super`.fast.ai.ui.components.rememberBouncyOverscrollEffect())
                     .padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {

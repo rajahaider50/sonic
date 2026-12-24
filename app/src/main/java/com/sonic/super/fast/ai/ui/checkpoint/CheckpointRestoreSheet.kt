@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.checkpoint
+package com.sonic.`super`.fast.ai.ui.checkpoint
 
-import com.sonic.super.fast.ai.ui.components.AppModalBottomSheet
+import com.sonic.`super`.fast.ai.ui.components.AppModalBottomSheet
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandVertically
@@ -50,19 +50,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.checkpoint.CheckpointFileChange
-import com.sonic.super.fast.ai.data.checkpoint.CheckpointPreview
-import com.sonic.super.fast.ai.data.checkpoint.CheckpointSummary
-import com.sonic.super.fast.ai.data.checkpoint.ProjectCheckpoints
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.ui.components.accent
-import com.sonic.super.fast.ai.ui.components.label
+import com.sonic.`super`.fast.ai.data.checkpoint.CheckpointFileChange
+import com.sonic.`super`.fast.ai.data.checkpoint.CheckpointPreview
+import com.sonic.`super`.fast.ai.data.checkpoint.CheckpointSummary
+import com.sonic.`super`.fast.ai.data.checkpoint.ProjectCheckpoints
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.ui.components.accent
+import com.sonic.`super`.fast.ai.ui.components.label
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** What a restore puts back. */
 enum class RestoreMode(private val titleText: () -> String, private val descriptionText: () -> String, val files: Boolean, val chat: Boolean) {
@@ -157,7 +157,7 @@ fun CheckpointRestoreSheet(
                         Spacer(Modifier.height(8.dp))
                         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             RestoreMode.entries.forEach { m ->
-                                com.sonic.super.fast.ai.ui.claude.PickerOption(
+                                com.sonic.`super`.fast.ai.ui.claude.PickerOption(
                                     title = m.title,
                                     description = m.description,
                                     color = accent,

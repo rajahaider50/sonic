@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.agent
+package com.sonic.`super`.fast.ai.data.agent
 
-import com.sonic.super.fast.ai.data.agent.claude.CrewSpawnFrame
-import com.sonic.super.fast.ai.data.agent.codex.CodexChatBackend
+import com.sonic.`super`.fast.ai.data.agent.claude.CrewSpawnFrame
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexChatBackend
 
 /**
  * A Teams member's setup for a chat shown on screen (docs/teams/PROGRESS.md § Phase 1 design notes). The screen's own

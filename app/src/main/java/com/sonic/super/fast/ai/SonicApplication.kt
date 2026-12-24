@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai
+package com.sonic.`super`.fast.ai
 
 import android.app.Application
 import android.content.Context
-import com.sonic.super.fast.ai.data.adb.AdbConnectManager
-import com.sonic.super.fast.ai.data.updater.PluginUpdateCheckWorker
-import com.sonic.super.fast.ai.data.updater.UpdateCheckWorker
+import com.sonic.`super`.fast.ai.data.adb.AdbConnectManager
+import com.sonic.`super`.fast.ai.data.updater.PluginUpdateCheckWorker
+import com.sonic.`super`.fast.ai.data.updater.UpdateCheckWorker
 import androidx.compose.ui.ComposeUiFlags
 import androidx.compose.ui.ExperimentalComposeUiApi
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -24,15 +24,15 @@ class SonicApplication : Application(), coil.ImageLoaderFactory, androidx.work.C
      * default client does not send. Only requests to the bridge address get it.
      */
     override fun newImageLoader(): coil.ImageLoader {
-        val client = okhttp3.OkHttpClient.Builder().proxySelector(com.sonic.super.fast.ai.data.remote.core.LocalDirectProxySelector)
+        val client = okhttp3.OkHttpClient.Builder().proxySelector(com.sonic.`super`.fast.ai.data.remote.core.LocalDirectProxySelector)
             .addInterceptor { chain ->
                 val req = chain.request()
-                val bridge = com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl.toHttpUrlOrNull()
+                val bridge = com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentBridgeHttpUrl.toHttpUrlOrNull()
                 val sameServer = bridge != null && req.url.host == bridge.host && req.url.port == bridge.port
                 chain.proceed(
                     if (sameServer) req.newBuilder()
-                        .header(com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentFramedHeader, "true")
-                        .apply { com.sonic.super.fast.ai.data.preferences.AuthPreferences.edgeHeader()?.let { (n, v) -> header(n, v) } }
+                        .header(com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentFramedHeader, "true")
+                        .apply { com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.edgeHeader()?.let { (n, v) -> header(n, v) } }
                         .build()
                     else req
                 )
@@ -64,16 +64,16 @@ class SonicApplication : Application(), coil.ImageLoaderFactory, androidx.work.C
             level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW -> 0.5f
             else -> return
         }
-        com.sonic.super.fast.ai.ui.chat.ChatFeedCache.trimToCurrent()
+        com.sonic.`super`.fast.ai.ui.chat.ChatFeedCache.trimToCurrent()
         // the open chat's newest part goes to disk: it shows at once if the process is ended and the chat opened again
         @Suppress("DEPRECATION")
-        if (level == android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) com.sonic.super.fast.ai.ui.chat.ChatTails.onAppHidden()
+        if (level == android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) com.sonic.`super`.fast.ai.ui.chat.ChatTails.onAppHidden()
         if (keep < 1f) {
-            com.sonic.super.fast.ai.theme.trimThemeCardWallpapers()
+            com.sonic.`super`.fast.ai.theme.trimThemeCardWallpapers()
             // other chats' newest parts kept in memory (their copies on disk stay)
-            com.sonic.super.fast.ai.ui.chat.ChatTails.trimMemory()
-            com.sonic.super.fast.ai.ui.components.CodeBlockCache.trim(keep)
-            com.sonic.super.fast.ai.ui.components.MarkdownTextCache.trim(keep)
+            com.sonic.`super`.fast.ai.ui.chat.ChatTails.trimMemory()
+            com.sonic.`super`.fast.ai.ui.components.CodeBlockCache.trim(keep)
+            com.sonic.`super`.fast.ai.ui.components.MarkdownTextCache.trim(keep)
         }
     }
 
@@ -81,7 +81,7 @@ class SonicApplication : Application(), coil.ImageLoaderFactory, androidx.work.C
         super.attachBaseContext(base)
         // before anything can start WebView: the folder it keeps its data in, so an old Sonic process that is stuck
         // closing (still holding WebView's lock) can't make WebView fail to start
-        com.sonic.super.fast.ai.ui.browser.WebViewDataDir.choose(this)
+        com.sonic.`super`.fast.ai.ui.browser.WebViewDataDir.choose(this)
     }
 
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
@@ -95,27 +95,27 @@ class SonicApplication : Application(), coil.ImageLoaderFactory, androidx.work.C
         androidx.compose.foundation.ComposeFoundationFlags.isSmartSelectionEnabled = false
         super.onCreate()
         // a crash opens the crash screen (with the report) instead of the app just vanishing
-        com.sonic.super.fast.ai.crash.CrashHandler.install(this)
+        com.sonic.`super`.fast.ai.crash.CrashHandler.install(this)
         // the crash screen's own process needs none of the startup below
-        if (com.sonic.super.fast.ai.crash.CrashHandler.isCrashProcess(this)) return
+        if (com.sonic.`super`.fast.ai.crash.CrashHandler.isCrashProcess(this)) return
         // loads the saved server addresses, Remote mode and the SSH key into memory before anything connects
-        com.sonic.super.fast.ai.data.agent.agy.AgyProvider.init(this, com.sonic.super.fast.ai.data.preferences.AuthPreferences(this))
+        com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider.init(this, com.sonic.`super`.fast.ai.data.preferences.AuthPreferences(this))
         // Load the shared Compose state for Developer options before any screen takes a snapshot.
-        com.sonic.super.fast.ai.data.debug.DeveloperOptions.init(this)
-        com.sonic.super.fast.ai.data.power.WorkPower.init(this)
+        com.sonic.`super`.fast.ai.data.debug.DeveloperOptions.init(this)
+        com.sonic.`super`.fast.ai.data.power.WorkPower.init(this)
         // whether replies show their cost (Settings → Appearance), from the prefs file just read
-        com.sonic.super.fast.ai.data.preferences.ReplyCostSetting.init(this)
+        com.sonic.`super`.fast.ai.data.preferences.ReplyCostSetting.init(this)
         // jump-to-bottom button position, opacity, idle fade and gap above the input box
-        com.sonic.super.fast.ai.data.preferences.JumpButtonSetting.init(this)
+        com.sonic.`super`.fast.ai.data.preferences.JumpButtonSetting.init(this)
         // the saved appearance, before the first screen draws
-        com.sonic.super.fast.ai.theme.ThemeManager.init(this)
-        com.sonic.super.fast.ai.theme.ModernUi.init(this)
-        com.sonic.super.fast.ai.theme.ChatWallpaper.init(this)
+        com.sonic.`super`.fast.ai.theme.ThemeManager.init(this)
+        com.sonic.`super`.fast.ai.theme.ModernUi.init(this)
+        com.sonic.`super`.fast.ai.theme.ChatWallpaper.init(this)
         // the terminal: the app theme's colors or Termux's own black look (Settings → Terminal)
-        com.sonic.super.fast.ai.theme.ThemeTerminal.init(this)
-        com.sonic.super.fast.ai.theme.CustomFonts.init(this)
+        com.sonic.`super`.fast.ai.theme.ThemeTerminal.init(this)
+        com.sonic.`super`.fast.ai.theme.CustomFonts.init(this)
         // The preview notice needs only local preferences, appearance and language.
-        com.sonic.super.fast.ai.i18n.LanguageManager.init(this)
+        com.sonic.`super`.fast.ai.i18n.LanguageManager.init(this)
         waitingForAlpha = BuildConfig.IS_ALPHA && !BuildConfig.DEBUG &&
             !previewPrefs.getBoolean("accepted", false)
         if (!waitingForAlpha) startBackgroundFeatures()
@@ -135,31 +135,31 @@ class SonicApplication : Application(), coil.ImageLoaderFactory, androidx.work.C
 
     private fun startBackgroundFeatures() {
         // how the app talks to the Antigravity hub: gRPC, or its WebSocket once gRPC is gone (saved mode, default AUTO)
-        com.sonic.super.fast.ai.data.remote.core.hubws.HubTransport.init(this)
+        com.sonic.`super`.fast.ai.data.remote.core.hubws.HubTransport.init(this)
         // where chat pictures that arrive as data are kept as files (its trim runs in the background)
-        com.sonic.super.fast.ai.data.media.InlineMediaStore.init(this)
+        com.sonic.`super`.fast.ai.data.media.InlineMediaStore.init(this)
         // picture pets (pet packs): the list loads in the background; power state for their still frames
-        com.sonic.super.fast.ai.ui.components.pet.pack.PetPacks.init(this)
-        com.sonic.super.fast.ai.ui.components.pet.pack.PetStore.init(this)
-        com.sonic.super.fast.ai.ui.components.pet.pack.PackPower.start(this)
+        com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks.init(this)
+        com.sonic.`super`.fast.ai.ui.components.pet.pack.PetStore.init(this)
+        com.sonic.`super`.fast.ai.ui.components.pet.pack.PackPower.start(this)
         UpdateCheckWorker.schedule(this)
         PluginUpdateCheckWorker.schedule(this)
         // mini app reminders and exact-time tasks: alarms again (Android may have dropped them), off the main thread
-        com.sonic.super.fast.ai.data.miniapps.MiniAppScheduler.rearmAsync(this)
-        Thread { com.sonic.super.fast.ai.ui.miniapps.MiniAppShortcuts.migrate(this) }.start()
+        com.sonic.`super`.fast.ai.data.miniapps.MiniAppScheduler.rearmAsync(this)
+        Thread { com.sonic.`super`.fast.ai.ui.miniapps.MiniAppShortcuts.migrate(this) }.start()
         // Reconnects adb when Wireless debugging turns back on (it gets a new port every time)
         AdbConnectManager.init(this)
         // ADB / Shizuku / root: which one Android Automation uses, and Shizuku's binder listeners
-        com.sonic.super.fast.ai.data.adb.DeviceAccess.init(this)
+        com.sonic.`super`.fast.ai.data.adb.DeviceAccess.init(this)
         // the rooted Ubuntu chroot runtime: its installs and which one is in use (no root call here)
-        com.sonic.super.fast.ai.data.local.chroot.ChrootManager.init(this)
+        com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.init(this)
         // the normal APK installed over the chroot one: back to Sonic's environment (the chroot can't run here)
-        com.sonic.super.fast.ai.data.local.chroot.ChrootManager.leaveIfNotInThisBuild(this)
-        com.sonic.super.fast.ai.data.ssh.SshSessionFactory.init(this)
+        com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.leaveIfNotInThisBuild(this)
+        com.sonic.`super`.fast.ai.data.ssh.SshSessionFactory.init(this)
         // Connect to PC: the paired PCs and the one in use (AuthPreferences reads the latter on its own too)
-        com.sonic.super.fast.ai.data.pc.PcConnect.init(this)
+        com.sonic.`super`.fast.ai.data.pc.PcConnect.init(this)
         // the cloud project new Antigravity chats start in (Remote Agents), before the first chat is created
-        com.sonic.super.fast.ai.data.agent.agy.AgyCloud.init(this)
+        com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud.init(this)
     }
 }
 

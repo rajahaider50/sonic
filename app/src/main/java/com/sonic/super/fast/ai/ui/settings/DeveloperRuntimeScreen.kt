@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.components.SettingsDetailRow
-import com.sonic.super.fast.ai.ui.settings.connections.*
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsDetailRow
+import com.sonic.`super`.fast.ai.ui.settings.connections.*
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
@@ -83,22 +83,22 @@ internal fun DeveloperRuntimeScreen() {
         if (s == null) {
             if (!failed) CircularProgressIndicator(Modifier.size(28.dp).align(Alignment.CenterHorizontally), strokeWidth = 2.5.dp)
         } else {
-            com.sonic.super.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_RUNTIME, L.settings.developer.runtime.app) {
+            com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_RUNTIME, L.settings.developer.runtime.app) {
                 InfoCard(Icons.Outlined.Info, L.settings.developer.runtime.app, s.app)
             }
-            com.sonic.super.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_RUNTIME, L.settings.developer.runtime.memory) {
+            com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_RUNTIME, L.settings.developer.runtime.memory) {
                 InfoCard(Icons.Outlined.Memory, L.settings.developer.runtime.memory, s.memory)
             }
-            com.sonic.super.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_RUNTIME, L.settings.developer.runtime.process) {
+            com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_RUNTIME, L.settings.developer.runtime.process) {
                 InfoCard(Icons.Outlined.Settings, L.settings.developer.runtime.process, s.process)
             }
-            com.sonic.super.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_RUNTIME, L.settings.developer.runtime.ports) {
+            com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_RUNTIME, L.settings.developer.runtime.ports) {
                 InfoCard(Icons.Outlined.Lan, L.settings.developer.runtime.ports,
                     listOf("127.0.0.1" to if (s.ports.isEmpty()) L.settings.developer.runtime.none else s.ports.joinToString(", ")))
             }
         }
         ConnectionCard {
-            com.sonic.super.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_RUNTIME, L.settings.developer.runtime.folders) {
+            com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting(SettingsSection.DEV_RUNTIME, L.settings.developer.runtime.folders) {
                 DevCardTitle(Icons.Outlined.Folder, L.settings.developer.runtime.folders)
             }
             val f = folders

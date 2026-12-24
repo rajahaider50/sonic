@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.desktop
+package com.sonic.`super`.fast.ai.desktop
 
-import com.sonic.super.fast.ai.data.devicelink.hostWindowActive
-import com.sonic.super.fast.ai.desktop.profile.*
-import com.sonic.super.fast.ai.desktop.shell.*
-import com.sonic.super.fast.ai.desktop.theme.DesktopTheme
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.devicelink.hostWindowActive
+import com.sonic.`super`.fast.ai.desktop.profile.*
+import com.sonic.`super`.fast.ai.desktop.shell.*
+import com.sonic.`super`.fast.ai.desktop.theme.DesktopTheme
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.runtime.*
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.*

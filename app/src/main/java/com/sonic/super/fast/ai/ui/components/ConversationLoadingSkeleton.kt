@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
@@ -27,10 +27,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.agents.AgentMark
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.agents.AgentMark
 
 @Composable
 fun EngineWarmingUpView(
@@ -458,13 +458,13 @@ fun NewChatOfflinePromptCard(
                 modifier = Modifier
                     .size(36.dp)
                     .clip(CircleShape)
-                    .background(com.sonic.super.fast.ai.theme.AppColors.danger.copy(alpha = 0.12f)),
+                    .background(com.sonic.`super`.fast.ai.theme.AppColors.danger.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Default.CloudOff,
                     contentDescription = null,
-                    tint = com.sonic.super.fast.ai.theme.AppColors.danger,
+                    tint = com.sonic.`super`.fast.ai.theme.AppColors.danger,
                     modifier = Modifier.size(18.dp)
                 )
             }

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.crash
+package com.sonic.`super`.fast.ai.crash
 
 import android.app.ActivityManager
 import android.app.Application
@@ -7,8 +7,8 @@ import android.content.Intent
 import android.os.Build
 import android.os.Process
 import android.os.SystemClock
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -80,7 +80,7 @@ object CrashHandler {
             val chrootOn = runCatching { ChrootManager.isActive(context).toString() }.getOrDefault("unknown")
             appendLine("isChrootEnabled: $chrootOn")
             // app_webview, or a spare one while an old Sonic process stuck closing holds it (WebViewDataDir)
-            appendLine("WebView folder: ${com.sonic.super.fast.ai.ui.browser.WebViewDataDir.folder}")
+            appendLine("WebView folder: ${com.sonic.`super`.fast.ai.ui.browser.WebViewDataDir.folder}")
             appendLine("Package: ${context.packageName}")
             appendLine("Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
             appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL}")

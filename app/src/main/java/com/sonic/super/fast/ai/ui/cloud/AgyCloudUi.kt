@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.cloud
+package com.sonic.`super`.fast.ai.ui.cloud
 
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.super.fast.ai.ui.components.ProjectChoiceRow
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.ui.components.ProjectChoiceRow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -72,25 +72,25 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.agent.agy.AgyCloud
-import com.sonic.super.fast.ai.theme.GeminiBlue
+import com.sonic.`super`.fast.ai.data.agent.agy.AgyCloud
+import com.sonic.`super`.fast.ai.theme.GeminiBlue
 import exa.language_server_pb.RemoteResource
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import com.sonic.super.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
 
 private val subtleAlpha = 0.6f
 
@@ -138,7 +138,7 @@ private fun OnAppResume(onResume: () -> Unit) {
 @Composable
 fun AgyCloudSettingsCard(modifier: Modifier = Modifier, onStart: (String) -> Unit) {
     val enabled by AgyCloud.enabled.collectAsState()
-    com.sonic.super.fast.ai.ui.settings.search.searchDependency(!enabled, "cloud.agyCloudUi.cloudAgents", L.cloud.agyCloudUi.cloudAgents) {
+    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!enabled, "cloud.agyCloudUi.cloudAgents", L.cloud.agyCloudUi.cloudAgents) {
         it.startsWith("cloud.agyCloudUi.")
     }
     var dialogTab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Int?>(null) }
@@ -151,7 +151,7 @@ fun AgyCloudSettingsCard(modifier: Modifier = Modifier, onStart: (String) -> Uni
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(),
+            color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(Modifier.padding(14.dp)) {
@@ -180,10 +180,10 @@ fun AgyCloudSettingsCard(modifier: Modifier = Modifier, onStart: (String) -> Uni
             }
         }
         if (enabled) {
-            val colors = com.sonic.super.fast.ai.ui.settings.home.homeAccents()
-            com.sonic.super.fast.ai.ui.settings.SettingsRowGroup(listOf(
-                com.sonic.super.fast.ai.ui.settings.SettingsRowItem(Icons.Outlined.Cloud, colors[0], L.cloud.agyCloudUi.cloudProjectsRepos) { dialogTab = 0 },
-                com.sonic.super.fast.ai.ui.settings.SettingsRowItem(Icons.Outlined.Link, colors[1], L.cloud.agyCloudUi.connectionsGithubDrive) { dialogTab = 1 }
+            val colors = com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()
+            com.sonic.`super`.fast.ai.ui.settings.SettingsRowGroup(listOf(
+                com.sonic.`super`.fast.ai.ui.settings.SettingsRowItem(Icons.Outlined.Cloud, colors[0], L.cloud.agyCloudUi.cloudProjectsRepos) { dialogTab = 0 },
+                com.sonic.`super`.fast.ai.ui.settings.SettingsRowItem(Icons.Outlined.Link, colors[1], L.cloud.agyCloudUi.connectionsGithubDrive) { dialogTab = 1 }
             ))
         }
     }
@@ -623,7 +623,7 @@ private fun ConnectionsTab(modifier: Modifier) {
                                     else -> L.cloud.agyCloudUi.notConnected
                                 },
                                 fontSize = 12.sp,
-                                color = if (p.connected) com.sonic.super.fast.ai.theme.AppColors.success else subtle()
+                                color = if (p.connected) com.sonic.`super`.fast.ai.theme.AppColors.success else subtle()
                             )
                         }
                         if (p.connected) TextButton(onClick = { disconnecting = p }) { Text(L.common.disconnect, color = MaterialTheme.colorScheme.error) }

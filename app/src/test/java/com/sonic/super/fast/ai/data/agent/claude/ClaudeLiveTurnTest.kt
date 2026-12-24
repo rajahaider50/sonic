@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.agent.claude
+package com.sonic.`super`.fast.ai.data.agent.claude
 
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals

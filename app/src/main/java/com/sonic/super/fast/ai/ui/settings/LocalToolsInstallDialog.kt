@@ -1,17 +1,17 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.data.local.BootstrapSource
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager as Environment
-import com.sonic.super.fast.ai.data.local.LocalInstallerState
-import com.sonic.super.fast.ai.data.local.TermuxPackages
-import com.sonic.super.fast.ai.ui.onboarding.PackageSetupPage
-import com.sonic.super.fast.ai.ui.onboarding.PackageTerminal
+import com.sonic.`super`.fast.ai.data.local.BootstrapSource
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager as Environment
+import com.sonic.`super`.fast.ai.data.local.LocalInstallerState
+import com.sonic.`super`.fast.ai.data.local.TermuxPackages
+import com.sonic.`super`.fast.ai.ui.onboarding.PackageSetupPage
+import com.sonic.`super`.fast.ai.ui.onboarding.PackageTerminal
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.rememberFilePickerLauncher
-import com.sonic.super.fast.ai.ui.settings.chroot.ChrootRadioRow
-import com.sonic.super.fast.ai.ui.settings.chroot.ChrootSetupDialog
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.`super`.fast.ai.ui.settings.chroot.ChrootRadioRow
+import com.sonic.`super`.fast.ai.ui.settings.chroot.ChrootSetupDialog
 import android.net.Uri
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -75,7 +75,7 @@ fun LocalToolsInstallDialog(
         if (running) return
         Environment.launchInstall(context.applicationContext, authPreferences, request)
     }
-    com.sonic.super.fast.ai.ui.components.KeepScreenOn(running)
+    com.sonic.`super`.fast.ai.ui.components.KeepScreenOn(running)
     if (packages != null) {
         Dialog(onDismissRequest = {
             if (packages.error != null) Environment.changePackages(packages, packages.selected)
@@ -95,21 +95,21 @@ fun LocalToolsInstallDialog(
     if (ubuntu) {
         ChrootSetupDialog(onDismiss = { ubuntu = false }, activate = !fromSettings) {
             ubuntu = false
-            if (!fromSettings) com.sonic.super.fast.ai.data.local.chroot.ChrootManager.scope.launch {
-                com.sonic.super.fast.ai.data.local.LocalServerManager.stopServerCompletely()
-                com.sonic.super.fast.ai.data.local.LocalTerminalManager.closeAll()
-                com.sonic.super.fast.ai.data.local.LocalServerManager.startServer(context, forceRestart = true)
+            if (!fromSettings) com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.scope.launch {
+                com.sonic.`super`.fast.ai.data.local.LocalServerManager.stopServerCompletely()
+                com.sonic.`super`.fast.ai.data.local.LocalTerminalManager.closeAll()
+                com.sonic.`super`.fast.ai.data.local.LocalServerManager.startServer(context, forceRestart = true)
             }
             onDismiss()
         }
         return
     }
     if (clean) {
-        com.sonic.super.fast.ai.ui.settings.components.SettingsRemoval(L.settings.localToolsInstall.clearAll, L.settings.connections.clean,
+        com.sonic.`super`.fast.ai.ui.settings.components.SettingsRemoval(L.settings.localToolsInstall.clearAll, L.settings.connections.clean,
             cancel = { clean = false }, remove = {
                 clean = false
                 Environment.launchReset(context.applicationContext) {
-                    com.sonic.super.fast.ai.data.local.chroot.ChrootManager.scope.launch { authPreferences.setLocalToolsInstalled(false) }
+                    com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.scope.launch { authPreferences.setLocalToolsInstalled(false) }
                 }
                 onDismiss()
             })

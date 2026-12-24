@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.super.fast.ai.ui.components.feedselect.FeedBlock
-import com.sonic.super.fast.ai.ui.components.feedselect.LocalFeedItem
-import com.sonic.super.fast.ai.ui.components.feedselect.isInFeedSelection
-import com.sonic.super.fast.ai.ui.components.feedselect.rememberFeedText
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.ui.components.feedselect.FeedBlock
+import com.sonic.`super`.fast.ai.ui.components.feedselect.LocalFeedItem
+import com.sonic.`super`.fast.ai.ui.components.feedselect.isInFeedSelection
+import com.sonic.`super`.fast.ai.ui.components.feedselect.rememberFeedText
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
@@ -23,7 +23,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.horizontalScroll
-import com.sonic.super.fast.ai.theme.isAppInDarkTheme
+import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -112,10 +112,10 @@ import androidx.compose.material.icons.filled.BrokenImage
 import coil.compose.AsyncImage
 import coil.decode.SvgDecoder
 import coil.request.ImageRequest
-import com.sonic.super.fast.ai.data.remote.HubMediaResolver
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.theme.LocalChatType
-import com.sonic.super.fast.ai.theme.ChatMono
+import com.sonic.`super`.fast.ai.data.remote.HubMediaResolver
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.theme.LocalChatType
+import com.sonic.`super`.fast.ai.theme.ChatMono
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.draw.drawBehind
@@ -131,24 +131,24 @@ import top.yukonga.miuix.kmp.icon.symbol.Report as AlertReport
 import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import top.yukonga.miuix.kmp.squircle.squircleClip
 import top.yukonga.miuix.kmp.squircle.squircleBorder
-import com.sonic.super.fast.ai.theme.ThemeManager
-import com.sonic.super.fast.ai.theme.GeminiBlue
-import com.sonic.super.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.theme.ThemeManager
+import com.sonic.`super`.fast.ai.theme.GeminiBlue
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.delay
 import java.util.regex.Pattern
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 @Composable
 fun MarkdownBlockView(
     block: MarkdownBlock,
     modifier: Modifier = Modifier,
-    onApproveTool: ((com.sonic.super.fast.ai.domain.model.ToolCall) -> Unit)? = null,
-    onRejectTool: ((com.sonic.super.fast.ai.domain.model.ToolCall) -> Unit)? = null,
-    onTerminateTool: ((com.sonic.super.fast.ai.domain.model.ToolCall) -> Unit)? = null,
-    onSubmitChoices: ((com.sonic.super.fast.ai.domain.model.ToolCall, List<com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto>, String) -> Unit)? = null,
-    onSkipChoices: ((com.sonic.super.fast.ai.domain.model.ToolCall, List<com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto>) -> Unit)? = null
+    onApproveTool: ((com.sonic.`super`.fast.ai.domain.model.ToolCall) -> Unit)? = null,
+    onRejectTool: ((com.sonic.`super`.fast.ai.domain.model.ToolCall) -> Unit)? = null,
+    onTerminateTool: ((com.sonic.`super`.fast.ai.domain.model.ToolCall) -> Unit)? = null,
+    onSubmitChoices: ((com.sonic.`super`.fast.ai.domain.model.ToolCall, List<com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto>, String) -> Unit)? = null,
+    onSkipChoices: ((com.sonic.`super`.fast.ai.domain.model.ToolCall, List<com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto>) -> Unit)? = null
 ) {
     val ink = messageInk()
     val modifier = if (ink != null && block.continuation > 0)
@@ -481,37 +481,37 @@ fun MarkdownAlertView(
     val isDark = isAppInDarkTheme()
     val style = when (alert.type) {
         AlertType.NOTE -> AlertStyle(
-            accentColor = com.sonic.super.fast.ai.theme.AppColors.info,
-            lightBg = com.sonic.super.fast.ai.theme.AppColors.infoContainer,
-            darkBg = com.sonic.super.fast.ai.theme.AppColors.info.copy(alpha = 0.13f),
+            accentColor = com.sonic.`super`.fast.ai.theme.AppColors.info,
+            lightBg = com.sonic.`super`.fast.ai.theme.AppColors.infoContainer,
+            darkBg = com.sonic.`super`.fast.ai.theme.AppColors.info.copy(alpha = 0.13f),
             defaultTitle = L.components.markdown.note,
             icon = Icons.Outlined.Info
         )
         AlertType.TIP -> AlertStyle(
-            accentColor = com.sonic.super.fast.ai.theme.AppColors.success,
-            lightBg = com.sonic.super.fast.ai.theme.AppColors.successContainer,
-            darkBg = com.sonic.super.fast.ai.theme.AppColors.success.copy(alpha = 0.13f),
+            accentColor = com.sonic.`super`.fast.ai.theme.AppColors.success,
+            lightBg = com.sonic.`super`.fast.ai.theme.AppColors.successContainer,
+            darkBg = com.sonic.`super`.fast.ai.theme.AppColors.success.copy(alpha = 0.13f),
             defaultTitle = L.components.markdown.tip,
             icon = Icons.Outlined.Lightbulb
         )
         AlertType.IMPORTANT -> AlertStyle(
-            accentColor = com.sonic.super.fast.ai.theme.AppColors.accentAlt,
-            lightBg = com.sonic.super.fast.ai.theme.AppColors.fill,
-            darkBg = com.sonic.super.fast.ai.theme.AppColors.accentAlt.copy(alpha = 0.13f),
+            accentColor = com.sonic.`super`.fast.ai.theme.AppColors.accentAlt,
+            lightBg = com.sonic.`super`.fast.ai.theme.AppColors.fill,
+            darkBg = com.sonic.`super`.fast.ai.theme.AppColors.accentAlt.copy(alpha = 0.13f),
             defaultTitle = L.components.markdown.important,
             icon = Icons.Outlined.PriorityHigh
         )
         AlertType.WARNING -> AlertStyle(
-            accentColor = com.sonic.super.fast.ai.theme.AppColors.warning,
-            lightBg = com.sonic.super.fast.ai.theme.AppColors.warningContainer,
-            darkBg = com.sonic.super.fast.ai.theme.AppColors.warning.copy(alpha = 0.13f),
+            accentColor = com.sonic.`super`.fast.ai.theme.AppColors.warning,
+            lightBg = com.sonic.`super`.fast.ai.theme.AppColors.warningContainer,
+            darkBg = com.sonic.`super`.fast.ai.theme.AppColors.warning.copy(alpha = 0.13f),
             defaultTitle = L.components.markdown.warning,
             icon = Icons.Outlined.Warning
         )
         AlertType.CAUTION -> AlertStyle(
-            accentColor = com.sonic.super.fast.ai.theme.AppColors.danger,
-            lightBg = com.sonic.super.fast.ai.theme.AppColors.dangerContainer,
-            darkBg = com.sonic.super.fast.ai.theme.AppColors.danger.copy(alpha = 0.13f),
+            accentColor = com.sonic.`super`.fast.ai.theme.AppColors.danger,
+            lightBg = com.sonic.`super`.fast.ai.theme.AppColors.dangerContainer,
+            darkBg = com.sonic.`super`.fast.ai.theme.AppColors.danger.copy(alpha = 0.13f),
             defaultTitle = L.components.markdown.caution,
             icon = Icons.Outlined.Report
         )
@@ -598,13 +598,13 @@ fun MarkdownAlertView(
 @Composable
 fun MarkdownContent(
     content: String,
-    toolCalls: List<com.sonic.super.fast.ai.domain.model.ToolCall> = emptyList(),
+    toolCalls: List<com.sonic.`super`.fast.ai.domain.model.ToolCall> = emptyList(),
     modifier: Modifier = Modifier,
-    onApproveTool: ((com.sonic.super.fast.ai.domain.model.ToolCall) -> Unit)? = null,
-    onRejectTool: ((com.sonic.super.fast.ai.domain.model.ToolCall) -> Unit)? = null,
-    onTerminateTool: ((com.sonic.super.fast.ai.domain.model.ToolCall) -> Unit)? = null,
-    onSubmitChoices: ((com.sonic.super.fast.ai.domain.model.ToolCall, List<com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto>, String) -> Unit)? = null,
-    onSkipChoices: ((com.sonic.super.fast.ai.domain.model.ToolCall, List<com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto>) -> Unit)? = null
+    onApproveTool: ((com.sonic.`super`.fast.ai.domain.model.ToolCall) -> Unit)? = null,
+    onRejectTool: ((com.sonic.`super`.fast.ai.domain.model.ToolCall) -> Unit)? = null,
+    onTerminateTool: ((com.sonic.`super`.fast.ai.domain.model.ToolCall) -> Unit)? = null,
+    onSubmitChoices: ((com.sonic.`super`.fast.ai.domain.model.ToolCall, List<com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto>, String) -> Unit)? = null,
+    onSkipChoices: ((com.sonic.`super`.fast.ai.domain.model.ToolCall, List<com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto>) -> Unit)? = null
 ) {
     val t0 = System.nanoTime()
     val blocks = remember(content, toolCalls) {
@@ -681,9 +681,9 @@ fun NativeMathView(
             .trim()
     }
     // \ce{...} / \pu{...} chemistry rewritten into plain LaTeX (Settings → STEM & diagrams → Chemical equations)
-    val chemOn = com.sonic.super.fast.ai.data.render.RenderComponent.CHEM in com.sonic.super.fast.ai.data.render.RenderBundle.active.collectAsState().value
+    val chemOn = com.sonic.`super`.fast.ai.data.render.RenderComponent.CHEM in com.sonic.`super`.fast.ai.data.render.RenderBundle.active.collectAsState().value
     val texLatex = remember(cleanLatex, chemOn) {
-        if (chemOn) com.sonic.super.fast.ai.data.render.ChemNotation.expand(cleanLatex) else cleanLatex
+        if (chemOn) com.sonic.`super`.fast.ai.data.render.ChemNotation.expand(cleanLatex) else cleanLatex
     }
     val isChem = texLatex != cleanLatex
 
@@ -794,11 +794,11 @@ fun MermaidDiagramView(
 
     val mermaidTheme = if (isDark) "dark" else "default"
     // the bundled copy when installed and switched on (Settings → STEM & diagrams), else the CDN
-    remember { com.sonic.super.fast.ai.data.render.RenderBundle.init(context) }
-    val renderActive by com.sonic.super.fast.ai.data.render.RenderBundle.active.collectAsState()
-    val mermaidSrc = if (com.sonic.super.fast.ai.data.render.RenderComponent.MERMAID in renderActive)
-        "${com.sonic.super.fast.ai.data.render.RenderBundle.BASE_URL}mermaid/mermaid.min.js"
-    else com.sonic.super.fast.ai.data.render.RenderBundle.MERMAID_CDN
+    remember { com.sonic.`super`.fast.ai.data.render.RenderBundle.init(context) }
+    val renderActive by com.sonic.`super`.fast.ai.data.render.RenderBundle.active.collectAsState()
+    val mermaidSrc = if (com.sonic.`super`.fast.ai.data.render.RenderComponent.MERMAID in renderActive)
+        "${com.sonic.`super`.fast.ai.data.render.RenderBundle.BASE_URL}mermaid/mermaid.min.js"
+    else com.sonic.`super`.fast.ai.data.render.RenderBundle.MERMAID_CDN
     val htmlContent = remember(safeCode, mermaidTheme, mermaidSrc) {
         """
         <!DOCTYPE html>
@@ -998,7 +998,7 @@ fun MermaidDiagramView(
                                 settings.useWideViewPort = true
                                 settings.builtInZoomControls = true
                                 settings.displayZoomControls = false
-                                webViewClient = com.sonic.super.fast.ai.data.render.RenderBundle.webViewClient(allowNetwork = true, navigate = false)
+                                webViewClient = com.sonic.`super`.fast.ai.data.render.RenderBundle.webViewClient(allowNetwork = true, navigate = false)
                                 tag = htmlContent
                                 loadDataWithBaseURL("https://cdn.jsdelivr.net", htmlContent, "text/html", "UTF-8", null)
                             }
@@ -1231,7 +1231,7 @@ fun MermaidFullscreenDialog(
                                     settings.setSupportZoom(true)
                                     settings.builtInZoomControls = true
                                     settings.displayZoomControls = false
-                                    webViewClient = com.sonic.super.fast.ai.data.render.RenderBundle.webViewClient(allowNetwork = true, navigate = false)
+                                    webViewClient = com.sonic.`super`.fast.ai.data.render.RenderBundle.webViewClient(allowNetwork = true, navigate = false)
                                     webViewRef = this
                                     loadDataWithBaseURL("https://cdn.jsdelivr.net", htmlContent, "text/html", "UTF-8", null)
                                 }
@@ -1351,7 +1351,7 @@ fun AgentErrorCard(
     var expanded by remember { mutableStateOf(false) }
     val title = error.title.ifBlank { L.components.markdown.agentExecutionError }
     val hasDetails = error.fullError.isNotBlank() || error.rawJson.isNotBlank() || error.errorId.isNotBlank()
-    val reconnect = error.action == com.sonic.super.fast.ai.ui.opencode.OpenCodeUiEvents.ACTION_PROVIDERS
+    val reconnect = error.action == com.sonic.`super`.fast.ai.ui.opencode.OpenCodeUiEvents.ACTION_PROVIDERS
     Column(modifier.fillMaxWidth().blockMargin(6.dp).messagePanel()) {
         Row(
             Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp).heightIn(min = 44.dp),
@@ -1404,10 +1404,10 @@ fun AgentErrorCard(
                     it.contains("ECONNABORTED", ignoreCase = true)
             }
         }
-        if (aborted && !com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode && !rememberBatteryExemption()) {
+        if (aborted && !com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode && !rememberBatteryExemption()) {
             Text(L.settings.power.abortHint, Modifier.padding(horizontal = 14.dp),
                 fontSize = 13.sp, lineHeight = 19.sp, color = colors.onSurfaceVariant)
-            TextButton({ com.sonic.super.fast.ai.data.power.BatteryAccess.open(context) }, modifier = Modifier.padding(horizontal = 6.dp)) {
+            TextButton({ com.sonic.`super`.fast.ai.data.power.BatteryAccess.open(context) }, modifier = Modifier.padding(horizontal = 6.dp)) {
                 Text(L.settings.power.manage)
             }
         }
@@ -1416,7 +1416,7 @@ fun AgentErrorCard(
         }
         if (reconnect) {
             TextButton(
-                onClick = { com.sonic.super.fast.ai.ui.opencode.OpenCodeUiEvents.requestProviders() },
+                onClick = { com.sonic.`super`.fast.ai.ui.opencode.OpenCodeUiEvents.requestProviders() },
                 modifier = Modifier.padding(horizontal = 6.dp)
             ) { Text(L.components.markdown.reconnectInSettings, fontSize = 13.sp) }
         }
@@ -1622,13 +1622,13 @@ fun YouTubeVideoView(
             .build()
     }
     val activeVideoId by remember {
-        com.sonic.super.fast.ai.data.media.YouTubeMediaSessionManager.playbackState
+        com.sonic.`super`.fast.ai.data.media.YouTubeMediaSessionManager.playbackState
             .map { it?.takeUnless { state -> state.isBrowserMedia }?.videoId }
             .distinctUntilChanged()
     }.collectAsState(initial = null)
     val isPlaying = activeVideoId == video.videoId
     val onStartPlay: () -> Unit = {
-        com.sonic.super.fast.ai.data.media.YouTubeMediaSessionManager.getOrCreatePlayer(
+        com.sonic.`super`.fast.ai.data.media.YouTubeMediaSessionManager.getOrCreatePlayer(
             context = context,
             video = video
         )
@@ -1743,7 +1743,7 @@ fun YouTubeVideoView(
                     if (isPlaying) {
                         IconButton(
                             onClick = {
-                                com.sonic.super.fast.ai.data.media.YouTubeMediaSessionManager.release()
+                                com.sonic.`super`.fast.ai.data.media.YouTubeMediaSessionManager.release()
                             },
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                         ) {
@@ -1834,13 +1834,13 @@ fun YouTubeVideoView(
                 } else {
                     DisposableEffect(video.videoId) {
                         onDispose {
-                            com.sonic.super.fast.ai.data.media.YouTubeMediaSessionManager.parkActivePlayer(context)
+                            com.sonic.`super`.fast.ai.data.media.YouTubeMediaSessionManager.parkActivePlayer(context)
                         }
                     }
 
                     AndroidView(
                         factory = { ctx ->
-                            com.sonic.super.fast.ai.data.media.YouTubeMediaSessionManager.getOrCreatePlayer(
+                            com.sonic.`super`.fast.ai.data.media.YouTubeMediaSessionManager.getOrCreatePlayer(
                                 context = ctx,
                                 video = video,
                                 onCustomView = { view, callback ->
@@ -1858,7 +1858,7 @@ fun YouTubeVideoView(
                             )
                         },
                         update = { _ ->
-                            com.sonic.super.fast.ai.data.media.YouTubeMediaSessionManager.updateCallbacks(
+                            com.sonic.`super`.fast.ai.data.media.YouTubeMediaSessionManager.updateCallbacks(
                                 onCustomView = { view, callback ->
                                     (view.parent as? android.view.ViewGroup)?.removeView(view)
                                     customFullscreenView = view
@@ -2246,7 +2246,7 @@ object MarkdownTextCache {
     /** The exact text and style flags (not a hash: two texts whose hashes collide never share a result). */
     private data class Key(
         val text: String, val isDark: Boolean, val isStrikethrough: Boolean,
-        val colors: com.sonic.super.fast.ai.theme.ThemeColors, val density: Density?, val ink: MessageInk?
+        val colors: com.sonic.`super`.fast.ai.theme.ThemeColors, val density: Density?, val ink: MessageInk?
     )
 
     private val cache = object : android.util.LruCache<Key, FormattedInlineResult>(MAX_BYTES) {
@@ -2473,9 +2473,9 @@ private fun buildRichAnnotatedString(
                 )
                 builder.pushStyle(
                     SpanStyle(
-                        color = ink?.primary ?: com.sonic.super.fast.ai.theme.AppColors.accentAlt,
+                        color = ink?.primary ?: com.sonic.`super`.fast.ai.theme.AppColors.accentAlt,
                         fontWeight = FontWeight.SemiBold,
-                        background = (ink?.primary ?: com.sonic.super.fast.ai.theme.AppColors.accentAlt).copy(alpha = 0.12f)
+                        background = (ink?.primary ?: com.sonic.`super`.fast.ai.theme.AppColors.accentAlt).copy(alpha = 0.12f)
                     )
                 )
                 builder.append(" 💬 $displayLabel ")
@@ -2535,9 +2535,9 @@ private fun buildRichAnnotatedString(
                 )
                 builder.pushStyle(
                     SpanStyle(
-                        color = ink?.primary ?: com.sonic.super.fast.ai.theme.AppColors.accentAlt,
+                        color = ink?.primary ?: com.sonic.`super`.fast.ai.theme.AppColors.accentAlt,
                         fontWeight = FontWeight.SemiBold,
-                        background = (ink?.primary ?: com.sonic.super.fast.ai.theme.AppColors.accentAlt).copy(alpha = 0.12f)
+                        background = (ink?.primary ?: com.sonic.`super`.fast.ai.theme.AppColors.accentAlt).copy(alpha = 0.12f)
                     )
                 )
                 builder.append(" 💬 $displayLabel ")
@@ -2576,9 +2576,9 @@ private fun buildRichAnnotatedString(
             )
             builder.pushStyle(
                 SpanStyle(
-                    color = ink?.primary ?: com.sonic.super.fast.ai.theme.AppColors.accentAlt,
+                    color = ink?.primary ?: com.sonic.`super`.fast.ai.theme.AppColors.accentAlt,
                     fontWeight = FontWeight.SemiBold,
-                    background = (ink?.primary ?: com.sonic.super.fast.ai.theme.AppColors.accentAlt).copy(alpha = 0.12f)
+                    background = (ink?.primary ?: com.sonic.`super`.fast.ai.theme.AppColors.accentAlt).copy(alpha = 0.12f)
                 )
             )
             builder.append(" 💬 $displayLabel ")
@@ -2635,7 +2635,7 @@ private fun buildRichAnnotatedString(
                         fontFamily = if (ink == null) FontFamily.Monospace else ChatMono,
                         background = parsedColor.copy(alpha = if (isDark) 0.22f else 0.14f),
                         fontWeight = FontWeight.Bold,
-                        color = com.sonic.super.fast.ai.theme.AppColors.onBackground,
+                        color = com.sonic.`super`.fast.ai.theme.AppColors.onBackground,
                         fontSize = if (ink == null) 12.5.sp else .87.em
                     )
                 )
@@ -2645,7 +2645,7 @@ private fun buildRichAnnotatedString(
                 builder.pushStyle(
                     SpanStyle(
                         fontFamily = if (ink == null) FontFamily.Monospace else ChatMono,
-                        background = ink?.inlineFill ?: com.sonic.super.fast.ai.theme.AppColors.warning.copy(alpha = 0.14f),
+                        background = ink?.inlineFill ?: com.sonic.`super`.fast.ai.theme.AppColors.warning.copy(alpha = 0.14f),
                         fontWeight = if (ink == null) FontWeight.SemiBold else FontWeight.Normal,
                         color = ink?.inlineText ?: ClaudeTerracotta,
                         fontSize = if (ink == null) 12.5.sp else .87.em
@@ -2671,8 +2671,8 @@ private fun buildRichAnnotatedString(
             val baseColor = if (isDark) android.graphics.Color.parseColor("#F59E0B") else android.graphics.Color.parseColor("#C2410C")
 
             // \ce{...} / \pu{...} chemistry rewritten into plain LaTeX (Settings → STEM & diagrams), kept one colour
-            val texMath = if (com.sonic.super.fast.ai.data.render.RenderBundle.isActive(com.sonic.super.fast.ai.data.render.RenderComponent.CHEM))
-                com.sonic.super.fast.ai.data.render.ChemNotation.expand(mathContent) else mathContent
+            val texMath = if (com.sonic.`super`.fast.ai.data.render.RenderBundle.isActive(com.sonic.`super`.fast.ai.data.render.RenderComponent.CHEM))
+                com.sonic.`super`.fast.ai.data.render.ChemNotation.expand(mathContent) else mathContent
             val colorizedMath = if (texMath != mathContent) texMath else colorizeLatexEquation(mathContent, isDark)
             // Throwable: a recursive \newcommand overflows the stack (an Error), see above
             val drawable = if (latexTooHeavy(texMath)) null else try {
@@ -2799,8 +2799,8 @@ private fun buildRichAnnotatedString(
                     fontFamily = FontFamily.Monospace,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
-                    background = com.sonic.super.fast.ai.theme.AppColors.fill,
-                    color = com.sonic.super.fast.ai.theme.AppColors.onBackground
+                    background = com.sonic.`super`.fast.ai.theme.AppColors.fill,
+                    color = com.sonic.`super`.fast.ai.theme.AppColors.onBackground
                 )
             )
             builder.append(" $content ")

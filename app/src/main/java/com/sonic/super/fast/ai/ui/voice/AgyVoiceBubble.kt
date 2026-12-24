@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.voice
+package com.sonic.`super`.fast.ai.ui.voice
 
 import android.content.Context
 import android.content.Intent
@@ -21,12 +21,12 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import com.sonic.super.fast.ai.MainActivity
-import com.sonic.super.fast.ai.data.voice.AgyVoiceCall
-import com.sonic.super.fast.ai.data.voice.AgyVoicePreferences
-import com.sonic.super.fast.ai.data.voice.VoiceCallLauncher
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.ui.chat.ChatViewModelHolder
+import com.sonic.`super`.fast.ai.MainActivity
+import com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall
+import com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences
+import com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -171,7 +171,7 @@ object AgyVoiceBubble : LifecycleOwner, SavedStateRegistryOwner {
             setViewTreeLifecycleOwner(this@AgyVoiceBubble)
             setViewTreeSavedStateRegistryOwner(this@AgyVoiceBubble)
             setContent {
-                com.sonic.super.fast.ai.i18n.ProvideAppLanguageDirection {
+                com.sonic.`super`.fast.ai.i18n.ProvideAppLanguageDirection {
                     val open by expanded.collectAsState()
                     val vm = remember { ChatViewModelHolder.peek() }
                     val running by (vm?.isCurrentChatActivelyRunning ?: notRunning).collectAsState()

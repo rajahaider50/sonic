@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.agent.agy
+package com.sonic.`super`.fast.ai.data.agent.agy
 
 import android.app.Application
 import android.content.Context
@@ -8,16 +8,16 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.remote.AgyHubClient
-import com.sonic.super.fast.ai.data.remote.McpDeviceId
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ModelQuota
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
+import com.sonic.`super`.fast.ai.data.remote.McpDeviceId
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ModelQuota
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -33,9 +33,9 @@ import kotlinx.serialization.encodeToString
 import android.util.Log
 import org.json.JSONObject
 import java.util.UUID
-import com.sonic.super.fast.ai.data.agent.ChatSessionStore
+import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
 import kotlinx.coroutines.CoroutineScope
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Antigravity MCP servers and the Cascade MCP plugin marketplace. Moved out of ChatViewModel unchanged. */
 class AgyMcpManager(
@@ -44,8 +44,8 @@ class AgyMcpManager(
     private val appContext: Context
 ) {
 
-    private val _mcpServers = MutableStateFlow<List<com.sonic.super.fast.ai.domain.model.McpServerState>>(emptyList())
-    val mcpServers: StateFlow<List<com.sonic.super.fast.ai.domain.model.McpServerState>> = _mcpServers.asStateFlow()
+    private val _mcpServers = MutableStateFlow<List<com.sonic.`super`.fast.ai.domain.model.McpServerState>>(emptyList())
+    val mcpServers: StateFlow<List<com.sonic.`super`.fast.ai.domain.model.McpServerState>> = _mcpServers.asStateFlow()
 
     private val _isMcpLoading = MutableStateFlow(false)
     val isMcpLoading: StateFlow<Boolean> = _isMcpLoading.asStateFlow()
@@ -67,8 +67,8 @@ class AgyMcpManager(
         _mcpErrorMessage.value = null
     }
 
-    private val _availableCascadePlugins = MutableStateFlow<List<com.sonic.super.fast.ai.data.remote.dto.AvailableCascadePluginDto>>(emptyList())
-    val availableCascadePlugins: StateFlow<List<com.sonic.super.fast.ai.data.remote.dto.AvailableCascadePluginDto>> = _availableCascadePlugins.asStateFlow()
+    private val _availableCascadePlugins = MutableStateFlow<List<com.sonic.`super`.fast.ai.data.remote.dto.AvailableCascadePluginDto>>(emptyList())
+    val availableCascadePlugins: StateFlow<List<com.sonic.`super`.fast.ai.data.remote.dto.AvailableCascadePluginDto>> = _availableCascadePlugins.asStateFlow()
 
     private val _isCascadePluginsLoading = MutableStateFlow(false)
     val isCascadePluginsLoading: StateFlow<Boolean> = _isCascadePluginsLoading.asStateFlow()
@@ -94,7 +94,7 @@ class AgyMcpManager(
                 val liveList = liveResult.getOrDefault(emptyList()).toMutableList()
 
                 // 2. Read persistent config from mcp_config.json to ensure any unstarted / disabled servers are also represented
-                val configRaw = com.sonic.super.fast.ai.data.daemon.IdeApiClient.getMcpConfig()
+                val configRaw = com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.getMcpConfig()
                 if (!configRaw.isNullOrBlank()) {
                     try {
                         val cfgJson = org.json.JSONObject(configRaw)
@@ -131,7 +131,7 @@ class AgyMcpManager(
                                 }
                                 val cwd = sObj.optString("cwd", "")
 
-                                val parsedSpec = com.sonic.super.fast.ai.domain.model.McpServerSpec(
+                                val parsedSpec = com.sonic.`super`.fast.ai.domain.model.McpServerSpec(
                                     serverName = serverName,
                                     command = command,
                                     args = argsList,
@@ -144,7 +144,7 @@ class AgyMcpManager(
 
                                 if (existing == null) {
                                     liveList.add(
-                                        com.sonic.super.fast.ai.domain.model.McpServerState(
+                                        com.sonic.`super`.fast.ai.domain.model.McpServerState(
                                             name = serverName,
                                             spec = parsedSpec,
                                             status = if (disabled) "DISABLED" else "MCP_SERVER_STATUS_STOPPED",
@@ -234,13 +234,13 @@ class AgyMcpManager(
 
             // 2. Persist disabled state in mcp_config.json
             try {
-                val rawConfig = com.sonic.super.fast.ai.data.daemon.IdeApiClient.getMcpConfig() ?: "{}"
+                val rawConfig = com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.getMcpConfig() ?: "{}"
                 val json = if (rawConfig.trim().startsWith("{")) org.json.JSONObject(rawConfig) else org.json.JSONObject()
                 val mcpServers = json.optJSONObject("mcpServers") ?: org.json.JSONObject().also { json.put("mcpServers", it) }
                 val targetServer = mcpServers.optJSONObject(serverName)
                 if (targetServer != null) {
                     targetServer.put("disabled", !enabled)
-                    com.sonic.super.fast.ai.data.daemon.IdeApiClient.saveMcpConfig(json.toString(2))
+                    com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.saveMcpConfig(json.toString(2))
                 }
             } catch (e: Exception) {
                 Log.w("ChatViewModel", "Failed to update disabled flag in mcp_config.json: ${e.message}")
@@ -261,13 +261,13 @@ class AgyMcpManager(
         }
     }
 
-    fun saveMcpServer(spec: com.sonic.super.fast.ai.domain.model.McpServerSpec, rawJsonString: String? = null) {
+    fun saveMcpServer(spec: com.sonic.`super`.fast.ai.domain.model.McpServerSpec, rawJsonString: String? = null) {
         backendScope.launch {
             _isMcpLoading.value = true
             _mcpErrorMessage.value = null
             _mcpStatusMessage.value = null
             try {
-                val rawConfig = com.sonic.super.fast.ai.data.daemon.IdeApiClient.getMcpConfig() ?: "{}"
+                val rawConfig = com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.getMcpConfig() ?: "{}"
                 val json = if (rawConfig.trim().startsWith("{")) org.json.JSONObject(rawConfig) else org.json.JSONObject()
                 val serversObj = json.optJSONObject("mcpServers") ?: org.json.JSONObject().also { json.put("mcpServers", it) }
 
@@ -301,7 +301,7 @@ class AgyMcpManager(
                             // Ensure Termux stdio binaries (npx, python3, etc.) have proper loader and PATH on Android.
                             // A server runs the MCP on its own Linux: those Termux paths would break it there.
                             // the Ubuntu chroot is a plain Linux too: no Termux loader or paths there
-                            if (!AuthPreferences.currentRemoteMode && !com.sonic.super.fast.ai.data.local.chroot.ChrootManager.isActiveNow()) {
+                            if (!AuthPreferences.currentRemoteMode && !com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.isActiveNow()) {
                                 val files = LocalEnvironmentManager.termuxFilesDir(appContext).path
                                 envMap.putIfAbsent("LD_PRELOAD", "$files/usr/lib/libtermux-exec.so")
                                 envMap.putIfAbsent("PATH", "$files/home/.local/bin:$files/usr/bin:/system/bin")
@@ -321,7 +321,7 @@ class AgyMcpManager(
                 }
                 serversObj.put(spec.serverName, serverObj)
 
-                val success = com.sonic.super.fast.ai.data.daemon.IdeApiClient.saveMcpConfig(json.toString(2))
+                val success = com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.saveMcpConfig(json.toString(2))
                 if (!success) {
                     _mcpErrorMessage.value = L.agent.agyMcpManager.failedToSaveConfigurationToMcp
                 } else {
@@ -348,12 +348,12 @@ class AgyMcpManager(
                 // Instantly remove from local list for snappy UI
                 _mcpServers.value = _mcpServers.value.filterNot { it.name.equals(serverName, ignoreCase = true) }
 
-                val rawConfig = com.sonic.super.fast.ai.data.daemon.IdeApiClient.getMcpConfig() ?: "{}"
+                val rawConfig = com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.getMcpConfig() ?: "{}"
                 val json = if (rawConfig.trim().startsWith("{")) org.json.JSONObject(rawConfig) else org.json.JSONObject()
                 val serversObj = json.optJSONObject("mcpServers")
                 if (serversObj != null && serversObj.has(serverName)) {
                     serversObj.remove(serverName)
-                    com.sonic.super.fast.ai.data.daemon.IdeApiClient.saveMcpConfig(json.toString(2))
+                    com.sonic.`super`.fast.ai.data.daemon.IdeApiClient.saveMcpConfig(json.toString(2))
                 }
 
                 val hubUrl = AuthPreferences.currentHubUrl
@@ -387,7 +387,7 @@ class AgyMcpManager(
         }
     }
 
-    fun installCascadeMcpPlugin(plugin: com.sonic.super.fast.ai.data.remote.dto.AvailableCascadePluginDto) {
+    fun installCascadeMcpPlugin(plugin: com.sonic.`super`.fast.ai.data.remote.dto.AvailableCascadePluginDto) {
         backendScope.launch {
             _installingCascadePluginId.value = plugin.id
             _mcpErrorMessage.value = null

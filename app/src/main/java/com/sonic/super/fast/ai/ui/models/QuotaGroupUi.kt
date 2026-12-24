@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.models
+package com.sonic.`super`.fast.ai.ui.models
 
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
-import com.sonic.super.fast.ai.domain.model.ModelGroupPrefs
-import com.sonic.super.fast.ai.domain.model.QuotaAgent
-import com.sonic.super.fast.ai.ui.components.AgentMenuScope
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.domain.model.ModelGroupPrefs
+import com.sonic.`super`.fast.ai.domain.model.QuotaAgent
+import com.sonic.`super`.fast.ai.ui.components.AgentMenuScope
 import androidx.compose.runtime.collectAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
@@ -51,15 +51,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.domain.model.QuotaGroup
-import com.sonic.super.fast.ai.domain.model.QuotaPillWindow
-import com.sonic.super.fast.ai.domain.model.QuotaWindowUi
-import com.sonic.super.fast.ai.domain.model.quotaPercentText
-import com.sonic.super.fast.ai.theme.QuotaAmber
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.theme.QuotaRed
-import com.sonic.super.fast.ai.ui.agents.SegmentedSelector
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.domain.model.QuotaGroup
+import com.sonic.`super`.fast.ai.domain.model.QuotaPillWindow
+import com.sonic.`super`.fast.ai.domain.model.QuotaWindowUi
+import com.sonic.`super`.fast.ai.domain.model.quotaPercentText
+import com.sonic.`super`.fast.ai.theme.QuotaAmber
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.theme.QuotaRed
+import com.sonic.`super`.fast.ai.ui.agents.SegmentedSelector
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Green / amber / red by the share left. */
 fun quotaLeftColor(remaining: Float): Color = when {

@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.desktop.profile
+package com.sonic.`super`.fast.ai.desktop.profile
 
-import com.sonic.super.fast.ai.desktop.profile.Access.Problem
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.desktop.profile.Access.Problem
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import com.google.common.jimfs.Configuration
 import com.google.common.jimfs.Jimfs
 import java.nio.channels.FileChannel

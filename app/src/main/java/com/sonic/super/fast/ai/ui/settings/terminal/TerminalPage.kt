@@ -1,14 +1,14 @@
-package com.sonic.super.fast.ai.ui.settings.terminal
+package com.sonic.`super`.fast.ai.ui.settings.terminal
 
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.connections.ConnectionCard
-import com.sonic.super.fast.ai.ui.settings.connections.ConnectionColumn
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard
+import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionColumn
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -16,9 +16,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.CoroutineScope
-import com.sonic.super.fast.ai.ui.settings.connections.runtimeName
-import com.sonic.super.fast.ai.ui.settings.search.searchDependency
-import com.sonic.super.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.`super`.fast.ai.ui.settings.connections.runtimeName
+import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
 import androidx.compose.ui.text.font.FontWeight
 
 /** Non-secret readings shared across visits within one Settings window. */

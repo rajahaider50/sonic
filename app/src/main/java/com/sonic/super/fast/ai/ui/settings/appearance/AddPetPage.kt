@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.ui.settings.appearance
+package com.sonic.`super`.fast.ai.ui.settings.appearance
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.pet.pack.PackManifest
-import com.sonic.super.fast.ai.ui.components.pet.pack.PetPacks
-import com.sonic.super.fast.ai.ui.components.rememberFilePickerLauncher
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PackManifest
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks
+import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -76,7 +76,7 @@ internal fun AddPetPage(update: PetUpdate, onCloseSettings: () -> Unit, store: (
     var busy by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<PetPacks.ImportResult?>(null) }
     var failure by remember { mutableStateOf<String?>(null) }
-    val row = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+    val row = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
     var showAi by rememberSaveable { mutableStateOf(row in setOf("pets.packs.aiIdea", "pets.packs.aiAgent",
         "pets.packs.aiStart", "pets.packs.aiCopy")) }
     val picker = rememberFilePickerLauncher(ActivityResultContracts.OpenDocument()) { uri ->
@@ -93,7 +93,7 @@ internal fun AddPetPage(update: PetUpdate, onCloseSettings: () -> Unit, store: (
                 }
             } catch (cancel: kotlinx.coroutines.CancellationException) {
                 throw cancel
-            } catch (e: com.sonic.super.fast.ai.ui.components.pet.pack.PackError) {
+            } catch (e: com.sonic.`super`.fast.ai.ui.components.pet.pack.PackError) {
                 failure = when (e.code) {
                     "pack-size" -> L.pets.packs.tooLarge
                     "pack-changed" -> L.pets.packs.changed
@@ -124,7 +124,7 @@ internal fun AddPetPage(update: PetUpdate, onCloseSettings: () -> Unit, store: (
                     Text(L.pets.packs.makeWithAi)
                 }
             }
-            SettingsRow(SettingsRowItem(com.sonic.super.fast.ai.ui.settings.home.SettingsHomeIcons.Store, com.sonic.super.fast.ai.ui.settings.home.homeAccents()[3],
+            SettingsRow(SettingsRowItem(com.sonic.`super`.fast.ai.ui.settings.home.SettingsHomeIcons.Store, com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[3],
                 L.pets.store.title, onClick = store), 1, 2, settingsCardColor())
         }
     }
@@ -174,10 +174,10 @@ private fun petPrompt(idea: String) = L.pets.packs.prompt(idea.trim().ifEmpty { 
 @Composable
 private fun MakePetWithAiDialog(onDismiss: () -> Unit, onStarted: () -> Unit) {
     val context = LocalContext.current
-    val vm = remember(context) { com.sonic.super.fast.ai.ui.chat.ChatViewModelHolder.get(context.applicationContext as android.app.Application) }
+    val vm = remember(context) { com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.get(context.applicationContext as android.app.Application) }
     val enabled by vm.enabledAgents.collectAsState()
     val agents = remember(enabled) {
-        listOf(com.sonic.super.fast.ai.domain.model.AgentKind.CLAUDE, com.sonic.super.fast.ai.domain.model.AgentKind.CODEX, com.sonic.super.fast.ai.domain.model.AgentKind.OPENCODE, com.sonic.super.fast.ai.domain.model.AgentKind.DSH, com.sonic.super.fast.ai.domain.model.AgentKind.AGY)
+        listOf(com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE, com.sonic.`super`.fast.ai.domain.model.AgentKind.CODEX, com.sonic.`super`.fast.ai.domain.model.AgentKind.OPENCODE, com.sonic.`super`.fast.ai.domain.model.AgentKind.DSH, com.sonic.`super`.fast.ai.domain.model.AgentKind.AGY)
             .filter { it in enabled }
     }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
@@ -198,14 +198,14 @@ private fun MakePetWithAiDialog(onDismiss: () -> Unit, onStarted: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().searchableSetting(SettingsSection.PET_ADD, L.pets.packs.aiIdea)
                 )
                 Spacer(Modifier.height(8.dp))
-                com.sonic.super.fast.ai.ui.settings.search.searchDependency(agents.isEmpty(), "pets.packs.aiIdea", L.pets.packs.aiIdea) {
+                com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(agents.isEmpty(), "pets.packs.aiIdea", L.pets.packs.aiIdea) {
                     it == "pets.packs.aiAgent"
                 }
                 if (agents.isNotEmpty()) {
                     Text(L.pets.packs.aiAgent, Modifier.searchableSetting(SettingsSection.PET_ADD, L.pets.packs.aiAgent), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         agents.forEach { a ->
-                            FilterChip(selected = agent == a, onClick = { selected = a.name }, label = { Text(com.sonic.super.fast.ai.data.homescreen.HomeIcons.agentLabel(a), fontSize = 12.sp) })
+                            FilterChip(selected = agent == a, onClick = { selected = a.name }, label = { Text(com.sonic.`super`.fast.ai.data.homescreen.HomeIcons.agentLabel(a), fontSize = 12.sp) })
                         }
                     }
                 }
@@ -231,7 +231,7 @@ private fun MakePetWithAiDialog(onDismiss: () -> Unit, onStarted: () -> Unit) {
         },
         dismissButton = {
             TextButton(modifier = Modifier.searchableSetting(SettingsSection.PET_ADD, L.pets.packs.aiCopy), onClick = {
-                copied = com.sonic.super.fast.ai.data.clipboard.SafeClipboard.copy(context, L.pets.packs.aiTitle, petPrompt(idea))
+                copied = com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard.copy(context, L.pets.packs.aiTitle, petPrompt(idea))
             }) { Text(if (copied) L.common.copied else L.pets.packs.aiCopy) }
         }
     )

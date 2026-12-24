@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.files
+package com.sonic.`super`.fast.ai.data.files
 
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -53,7 +53,7 @@ import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Shows Sonic's folders in Android's file picker and Files app (the Storage Access Framework), like Termux does:
@@ -234,7 +234,7 @@ class SonicDocumentsProvider : DocumentsProvider() {
     private data class RemoteEntry(val name: String, val path: String, val isDir: Boolean, val size: Long, val modTime: Long)
 
     private val http: OkHttpClient by lazy {
-        OkHttpClient.Builder().proxySelector(com.sonic.super.fast.ai.data.remote.core.LocalDirectProxySelector)
+        OkHttpClient.Builder().proxySelector(com.sonic.`super`.fast.ai.data.remote.core.LocalDirectProxySelector)
             .connectTimeout(3, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
             .writeTimeout(10, TimeUnit.MINUTES)
@@ -811,7 +811,7 @@ class SonicDocumentsProvider : DocumentsProvider() {
     /** The chroot shown in the picker, or null when there is none or the user hid it. */
     private fun chrootOrNull(context: Context): Chroot? {
         // the normal build can't run the chroot's bridge, which these files come through
-        if (!com.sonic.super.fast.ai.BuildConfig.HAS_CHROOT || !isChrootShown(context)) return null
+        if (!com.sonic.`super`.fast.ai.BuildConfig.HAS_CHROOT || !isChrootShown(context)) return null
         val install = runCatching { ChrootManager.activeInstall(context) }.getOrNull() ?: return null
         val sync = context.getSharedPreferences(SYNC_PREFS, Context.MODE_PRIVATE)
         // with the chroot as the phone's runtime, a bridge address the user set on this phone is the chroot's

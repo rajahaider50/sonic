@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.data.files.storage
+package com.sonic.`super`.fast.ai.data.files.storage
 
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.local.TermuxSystemUpdate
-import com.sonic.super.fast.ai.data.local.TermuxTool
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.local.TermuxSystemUpdate
+import com.sonic.`super`.fast.ai.data.local.TermuxTool
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.i18n.L
 import android.content.Context
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex

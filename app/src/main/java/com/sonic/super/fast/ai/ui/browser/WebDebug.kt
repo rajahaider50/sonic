@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.browser
+package com.sonic.`super`.fast.ai.ui.browser
 
 import android.os.Handler
 import android.os.Looper
 import android.webkit.WebView
-import com.sonic.super.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.BuildConfig
 import java.util.concurrent.ConcurrentHashMap
 
 /**

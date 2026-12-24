@@ -1,12 +1,12 @@
-package com.sonic.super.fast.ai.ui.settings.search
+package com.sonic.`super`.fast.ai.ui.settings.search
 
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.i18n.LanguageManager
-import com.sonic.super.fast.ai.ui.settings.chain
-import com.sonic.super.fast.ai.ui.settings.termuxOnly
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.search.SettingsIndexEntry.Kind
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.i18n.LanguageManager
+import com.sonic.`super`.fast.ai.ui.settings.chain
+import com.sonic.`super`.fast.ai.ui.settings.termuxOnly
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.search.SettingsIndexEntry.Kind
 
 /** Builds what Settings search finds, in the app's language now. */
 internal object SettingsSearchData {
@@ -18,10 +18,10 @@ internal object SettingsSearchData {
 
     /** The sub-page enums' titles and subtitles: (name, title, subtitle). */
     private fun subPages(section: SettingsSection): List<Triple<String, String, String>> = when (section) {
-        SettingsSection.CLAUDE_PAGE -> com.sonic.super.fast.ai.ui.claude.ClaudeSettingsPage.entries.map { Triple(it.name, it.title, it.subtitle) }
-        SettingsSection.OPENCODE_PAGE -> com.sonic.super.fast.ai.ui.opencode.OpenCodeSettingsPage.entries.map { Triple(it.name, it.title, it.subtitle) }
-        SettingsSection.CODEX_PAGE -> com.sonic.super.fast.ai.ui.codex.CodexSettingsPage.entries.map { Triple(it.name, it.title, it.subtitle) }
-        SettingsSection.DSH_PAGE -> com.sonic.super.fast.ai.ui.dsh.DshSettingsPage.entries.map { Triple(it.name, it.title, it.subtitle) }
+        SettingsSection.CLAUDE_PAGE -> com.sonic.`super`.fast.ai.ui.claude.ClaudeSettingsPage.entries.map { Triple(it.name, it.title, it.subtitle) }
+        SettingsSection.OPENCODE_PAGE -> com.sonic.`super`.fast.ai.ui.opencode.OpenCodeSettingsPage.entries.map { Triple(it.name, it.title, it.subtitle) }
+        SettingsSection.CODEX_PAGE -> com.sonic.`super`.fast.ai.ui.codex.CodexSettingsPage.entries.map { Triple(it.name, it.title, it.subtitle) }
+        SettingsSection.DSH_PAGE -> com.sonic.`super`.fast.ai.ui.dsh.DshSettingsPage.entries.map { Triple(it.name, it.title, it.subtitle) }
         else -> emptyList()
     }
 
@@ -29,8 +29,8 @@ internal object SettingsSearchData {
     fun pageTitle(section: SettingsSection, page: String?): String? {
         if (page == null) return null
         if (section == SettingsSection.PET_EDIT) {
-            if (page.startsWith("pack:")) return com.sonic.super.fast.ai.ui.components.pet.pack.PetPacks.info(page.removePrefix("pack:"))?.name
-            return com.sonic.super.fast.ai.ui.components.pet.PetKind.entries.firstOrNull { it.id == page }?.displayName
+            if (page.startsWith("pack:")) return com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks.info(page.removePrefix("pack:"))?.name
+            return com.sonic.`super`.fast.ai.ui.components.pet.PetKind.entries.firstOrNull { it.id == page }?.displayName
         }
         return subPages(section).firstOrNull { it.first == page }?.second
     }
@@ -123,7 +123,7 @@ internal object SettingsSearchData {
 
     /** Things the app has now: languages, pets and the Antigravity MCP servers ([mcpNames]). */
     fun dynamic(mcpNames: List<String>, languages: List<LanguageManager.Info>,
-        packs: List<com.sonic.super.fast.ai.ui.components.pet.pack.PackInfo> = com.sonic.super.fast.ai.ui.components.pet.pack.PetPacks.packs.value): List<SettingsIndexEntry> {
+        packs: List<com.sonic.`super`.fast.ai.ui.components.pet.pack.PackInfo> = com.sonic.`super`.fast.ai.ui.components.pet.pack.PetPacks.packs.value): List<SettingsIndexEntry> {
         val out = ArrayList<SettingsIndexEntry>()
         runCatching {
             for (l in languages) {
@@ -133,8 +133,8 @@ internal object SettingsSearchData {
             }
         }
         runCatching {
-            for (p in com.sonic.super.fast.ai.ui.components.pet.PetKind.entries) {
-                if (p == com.sonic.super.fast.ai.ui.components.pet.PetKind.PACK) continue
+            for (p in com.sonic.`super`.fast.ai.ui.components.pet.PetKind.entries) {
+                if (p == com.sonic.`super`.fast.ai.ui.components.pet.PetKind.PACK) continue
                 out += SettingsIndexEntry("pet:${p.id}", SettingsSection.PET_EDIT, p.id, p.displayName, null, "pet",
                     null, Kind.ITEM, path(SettingsSection.MY_PETS, null))
             }

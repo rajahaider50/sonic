@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.data.netcap
+package com.sonic.`super`.fast.ai.data.netcap
 
 import android.content.Context
 import android.content.Intent
 import android.net.VpnService
 import android.os.Bundle
-import com.sonic.super.fast.ai.SafeComponentActivity
+import com.sonic.`super`.fast.ai.SafeComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeoutOrNull

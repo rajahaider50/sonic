@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.remote.services
+package com.sonic.`super`.fast.ai.data.remote.services
 
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 import exa.language_server_pb.EndAudioSessionRequest
 import exa.language_server_pb.SendAudioChunkRequest
 import exa.language_server_pb.StartAudioTranscriptionRequest

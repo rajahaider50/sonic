@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.data.remote.services
+package com.sonic.`super`.fast.ai.data.remote.services
 
 import android.util.Log
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.AgyHubClient.GlobalPermissionGrants
-import com.sonic.super.fast.ai.data.remote.AgyHubClient.GlobalUserSettings
-import com.sonic.super.fast.ai.data.remote.AgyHubClient.ProjectItem
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient.GlobalPermissionGrants
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient.GlobalUserSettings
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient.ProjectItem
 import exa.language_server_pb.AgentPermissionPreset
 import exa.language_server_pb.AgentSettingPolicy
 import exa.language_server_pb.ArtifactReviewMode
@@ -316,7 +316,7 @@ class AgyProjectService {
         val artifactReviewEnum = artifactReviewMode?.let { safeValueOf<ArtifactReviewMode>(it) }
 
         val resList = folderUris.map { f ->
-            val norm = com.sonic.super.fast.ai.data.remote.HostFileUri.of(f)
+            val norm = com.sonic.`super`.fast.ai.data.remote.HostFileUri.of(f)
             Resource(folder_uri = norm)
         }
 

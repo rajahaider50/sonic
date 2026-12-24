@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.data.jarvis
+package com.sonic.`super`.fast.ai.data.jarvis
 
-import com.sonic.super.fast.ai.data.audio.speech.VoiceProfiles
+import com.sonic.`super`.fast.ai.data.audio.speech.VoiceProfiles
 import android.content.Context
 import android.content.SharedPreferences
-import com.sonic.super.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -206,7 +206,7 @@ object JarvisPreferences {
     val textChatAgent = pref("text_chat_agent", "")
     /** Jarvis chats in the chat list's other tabs too: "none" (only under Jarvis), "text" (the user's Jarvis chats) or "all". */
     val jarvisInAll = pref("jarvis_in_all", "none")
-    /** Quick switches shown in the Jarvis panel, in order (ids of [com.sonic.super.fast.ai.ui.jarvis.QuickSwitch]). */
+    /** Quick switches shown in the Jarvis panel, in order (ids of [com.sonic.`super`.fast.ai.ui.jarvis.QuickSwitch]). */
     val quickPins = pref("quick_pins", "handsfree,voice,send,pause,answers,screen")
 
     // ---- look

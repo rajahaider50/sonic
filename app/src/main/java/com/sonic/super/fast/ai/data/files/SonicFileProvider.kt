@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.files
+package com.sonic.`super`.fast.ai.data.files
 
 import android.net.Uri
 import androidx.core.content.FileProvider
-import com.sonic.super.fast.ai.data.miniapps.MiniAppSigning
+import com.sonic.`super`.fast.ai.data.miniapps.MiniAppSigning
 
 /**
  * Sonic's FileProvider. It tells other apps that *.agapp files are mini app packages, so a package sent through

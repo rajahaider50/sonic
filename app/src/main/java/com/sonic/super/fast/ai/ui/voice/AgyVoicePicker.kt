@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.voice
+package com.sonic.`super`.fast.ai.ui.voice
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -57,14 +57,14 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import com.sonic.super.fast.ai.data.voice.AgyVoiceCall
-import com.sonic.super.fast.ai.data.voice.AgyVoicePreferences
-import com.sonic.super.fast.ai.data.voice.AgyVoicePreview
+import com.sonic.`super`.fast.ai.data.voice.AgyVoiceCall
+import com.sonic.`super`.fast.ai.data.voice.AgyVoicePreferences
+import com.sonic.`super`.fast.ai.data.voice.AgyVoicePreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.sin
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 private fun rgbColor(v: Int) = Color(0xFF000000.toInt() or v)
 

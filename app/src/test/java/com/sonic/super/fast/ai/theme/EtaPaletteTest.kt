@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.theme
+package com.sonic.`super`.fast.ai.theme
 
 import androidx.compose.ui.graphics.Color
 import org.junit.Assert.assertEquals

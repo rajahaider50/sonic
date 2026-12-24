@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.ui.settings.appearance
+package com.sonic.`super`.fast.ai.ui.settings.appearance
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.pet.PetPower
-import com.sonic.super.fast.ai.ui.components.pet.PetSettings
-import com.sonic.super.fast.ai.ui.components.pet.pack.PackPower
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchDependency
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.pet.PetPower
+import com.sonic.`super`.fast.ai.ui.components.pet.PetSettings
+import com.sonic.`super`.fast.ai.ui.components.pet.pack.PackPower
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,7 +30,7 @@ import kotlin.math.roundToInt
 internal fun PetBehavior(s: PetSettings, update: PetUpdate) {
     var reset by rememberSaveable { mutableStateOf(false) }
     searchDependency(!s.speech, "pets.settings.speech", L.pets.settings.speech) { it == "pets.settings.bubbleTime" }
-    val target = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+    val target = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
     var tab by rememberSaveable { mutableIntStateOf(when (target?.substringAfterLast('.')) {
         "activity", "wander", "sleepAfter", "agentReact" -> 1
         "speech", "bubbleTime", "effects", "haptics" -> 2
@@ -249,7 +249,7 @@ internal fun PetPowerPage(s: PetSettings, update: PetUpdate) {
                 }
                 if (s.power == null) Text(L.pets.settings.customSub, Modifier.padding(16.dp))
                 if (s.restAfterS == 0) Text(L.pets.settings.alwaysWarning(s.idleFps), Modifier.padding(16.dp),
-                    color = com.sonic.super.fast.ai.theme.AppColors.warning)
+                    color = com.sonic.`super`.fast.ai.theme.AppColors.warning)
             }
         }
         SettingsCardRow {
@@ -303,7 +303,7 @@ internal fun WorkAnimation(s: PetSettings, update: PetUpdate) {
                 "saver" -> L.pets.packs.reasonSaver
                 "animations" -> L.pets.packs.reasonAnimations
                 else -> L.pets.packs.reasonHot
-            }), Modifier.padding(16.dp), color = com.sonic.super.fast.ai.theme.AppColors.warning)
+            }), Modifier.padding(16.dp), color = com.sonic.`super`.fast.ai.theme.AppColors.warning)
         }
     }
 }

@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.onboarding
+package com.sonic.`super`.fast.ai.ui.onboarding
 
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager as Environment
-import com.sonic.super.fast.ai.data.local.LocalInstallerState
-import com.sonic.super.fast.ai.data.local.PackageStep
-import com.sonic.super.fast.ai.data.local.LocalPtySession
-import com.sonic.super.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager as Environment
+import com.sonic.`super`.fast.ai.data.local.LocalInstallerState
+import com.sonic.`super`.fast.ai.data.local.PackageStep
+import com.sonic.`super`.fast.ai.data.local.LocalPtySession
+import com.sonic.`super`.fast.ai.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.clip
@@ -12,11 +12,11 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
-import com.sonic.super.fast.ai.data.local.TermuxPackages
-import com.sonic.super.fast.ai.data.local.TermuxTool
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SetupPtyDialog
+import com.sonic.`super`.fast.ai.data.local.TermuxPackages
+import com.sonic.`super`.fast.ai.data.local.TermuxTool
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SetupPtyDialog
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable

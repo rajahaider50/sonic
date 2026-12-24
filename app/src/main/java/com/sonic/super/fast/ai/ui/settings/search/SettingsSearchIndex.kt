@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.settings.search
+package com.sonic.`super`.fast.ai.ui.settings.search
 
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
 import java.text.Normalizer
 
 /**

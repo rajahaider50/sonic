@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.agent.agy
+package com.sonic.`super`.fast.ai.data.agent.agy
 
 import android.app.Application
 import android.content.Context
@@ -8,14 +8,14 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.AgyHubClient
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ModelQuota
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.AgyHubClient
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ModelQuota
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -31,9 +31,9 @@ import kotlinx.serialization.encodeToString
 import android.util.Log
 import org.json.JSONObject
 import java.util.UUID
-import com.sonic.super.fast.ai.data.agent.ChatSessionStore
+import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
 import kotlinx.coroutines.CoroutineScope
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Antigravity skills, installed plugins and the Google plugins catalog. Moved out of ChatViewModel unchanged. */
 class AgyPluginsManager(
@@ -47,8 +47,8 @@ class AgyPluginsManager(
 
     private fun loadMcpServers() = mcpManager.loadMcpServers()
 
-    private val _allSkills = MutableStateFlow<List<com.sonic.super.fast.ai.data.remote.dto.SkillDefinitionDto>>(emptyList())
-    val allSkills: StateFlow<List<com.sonic.super.fast.ai.data.remote.dto.SkillDefinitionDto>> = _allSkills.asStateFlow()
+    private val _allSkills = MutableStateFlow<List<com.sonic.`super`.fast.ai.data.remote.dto.SkillDefinitionDto>>(emptyList())
+    val allSkills: StateFlow<List<com.sonic.`super`.fast.ai.data.remote.dto.SkillDefinitionDto>> = _allSkills.asStateFlow()
 
     private val _isSkillsLoading = MutableStateFlow(false)
     val isSkillsLoading: StateFlow<Boolean> = _isSkillsLoading.asStateFlow()
@@ -56,14 +56,14 @@ class AgyPluginsManager(
     private val _skillsFilterScope = MutableStateFlow("GLOBAL") // "GLOBAL", "WORKSPACE", "ALL"
     val skillsFilterScope: StateFlow<String> = _skillsFilterScope.asStateFlow()
 
-    private val _installedPlugins = MutableStateFlow<List<com.sonic.super.fast.ai.data.remote.dto.InstalledPluginDto>>(emptyList())
-    val installedPlugins: StateFlow<List<com.sonic.super.fast.ai.data.remote.dto.InstalledPluginDto>> = _installedPlugins.asStateFlow()
+    private val _installedPlugins = MutableStateFlow<List<com.sonic.`super`.fast.ai.data.remote.dto.InstalledPluginDto>>(emptyList())
+    val installedPlugins: StateFlow<List<com.sonic.`super`.fast.ai.data.remote.dto.InstalledPluginDto>> = _installedPlugins.asStateFlow()
 
     private val _isInstalledPluginsLoading = MutableStateFlow(false)
     val isInstalledPluginsLoading: StateFlow<Boolean> = _isInstalledPluginsLoading.asStateFlow()
 
-    private val _googlePluginsCatalog = MutableStateFlow<List<com.sonic.super.fast.ai.data.remote.dto.BuildWithGooglePluginItemDto>>(emptyList())
-    val googlePluginsCatalog: StateFlow<List<com.sonic.super.fast.ai.data.remote.dto.BuildWithGooglePluginItemDto>> = _googlePluginsCatalog.asStateFlow()
+    private val _googlePluginsCatalog = MutableStateFlow<List<com.sonic.`super`.fast.ai.data.remote.dto.BuildWithGooglePluginItemDto>>(emptyList())
+    val googlePluginsCatalog: StateFlow<List<com.sonic.`super`.fast.ai.data.remote.dto.BuildWithGooglePluginItemDto>> = _googlePluginsCatalog.asStateFlow()
 
     private val _isGooglePluginsLoading = MutableStateFlow(false)
     val isGooglePluginsLoading: StateFlow<Boolean> = _isGooglePluginsLoading.asStateFlow()
@@ -96,11 +96,11 @@ class AgyPluginsManager(
             try {
                 val workspaceUris: List<String> = when (scope) {
                     "WORKSPACE", "ALL" -> {
-                        val currentWs = com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path
+                        val currentWs = com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path
                             ?: _currentConversation.value?.workspaceUri
                             ?: ""
                         if (currentWs.isNotBlank()) {
-                            listOf(com.sonic.super.fast.ai.data.remote.HostFileUri.of(currentWs))
+                            listOf(com.sonic.`super`.fast.ai.data.remote.HostFileUri.of(currentWs))
                         } else emptyList()
                     }
                     else -> emptyList() // "GLOBAL" default
@@ -175,7 +175,7 @@ class AgyPluginsManager(
                     loadAllSkills()
                     loadMcpServers()
                     // the plugin's skills join (or leave) the "/" menu
-                    com.sonic.super.fast.ai.data.remote.SlashCommandsCache.refresh()
+                    com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.refresh()
                 } else {
                     _pluginActionErrorMessage.value = res.exceptionOrNull()?.message ?: L.agent.agyPluginsManager.failedToInstallPluginname(pluginName)
                 }
@@ -201,7 +201,7 @@ class AgyPluginsManager(
                     loadAllSkills()
                     loadMcpServers()
                     // the plugin's skills join (or leave) the "/" menu
-                    com.sonic.super.fast.ai.data.remote.SlashCommandsCache.refresh()
+                    com.sonic.`super`.fast.ai.data.remote.SlashCommandsCache.refresh()
                 } else {
                     _pluginActionErrorMessage.value = res.exceptionOrNull()?.message ?: L.agent.agyPluginsManager.failedToDeletePluginname(pluginName)
                 }

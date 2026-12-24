@@ -1,12 +1,12 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentAppShell.kt, TopBarButtons.kt,
 // SymbolIcons.kt and ConversationPaneChrome.kt, 2026-12-15, GPL-3.0.
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.LocalUiSurfaceConfig
-import com.sonic.super.fast.ai.theme.adjustBlur
-import com.sonic.super.fast.ai.theme.isAppInDarkTheme
-import com.sonic.super.fast.ai.ui.foundation.LocalReducedMotion
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.LocalUiSurfaceConfig
+import com.sonic.`super`.fast.ai.theme.adjustBlur
+import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
+import com.sonic.`super`.fast.ai.ui.foundation.LocalReducedMotion
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable

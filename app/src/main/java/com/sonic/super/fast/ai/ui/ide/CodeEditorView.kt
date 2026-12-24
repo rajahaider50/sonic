@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.ide
+package com.sonic.`super`.fast.ai.ui.ide
 
 import androidx.compose.ui.graphics.toArgb
 
@@ -64,7 +64,7 @@ class CodeEditorView @JvmOverloads constructor(
 
     /** AndroidView observes the font read on update. Keep the editor, undo stack and zoom intact. */
     fun applyAppearance(theme: EditorThemeColors) {
-        val face = com.sonic.super.fast.ai.theme.CustomFonts.editorFace
+        val face = com.sonic.`super`.fast.ai.theme.CustomFonts.editorFace
         if (appliedFace !== face) {
             editor.typefaceText = face
             editor.typefaceLineNumber = face
@@ -368,7 +368,7 @@ data class EditorThemeColors(
 
         /** The current app theme's IDE colors (reading them in Compose follows theme changes). */
         fun fromAppTheme(): EditorThemeColors {
-            val c = com.sonic.super.fast.ai.theme.AppColors
+            val c = com.sonic.`super`.fast.ai.theme.AppColors
             fun i(color: androidx.compose.ui.graphics.Color) = color.toArgb()
             return EditorThemeColors(
                 background = i(c.editorBg), panel = i(c.editorPanel), line = i(c.editorLine), border = i(c.editorBorder),

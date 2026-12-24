@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.data.context
+package com.sonic.`super`.fast.ai.data.context
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.local.isAliveCompat
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.local.isAliveCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow

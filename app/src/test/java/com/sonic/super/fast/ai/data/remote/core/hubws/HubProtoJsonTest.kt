@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.remote.core.hubws
+package com.sonic.`super`.fast.ai.data.remote.core.hubws
 
 import exa.language_server_pb.ClientTrajectoryVerbosity
 import exa.language_server_pb.FetchAvailableModelsResponse

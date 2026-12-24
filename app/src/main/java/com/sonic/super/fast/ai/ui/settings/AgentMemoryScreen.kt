@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -9,8 +9,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import com.sonic.super.fast.ai.ui.settings.components.settingsScroll
-import com.sonic.super.fast.ai.ui.settings.agents.AgentCard
+import com.sonic.`super`.fast.ai.ui.settings.components.settingsScroll
+import com.sonic.`super`.fast.ai.ui.settings.agents.AgentCard
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Close
@@ -33,21 +33,21 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.memory.AgentMemory
-import com.sonic.super.fast.ai.data.memory.MemoryBridgeClient
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.components.bouncyVerticalScroll
-import com.sonic.super.fast.ai.ui.components.label
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.data.memory.AgentMemory
+import com.sonic.`super`.fast.ai.data.memory.MemoryBridgeClient
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.components.bouncyVerticalScroll
+import com.sonic.`super`.fast.ai.ui.components.label
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 @Composable
 internal fun AgentMemoryScreen(open: (SettingsSection) -> Unit) {
@@ -56,12 +56,12 @@ internal fun AgentMemoryScreen(open: (SettingsSection) -> Unit) {
     val listLimit by AgentMemory.listLimit.collectAsState()
     val saveHistory by AgentMemory.saveHistory.collectAsState()
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
-    com.sonic.super.fast.ai.ui.settings.search.searchDependency(!enabled, "settings.agentMemory.agentMemory", L.settings.agentMemory.agentMemory) {
+    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!enabled, "settings.agentMemory.agentMemory", L.settings.agentMemory.agentMemory) {
         it.startsWith("settings.agentMemory.")
     }
     Column(Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(16.dp)) {
         // ----- master switch -----
-        Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
                 Row(Modifier.searchableSetting(
                     SettingsSection.AGENT_MEMORY, L.settings.agentMemory.agentMemory, hint = L.settings.agentMemory.sharedByEveryAgent, keywords = "remember notes enable"
@@ -95,7 +95,7 @@ internal fun AgentMemoryScreen(open: (SettingsSection) -> Unit) {
                 fontSize = 12.sp, lineHeight = 16.sp, color = muted
             )
             Spacer(Modifier.height(10.dp))
-            Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(horizontal = 14.dp, vertical = 4.dp)) {
                     AgentKind.entries.forEach { agent ->
                         val on = agent in agents
@@ -112,7 +112,7 @@ internal fun AgentMemoryScreen(open: (SettingsSection) -> Unit) {
 
             // ----- how many are listed -----
             Spacer(Modifier.height(12.dp))
-            Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.searchableSetting(SettingsSection.AGENT_MEMORY, L.settings.agentMemory.memoriesListedPerChat, hint = L.settings.agentMemory.memoriesSetToAlwaysAreAlways, keywords = "limit count number")
                     .padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
@@ -137,7 +137,7 @@ internal fun AgentMemoryScreen(open: (SettingsSection) -> Unit) {
 
             // ----- chat history -----
             Spacer(Modifier.height(12.dp))
-            Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(16.dp), color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(), modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.searchableSetting(
                     SettingsSection.AGENT_MEMORY, L.settings.agentMemory.saveChatHistory, hint = L.settings.agentMemory.aCleanedCopyOfEveryChat, keywords = "history save chats"
                 ).padding(14.dp).toggleRowSemantics(saveHistory, { AgentMemory.setSaveHistory(it) }), verticalAlignment = Alignment.CenterVertically) {
@@ -154,7 +154,7 @@ internal fun AgentMemoryScreen(open: (SettingsSection) -> Unit) {
             }
         }
         Spacer(Modifier.height(12.dp))
-        com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks(
+        com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks(
             SettingsSection.MEMORY_LIST to Icons.Outlined.Memory,
             SettingsSection.AGENT_HISTORY to Icons.Outlined.History, open = open
         )
@@ -353,7 +353,7 @@ private fun MemoryCard(m: MemoryBridgeClient.Memory, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
-        color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(),
+        color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
@@ -383,7 +383,7 @@ private fun HistoryCard(h: MemoryBridgeClient.HistoryHit) {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(),
+        color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
@@ -431,7 +431,7 @@ private fun MemoryEditor(
     var confirmDelete by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
-    val closeEditor = com.sonic.super.fast.ai.ui.settings.agents.rememberEditorClose(
+    val closeEditor = com.sonic.`super`.fast.ai.ui.settings.agents.rememberEditorClose(
         name != memory.name || description != memory.description || text != memory.text ||
             always != memory.isAlways || oneProject != memory.isProject || project != memory.project,
         saving, onDismiss

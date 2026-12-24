@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
@@ -29,8 +29,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * A tool's whole output, for outputs too long to show inside the chat (the card shows the start, see
@@ -49,8 +49,8 @@ fun ToolOutputDialog(
     val rows = remember(output) { toolOutputRows(output) }
     val lineCount = remember(output) { countLines(output) }
     val textColor = if (sourceLanguage != null) MaterialTheme.colorScheme.onSurface
-        else com.sonic.super.fast.ai.theme.AppColors.onTerminal(com.sonic.super.fast.ai.theme.AppColors.editorText)
-    val type = com.sonic.super.fast.ai.theme.LocalChatType.current
+        else com.sonic.`super`.fast.ai.theme.AppColors.onTerminal(com.sonic.`super`.fast.ai.theme.AppColors.editorText)
+    val type = com.sonic.`super`.fast.ai.theme.LocalChatType.current
     val style = remember(textColor, type) {
         type?.code?.copy(color = textColor) ?: TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 16.sp, color = textColor)
     }
@@ -67,7 +67,7 @@ fun ToolOutputDialog(
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = com.sonic.super.fast.ai.theme.AppColors.editorBg,
+            color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
             modifier = Modifier
                 .fillMaxWidth(0.98f)
@@ -115,7 +115,7 @@ fun ToolOutputDialog(
                             selectedContainerColor = ClaudeTerracotta.copy(alpha = 0.25f),
                             selectedLabelColor = Color.White,
                             selectedLeadingIconColor = ClaudeTerracotta,
-                            containerColor = com.sonic.super.fast.ai.theme.AppColors.editorPanel,
+                            containerColor = com.sonic.`super`.fast.ai.theme.AppColors.editorPanel,
                             labelColor = Color.White.copy(alpha = 0.7f)
                         ),
                         border = BorderStroke(1.dp, if (wrapLines) ClaudeTerracotta.copy(alpha = 0.6f) else Color.White.copy(alpha = 0.1f))
@@ -127,7 +127,7 @@ fun ToolOutputDialog(
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = if (sourceLanguage != null) MaterialTheme.colorScheme.surfaceContainer
-                        else com.sonic.super.fast.ai.theme.AppColors.terminalBg,
+                        else com.sonic.`super`.fast.ai.theme.AppColors.terminalBg,
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f)),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -172,7 +172,7 @@ fun ToolOutputDialog(
                         onClick = {
                             if (SafeClipboard.copy(context, "Tool Output", output)) Toast.makeText(context, L.components.agentToolCallCard.outputCopied, Toast.LENGTH_SHORT).show()
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = com.sonic.super.fast.ai.theme.AppColors.editorPanel),
+                        colors = ButtonDefaults.buttonColors(containerColor = com.sonic.`super`.fast.ai.theme.AppColors.editorPanel),
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Icon(

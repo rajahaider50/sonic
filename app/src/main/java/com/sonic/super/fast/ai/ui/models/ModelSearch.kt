@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.models
+package com.sonic.`super`.fast.ai.ui.models
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape

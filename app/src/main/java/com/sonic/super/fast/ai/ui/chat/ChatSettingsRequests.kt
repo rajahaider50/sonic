@@ -1,12 +1,12 @@
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
-import com.sonic.super.fast.ai.data.jarvis.JarvisController
-import com.sonic.super.fast.ai.theme.AppFontScale
-import com.sonic.super.fast.ai.ui.opencode.OpenCodeSettingsPage
-import com.sonic.super.fast.ai.ui.opencode.OpenCodeUiEvents
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsLaunch
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsRoute
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisController
+import com.sonic.`super`.fast.ai.theme.AppFontScale
+import com.sonic.`super`.fast.ai.ui.opencode.OpenCodeSettingsPage
+import com.sonic.`super`.fast.ai.ui.opencode.OpenCodeUiEvents
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsLaunch
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsRoute
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState

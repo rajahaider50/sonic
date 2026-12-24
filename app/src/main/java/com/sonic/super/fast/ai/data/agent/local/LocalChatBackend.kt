@@ -1,24 +1,24 @@
-package com.sonic.super.fast.ai.data.agent.local
+package com.sonic.`super`.fast.ai.data.agent.local
 
 import android.app.Application
 import android.util.Log
-import com.sonic.super.fast.ai.data.agent.queue.QueueDelivery
-import com.sonic.super.fast.ai.data.agent.queue.PendingMessage
-import com.sonic.super.fast.ai.data.agent.queue.QueueTurn
-import com.sonic.super.fast.ai.data.agent.AgentChatBackend
-import com.sonic.super.fast.ai.data.agent.ChatSessionStore
-import com.sonic.super.fast.ai.data.localllm.LocalLlmBridgeClient
-import com.sonic.super.fast.ai.data.localllm.LocalLlmEngine
-import com.sonic.super.fast.ai.data.localllm.LocalLlmModel
-import com.sonic.super.fast.ai.data.localllm.LocalLlm
-import com.sonic.super.fast.ai.data.localllm.LocalLlmStatus
-import com.sonic.super.fast.ai.data.remote.SonicGuide
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.domain.model.AiModel
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.TokenUsage
+import com.sonic.`super`.fast.ai.data.agent.queue.QueueDelivery
+import com.sonic.`super`.fast.ai.data.agent.queue.PendingMessage
+import com.sonic.`super`.fast.ai.data.agent.queue.QueueTurn
+import com.sonic.`super`.fast.ai.data.agent.AgentChatBackend
+import com.sonic.`super`.fast.ai.data.agent.ChatSessionStore
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlmBridgeClient
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlmEngine
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlmModel
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlm
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlmStatus
+import com.sonic.`super`.fast.ai.data.remote.SonicGuide
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.domain.model.AiModel
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.TokenUsage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.util.UUID
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Where the Local agent stands. */
 enum class LocalState(private val labelText: () -> String) {
@@ -221,9 +221,9 @@ class LocalChatBackend(
         }
         syncStreaming()
         backendScope.launch(Dispatchers.IO) {
-            com.sonic.super.fast.ai.ui.chat.ChatPerf.mark("request", "read file", id)
+            com.sonic.`super`.fast.ai.ui.chat.ChatPerf.mark("request", "read file", id)
             val c = chats.load(id)
-            com.sonic.super.fast.ai.ui.chat.ChatPerf.mark("history applied", "read + decoded, messages=${c?.messages?.size}", id)
+            com.sonic.`super`.fast.ai.ui.chat.ChatPerf.mark("history applied", "read + decoded, messages=${c?.messages?.size}", id)
             if (openId != id) return@launch
             if (c == null) {
                 startNewChat()
@@ -357,7 +357,7 @@ class LocalChatBackend(
     }
 
     /** The bytes of an attached image: its shrunk copy, the file, or the picked content. */
-    private fun imageBytes(a: com.sonic.super.fast.ai.domain.model.ChatAttachment): ByteArray? =
+    private fun imageBytes(a: com.sonic.`super`.fast.ai.domain.model.ChatAttachment): ByteArray? =
         a.base64?.takeIf { it.isNotBlank() }?.let { runCatching { android.util.Base64.decode(it.substringAfter("base64,"), android.util.Base64.DEFAULT) }.getOrNull() }
             ?: java.io.File(a.path).takeIf { a.path.isNotBlank() && it.isFile }?.readBytes()
             ?: a.localUri?.let { u -> runCatching { application.contentResolver.openInputStream(android.net.Uri.parse(u))?.use { it.readBytes() } }.getOrNull() }
@@ -430,7 +430,7 @@ class LocalChatBackend(
         }
     }
 
-    private fun runTurn(start0: LocalChat, images: List<com.sonic.super.fast.ai.domain.model.ChatAttachment> = emptyList(), delivery: QueueDelivery? = null) {
+    private fun runTurn(start0: LocalChat, images: List<com.sonic.`super`.fast.ai.domain.model.ChatAttachment> = emptyList(), delivery: QueueDelivery? = null) {
         val previousChat = chat
         var start = start0
         chat = start
@@ -708,7 +708,7 @@ class LocalChatBackend(
     /** The open chat's messages on screen (with the answer being written). */
     private fun emit() {
         val c = chat
-        _messages.value = com.sonic.super.fast.ai.ui.chat.ChatPerf.emit {
+        _messages.value = com.sonic.`super`.fast.ai.ui.chat.ChatPerf.emit {
             // a saved message that did not change is the same object as last time (this runs every 80 ms while an answer
             // streams: new copies made the chat compare every message's text again)
             val last = madeMessages
@@ -731,7 +731,7 @@ class LocalChatBackend(
         content = if (error && content.isBlank()) L.agent.localChatBackend.noAnswerError else content,
         thoughtText = thought,
         attachments = images.map { p ->
-            com.sonic.super.fast.ai.domain.model.ChatAttachment(name = java.io.File(p).name, path = p, isImage = true, localUri = android.net.Uri.fromFile(java.io.File(p)).toString(), mimeType = "image/jpeg")
+            com.sonic.`super`.fast.ai.domain.model.ChatAttachment(name = java.io.File(p).name, path = p, isImage = true, localUri = android.net.Uri.fromFile(java.io.File(p)).toString(), mimeType = "image/jpeg")
         },
         tokenUsage = if (role == "assistant" && totalTokens > 0) TokenUsage(
             promptTokens = (totalTokens - outputTokens).coerceAtLeast(0), outputTokens = outputTokens,

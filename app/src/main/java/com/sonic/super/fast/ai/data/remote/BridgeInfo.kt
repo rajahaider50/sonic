@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.data.remote
+package com.sonic.`super`.fast.ai.data.remote
 
 import android.content.Context
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -16,8 +16,8 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.agents.AgentUninstallInfo
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo
 
 /**
  * What the connected IDE bridge (local or on a server) says about itself:
@@ -141,9 +141,9 @@ object BridgeInfo {
     fun uninstallAgy(deleteData: Boolean, onFinished: (Boolean) -> Unit = {}) {
         val body = JSONObject().put("delete_data", deleteData).toString()
         runAgyJob("uninstall", body = body) { ok ->
-            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
+            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
                 if (ok) "Antigravity CLI uninstalled" else "Antigravity CLI uninstall failed",
-                if (ok) com.sonic.super.fast.ai.ui.components.ChatToastType.SUCCESS else com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR
+                if (ok) com.sonic.`super`.fast.ai.ui.components.ChatToastType.SUCCESS else com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR
             )
             onFinished(ok)
         }
@@ -168,11 +168,11 @@ object BridgeInfo {
             }
             if (!ok || to == null) return@runAgyJob
             _agyUpdatedTo.value = to
-            com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(
+            com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(
                 "agy updated to $to. Restarting the server to use it…",
-                com.sonic.super.fast.ai.ui.components.ChatToastType.SUCCESS
+                com.sonic.`super`.fast.ai.ui.components.ChatToastType.SUCCESS
             )
-            com.sonic.super.fast.ai.data.local.LocalServerManager.restartServer(app)
+            com.sonic.`super`.fast.ai.data.local.LocalServerManager.restartServer(app)
         }
     }
 

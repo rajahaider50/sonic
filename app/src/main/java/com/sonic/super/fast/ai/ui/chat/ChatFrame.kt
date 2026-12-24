@@ -1,19 +1,19 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentChatBody.kt and AdaptivePageLayout.kt,
 // 2026-12-15, GPL-3.0. The selection overlay stays in the clear part of the pane.
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
-import com.sonic.super.fast.ai.ui.components.LocalBottomSpace
-import com.sonic.super.fast.ai.ui.components.LocalEmbeddedNavigation
-import com.sonic.super.fast.ai.ui.components.pageImeTarget
-import com.sonic.super.fast.ai.ui.components.embeddedTabHeight
+import com.sonic.`super`.fast.ai.ui.components.LocalBottomSpace
+import com.sonic.`super`.fast.ai.ui.components.LocalEmbeddedNavigation
+import com.sonic.`super`.fast.ai.ui.components.pageImeTarget
+import com.sonic.`super`.fast.ai.ui.components.embeddedTabHeight
 import android.os.Build
 import android.view.RoundedCorner
-import com.sonic.super.fast.ai.theme.chatWallpaper
-import com.sonic.super.fast.ai.theme.hasChatWallpaper
-import com.sonic.super.fast.ai.ui.components.LocalChatPage
-import com.sonic.super.fast.ai.ui.components.LocalChatOverlays
-import com.sonic.super.fast.ai.ui.components.hiddenWhileOffscreen
-import com.sonic.super.fast.ai.ui.components.capturePage
+import com.sonic.`super`.fast.ai.theme.chatWallpaper
+import com.sonic.`super`.fast.ai.theme.hasChatWallpaper
+import com.sonic.`super`.fast.ai.ui.components.LocalChatPage
+import com.sonic.`super`.fast.ai.ui.components.LocalChatOverlays
+import com.sonic.`super`.fast.ai.ui.components.hiddenWhileOffscreen
+import com.sonic.`super`.fast.ai.ui.components.capturePage
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.agent.queue
+package com.sonic.`super`.fast.ai.data.agent.queue
 
 /** Bounds apply across all chats. Bridge file references count only as metadata. */
 internal object QueueLimits {

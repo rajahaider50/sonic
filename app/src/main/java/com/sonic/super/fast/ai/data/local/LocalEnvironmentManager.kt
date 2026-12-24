@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.local
+package com.sonic.`super`.fast.ai.data.local
 
 import android.app.ActivityManager
 import android.app.NotificationChannel
@@ -12,8 +12,8 @@ import android.system.Os
 import android.system.OsConstants
 import android.util.Log
 import androidx.core.app.NotificationCompat
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,7 +30,7 @@ import java.io.*
 import java.text.DecimalFormat
 import java.util.concurrent.TimeUnit
 import java.util.zip.ZipInputStream
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 data class LocalCommandResult(
     val exitCode: Int,
@@ -265,7 +265,7 @@ object LocalEnvironmentManager {
     /** The phone's runtime is installed: the Ubuntu chroot when it is the chosen one, else the Termux environment. */
     fun isInstalled(context: Context): Boolean {
         if (AuthPreferences(context).isChrootModeSync()) {
-            return com.sonic.super.fast.ai.data.local.chroot.ChrootManager.activeInstall(context) != null
+            return com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.activeInstall(context) != null
         }
         return isTermuxInstalled(context)
     }
@@ -650,7 +650,7 @@ object LocalEnvironmentManager {
     internal fun termuxApiDispatcherScript(pkg: String, external: Boolean, appInstalled: Boolean): String {
         val prefix = "/data/data/$pkg/files/usr"
         val apiApp = "$pkg.api" // termuxApiAppPackage
-        val builtin = com.sonic.super.fast.ai.data.receiver.TermuxApiReceiver.BUILT_IN_METHODS.joinToString("|")
+        val builtin = com.sonic.`super`.fast.ai.data.receiver.TermuxApiReceiver.BUILT_IN_METHODS.joinToString("|")
         val settings = "Settings → Termux Support → Termux:API"
         val header = """
             |#!$prefix/bin/bash
@@ -730,18 +730,18 @@ object LocalEnvironmentManager {
 
     /** The bundled glibc's loader, for the CPU this APK was built for (Gradle `-Pabi`, see app/build.gradle.kts). */
     val GLIBC_LOADER: String =
-        if (com.sonic.super.fast.ai.BuildConfig.TARGET_ABI == "x86_64") "ld-linux-x86-64.so.2" else "ld-linux-aarch64.so.1"
+        if (com.sonic.`super`.fast.ai.BuildConfig.TARGET_ABI == "x86_64") "ld-linux-x86-64.so.2" else "ld-linux-aarch64.so.1"
 
     /**
      * x86_64 only, in the same bundle: Android's x86_64 seccomp filter blocks syscalls glibc programs use there (access,
      * mkdir, rename…; arm64 has none of them), and this library, loaded with LD_AUDIT, rewrites them
      * (scripts/x86_64-glibc). The bridge loads it into OpenCode and agy the same way.
      */
-    val GLIBC_SIGSYS_SHIM: String? = if (com.sonic.super.fast.ai.BuildConfig.TARGET_ABI == "x86_64") "libsonic_sigsys.so" else null
+    val GLIBC_SIGSYS_SHIM: String? = if (com.sonic.`super`.fast.ai.BuildConfig.TARGET_ABI == "x86_64") "libsonic_sigsys.so" else null
 
     // Match the bundled bridge and glibc even on devices advertising several ABIs.
     fun getBootstrapArch(): String =
-        if (com.sonic.super.fast.ai.BuildConfig.TARGET_ABI == "x86_64") "x86_64" else "aarch64"
+        if (com.sonic.`super`.fast.ai.BuildConfig.TARGET_ABI == "x86_64") "x86_64" else "aarch64"
 
     fun getDeviceHardwareInfo(): DeviceHardwareInfo {
         val arch = getBootstrapArch()
@@ -1556,11 +1556,11 @@ object LocalEnvironmentManager {
         if (wasChroot) {
             log("Stopping the Ubuntu chroot's bridge: the agents move to Sonic's built-in environment…")
             runCatching { LocalServerManager.stopServerCompletely() }
-            runCatching { com.sonic.super.fast.ai.data.local.chroot.ChrootManager.stopBridge(appContext) }
+            runCatching { com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.stopBridge(appContext) }
             runCatching { LocalTerminalManager.closeAll() }
         }
         val usage = getFormattedDiskSpace(appContext)
-        authPreferences.setEnvironmentType(com.sonic.super.fast.ai.data.local.chroot.ChrootManager.ENV_TERMUX)
+        authPreferences.setEnvironmentType(com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.ENV_TERMUX)
         authPreferences.applyLocalRuntimeUrls(chroot = false)
         authPreferences.setLocalToolsEnabled(true)
         authPreferences.setTerminalToolEnabled(true)
@@ -1575,7 +1575,7 @@ object LocalEnvironmentManager {
         updateInstallNotification(appContext, L.local.environmentManager.installationComplete, L.local.environmentManager.termuxLinuxEnvironmentIsVerifiedAnd, 100, ongoing = false, force = true)
         log("✓ Local environment ready")
         runCatching {
-            if (wasChroot && com.sonic.super.fast.ai.data.agent.AgentPreferences.hasChosenSync(appContext)) {
+            if (wasChroot && com.sonic.`super`.fast.ai.data.agent.AgentPreferences.hasChosenSync(appContext)) {
                 LocalServerManager.startServer(appContext, forceRestart = true)
             } else {
                 LocalTerminalManager.autoLaunchServerIfReady(appContext)
@@ -1830,7 +1830,7 @@ object LocalEnvironmentManager {
     private fun extractGlibcMinAsset(context: Context, prefixDir: File): Boolean {
         log("Checking for bundled minimal Glibc runtime...")
         // shipped xz-compressed: 4.3 MB -> 1.2 MB in the APK; one per CPU (app/src/abi/<abi>/assets)
-        val assetName = "glibc-min-${com.sonic.super.fast.ai.BuildConfig.TARGET_ABI}.tar.xz"
+        val assetName = "glibc-min-${com.sonic.`super`.fast.ai.BuildConfig.TARGET_ABI}.tar.xz"
         val inStream = try {
             context.assets.open(assetName)
         } catch (e: Exception) {
@@ -2452,7 +2452,7 @@ All files created here persist inside the application.
         } catch (_: Exception) {}
         // nothing of an Ubuntu chroot may run (or stay mounted) while Android deletes the app's data
         try {
-            com.sonic.super.fast.ai.data.local.chroot.ChrootManager.stopAllBlocking(context)
+            com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.stopAllBlocking(context)
         } catch (_: Exception) {}
 
         try {
@@ -2501,7 +2501,7 @@ All files created here persist inside the application.
         LocalServerManager.resetAutoStartFlag()
 
         try {
-            com.sonic.super.fast.ai.data.remote.AgyBridgeService.instance.notifyLocalStopped()
+            com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.notifyLocalStopped()
         } catch (_: Exception) {}
 
         val appContext = context.applicationContext

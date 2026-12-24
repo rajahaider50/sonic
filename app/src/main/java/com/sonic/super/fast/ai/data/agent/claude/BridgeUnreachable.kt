@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.agent.claude
+package com.sonic.`super`.fast.ai.data.agent.claude
 
 /** Nothing answered at the bridge address (not running yet, stopped, or unreachable). */
 fun Throwable.isBridgeUnreachable(): Boolean =

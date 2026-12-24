@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.geometry.Rect
@@ -11,11 +11,11 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.agents.AgentStatusEntry
-import com.sonic.super.fast.ai.ui.settings.agents.AgentTarget
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.home.homeAccents
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.agents.AgentStatusEntry
+import com.sonic.`super`.fast.ai.ui.settings.agents.AgentTarget
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.home.homeAccents
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -37,7 +37,7 @@ internal val LocalToolSetup = compositionLocalOf<((SettingsSection) -> Unit)?> {
 // Freeze the project for this Settings visit, including a round trip through REA setup.
 @Composable
 internal fun toolProject(): String? = rememberSaveable {
-    com.sonic.super.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path?.removePrefix("file://").orEmpty()
+    com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager.activeProject.value?.path?.removePrefix("file://").orEmpty()
 }.takeIf { it.isNotBlank() }
 
 @Composable
@@ -143,7 +143,7 @@ internal fun McpSetupLinks() {
     val setup = LocalToolSetup.current ?: return
     Column {
         SettingsGroupLabel(L.settings.agents.setup)
-        com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks(
+        com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks(
             SettingsSection.ANDROID_AUTOMATION to Icons.Outlined.TouchApp,
             SettingsSection.NETWORK_INTERCEPTOR to Icons.Outlined.NetworkCheck,
             SettingsSection.JARVIS to Icons.Outlined.Mic,

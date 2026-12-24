@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.daemon.ProjectItem
-import com.sonic.super.fast.ai.data.remote.HostFileUri
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.ide.BridgeHome
-import com.sonic.super.fast.ai.ui.ide.shortenHome
+import com.sonic.`super`.fast.ai.data.daemon.ProjectItem
+import com.sonic.`super`.fast.ai.data.remote.HostFileUri
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.ide.BridgeHome
+import com.sonic.`super`.fast.ai.ui.ide.shortenHome
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*

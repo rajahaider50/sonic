@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.desktop.transport
+package com.sonic.`super`.fast.ai.desktop.transport
 
-import com.sonic.super.fast.ai.data.agent.codex.CodexBridgeTransport
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.data.remote.core.BridgeProtocol
-import com.sonic.super.fast.ai.data.remote.core.TransportPolicy
-import com.sonic.super.fast.ai.desktop.transport.TransportDiagnostics.Operation
+import com.sonic.`super`.fast.ai.data.agent.codex.CodexBridgeTransport
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.data.remote.core.BridgeProtocol
+import com.sonic.`super`.fast.ai.data.remote.core.TransportPolicy
+import com.sonic.`super`.fast.ai.desktop.transport.TransportDiagnostics.Operation
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.channels.trySendBlocking

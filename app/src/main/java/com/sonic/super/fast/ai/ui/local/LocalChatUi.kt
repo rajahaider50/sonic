@@ -1,12 +1,12 @@
-package com.sonic.super.fast.ai.ui.local
+package com.sonic.`super`.fast.ai.ui.local
 
-import com.sonic.super.fast.ai.ui.components.AgentControlMenu
-import com.sonic.super.fast.ai.ui.components.ContextDropdown
-import com.sonic.super.fast.ai.ui.components.ContextMeter
-import com.sonic.super.fast.ai.ui.models.ModelPickerPanel
-import com.sonic.super.fast.ai.ui.models.ModelResults
+import com.sonic.`super`.fast.ai.ui.components.AgentControlMenu
+import com.sonic.`super`.fast.ai.ui.components.ContextDropdown
+import com.sonic.`super`.fast.ai.ui.components.ContextMeter
+import com.sonic.`super`.fast.ai.ui.models.ModelPickerPanel
+import com.sonic.`super`.fast.ai.ui.models.ModelResults
 import androidx.compose.foundation.lazy.items
-import com.sonic.super.fast.ai.ui.models.NoModelMatches
+import com.sonic.`super`.fast.ai.ui.models.NoModelMatches
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -62,22 +62,22 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.agent.local.LocalAgentPreferences
-import com.sonic.super.fast.ai.data.agent.local.LocalChatBackend
-import com.sonic.super.fast.ai.data.agent.local.LocalChatSettings
-import com.sonic.super.fast.ai.data.localllm.LocalLlmEngine
-import com.sonic.super.fast.ai.data.localllm.LocalLlmModel
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.claude.ClaudeCard
-import com.sonic.super.fast.ai.ui.claude.ClaudePickerSheet
-import com.sonic.super.fast.ai.ui.claude.PickerOption
-import com.sonic.super.fast.ai.ui.components.LocalAccent
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.agents.AgentEditGuard
-import com.sonic.super.fast.ai.ui.settings.components.SettingsSlider
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.data.agent.local.LocalAgentPreferences
+import com.sonic.`super`.fast.ai.data.agent.local.LocalChatBackend
+import com.sonic.`super`.fast.ai.data.agent.local.LocalChatSettings
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlmEngine
+import com.sonic.`super`.fast.ai.data.localllm.LocalLlmModel
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.claude.ClaudeCard
+import com.sonic.`super`.fast.ai.ui.claude.ClaudePickerSheet
+import com.sonic.`super`.fast.ai.ui.claude.PickerOption
+import com.sonic.`super`.fast.ai.ui.components.LocalAccent
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.agents.AgentEditGuard
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsSlider
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 /** 8192 → "8K", 32000 → "32K", 2140 → "2.1K", 512 → "512". */
 private fun short(tokens: Int): String = when {
@@ -94,7 +94,7 @@ private val REPLY_SIZES = listOf(512, 1024, 2048, 4096, 0)
 @Composable
 private fun levelColor(fraction: Float, compactAt: Float): Color = when {
     fraction >= 0.95f -> MaterialTheme.colorScheme.error
-    fraction >= compactAt - 0.1f -> com.sonic.super.fast.ai.theme.AppColors.warning
+    fraction >= compactAt - 0.1f -> com.sonic.`super`.fast.ai.theme.AppColors.warning
     else -> LocalAccent
 }
 
@@ -112,7 +112,7 @@ fun LocalControlsStrip(backend: LocalChatBackend) {
     val messages by backend.messages.collectAsState()
     val model = status?.models?.firstOrNull { it.id == selected && it.installed }
     val ctx = model?.context ?: 0
-    var contextOpen by remember(com.sonic.super.fast.ai.ui.components.LocalChatKey.current) { mutableStateOf(false) }
+    var contextOpen by remember(com.sonic.`super`.fast.ai.ui.components.LocalChatKey.current) { mutableStateOf(false) }
     var settingsSheet by remember { mutableStateOf(false) }
     var confirmCompact by remember { mutableStateOf(false) }
 
@@ -234,7 +234,7 @@ private fun SamplingRow(
     format: (Float) -> String,
     onChange: (Float?) -> Unit
 ) {
-    if (com.sonic.super.fast.ai.ui.settings.components.inSettingsPage()) {
+    if (com.sonic.`super`.fast.ai.ui.settings.components.inSettingsPage()) {
         SettingsSlider(title, value ?: range.start, range, steps,
             format = { if (value == null) L.common.default else format(it) },
             onChange = { onChange(it) }, onReset = if (value == null) null else ({ onChange(null) }),
@@ -262,8 +262,8 @@ private fun SamplingRow(
 
 @Composable
 private fun SwitchRow(title: String, detail: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    if (com.sonic.super.fast.ai.ui.settings.components.inSettingsPage()) {
-        com.sonic.super.fast.ai.ui.settings.components.SettingsSwitch(title, checked, onChange, hint = detail)
+    if (com.sonic.`super`.fast.ai.ui.settings.components.inSettingsPage()) {
+        com.sonic.`super`.fast.ai.ui.settings.components.SettingsSwitch(title, checked, onChange, hint = detail)
         return
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -284,13 +284,13 @@ private fun SwitchRow(title: String, detail: String, checked: Boolean, onChange:
 fun LocalChatSettingsPanel(prefs: LocalAgentPreferences, model: LocalLlmModel?, onContextSize: ((Int) -> Unit)? = null) {
     val s by prefs.settings.collectAsState()
     var draft by remember(s.systemPrompt) { mutableStateOf(s.systemPrompt) }
-    val settingsPage = com.sonic.super.fast.ai.ui.settings.components.inSettingsPage()
+    val settingsPage = com.sonic.`super`.fast.ai.ui.settings.components.inSettingsPage()
     AgentEditGuard(draft.trim() != s.systemPrompt) { draft = s.systemPrompt }
     var advanced by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     fun set(change: (LocalChatSettings) -> LocalChatSettings) = prefs.update(change)
 
     if (settingsPage) {
-        com.sonic.super.fast.ai.ui.settings.search.searchDependency(!s.autoCompact, "local.chatUi.autoCompact", L.local.chatUi.autoCompact) {
+        com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!s.autoCompact, "local.chatUi.autoCompact", L.local.chatUi.autoCompact) {
             it == "settings.agents.compactAt"
         }
         Text(L.local.chatUi.chatSettings, modifier = Modifier.searchableSetting(
@@ -432,7 +432,7 @@ fun localModelInputs(m: LocalLlmModel): String =
 /** The model picker of a Local chat: the downloaded models, what each reads, and which one is in memory. */
 @Composable
 fun LocalModelPicker(backend: LocalChatBackend, onDismiss: () -> Unit) {
-    val confirmChoice = com.sonic.super.fast.ai.ui.components.rememberChatConfirmation()
+    val confirmChoice = com.sonic.`super`.fast.ai.ui.components.rememberChatConfirmation()
     val models by backend.availableModels.collectAsState()
     val selected by backend.selectedModelId.collectAsState()
     val isRunning by backend.isStreaming.collectAsState()
@@ -489,7 +489,7 @@ fun LocalModelPicker(backend: LocalChatBackend, onDismiss: () -> Unit) {
 @Composable
 internal fun LocalAgentSettingsScreen(section: SettingsSection, open: (SettingsSection) -> Unit, refresh: () -> Unit) {
     val context = LocalContext.current
-    com.sonic.super.fast.ai.ui.settings.agents.AgentColumn {
+    com.sonic.`super`.fast.ai.ui.settings.agents.AgentColumn {
         if (section == SettingsSection.LOCAL_DEFAULTS) {
             val prefs = remember(context) { LocalAgentPreferences.get(context) }
             LocalChatSettingsPanel(prefs, model = null)
@@ -504,16 +504,16 @@ internal fun LocalAgentSettingsScreen(section: SettingsSection, open: (SettingsS
 /** The chat on screen is an on-device chat. */
 @Composable
 fun isLocalChatOnScreen(): Boolean =
-    com.sonic.super.fast.ai.ui.chat.ChatViewModelHolder.peek()?.activeAgent?.collectAsState()?.value == AgentKind.LOCAL
+    com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.peek()?.activeAgent?.collectAsState()?.value == AgentKind.LOCAL
 
 /** Where the Local agent stands (downloads, server), for the chat screen. */
 @Composable
-fun localStateOnScreen(): com.sonic.super.fast.ai.data.agent.local.LocalState =
-    com.sonic.super.fast.ai.ui.chat.ChatViewModelHolder.peek()?.localBackend?.state?.collectAsState()?.value
-        ?: com.sonic.super.fast.ai.data.agent.local.LocalState.CHECKING
+fun localStateOnScreen(): com.sonic.`super`.fast.ai.data.agent.local.LocalState =
+    com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.peek()?.localBackend?.state?.collectAsState()?.value
+        ?: com.sonic.`super`.fast.ai.data.agent.local.LocalState.CHECKING
 
 /** The Local chat's controls strip, for the chat screen. */
 @Composable
 fun LocalControlsStripOnScreen() {
-    com.sonic.super.fast.ai.ui.chat.ChatViewModelHolder.peek()?.localBackend?.let { LocalControlsStrip(it) }
+    com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder.peek()?.localBackend?.let { LocalControlsStrip(it) }
 }

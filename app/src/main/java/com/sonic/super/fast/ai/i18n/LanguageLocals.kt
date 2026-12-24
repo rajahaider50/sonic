@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.i18n
+package com.sonic.`super`.fast.ai.i18n
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.LayoutDirection

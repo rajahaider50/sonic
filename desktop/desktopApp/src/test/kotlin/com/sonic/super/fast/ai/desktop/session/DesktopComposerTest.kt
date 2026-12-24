@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.desktop.session
+package com.sonic.`super`.fast.ai.desktop.session
 
-import com.sonic.super.fast.ai.data.agent.queue.PendingMessage
-import com.sonic.super.fast.ai.desktop.shell.attachmentBatch
+import com.sonic.`super`.fast.ai.data.agent.queue.PendingMessage
+import com.sonic.`super`.fast.ai.desktop.shell.attachmentBatch
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import java.awt.datatransfer.DataFlavor

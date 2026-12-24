@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.data.teams.mcp
+package com.sonic.`super`.fast.ai.data.teams.mcp
 
-import com.sonic.super.fast.ai.data.teams.Member
-import com.sonic.super.fast.ai.data.teams.Place
-import com.sonic.super.fast.ai.data.teams.TeamChat
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.TeamSession
-import com.sonic.super.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.data.teams.Member
+import com.sonic.`super`.fast.ai.data.teams.Place
+import com.sonic.`super`.fast.ai.data.teams.TeamChat
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.TeamSession
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components.feedselect
+package com.sonic.`super`.fast.ai.ui.components.feedselect
 
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.runtime.Composable

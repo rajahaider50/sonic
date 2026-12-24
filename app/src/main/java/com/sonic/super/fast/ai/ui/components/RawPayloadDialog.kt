@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
@@ -23,10 +23,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
 import org.json.JSONArray
 import org.json.JSONObject
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 @Composable
 fun RawPayloadDialog(
@@ -57,7 +57,7 @@ fun RawPayloadDialog(
     Dialog(onDismissRequest = onDismiss) {
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = com.sonic.super.fast.ai.theme.AppColors.editorBg,
+            color = com.sonic.`super`.fast.ai.theme.AppColors.editorBg,
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
             modifier = Modifier
                 .fillMaxWidth(0.98f)
@@ -110,7 +110,7 @@ fun RawPayloadDialog(
                             selectedContainerColor = ClaudeTerracotta.copy(alpha = 0.25f),
                             selectedLabelColor = Color.White,
                             selectedLeadingIconColor = ClaudeTerracotta,
-                            containerColor = com.sonic.super.fast.ai.theme.AppColors.editorPanel,
+                            containerColor = com.sonic.`super`.fast.ai.theme.AppColors.editorPanel,
                             labelColor = Color.White.copy(alpha = 0.7f)
                         ),
                         border = BorderStroke(1.dp, if (wrapLines) ClaudeTerracotta.copy(alpha = 0.6f) else Color.White.copy(alpha = 0.1f))
@@ -129,7 +129,7 @@ fun RawPayloadDialog(
                 // JSON Content Box
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = com.sonic.super.fast.ai.theme.AppColors.terminalBg,
+                    color = com.sonic.`super`.fast.ai.theme.AppColors.terminalBg,
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f)),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -154,7 +154,7 @@ fun RawPayloadDialog(
                             fontSize = 11.5.sp,
                             lineHeight = 16.5.sp,
                             fontFamily = FontFamily.Monospace,
-                            color = com.sonic.super.fast.ai.theme.AppColors.accentTeal,
+                            color = com.sonic.`super`.fast.ai.theme.AppColors.accentTeal,
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -172,7 +172,7 @@ fun RawPayloadDialog(
                         onClick = {
                             if (SafeClipboard.copy(context, "Raw Payload JSON", prettyJson)) Toast.makeText(context, L.components.rawPayload.formattedJsonCopiedToClipboard, Toast.LENGTH_SHORT).show()
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = com.sonic.super.fast.ai.theme.AppColors.editorPanel),
+                        colors = ButtonDefaults.buttonColors(containerColor = com.sonic.`super`.fast.ai.theme.AppColors.editorPanel),
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Icon(

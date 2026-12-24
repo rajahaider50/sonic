@@ -1,16 +1,16 @@
-package com.sonic.super.fast.ai.ui.settings.chroot
+package com.sonic.`super`.fast.ai.ui.settings.chroot
 
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.local.LocalServerManager
-import com.sonic.super.fast.ai.data.local.LocalTerminalManager
-import com.sonic.super.fast.ai.data.local.chroot.ChrootExitBehavior
-import com.sonic.super.fast.ai.data.local.chroot.ChrootInstall
-import com.sonic.super.fast.ai.data.local.chroot.ChrootInstaller
-import com.sonic.super.fast.ai.data.local.chroot.ChrootManager
-import com.sonic.super.fast.ai.data.local.chroot.ChrootScripts
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.local.LocalServerManager
+import com.sonic.`super`.fast.ai.data.local.LocalTerminalManager
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootExitBehavior
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstall
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstaller
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootScripts
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -66,18 +66,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.connections.*
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.super.fast.ai.ui.settings.LocalSettingsPresented
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.connections.*
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.ui.settings.LocalSettingsPresented
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.MaterialTheme
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
 // ===================================================================== Where agents run: the phone's two runtimes
 
@@ -103,7 +103,7 @@ fun ChrootRuntimeCard(
     SearchableSetting(SettingsSection.SERVERS, L.common.ubuntuChroot, keywords = "root linux apt runtime") {
         ChrootSection(L.common.ubuntuChroot, when {
                 // the normal build has no Linux bridge: the setup page offers the chroot build
-                !com.sonic.super.fast.ai.BuildConfig.HAS_CHROOT -> L.settings.chrootSettingsScreens.needsARootedPhoneAndThe
+                !com.sonic.`super`.fast.ai.BuildConfig.HAS_CHROOT -> L.settings.chrootSettingsScreens.needsARootedPhoneAndThe
                 installs.isEmpty() -> L.settings.chrootSettingsScreens.notInstalledYetNeedsARooted
                 else -> L.settings.chrootSettingsScreens.aRealUbuntuAptGlibcSudo
             },
@@ -147,8 +147,8 @@ fun TermuxRuntimeCard(onInstall: () -> Unit) {
         Icons.Outlined.Terminal, AppColors.accentIndigo) {
         Text(if (installed) L.settings.connections.ready else L.settings.troubleshoot.notInstalled)
         Text(LocalEnvironmentManager.getInstallPath(context), fontFamily = FontFamily.Monospace)
-        if (!com.sonic.super.fast.ai.BuildConfig.HAS_CHROOT) {
-            com.sonic.super.fast.ai.ui.settings.search.searchDependency(true, "settings.chrootSettingsScreens.getTheChrootBuild", L.settings.chrootSettingsScreens.getTheChrootBuild) {
+        if (!com.sonic.`super`.fast.ai.BuildConfig.HAS_CHROOT) {
+            com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(true, "settings.chrootSettingsScreens.getTheChrootBuild", L.settings.chrootSettingsScreens.getTheChrootBuild) {
                 it == "common.ubuntuChroot" || it == "settings.connections.installChoice" || it == "settings.chrootSettingsScreens.restoreABackup"
             }
             Text(L.settings.connections.unsupportedUbuntu)
@@ -200,7 +200,7 @@ fun ChrootManageScreen(
     var exitBehavior by remember { mutableStateOf(ChrootManager.exitBehavior(context)) }
 
     if (install == null) {
-        com.sonic.super.fast.ai.ui.settings.search.missingSearchItem(true)
+        com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(true)
         ConnectionColumn {
             ConnectionCard { Text(
                 if (installs.isEmpty()) L.settings.chrootSettingsScreens.noUbuntuChrootIsInstalled
@@ -218,7 +218,7 @@ fun ChrootManageScreen(
     var previous by remember(install.path) { mutableStateOf(status?.takeIf { it.path == install.path }) }
     val s = status?.takeIf { it.path == install.path } ?: previous
     if (s != null && previous != s) SideEffect { previous = s }
-    com.sonic.super.fast.ai.ui.settings.search.searchDependency(s == null || s.error != null, "settings.connections.check", L.settings.connections.check) {
+    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(s == null || s.error != null, "settings.connections.check", L.settings.connections.check) {
         when (section) {
             UBUNTU_NETWORK -> true
             UBUNTU_STORAGE -> it != "settings.chrootSettingsScreens.storage" && it != "settings.chrootSettingsScreens.cleanAptCache"
@@ -226,7 +226,7 @@ fun ChrootManageScreen(
             else -> false
         }
     }
-    var usage by remember(install.path) { mutableStateOf<com.sonic.super.fast.ai.data.local.chroot.ChrootUsage?>(null) }
+    var usage by remember(install.path) { mutableStateOf<com.sonic.`super`.fast.ai.data.local.chroot.ChrootUsage?>(null) }
     var usageBusy by remember(install.path) { mutableStateOf(false) }
 
     // backups: a file the user picks (one per format), a folder for the clean image, restore through the setup page
@@ -291,7 +291,7 @@ fun ChrootManageScreen(
 
     val targetLabel = L.settings.connections.userTarget(install.name, install.path)
     if (visible) {
-    if (forget && !selectedRuntime) com.sonic.super.fast.ai.ui.settings.components.SettingsRemoval(
+    if (forget && !selectedRuntime) com.sonic.`super`.fast.ai.ui.settings.components.SettingsRemoval(
         L.settings.chrootSettingsScreens.forgetKeepFiles, L.settings.connections.forget(install.name, install.path),
         cancel = { forget = false }, remove = {
             forget = false
@@ -612,7 +612,7 @@ fun ChrootManageScreen(
                     L.settings.chrootSettingsScreens.cleanImageToShare, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.searchableSetting(SettingsSection.UBUNTU_BACKUP, L.settings.chrootSettingsScreens.cleanImageToShare, keywords = "export rootfs prebuilt")
                 )
-                    ChrootNote(L.settings.chrootSettingsScreens.leavesOutTheHomeFoldersLogins(com.sonic.super.fast.ai.data.local.chroot.ChrootInstaller.prebuiltAsset(), com.sonic.super.fast.ai.data.local.chroot.ChrootInstaller.PREBUILT_TAG))
+                    ChrootNote(L.settings.chrootSettingsScreens.leavesOutTheHomeFoldersLogins(com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstaller.prebuiltAsset(), com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstaller.PREBUILT_TAG))
                     OutlinedButton(onClick = { imageLauncher.launch(null) }, enabled = task?.running != true, shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.padding(top = 6.dp)) { Text(L.settings.chrootSettingsScreens.exportACleanImage, modifier = Modifier.searchableSetting(SettingsSection.UBUNTU_BACKUP, L.settings.chrootSettingsScreens.exportACleanImage)) }
                 }

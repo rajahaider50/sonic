@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.build
+package com.sonic.`super`.fast.ai.build
 
 import org.gradle.api.GradleException
 import org.gradle.api.Project

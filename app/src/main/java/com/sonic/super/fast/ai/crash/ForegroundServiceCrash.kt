@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.crash
+package com.sonic.`super`.fast.ai.crash
 
 internal object ForegroundServiceCrash {
     const val EXCEPTION = "ForegroundServiceDidNotStartInTimeException"

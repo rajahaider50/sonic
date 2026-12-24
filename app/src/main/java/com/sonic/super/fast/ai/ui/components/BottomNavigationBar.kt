@@ -1,15 +1,15 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.AppViewMode
-import com.sonic.super.fast.ai.data.preferences.BottomNavigation
-import com.sonic.super.fast.ai.data.preferences.NavigationSize
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.ui.teams.TeamsNav
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.isAppInDarkTheme
-import com.sonic.super.fast.ai.theme.LocalUiSurfaceConfig
-import com.sonic.super.fast.ai.ui.foundation.LocalReducedMotion
-import com.sonic.super.fast.ai.ui.navigation.LocalBranchActive
+import com.sonic.`super`.fast.ai.AppViewMode
+import com.sonic.`super`.fast.ai.data.preferences.BottomNavigation
+import com.sonic.`super`.fast.ai.data.preferences.NavigationSize
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.ui.teams.TeamsNav
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
+import com.sonic.`super`.fast.ai.theme.LocalUiSurfaceConfig
+import com.sonic.`super`.fast.ai.ui.foundation.LocalReducedMotion
+import com.sonic.`super`.fast.ai.ui.navigation.LocalBranchActive
 import android.view.View
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -33,19 +33,19 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import com.sonic.super.fast.ai.domain.model.ToolType
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.ui.components.MarkdownBlock
-import com.sonic.super.fast.ai.ui.components.ToolOutcome
-import com.sonic.super.fast.ai.ui.components.outcome
+import com.sonic.`super`.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.ui.components.MarkdownBlock
+import com.sonic.`super`.fast.ai.ui.components.ToolOutcome
+import com.sonic.`super`.fast.ai.ui.components.outcome
 import kotlinx.coroutines.delay
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
 
-import com.sonic.super.fast.ai.ui.components.WorkIcon
-import com.sonic.super.fast.ai.ui.components.WorkChevron
-import com.sonic.super.fast.ai.ui.components.workShimmer
+import com.sonic.`super`.fast.ai.ui.components.WorkIcon
+import com.sonic.`super`.fast.ai.ui.components.WorkChevron
+import com.sonic.`super`.fast.ai.ui.components.workShimmer
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.semantics.clearAndSetSemantics
 
@@ -74,7 +74,7 @@ fun StepGroupPill(group: ChatFeedItem.StepGroup, onToggle: () -> Unit, modifier:
             }
         }
     }
-    val titleStyle = com.sonic.super.fast.ai.theme.ChatType.thinking.body.copy(
+    val titleStyle = com.sonic.`super`.fast.ai.theme.ChatType.thinking.body.copy(
         color = MaterialTheme.colorScheme.onSurfaceVariant, fontFeatureSettings = "tnum"
     )
     Row(

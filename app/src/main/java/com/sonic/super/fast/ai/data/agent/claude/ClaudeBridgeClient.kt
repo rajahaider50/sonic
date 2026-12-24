@@ -1,12 +1,12 @@
-package com.sonic.super.fast.ai.data.agent.claude
+package com.sonic.`super`.fast.ai.data.agent.claude
 
-import com.sonic.super.fast.ai.data.memory.memoryPage
-import com.sonic.super.fast.ai.data.memory.readChatPage
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.AgyBridgeService
-import com.sonic.super.fast.ai.data.remote.McpDeviceId
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.chat.ChatPerf
+import com.sonic.`super`.fast.ai.data.memory.memoryPage
+import com.sonic.`super`.fast.ai.data.memory.readChatPage
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.AgyBridgeService
+import com.sonic.`super`.fast.ai.data.remote.McpDeviceId
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.chat.ChatPerf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.trySendBlocking
 import kotlinx.coroutines.channels.awaitClose
@@ -39,8 +39,8 @@ class ClaudeBridgeClient(
 ) {
     private val jsonType = "application/json".toMediaType()
 
-    internal fun commands(chat: String) = com.sonic.super.fast.ai.data.agent.watchBridgeCommands(
-        slowClient, url("/commands"), com.sonic.super.fast.ai.domain.model.AgentKind.CLAUDE, chat
+    internal fun commands(chat: String) = com.sonic.`super`.fast.ai.data.agent.watchBridgeCommands(
+        slowClient, url("/commands"), com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE, chat
     )
 
     private fun url(path: String) = AuthPreferences.currentBridgeHttpUrl.trimEnd('/') + "/api/claude" + path
@@ -359,8 +359,8 @@ class ClaudeBridgeClient(
     suspend fun sandbox(): Result<ClaudeSandboxInfo> = call(Request.Builder().url(url("/sandbox")).get().build(), slowClient)
 
     /** Inspects what uninstalling Claude Code will remove (binary size/paths and optional ~/.claude data). */
-    suspend fun uninstallInfo(): Result<com.sonic.super.fast.ai.ui.agents.AgentUninstallInfo> =
-        get<com.sonic.super.fast.ai.ui.agents.AgentUninstallInfo>("/cli/uninstall-info").mapCatching { info ->
+    suspend fun uninstallInfo(): Result<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo> =
+        get<com.sonic.`super`.fast.ai.ui.agents.AgentUninstallInfo>("/cli/uninstall-info").mapCatching { info ->
             if (info.success && !info.installed && info.reason.isBlank() && info.method.isBlank()) {
                 error("The bridge is older than the app (no Claude Code uninstall). Update the bridge.")
             }
@@ -448,7 +448,7 @@ object BridgeStartup {
     fun isStartingUp(): Boolean {
         if (reached) return false
         val elapsed = System.currentTimeMillis() - appStart
-        val serverStarting = com.sonic.super.fast.ai.data.local.LocalServerManager.status.value is com.sonic.super.fast.ai.data.local.LocalServerStatus.Starting
+        val serverStarting = com.sonic.`super`.fast.ai.data.local.LocalServerManager.status.value is com.sonic.`super`.fast.ai.data.local.LocalServerStatus.Starting
         return elapsed < 20_000 || (serverStarting && elapsed < 60_000)
     }
 }

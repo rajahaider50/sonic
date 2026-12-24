@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.audio.speech
+package com.sonic.`super`.fast.ai.data.audio.speech
 
 import android.content.Context
 import android.content.SharedPreferences

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.homescreen
+package com.sonic.`super`.fast.ai.ui.homescreen
 
 import android.content.Context
 import androidx.compose.runtime.Composable
@@ -40,15 +40,15 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.data.homescreen.HomeChat
-import com.sonic.super.fast.ai.data.homescreen.HomeData
-import com.sonic.super.fast.ai.data.homescreen.HomeIcons
-import com.sonic.super.fast.ai.data.homescreen.HomeLinks
-import com.sonic.super.fast.ai.data.homescreen.HomePrefs
-import com.sonic.super.fast.ai.data.homescreen.HomeSnapshot
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.data.homescreen.HomeChat
+import com.sonic.`super`.fast.ai.data.homescreen.HomeData
+import com.sonic.`super`.fast.ai.data.homescreen.HomeIcons
+import com.sonic.`super`.fast.ai.data.homescreen.HomeLinks
+import com.sonic.`super`.fast.ai.data.homescreen.HomePrefs
+import com.sonic.`super`.fast.ai.data.homescreen.HomeSnapshot
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * The Chats widget: pinned chats first, then the newest (or only pinned ones, or one agent's: its setup screen), each

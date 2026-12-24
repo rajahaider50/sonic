@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.agents
+package com.sonic.`super`.fast.ai.ui.agents
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,18 +45,18 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.data.local.LocalServerManager
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.BridgeInfo
-import com.sonic.super.fast.ai.data.remote.RemoteServerManager
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.components.label
+import com.sonic.`super`.fast.ai.data.local.LocalServerManager
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.BridgeInfo
+import com.sonic.`super`.fast.ai.data.remote.RemoteServerManager
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.components.label
 
-private val Ok: androidx.compose.ui.graphics.Color get() = com.sonic.super.fast.ai.theme.AppColors.success
-private val Warn: androidx.compose.ui.graphics.Color get() = com.sonic.super.fast.ai.theme.AppColors.warning
+private val Ok: androidx.compose.ui.graphics.Color get() = com.sonic.`super`.fast.ai.theme.AppColors.success
+private val Warn: androidx.compose.ui.graphics.Color get() = com.sonic.`super`.fast.ai.theme.AppColors.warning
 
 /** Asks to update the IDE bridge when its version is not the app's. Shown once per version pair unless "Later". */
 @Composable
@@ -118,9 +118,9 @@ fun AgyUpdateDialog(hubOnline: Boolean, onOpenUpdate: () -> Unit) {
         due = true
     }
     // never during the first setup or over a start-up notice: it waits until the app is quiet
-    val quiet by com.sonic.super.fast.ai.ui.onboarding.StartupGate.quiet.collectAsState()
+    val quiet by com.sonic.`super`.fast.ai.ui.onboarding.StartupGate.quiet.collectAsState()
     // nor together with the one-time menu tip right after the setup
-    val menuTip by com.sonic.super.fast.ai.ui.onboarding.FirstSetup.menuTip.collectAsState()
+    val menuTip by com.sonic.`super`.fast.ai.ui.onboarding.FirstSetup.menuTip.collectAsState()
     val c = cli
     if (!due || !quiet || menuTip || snoozed || !BridgeInfo.isAgyOutdated(c) || c == null) return
 
@@ -172,11 +172,11 @@ fun AgyCliCard(modifier: Modifier = Modifier) {
     val checking by BridgeInfo.checking.collectAsState()
     val remote = AuthPreferences.currentRemoteMode
     val subtle = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-    if (com.sonic.super.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { BridgeInfo.refreshAgyCli() }
+    if (com.sonic.`super`.fast.ai.ui.settings.LocalSettingsReady.current) LaunchedEffect(Unit) { BridgeInfo.refreshAgyCli() }
 
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(),
+        color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(),
         modifier = modifier.searchableSetting(SettingsSection.AGY_CLI, L.agents.bridgeUi.antigravityCliAgy, keywords = "install update version").fillMaxWidth()
     ) {
         Column(Modifier.padding(14.dp)) {
@@ -230,11 +230,11 @@ fun AgyCliCard(modifier: Modifier = Modifier) {
                     Text(L.agents.bridgeUi.updatedToAgyValueTheServer(it), fontSize = 12.sp, color = Ok)
                 }
             }
-            job?.let { j -> com.sonic.super.fast.ai.ui.settings.agents.AgentJob(j.kind, j.running, j.exitCode, j.log) }
+            job?.let { j -> com.sonic.`super`.fast.ai.ui.settings.agents.AgentJob(j.kind, j.running, j.exitCode, j.log) }
             Spacer(Modifier.height(6.dp))
             Text(
                 // x86_64 build on this device: the bridge installs agy's Linux build behind a launcher (hub/agy_linux_build.go)
-                if (!remote && com.sonic.super.fast.ai.BuildConfig.TARGET_ABI == "x86_64")
+                if (!remote && com.sonic.`super`.fast.ai.BuildConfig.TARGET_ABI == "x86_64")
                     L.agents.bridgeUi.googleHasNoAndroidBuildOf
                 else
                     L.agents.bridgeUi.installedWithGooglesOfficialInstaller((if (remote) L.agents.bridgeUi.theServer else L.agents.bridgeUi.thisDevice)),
@@ -251,7 +251,7 @@ fun AgyCliCard(modifier: Modifier = Modifier) {
 @Composable
 fun AgyAccountCard(
     entry: AgentStatusEntry?,
-    auth: com.sonic.super.fast.ai.data.remote.AgyHubClient.AgyAuthInfo,
+    auth: com.sonic.`super`.fast.ai.data.remote.AgyHubClient.AgyAuthInfo,
     onSignOut: () -> Unit,
     onCancelSignIn: () -> Unit,
     modifier: Modifier = Modifier
@@ -260,7 +260,7 @@ fun AgyAccountCard(
     val subtle = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor(),
+        color = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor(),
         modifier = modifier.searchableSetting(SettingsSection.AGY_ACCOUNT, L.common.account, keywords = "google sign in out login antigravity").fillMaxWidth()
     ) {
         Column(Modifier.padding(14.dp)) {

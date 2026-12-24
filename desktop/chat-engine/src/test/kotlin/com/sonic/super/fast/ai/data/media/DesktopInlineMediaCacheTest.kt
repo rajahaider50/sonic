@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.data.media
+package com.sonic.`super`.fast.ai.data.media
 
-import com.sonic.super.fast.ai.domain.chat.JsonTrajectoryParser
-import com.sonic.super.fast.ai.domain.chat.TrajectoryEngine
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.chat.JsonTrajectoryParser
+import com.sonic.`super`.fast.ai.domain.chat.TrajectoryEngine
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
 import exa.language_server_pb.CortexStepStatus
 import exa.language_server_pb.CortexStepType
 import exa.language_server_pb.CortexStepUserInput

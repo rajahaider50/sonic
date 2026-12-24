@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.i18n.L
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -26,8 +26,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
 
 @Composable
 fun CustomSystemPromptDialog(
@@ -51,7 +51,7 @@ fun CustomSystemPromptDialog(
                 val urlStr = "$bridgeBase/api/system-prompt?conversationId=${conversationId ?: "active"}&workspaceDir=$wsParam"
                 // the bridge client sends the security header and has timeouts that fit a remote server
                 val request = okhttp3.Request.Builder().url(urlStr).get().build()
-                com.sonic.super.fast.ai.data.remote.AgyBridgeService.instance.client.newCall(request).execute().use { resp ->
+                com.sonic.`super`.fast.ai.data.remote.AgyBridgeService.instance.client.newCall(request).execute().use { resp ->
                     if (resp.isSuccessful) {
                         val body = resp.body?.string().orEmpty()
                         val json = org.json.JSONObject(body)
@@ -76,8 +76,8 @@ The USER will send you requests, which you must always prioritize addressing. Us
 <user_information>
 The USER's OS version is linux.
 The user has active workspace:
-${workspaceDir ?: "/data/data/${com.sonic.super.fast.ai.BuildConfig.APPLICATION_ID}/files/home/projects/gemini"}
-App Data Directory: /data/data/${com.sonic.super.fast.ai.BuildConfig.APPLICATION_ID}/files/home/.gemini/antigravity-cli
+${workspaceDir ?: "/data/data/${com.sonic.`super`.fast.ai.BuildConfig.APPLICATION_ID}/files/home/projects/gemini"}
+App Data Directory: /data/data/${com.sonic.`super`.fast.ai.BuildConfig.APPLICATION_ID}/files/home/.gemini/antigravity-cli
 Conversation ID: ${conversationId ?: "active"}
 </user_information>
 

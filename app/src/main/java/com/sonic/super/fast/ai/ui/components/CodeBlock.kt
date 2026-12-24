@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.ui.components.feedselect.isInFeedSelection
-import com.sonic.super.fast.ai.ui.components.feedselect.rememberFeedText
+import com.sonic.`super`.fast.ai.ui.components.feedselect.isInFeedSelection
+import com.sonic.`super`.fast.ai.ui.components.feedselect.rememberFeedText
 import android.annotation.SuppressLint
 import android.view.ViewGroup
 import android.webkit.WebView
@@ -61,10 +61,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.theme.*
+import com.sonic.`super`.fast.ai.theme.*
 import kotlinx.coroutines.delay
 import java.util.regex.Pattern
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Copy
 import top.yukonga.miuix.kmp.icon.symbol.Ok
@@ -188,7 +188,7 @@ fun CodeBlock(
     language: String = "",
     modifier: Modifier = Modifier
 ) {
-    val copyText = com.sonic.super.fast.ai.ui.components.rememberChatCopy()
+    val copyText = com.sonic.`super`.fast.ai.ui.components.rememberChatCopy()
     val context = LocalContext.current
     var isCopied by remember { mutableStateOf(false) }
     var selectedTab by remember { mutableStateOf(0) } // 0 = Code, 1 = Preview
@@ -677,7 +677,7 @@ fun CodeBlock(
                                 Text(
                                     text = lineNumbersText,
                                     style = codeStyle ?: androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.Monospace, fontSize = 12.5.sp, lineHeight = 20.sp),
-                                    color = com.sonic.super.fast.ai.theme.AppColors.editorMuted,
+                                    color = com.sonic.`super`.fast.ai.theme.AppColors.editorMuted,
                                     textAlign = TextAlign.End,
                                     modifier = Modifier
                                         .padding(start = 12.dp, end = 10.dp, top = 14.dp, bottom = 14.dp)

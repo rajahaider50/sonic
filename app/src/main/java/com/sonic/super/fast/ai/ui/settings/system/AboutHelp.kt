@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.connections.ConnectionCard
-import com.sonic.super.fast.ai.ui.settings.connections.ConnectionColumn
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard
+import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionColumn
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -16,14 +16,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.ui.settings.home.SettingsHomeIcons
-import com.sonic.super.fast.ai.ui.settings.home.homeAccents
+import com.sonic.`super`.fast.ai.ui.settings.home.SettingsHomeIcons
+import com.sonic.`super`.fast.ai.ui.settings.home.homeAccents
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.data.remote.BridgeInfo
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.data.remote.BridgeInfo
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -49,7 +49,7 @@ internal fun AboutHelp(support: Boolean, open: (SettingsSection) -> Unit) {
         tapToast[0] = android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_SHORT).also { it.show() }
     }
     fun onVersionTap() {
-        val options = com.sonic.super.fast.ai.data.debug.DeveloperOptions
+        val options = com.sonic.`super`.fast.ai.data.debug.DeveloperOptions
         if (options.isOn(context)) {
             toast(L.settings.developer.alreadyOn)
             return
@@ -83,7 +83,7 @@ internal fun AboutHelp(support: Boolean, open: (SettingsSection) -> Unit) {
             SettingsCardRow {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     val appName = stringResource(R.string.app_name)
-                    com.sonic.super.fast.ai.ui.components.AppIconImage(
+                    com.sonic.`super`.fast.ai.ui.components.AppIconImage(
                         contentDescription = appName,
                         modifier = Modifier
                             .size(52.dp)
@@ -148,7 +148,7 @@ internal fun AppInformation() {
     ConnectionColumn {
         ConnectionCard {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                com.sonic.super.fast.ai.ui.components.AppIconImage(null, Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)))
+                com.sonic.`super`.fast.ai.ui.components.AppIconImage(null, Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)))
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.app_name), fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold)
                     Text("v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",

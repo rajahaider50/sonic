@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.media
+package com.sonic.`super`.fast.ai.data.media
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -31,11 +31,11 @@ import android.webkit.WebView
 import android.widget.FrameLayout
 import coil.imageLoader
 import coil.request.ImageRequest
-import com.sonic.super.fast.ai.MainActivity
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.browser.BrowserSessionManager
-import com.sonic.super.fast.ai.ui.components.MarkdownBlock
+import com.sonic.`super`.fast.ai.MainActivity
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.browser.BrowserSessionManager
+import com.sonic.`super`.fast.ai.ui.components.MarkdownBlock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -353,7 +353,7 @@ object YouTubeMediaSessionManager {
                             release()
                         }
                     }
-                    com.sonic.super.fast.ai.ui.components.ChatWebViewCache.destroyView(view, rendererAlive = false)
+                    com.sonic.`super`.fast.ai.ui.components.ChatWebViewCache.destroyView(view, rendererAlive = false)
                     return true
                 }
             }

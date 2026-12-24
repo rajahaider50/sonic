@@ -1,15 +1,15 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, screens/settings/SettingsScreen.kt, GPL-3.0.
-package com.sonic.super.fast.ai.ui.settings.home
+package com.sonic.`super`.fast.ai.ui.settings.home
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.isAppInDarkTheme
-import com.sonic.super.fast.ai.ui.settings.SettingsRowItem
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.components.SettingsGap
-import com.sonic.super.fast.ai.ui.settings.components.SettingsList
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsAvailability
-import com.sonic.super.fast.ai.ui.settings.navigationGroup
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
+import com.sonic.`super`.fast.ai.ui.settings.SettingsRowItem
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsGap
+import com.sonic.`super`.fast.ai.ui.settings.components.SettingsList
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsAvailability
+import com.sonic.`super`.fast.ai.ui.settings.navigationGroup
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 /** No runtime, account or package reads in the drawer's preparation slot. */
 @Composable
 internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) -> Unit) {
-    val card = com.sonic.super.fast.ai.ui.settings.components.settingsCardColor()
+    val card = com.sonic.`super`.fast.ai.ui.settings.components.settingsCardColor()
     val (blue, green, amber, orange, violet) = homeAccents()
     val icons = SettingsHomeIcons
     fun row(section: SettingsSection, icon: ImageVector, tint: Color, title: String = section.title) =

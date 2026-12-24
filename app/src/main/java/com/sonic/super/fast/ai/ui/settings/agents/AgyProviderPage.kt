@@ -1,12 +1,12 @@
-package com.sonic.super.fast.ai.ui.settings.agents
+package com.sonic.`super`.fast.ai.ui.settings.agents
 
-import com.sonic.super.fast.ai.data.agent.agy.AgyChatBackend
-import com.sonic.super.fast.ai.data.agent.agy.AgyProvider
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.homeValue
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.data.agent.agy.AgyChatBackend
+import com.sonic.`super`.fast.ai.data.agent.agy.AgyProvider
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.homeValue
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions

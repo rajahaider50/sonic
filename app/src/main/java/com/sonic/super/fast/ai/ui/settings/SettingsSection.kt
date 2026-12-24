@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.BuildConfig
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.BuildConfig
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** Shared by the Agents directory and the chat controls shortcut. */
 internal val AgentKind.settingsSection: SettingsSection
@@ -212,7 +212,7 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
     UPDATES({ L.settings.dialog.updates }, {
         if (BuildConfig.IS_ALPHA) L.settings.updateSettings.backgroundChecks else L.settings.dialog.betaUpdatesAndHowOftenSonic
     }),
-    /** Unlocked by tapping the version in About 7 times (com.sonic.super.fast.ai.data.debug.DeveloperOptions). */
+    /** Unlocked by tapping the version in About 7 times (com.sonic.`super`.fast.ai.data.debug.DeveloperOptions). */
     DEVELOPER({ L.settings.developer.title }, { L.settings.developer.subtitle }),
     DEV_LOGS({ L.settings.developer.logsTitle }, { L.settings.developer.logsSubtitle }),
     DEV_RUNTIME({ L.settings.developer.runtimeTitle }, { L.settings.developer.runtimeSubtitle }),
@@ -224,33 +224,33 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
     val subtitle: String get() = subtitleText()
 
     /** The Jarvis section this page shows (Settings → Jarvis → …), or null. */
-    val jarvisPage: com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage? get() = when (this) {
-        JARVIS_SEND -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.SEND
-        JARVIS_FOLLOW_UP -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.FOLLOW_UP
-        JARVIS_INTERRUPTIONS -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.INTERRUPTIONS
-        JARVIS_RECOGNITION -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.RECOGNITION
-        JARVIS_SHORTCUTS -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.SHORTCUTS
-        JARVIS_ENGINE -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.ENGINE
-        JARVIS_DELIVERY -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.DELIVERY
-        JARVIS_RESULTS -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.RESULTS
-        JARVIS_ANNOUNCEMENTS -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.ANNOUNCEMENTS
-        JARVIS_COMMAND_CENTER -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.COMMAND_CENTER
-        JARVIS_CONVERSATION -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.CONVERSATION
-        JARVIS_OUTSIDE -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.OUTSIDE
-        JARVIS_AVATAR -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.AVATAR
-        JARVIS_VISIBILITY -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.VISIBILITY
-        JARVIS_CONTEXT -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.CONTEXT
-        JARVIS_FRESH -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.FRESH
-        JARVIS_AGENT -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.AGENT
-        JARVIS_PERSONALITY -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.PERSONALITY
-        JARVIS_SETUP -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.SETUP
-        JARVIS_WAKE -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.WAKE
-        JARVIS_LISTEN -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.LISTEN
-        JARVIS_VOICE -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.VOICE
-        JARVIS_TASKS -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.TASKS
-        JARVIS_APPROVALS -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.APPROVALS
-        JARVIS_SCREEN -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.SCREEN
-        JARVIS_CHAT -> com.sonic.super.fast.ai.ui.jarvis.JarvisSettingsPage.CHAT
+    val jarvisPage: com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage? get() = when (this) {
+        JARVIS_SEND -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.SEND
+        JARVIS_FOLLOW_UP -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.FOLLOW_UP
+        JARVIS_INTERRUPTIONS -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.INTERRUPTIONS
+        JARVIS_RECOGNITION -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.RECOGNITION
+        JARVIS_SHORTCUTS -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.SHORTCUTS
+        JARVIS_ENGINE -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.ENGINE
+        JARVIS_DELIVERY -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.DELIVERY
+        JARVIS_RESULTS -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.RESULTS
+        JARVIS_ANNOUNCEMENTS -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.ANNOUNCEMENTS
+        JARVIS_COMMAND_CENTER -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.COMMAND_CENTER
+        JARVIS_CONVERSATION -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.CONVERSATION
+        JARVIS_OUTSIDE -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.OUTSIDE
+        JARVIS_AVATAR -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.AVATAR
+        JARVIS_VISIBILITY -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.VISIBILITY
+        JARVIS_CONTEXT -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.CONTEXT
+        JARVIS_FRESH -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.FRESH
+        JARVIS_AGENT -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.AGENT
+        JARVIS_PERSONALITY -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.PERSONALITY
+        JARVIS_SETUP -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.SETUP
+        JARVIS_WAKE -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.WAKE
+        JARVIS_LISTEN -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.LISTEN
+        JARVIS_VOICE -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.VOICE
+        JARVIS_TASKS -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.TASKS
+        JARVIS_APPROVALS -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.APPROVALS
+        JARVIS_SCREEN -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.SCREEN
+        JARVIS_CHAT -> com.sonic.`super`.fast.ai.ui.jarvis.JarvisSettingsPage.CHAT
         else -> null
     }
 
@@ -322,7 +322,7 @@ private val termuxOnlySections = setOf(
 
 /** The Ubuntu chroot is this phone's runtime (not server mode): Termux-only pages show a notice instead. */
 private fun chrootRunsPhone(): Boolean =
-    !com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode && com.sonic.super.fast.ai.data.local.chroot.ChrootManager.isActiveNow()
+    !com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode && com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager.isActiveNow()
 
 internal val SettingsSection.termuxOnly: Boolean get() = this in termuxOnlySections
 

@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.miniapps
+package com.sonic.`super`.fast.ai.ui.miniapps
 
-import com.sonic.super.fast.ai.redirectToAlphaPreview
-import com.sonic.super.fast.ai.ui.components.AppDropdownMenu
+import com.sonic.`super`.fast.ai.redirectToAlphaPreview
+import com.sonic.`super`.fast.ai.ui.components.AppDropdownMenu
 import android.os.Bundle
-import com.sonic.super.fast.ai.SafeComponentActivity
-import com.sonic.super.fast.ai.ui.components.registerFilePickerLauncher
+import com.sonic.`super`.fast.ai.SafeComponentActivity
+import com.sonic.`super`.fast.ai.ui.components.registerFilePickerLauncher
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -63,15 +63,15 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.runtime.DisposableEffect
-import com.sonic.super.fast.ai.data.miniapps.MiniApp
-import com.sonic.super.fast.ai.data.miniapps.MiniApps
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.theme.GeminiTheme
-import com.sonic.super.fast.ai.theme.isSystemInDarkThemeRobust
+import com.sonic.`super`.fast.ai.data.miniapps.MiniApp
+import com.sonic.`super`.fast.ai.data.miniapps.MiniApps
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.theme.GeminiTheme
+import com.sonic.`super`.fast.ai.theme.isSystemInDarkThemeRobust
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /** The Mini Apps drawer: every app in ~/mini-apps as an icon grid. Tap opens, long-press for App info. */
 class MiniAppsActivity : SafeComponentActivity() {
@@ -105,7 +105,7 @@ class MiniAppsActivity : SafeComponentActivity() {
         if (redirectToAlphaPreview()) return
         enableEdgeToEdge()
         if (savedInstanceState == null) intent?.getStringExtra(EXTRA_KEY)?.let { openKey = it }
-        if (savedInstanceState == null && com.sonic.super.fast.ai.BuildConfig.DEBUG) intent?.getStringExtra(EXTRA_STORE_CATALOG)?.let {
+        if (savedInstanceState == null && com.sonic.`super`.fast.ai.BuildConfig.DEBUG) intent?.getStringExtra(EXTRA_STORE_CATALOG)?.let {
             startActivity(android.content.Intent(this, MiniAppStoreActivity::class.java).putExtra(MiniAppStoreActivity.EXTRA_CATALOG, it))
         }
         setContent {
@@ -138,7 +138,7 @@ private fun MiniAppsScreen(activity: MiniAppsActivity, onBack: () -> Unit) {
 
     fun refresh() = scope.launch {
         apps = withContext(Dispatchers.IO) { MiniApps.installSamples(context); MiniApps.scan(context) }
-        backupNeeded = com.sonic.super.fast.ai.data.miniapps.MiniAppKeyBackup.needed(context)
+        backupNeeded = com.sonic.`super`.fast.ai.data.miniapps.MiniAppKeyBackup.needed(context)
     }
 
     // rescan whenever the screen comes back (an agent may have added or changed apps meanwhile)

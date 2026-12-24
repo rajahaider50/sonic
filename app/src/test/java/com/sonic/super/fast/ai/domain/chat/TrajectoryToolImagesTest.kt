@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.domain.chat
+package com.sonic.`super`.fast.ai.domain.chat
 
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.i18n.L
 import exa.language_server_pb.ChatToolCall
 import exa.language_server_pb.CortexStepGeneric
 import exa.language_server_pb.CortexStepMcpTool

@@ -1,14 +1,14 @@
-package com.sonic.super.fast.ai.data.teams
+package com.sonic.`super`.fast.ai.data.teams
 
 import android.util.Log
-import com.sonic.super.fast.ai.data.attention.AttentionHub
-import com.sonic.super.fast.ai.data.remote.PromptExpansion
-import com.sonic.super.fast.ai.data.teams.engine.EngineRunner
-import com.sonic.super.fast.ai.data.teams.engine.EngineSession
-import com.sonic.super.fast.ai.data.teams.health.MemberHealth
-import com.sonic.super.fast.ai.data.teams.run.FreshChats
-import com.sonic.super.fast.ai.data.teams.run.TurnNotes
-import com.sonic.super.fast.ai.data.teams.run.TurnRunner
+import com.sonic.`super`.fast.ai.data.attention.AttentionHub
+import com.sonic.`super`.fast.ai.data.remote.PromptExpansion
+import com.sonic.`super`.fast.ai.data.teams.engine.EngineRunner
+import com.sonic.`super`.fast.ai.data.teams.engine.EngineSession
+import com.sonic.`super`.fast.ai.data.teams.health.MemberHealth
+import com.sonic.`super`.fast.ai.data.teams.run.FreshChats
+import com.sonic.`super`.fast.ai.data.teams.run.TurnNotes
+import com.sonic.`super`.fast.ai.data.teams.run.TurnRunner
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -95,7 +95,7 @@ object TeamTurns {
         }
         c.live[sessionId] = session
         // "no, that's wrong…": recorded, and handed over with the nudge in this very turn (docs/teams/05-growth.md)
-        if (extraNotes == null && carryIn == null && (old != null || freshFrom != null)) com.sonic.super.fast.ai.data.teams.growth.Growth.onDmMessage(m, text)
+        if (extraNotes == null && carryIn == null && (old != null || freshFrom != null)) com.sonic.`super`.fast.ai.data.teams.growth.Growth.onDmMessage(m, text)
         val why = if (extraNotes != null) "$extraNotes\nContinue where you left off with the user." else "The user writes to you in your DM."
         val notes = notesFor(m, row, setup, why, carry)
         val prompt = PromptExpansion.hidden(notes) + text
@@ -147,7 +147,7 @@ object TeamTurns {
     /** The health check, waiting a moment for an agent whose first sign-in check has not answered yet (Claude at start). */
     suspend fun healthy(m: Member, dm: Boolean = false): MemberHealth.Status {
         var h = MemberHealth.check(c.vm, m, dm = dm)
-        if (!h.ok && h.fix == MemberHealth.Fix.SIGN_IN && m.agentKind == com.sonic.super.fast.ai.domain.model.AgentKind.CLAUDE) {
+        if (!h.ok && h.fix == MemberHealth.Fix.SIGN_IN && m.agentKind == com.sonic.`super`.fast.ai.domain.model.AgentKind.CLAUDE) {
             c.vm.claudeAccount.refreshStatus()
             repeat(20) {
                 delay(500)
@@ -173,7 +173,7 @@ object TeamTurns {
         } else {
             TurnNotes.sinceLastHere(c.db.lifeSince(m.id, row.lastLifeSeq, 50, exceptSession = row.id))?.let { appendLine(it); appendLine() }
         }
-        com.sonic.super.fast.ai.data.teams.growth.Growth.feedbackFor(m)?.let { appendLine(it); appendLine() }
+        com.sonic.`super`.fast.ai.data.teams.growth.Growth.feedbackFor(m)?.let { appendLine(it); appendLine() }
         append(why)
     }
 
@@ -182,7 +182,7 @@ object TeamTurns {
      * the model): where, what the user asked, and the start of the member's answer.
      */
     private fun afterTurn(m: Member, row0: TeamSession, setup: EngineRunner.Setup, asked: String, status: String, text: String, error: String?,
-                          endedAt: Long, msgs: List<com.sonic.super.fast.ai.domain.model.ChatMessage>) {
+                          endedAt: Long, msgs: List<com.sonic.`super`.fast.ai.domain.model.ChatMessage>) {
         val place = "DM \"${clip(topicName(row0), 40)}\""
         val q = clip(PromptExpansion.collapse(asked), 120)
         c.db.addLife(m.id, place, when (status) {
@@ -261,7 +261,7 @@ object TeamTurns {
             return null
         }
         val setup = c.setupFor(m, row.id, h)
-        com.sonic.super.fast.ai.data.teams.growth.Growth.onDmMessage(m, text)
+        com.sonic.`super`.fast.ai.data.teams.growth.Growth.onDmMessage(m, text)
         val notes = notesFor(m, row, setup, "The user writes to you in your DM (on screen).", null)
         c.turnState[row.id] = 0L
         c.setWorking(m.id, "in a DM with you")
@@ -271,7 +271,7 @@ object TeamTurns {
 
     /** Publish the prompt before leaving the sending thread. Late callbacks belong only to this draft. */
     internal fun startOnScreen(
-        conv: com.sonic.super.fast.ai.domain.model.Conversation, m: Member, text: String, newTopic: Boolean,
+        conv: com.sonic.`super`.fast.ai.domain.model.Conversation, m: Member, text: String, newTopic: Boolean,
         topicId: String? = null, carryIn: String? = null
     ) {
         val request = c.vm.beginTeamDm(conv, text, fromComposer = carryIn == null)
@@ -284,7 +284,7 @@ object TeamTurns {
                 }.getOrElse { TurnReply("failed", "", it.message, null, null, 0) }
                 if (r.status == "failed" && r.nativeId == null) {
                     if (newTopic && carryIn == null && c.vm.currentConversation.value?.id == conv.id) c.linkEmptyChat(conv.id, m.id)
-                    com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(r.error ?: "${m.name} could not answer", com.sonic.super.fast.ai.ui.components.ChatToastType.ERROR)
+                    com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(r.error ?: "${m.name} could not answer", com.sonic.`super`.fast.ai.ui.components.ChatToastType.ERROR)
                 }
             } finally {
                 c.vm.finishTeamDm(request)
@@ -312,8 +312,8 @@ object TeamTurns {
             c.setWorking(m.id, null)
         }
         val msgs = if (c.vm.currentConversation.value?.id == chatId) c.vm.messages.value else emptyList()
-        val last = msgs.lastOrNull { it.role == com.sonic.super.fast.ai.domain.model.MessageRole.ASSISTANT }
-        val text = last?.let { com.sonic.super.fast.ai.data.teams.run.FinalText.ofRaw(it.content).text }.orEmpty()
+        val last = msgs.lastOrNull { it.role == com.sonic.`super`.fast.ai.domain.model.MessageRole.ASSISTANT }
+        val text = last?.let { com.sonic.`super`.fast.ai.data.teams.run.FinalText.ofRaw(it.content).text }.orEmpty()
         afterTurn(m, c.db.session(row.id) ?: row, setup, asked, if (text.isNotBlank()) "done" else "ended", text, null, System.currentTimeMillis(), msgs)
     }
 

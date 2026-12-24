@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.desktop.session
+package com.sonic.`super`.fast.ai.desktop.session
 
-import com.sonic.super.fast.ai.data.agent.AttachedFileBlocks
-import com.sonic.super.fast.ai.data.agent.queue.QueueLimits
-import com.sonic.super.fast.ai.domain.model.ChatAttachment
-import com.sonic.super.fast.ai.i18n.L.desktopCodex as C
+import com.sonic.`super`.fast.ai.data.agent.AttachedFileBlocks
+import com.sonic.`super`.fast.ai.data.agent.queue.QueueLimits
+import com.sonic.`super`.fast.ai.domain.model.ChatAttachment
+import com.sonic.`super`.fast.ai.i18n.L.desktopCodex as C
 import androidx.compose.runtime.*
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue

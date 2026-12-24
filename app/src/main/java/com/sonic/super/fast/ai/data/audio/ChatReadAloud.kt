@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.data.audio
+package com.sonic.`super`.fast.ai.data.audio
 
-import com.sonic.super.fast.ai.data.audio.speech.*
-import com.sonic.super.fast.ai.data.jarvis.JarvisText
-import com.sonic.super.fast.ai.data.jarvis.JarvisVoice
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.MemoryBlocks
+import com.sonic.`super`.fast.ai.data.audio.speech.*
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisText
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisVoice
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.MemoryBlocks
 import android.content.Context
 import android.content.SharedPreferences
 import android.media.AudioAttributes

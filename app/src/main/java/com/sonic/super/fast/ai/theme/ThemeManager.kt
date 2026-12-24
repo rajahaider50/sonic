@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.theme
+package com.sonic.`super`.fast.ai.theme
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -67,7 +67,7 @@ object ThemeManager {
     /** The app's theme mode: "SYSTEM", "LIGHT" or "DARK" (the same setting as Settings → Themes). */
     fun setMode(mode: String) {
         val ctx = appContext ?: return
-        io.launch { runCatching { com.sonic.super.fast.ai.data.preferences.AuthPreferences(ctx).saveThemeMode(mode) } }
+        io.launch { runCatching { com.sonic.`super`.fast.ai.data.preferences.AuthPreferences(ctx).saveThemeMode(mode) } }
     }
 
     /**
@@ -89,5 +89,5 @@ object ThemeManager {
         }
     }
 
-    fun mode(): String = appContext?.let { com.sonic.super.fast.ai.data.preferences.readThemeModeSync(it) } ?: "SYSTEM"
+    fun mode(): String = appContext?.let { com.sonic.`super`.fast.ai.data.preferences.readThemeModeSync(it) } ?: "SYSTEM"
 }

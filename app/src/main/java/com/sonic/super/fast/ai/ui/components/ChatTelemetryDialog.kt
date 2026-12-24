@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -20,13 +20,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.Conversation
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.theme.*
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.Conversation
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.theme.*
 import java.text.NumberFormat
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 @Composable
 fun ChatTelemetryDialog(
@@ -102,9 +102,9 @@ fun ChatTelemetryDialog(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-                    val inputColor = if (isDark) com.sonic.super.fast.ai.theme.AppColors.info else com.sonic.super.fast.ai.theme.AppColors.info
-                    val outputColor = if (isDark) com.sonic.super.fast.ai.theme.AppColors.success else com.sonic.super.fast.ai.theme.AppColors.success
-                    val cacheColor = com.sonic.super.fast.ai.theme.AppColors.warning
+                    val inputColor = if (isDark) com.sonic.`super`.fast.ai.theme.AppColors.info else com.sonic.`super`.fast.ai.theme.AppColors.info
+                    val outputColor = if (isDark) com.sonic.`super`.fast.ai.theme.AppColors.success else com.sonic.`super`.fast.ai.theme.AppColors.success
+                    val cacheColor = com.sonic.`super`.fast.ai.theme.AppColors.warning
 
                     // Total Token Metric Grid
                     Row(

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.remote.core.hubws
+package com.sonic.`super`.fast.ai.data.remote.core.hubws
 
 import com.squareup.wire.ProtoAdapter
 import okio.Buffer

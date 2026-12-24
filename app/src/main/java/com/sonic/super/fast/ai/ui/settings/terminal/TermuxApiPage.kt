@@ -1,13 +1,13 @@
-package com.sonic.super.fast.ai.ui.settings.terminal
+package com.sonic.`super`.fast.ai.ui.settings.terminal
 
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.*
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.connections.ConnectionCard
-import com.sonic.super.fast.ai.ui.settings.connections.ConnectionColumn
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.*
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionCard
+import com.sonic.`super`.fast.ai.ui.settings.connections.ConnectionColumn
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -17,10 +17,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager as Env
-import com.sonic.super.fast.ai.data.local.TermuxApiInstall
-import com.sonic.super.fast.ai.ui.settings.chroot.ChrootRadioRow
-import com.sonic.super.fast.ai.ui.settings.search.searchDependency
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager as Env
+import com.sonic.`super`.fast.ai.data.local.TermuxApiInstall
+import com.sonic.`super`.fast.ai.ui.settings.chroot.ChrootRadioRow
+import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.selection.selectableGroup
@@ -92,7 +92,7 @@ internal fun TermuxApiPage(terminal: TerminalSettingsState, open: (SettingsSecti
             withContext(Dispatchers.IO) { Env.ensureTermuxApiDispatcher(app) }
         }
     }
-    com.sonic.super.fast.ai.ui.components.KeepScreenOn(active && output.running)
+    com.sonic.`super`.fast.ai.ui.components.KeepScreenOn(active && output.running)
     fun choose(value: String) {
         if (changing || provider == value) return
         changing = true

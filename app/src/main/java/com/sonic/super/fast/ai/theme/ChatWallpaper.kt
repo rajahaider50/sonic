@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.theme
+package com.sonic.`super`.fast.ai.theme
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -160,7 +160,7 @@ object ChatWallpaper {
 
     /** Decodes [uri] small and upright and writes it to [target] (atomically). False when it can't be read or saved. */
     private suspend fun saveFrom(context: Context, uri: Uri, target: File): Boolean {
-        val bmp = com.sonic.super.fast.ai.data.jarvis.JarvisAvatar.decodeSource(context, uri) ?: return false
+        val bmp = com.sonic.`super`.fast.ai.data.jarvis.JarvisAvatar.decodeSource(context, uri) ?: return false
         return withContext(Dispatchers.IO) {
             try {
                 target.parentFile?.mkdirs()

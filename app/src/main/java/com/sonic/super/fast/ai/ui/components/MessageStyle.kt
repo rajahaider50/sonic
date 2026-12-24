@@ -1,8 +1,8 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, MarkdownStyle.kt and MarkdownContent.kt,
 // GPL-3.0, 2026-12-15. Sonic keeps one lazy item per parsed block.
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.theme.LocalChatType
+import com.sonic.`super`.fast.ai.theme.LocalChatType
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box

@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.devicelink
+package com.sonic.`super`.fast.ai.data.devicelink
 
-import com.sonic.super.fast.ai.i18n.ProtectedTexts
+import com.sonic.`super`.fast.ai.i18n.ProtectedTexts
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
 import org.junit.Assert.*

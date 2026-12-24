@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.data.daemon
+package com.sonic.`super`.fast.ai.data.daemon
 
 import android.content.Context
 import android.util.Log
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.AgyBridgeService
-import com.sonic.super.fast.ai.data.remote.SystemConnectionState
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.AgyBridgeService
+import com.sonic.`super`.fast.ai.data.remote.SystemConnectionState
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,7 +21,7 @@ import kotlinx.coroutines.sync.withLock
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 enum class DaemonStatus {
     STOPPED,

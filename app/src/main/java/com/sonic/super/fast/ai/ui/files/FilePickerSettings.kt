@@ -1,8 +1,8 @@
-package com.sonic.super.fast.ai.ui.files
+package com.sonic.`super`.fast.ai.ui.files
 
-import com.sonic.super.fast.ai.data.files.SonicDocumentsProvider
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.local.chroot.ChrootManager
+import com.sonic.`super`.fast.ai.data.files.SonicDocumentsProvider
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootManager
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -41,16 +41,16 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.components.*
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.Lifecycle
-import com.sonic.super.fast.ai.ui.settings.SettingsSection
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchTarget
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchTarget
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 
 /**
  * Settings → Files in other apps: Sonic's home and the Ubuntu chroot's home in Android's file picker
@@ -67,7 +67,7 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
     val activePath by ChrootManager.activePath.collectAsState()
     // the normal build can't run the chroot (nor its bridge, which serves these files): not shown there
     val chroot = remember(installs, activePath) {
-        if (com.sonic.super.fast.ai.BuildConfig.HAS_CHROOT) installs.firstOrNull { it.path == activePath } else null
+        if (com.sonic.`super`.fast.ai.BuildConfig.HAS_CHROOT) installs.firstOrNull { it.path == activePath } else null
     }
     val homeDir = remember { LocalEnvironmentManager.getHomeDir(context) }
     var homeReady by remember { mutableStateOf(homeDir.isDirectory) }
@@ -174,7 +174,7 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
             Column(Modifier.searchTarget(SettingsSection.FILE_PICKER, L.files.filePickerSettings.showUbuntusHome, keywords = "chroot folder")) {
                 SettingsCardRow {
                     SettingsSwitch(L.files.filePickerSettings.showUbuntusHome, false, {}, enabled = false,
-                        hint = if (com.sonic.super.fast.ai.BuildConfig.HAS_CHROOT) L.settings.systemPages.unavailableRoot else L.settings.dialog.pageUnavailable)
+                        hint = if (com.sonic.`super`.fast.ai.BuildConfig.HAS_CHROOT) L.settings.systemPages.unavailableRoot else L.settings.dialog.pageUnavailable)
                     TextButton(onClick = {}, enabled = false, modifier = Modifier.padding(horizontal = 16.dp)
                         .searchTarget(SettingsSection.FILE_PICKER, L.settings.systemPages.openUbuntu)) { Text(L.settings.systemPages.openUbuntu) }
                 }

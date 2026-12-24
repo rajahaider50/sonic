@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.miniapps
+package com.sonic.`super`.fast.ai.data.miniapps
 
 import android.app.AlarmManager
 import android.app.PendingIntent

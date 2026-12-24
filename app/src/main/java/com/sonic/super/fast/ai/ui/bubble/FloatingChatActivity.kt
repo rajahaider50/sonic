@@ -1,12 +1,12 @@
-package com.sonic.super.fast.ai.ui.bubble
+package com.sonic.`super`.fast.ai.ui.bubble
 
 import android.content.Intent
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
-import com.sonic.super.fast.ai.SafeComponentActivity
-import com.sonic.super.fast.ai.ui.navigation.*
+import com.sonic.`super`.fast.ai.SafeComponentActivity
+import com.sonic.`super`.fast.ai.ui.navigation.*
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
@@ -23,24 +23,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import com.sonic.super.fast.ai.ui.components.hiddenWhileOffscreen
+import com.sonic.`super`.fast.ai.ui.components.hiddenWhileOffscreen
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import com.sonic.super.fast.ai.AppViewMode
-import com.sonic.super.fast.ai.MainActivity
-import com.sonic.super.fast.ai.data.daemon.IdeDaemonManager
-import com.sonic.super.fast.ai.data.homescreen.HomeLinks
-import com.sonic.super.fast.ai.data.service.SonicService
-import com.sonic.super.fast.ai.data.service.BackgroundRecovery
-import com.sonic.super.fast.ai.theme.GeminiTheme
-import com.sonic.super.fast.ai.theme.isSystemInDarkThemeRobust
-import com.sonic.super.fast.ai.ui.browser.BrowserScreen
-import com.sonic.super.fast.ai.ui.chat.ChatScreen
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.ui.chat.ChatViewModelHolder
-import com.sonic.super.fast.ai.ui.components.LocalTerminalContent
-import com.sonic.super.fast.ai.ui.components.pet.PetFloating
-import com.sonic.super.fast.ai.ui.ide.IdeScreen
+import com.sonic.`super`.fast.ai.AppViewMode
+import com.sonic.`super`.fast.ai.MainActivity
+import com.sonic.`super`.fast.ai.data.daemon.IdeDaemonManager
+import com.sonic.`super`.fast.ai.data.homescreen.HomeLinks
+import com.sonic.`super`.fast.ai.data.service.SonicService
+import com.sonic.`super`.fast.ai.data.service.BackgroundRecovery
+import com.sonic.`super`.fast.ai.theme.GeminiTheme
+import com.sonic.`super`.fast.ai.theme.isSystemInDarkThemeRobust
+import com.sonic.`super`.fast.ai.ui.browser.BrowserScreen
+import com.sonic.`super`.fast.ai.ui.chat.ChatScreen
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModelHolder
+import com.sonic.`super`.fast.ai.ui.components.LocalTerminalContent
+import com.sonic.`super`.fast.ai.ui.components.pet.PetFloating
+import com.sonic.`super`.fast.ai.ui.ide.IdeScreen
 
 class FloatingChatActivity : SafeComponentActivity() {
 
@@ -53,19 +53,19 @@ class FloatingChatActivity : SafeComponentActivity() {
 
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(newBase)
-        appFontScaleSaved = com.sonic.super.fast.ai.theme.AppFontScale.read(newBase)
-        appFontScale = com.sonic.super.fast.ai.theme.AppFontScale.applyTo(this, newBase)
+        appFontScaleSaved = com.sonic.`super`.fast.ai.theme.AppFontScale.read(newBase)
+        appFontScale = com.sonic.`super`.fast.ai.theme.AppFontScale.applyTo(this, newBase)
     }
 
     override fun onResume() {
         super.onResume()
         // the app text size was changed in the full app's Settings: start again with it
-        if (com.sonic.super.fast.ai.theme.AppFontScale.read(this) != appFontScaleSaved) recreate()
+        if (com.sonic.`super`.fast.ai.theme.AppFontScale.read(this) != appFontScaleSaved) recreate()
     }
 
     override fun onStart() {
         super.onStart()
-        com.sonic.super.fast.ai.data.local.LocalServerManager.onChatVisible(applicationContext)
+        com.sonic.`super`.fast.ai.data.local.LocalServerManager.onChatVisible(applicationContext)
         SonicService.startForChatScreen(this)
     }
 
@@ -100,11 +100,11 @@ class FloatingChatActivity : SafeComponentActivity() {
             }
 
             // TalkBack on: small buttons get a 48dp touch target (LocalTalkBackOn; nothing changes while it's off)
-            val talkBackOnRoot = com.sonic.super.fast.ai.ui.components.rememberTalkBackOn()
+            val talkBackOnRoot = com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn()
             // chat messages divide the app text size out again (Settings → Appearance; see AppFontScale)
             androidx.compose.runtime.CompositionLocalProvider(
-                com.sonic.super.fast.ai.theme.LocalAppFontScale provides appFontScale,
-                com.sonic.super.fast.ai.ui.components.LocalTalkBackOn provides talkBackOnRoot
+                com.sonic.`super`.fast.ai.theme.LocalAppFontScale provides appFontScale,
+                com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn provides talkBackOnRoot
             ) {
             GeminiTheme(darkTheme = useDarkTheme) {
                 FloatingChatWindow(
@@ -127,7 +127,7 @@ class FloatingChatActivity : SafeComponentActivity() {
             }
         }
         // Guards Android's copy/paste bar bug (crash in LocalFloatingToolbarPopup), see SafeActionModeLayout
-        com.sonic.super.fast.ai.ui.components.SafeActionModeLayout.wrapContent(this)
+        com.sonic.`super`.fast.ai.ui.components.SafeActionModeLayout.wrapContent(this)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -282,7 +282,7 @@ internal fun FloatingChatWindow(
                                 // hidden: out of TalkBack's and the keyboard's reach (draws the same)
                                 .hiddenWhileOffscreen(visibleMode == AppViewMode.TERMINAL)
                         ) {
-                            val terminalSessions by com.sonic.super.fast.ai.data.local.LocalTerminalManager.sessions.collectAsState()
+                            val terminalSessions by com.sonic.`super`.fast.ai.data.local.LocalTerminalManager.sessions.collectAsState()
                             if (currentViewMode == AppViewMode.TERMINAL || (hasEverOpenedTerminal && terminalSessions.isNotEmpty())) {
                                 LocalTerminalContent(
                                     onClose = { if (history.activeMode == AppViewMode.TERMINAL) nav.back(visitId) },

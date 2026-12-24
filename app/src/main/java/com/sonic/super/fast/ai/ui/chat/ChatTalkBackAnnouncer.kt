@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.chat
+package com.sonic.`super`.fast.ai.ui.chat
 
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -14,7 +14,7 @@ import kotlinx.coroutines.delay
  * the agent waits for an approval or asks a question, the conversation is being compacted, the chat failed to load.
  * Nothing is drawn.
  *
- * Compose it only while TalkBack is on ([com.sonic.super.fast.ai.ui.components.rememberTalkBackOn]), so for everyone else none of
+ * Compose it only while TalkBack is on ([com.sonic.`super`.fast.ai.ui.components.rememberTalkBackOn]), so for everyone else none of
  * this exists. Only changes are spoken, not what a chat already shows when it opens ([chatKey] starts over), and only
  * while this screen is in front (the main window and a floating chat don't both speak).
  */

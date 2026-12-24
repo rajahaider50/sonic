@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.netcap
+package com.sonic.`super`.fast.ai.ui.netcap
 
 import android.app.Activity
 import android.app.AppOpsManager
@@ -69,18 +69,18 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import com.sonic.super.fast.ai.InterceptorActivity
-import com.sonic.super.fast.ai.MainActivity
-import com.sonic.super.fast.ai.data.netcap.NetRow
-import com.sonic.super.fast.ai.data.netcap.NetStore
-import com.sonic.super.fast.ai.data.netcap.NetcapFeature
-import com.sonic.super.fast.ai.data.netcap.NetcapManager
-import com.sonic.super.fast.ai.data.netcap.NetcapVpnService
-import com.sonic.super.fast.ai.data.voice.VoiceCallLauncher
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.theme.GeminiTheme
-import com.sonic.super.fast.ai.ui.components.AppToastHelper
+import com.sonic.`super`.fast.ai.InterceptorActivity
+import com.sonic.`super`.fast.ai.MainActivity
+import com.sonic.`super`.fast.ai.data.netcap.NetRow
+import com.sonic.`super`.fast.ai.data.netcap.NetStore
+import com.sonic.`super`.fast.ai.data.netcap.NetcapFeature
+import com.sonic.`super`.fast.ai.data.netcap.NetcapManager
+import com.sonic.`super`.fast.ai.data.netcap.NetcapVpnService
+import com.sonic.`super`.fast.ai.data.voice.VoiceCallLauncher
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.theme.GeminiTheme
+import com.sonic.`super`.fast.ai.ui.components.AppToastHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -225,7 +225,7 @@ object NetFloating : LifecycleOwner, SavedStateRegistryOwner {
                 VoiceCallLauncher.appVisible, interceptorVisible
             ) { (capturing, wanted), mainVisible, icVisible -> Triple(capturing, wanted, mainVisible || icVisible) }
                 .collect { (capturing, wanted, visible) ->
-                    if (capturing != lastCapturing) { lastCapturing = capturing; com.sonic.super.fast.ai.data.netcap.NetcapTileService.refresh(a) }
+                    if (capturing != lastCapturing) { lastCapturing = capturing; com.sonic.`super`.fast.ai.data.netcap.NetcapTileService.refresh(a) }
                     if (!capturing) { hiddenByUser = false; forced.value = false }
                     // the button's "show it this time" lasts until the user is back in the app
                     if (!visible) leftApp = true
@@ -235,7 +235,7 @@ object NetFloating : LifecycleOwner, SavedStateRegistryOwner {
                     // not on every count update)
                     if (visible != lastVisible) {
                         lastVisible = visible
-                        if (visible) com.sonic.super.fast.ai.data.netcap.NetcapPausedNotice.cancel(a) else com.sonic.super.fast.ai.data.netcap.NetcapPausedNotice.update(a)
+                        if (visible) com.sonic.`super`.fast.ai.data.netcap.NetcapPausedNotice.cancel(a) else com.sonic.`super`.fast.ai.data.netcap.NetcapPausedNotice.update(a)
                     }
                 }
         }

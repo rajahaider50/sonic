@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.data.remote
+package com.sonic.`super`.fast.ai.data.remote
 
-import com.sonic.super.fast.ai.ui.browser.BrowserExtension
-import com.sonic.super.fast.ai.ui.browser.BrowserExtensionManager
+import com.sonic.`super`.fast.ai.ui.browser.BrowserExtension
+import com.sonic.`super`.fast.ai.ui.browser.BrowserExtensionManager
 
 /**
  * Turns `/plu:<plugin>[:<skill>]` and custom slash commands into instructions for the model when a message is sent.
@@ -44,11 +44,11 @@ object PromptExpansion {
                 continue
             }
             // Settings → Agents → EGM: /egm, /egm-lite and /egm-review take the rest of the message as the task
-            val egm = com.sonic.super.fast.ai.data.egm.EgmManager.command(token)
+            val egm = com.sonic.`super`.fast.ai.data.egm.EgmManager.command(token)
             if (egm != null) {
                 val args = text.substring(match.range.last + 1).trim()
                 out.append(text, last, match.range.first)
-                out.append(block(if (args.isEmpty()) match.value else "${match.value} $args", com.sonic.super.fast.ai.data.egm.EgmManager.expansion(egm, args, jarvis)))
+                out.append(block(if (args.isEmpty()) match.value else "${match.value} $args", com.sonic.`super`.fast.ai.data.egm.EgmManager.expansion(egm, args, jarvis)))
                 return out.toString()
             }
             val command = CustomSlashCommands.find(token) ?: continue
@@ -78,17 +78,17 @@ object PromptExpansion {
         return TOKEN.findAll(text).filter { match ->
             val token = match.groupValues[1]
             if (token.startsWith("plu:")) enabledPlugin(token.removePrefix("plu:").substringBefore(':')) != null
-            else com.sonic.super.fast.ai.data.egm.EgmManager.command(token) != null || CustomSlashCommands.find(token) != null
+            else com.sonic.`super`.fast.ai.data.egm.EgmManager.command(token) != null || CustomSlashCommands.find(token) != null
         }.map { it.range }.toList()
     }
 
-    fun collapse(text: String): String = com.sonic.super.fast.ai.data.agent.PromptText.collapse(text)
+    fun collapse(text: String): String = com.sonic.`super`.fast.ai.data.agent.PromptText.collapse(text)
 
     /**
      * A chat title (or history preview) without the app's hidden blocks. A title made from a prompt (the bridge's
      * first-prompt title, an agent's own title, a cut-off preview) can still carry one, even cut off half-way.
      */
-    fun cleanTitle(title: String): String = com.sonic.super.fast.ai.data.agent.PromptText.cleanTitle(title)
+    fun cleanTitle(title: String): String = com.sonic.`super`.fast.ai.data.agent.PromptText.cleanTitle(title)
 
     private fun block(command: String, body: String) = "<$TAG command=\"${escape(command)}\">\n$body\n</$TAG>"
 
@@ -159,13 +159,13 @@ object PromptExpansion {
     /** The `/plu` entry point, the EGM commands (when installed) and the user's custom commands, shown in the normal `/` list. */
     fun baseSlashItems(atStart: Boolean = true): List<SlashCommandItem> = buildList {
         if (atStart && CustomSlashCommands.find(SonicGuide.COMMAND) == null) {
-            add(SlashCommandItem(SonicGuide.COMMAND, "/sonic", com.sonic.super.fast.ai.i18n.L.chat.appGuide.description,
-                "skill", argumentHint = com.sonic.super.fast.ai.i18n.L.chat.appGuide.question, pinned = true))
+            add(SlashCommandItem(SonicGuide.COMMAND, "/sonic", com.sonic.`super`.fast.ai.i18n.L.chat.appGuide.description,
+                "skill", argumentHint = com.sonic.`super`.fast.ai.i18n.L.chat.appGuide.question, pinned = true))
         }
         add(SlashCommandItem("plu", "/plu:", "Use a custom Sonic plugin and its skills", "plugin"))
-        addAll(com.sonic.super.fast.ai.data.egm.EgmManager.slashItems())
+        addAll(com.sonic.`super`.fast.ai.data.egm.EgmManager.slashItems())
         addAll(CustomSlashCommands.slashItems())
     }
 
-    private fun escape(value: String) = com.sonic.super.fast.ai.data.agent.PromptText.escape(value)
+    private fun escape(value: String) = com.sonic.`super`.fast.ai.data.agent.PromptText.escape(value)
 }

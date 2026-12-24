@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.data.local.chroot
+package com.sonic.`super`.fast.ai.data.local.chroot
 
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
 import android.content.Context
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream
@@ -39,7 +39,7 @@ object ChrootSetup {
             listOf("--term", term, "--cmd", ChrootManager.b64(script))
 
     /**
-     * A terminal's shell arguments ([com.sonic.super.fast.ai.data.local.LocalPtySession.rawShellArgs]) that run [script] (/bin/sh)
+     * A terminal's shell arguments ([com.sonic.`super`.fast.ai.data.local.LocalPtySession.rawShellArgs]) that run [script] (/bin/sh)
      * as root inside the chroot, on the terminal's tty.
      */
     fun rootTerminalArgs(context: Context, install: ChrootInstall, script: String): Array<String> =

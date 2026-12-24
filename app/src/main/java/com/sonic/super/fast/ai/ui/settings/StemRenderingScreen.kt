@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -24,24 +24,24 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.sonic.super.fast.ai.data.context.GlobalContext
-import com.sonic.super.fast.ai.data.render.RenderBundle
-import com.sonic.super.fast.ai.data.render.RenderComponent
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.ui.components.MarkdownBlockView
-import com.sonic.super.fast.ai.ui.settings.components.settingsScroll
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.parseMarkdownBlocks
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.data.context.GlobalContext
+import com.sonic.`super`.fast.ai.data.render.RenderBundle
+import com.sonic.`super`.fast.ai.data.render.RenderComponent
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.ui.components.MarkdownBlockView
+import com.sonic.`super`.fast.ai.ui.settings.components.settingsScroll
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.parseMarkdownBlocks
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
-import com.sonic.super.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
 
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.foundation.Canvas
@@ -97,9 +97,9 @@ internal fun StemRenderingScreen(section: SettingsSection, open: (SettingsSectio
                     }
                 }
                 SettingsRowGroup(listOf(
-                    SettingsRowItem(Icons.Outlined.CloudDownload, com.sonic.super.fast.ai.ui.settings.home.homeAccents()[1], SettingsSection.STEM_BUNDLE.title) { open(SettingsSection.STEM_BUNDLE) },
-                    SettingsRowItem(Icons.Outlined.Description, com.sonic.super.fast.ai.ui.settings.home.homeAccents()[4], SettingsSection.STEM_INSTRUCTIONS.title) { open(SettingsSection.STEM_INSTRUCTIONS) },
-                    SettingsRowItem(Icons.AutoMirrored.Outlined.MenuBook, com.sonic.super.fast.ai.ui.settings.home.homeAccents()[0],
+                    SettingsRowItem(Icons.Outlined.CloudDownload, com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[1], SettingsSection.STEM_BUNDLE.title) { open(SettingsSection.STEM_BUNDLE) },
+                    SettingsRowItem(Icons.Outlined.Description, com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[4], SettingsSection.STEM_INSTRUCTIONS.title) { open(SettingsSection.STEM_INSTRUCTIONS) },
+                    SettingsRowItem(Icons.AutoMirrored.Outlined.MenuBook, com.sonic.`super`.fast.ai.ui.settings.home.homeAccents()[0],
                         L.settings.stemRendering.guideSyntaxAndLiveExamples) { guide = true }
                 ))
             }
@@ -221,7 +221,7 @@ private fun BundleSettings(installed: Boolean) {
         }
 
     }
-    com.sonic.super.fast.ai.ui.settings.search.searchDependency(true, "settings.stemRendering.offlineBundle", L.settings.stemRendering.offlineBundle) {
+    com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(true, "settings.stemRendering.offlineBundle", L.settings.stemRendering.offlineBundle) {
         when (it) {
             "common.cancel" -> status !is RenderBundle.Status.Downloading
             "settings.alpha.clearCache", "common.remove" -> !installed
@@ -273,7 +273,7 @@ private fun AgentInstructions() {
                 }
                 if (expanded) SelectionContainer { Text(prompt, fontFamily = FontFamily.Monospace) }
             }
-            com.sonic.super.fast.ai.ui.settings.search.searchDependency(prompt == null, "settings.stemRendering.tellAgentsAboutTheseBlocks",
+            com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(prompt == null, "settings.stemRendering.tellAgentsAboutTheseBlocks",
                 L.settings.stemRendering.tellAgentsAboutTheseBlocks) { it == "settings.stemRendering.showExactlyWhatIsSent" }
         }
     }
@@ -310,7 +310,7 @@ private fun StemGuideDialog(initial: RenderComponent, active: Set<RenderComponen
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
                     item {
                         SettingsCardRow {
-                            CompositionLocalProvider(com.sonic.super.fast.ai.ui.components.LocalChatOverlays provides null) {
+                            CompositionLocalProvider(com.sonic.`super`.fast.ai.ui.components.LocalChatOverlays provides null) {
                                 SettingsChoice(L.settings.alpha.diagram, format, RenderComponent.entries.map { it to it.title }) {
                                     format = it
                                 }

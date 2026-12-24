@@ -1,10 +1,10 @@
-package com.sonic.super.fast.ai.ui.navigation
+package com.sonic.`super`.fast.ai.ui.navigation
 
-import com.sonic.super.fast.ai.AppViewMode
-import com.sonic.super.fast.ai.domain.model.AgentKind
-import com.sonic.super.fast.ai.ui.settings.navigation.SettingsLaunch
-import com.sonic.super.fast.ai.ui.teams.TeamsEntry
-import com.sonic.super.fast.ai.ui.teams.TeamsHistory
+import com.sonic.`super`.fast.ai.AppViewMode
+import com.sonic.`super`.fast.ai.domain.model.AgentKind
+import com.sonic.`super`.fast.ai.ui.settings.navigation.SettingsLaunch
+import com.sonic.`super`.fast.ai.ui.teams.TeamsEntry
+import com.sonic.`super`.fast.ai.ui.teams.TeamsHistory
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -21,7 +21,7 @@ internal class WindowVisit(
     var settings by mutableStateOf(launch)
     val teamsHistory = if (pane == AppViewMode.TEAMS && launch == null) TeamsHistory(teams, hasCaller = id != 1L) else null
     var chat: ChatTarget? = null
-    var unsent: com.sonic.super.fast.ai.domain.model.Conversation? = null
+    var unsent: com.sonic.`super`.fast.ai.domain.model.Conversation? = null
     var sharedDraft = false
     val conversations = mutableStateListOf<String>()
     var terminalSessionId: String? = null

@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.theme
+package com.sonic.`super`.fast.ai.theme
 
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Typeface
@@ -354,7 +354,7 @@ object ThemeTerminal {
                 customFg = fgColor
                 customIsLight = (bgColor?.luminance() ?: 0f) > 0.5f
             }
-            com.sonic.super.fast.ai.data.local.LocalTerminalManager.sessions.value.forEach { s ->
+            com.sonic.`super`.fast.ai.data.local.LocalTerminalManager.sessions.value.forEach { s ->
                 runCatching { s.terminalSession.emulator?.mColors?.reset() }
             }
         }

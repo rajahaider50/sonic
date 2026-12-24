@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.ui.donate
+package com.sonic.`super`.fast.ai.ui.donate
 
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.PetPreview
-import com.sonic.super.fast.ai.ui.components.pet.PetKind
-import com.sonic.super.fast.ai.ui.components.pet.PetSettings
-import com.sonic.super.fast.ai.ui.components.rememberPetPreviewController
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.PetPreview
+import com.sonic.`super`.fast.ai.ui.components.pet.PetKind
+import com.sonic.`super`.fast.ai.ui.components.pet.PetSettings
+import com.sonic.`super`.fast.ai.ui.components.rememberPetPreviewController
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
@@ -113,7 +113,7 @@ private fun ReplyWatcher(working: StateFlow<Boolean>, onDue: () -> Unit) {
             if (!withContext(Dispatchers.IO) { Donate.replyFinished(app) }) return@collectLatest
             // the reply settles on screen first
             delay(2_500)
-            val calm = !working.value && !imeOpen && com.sonic.super.fast.ai.ui.onboarding.StartupGate.quiet.value &&
+            val calm = !working.value && !imeOpen && com.sonic.`super`.fast.ai.ui.onboarding.StartupGate.quiet.value &&
                 lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
             if (!calm) return@collectLatest
             withContext(Dispatchers.IO) { Donate.asked(app) }
@@ -243,7 +243,7 @@ private fun DonateAskSheet(prefs: AuthPreferences, onClosed: () -> Unit) {
 
 /** The user's own pet (or a steaming momo when pets are off), peeking over the top of the sheet. */
 @Composable
-private fun AskPet(prefs: AuthPreferences, pet: com.sonic.super.fast.ai.ui.components.PetPreviewController) {
+private fun AskPet(prefs: AuthPreferences, pet: com.sonic.`super`.fast.ai.ui.components.PetPreviewController) {
     val petOn by prefs.isGemmyEnabled.collectAsState(initial = null)
     val petJson by prefs.petSettingsJson.collectAsState(initial = null)
     val json = petJson

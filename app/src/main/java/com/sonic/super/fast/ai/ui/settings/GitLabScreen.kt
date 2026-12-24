@@ -1,19 +1,19 @@
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.super.fast.ai.data.daemon.ProjectItem
-import com.sonic.super.fast.ai.data.gitlab.GitLabManager
-import com.sonic.super.fast.ai.data.gitlab.GitLabManager.Login
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.CloneEditor
-import com.sonic.super.fast.ai.ui.components.CloneEditorDialog
-import com.sonic.super.fast.ai.ui.components.SettingsClones
-import com.sonic.super.fast.ai.ui.settings.SettingsSection.*
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.settings.connections.*
-import com.sonic.super.fast.ai.ui.settings.home.DirectoryLinks
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.data.daemon.ProjectItem
+import com.sonic.`super`.fast.ai.data.gitlab.GitLabManager
+import com.sonic.`super`.fast.ai.data.gitlab.GitLabManager.Login
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.CloneEditor
+import com.sonic.`super`.fast.ai.ui.components.CloneEditorDialog
+import com.sonic.`super`.fast.ai.ui.components.SettingsClones
+import com.sonic.`super`.fast.ai.ui.settings.SettingsSection.*
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.settings.connections.*
+import com.sonic.`super`.fast.ai.ui.settings.home.DirectoryLinks
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -97,11 +97,11 @@ internal fun GitLabScreen(section: SettingsSection, open: (SettingsSection) -> U
     } else ConnectionColumn {
         summary()
         if (state.glabInstalled != null && !state.refreshing) {
-            if (!state.signedIn && section != GITLAB) com.sonic.super.fast.ai.ui.settings.search.missingSearchItem(true)
+            if (!state.signedIn && section != GITLAB) com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(true)
             else if (section == GITLAB) {
-                val row = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+                val row = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
                 val installer = row == "settings.gitLab.installGitlabCli" || row == "settings.gitLab.installGlab"
-                com.sonic.super.fast.ai.ui.settings.search.missingSearchItem(state.signedIn || installer == state.glabInstalled)
+                com.sonic.`super`.fast.ai.ui.settings.search.missingSearchItem(state.signedIn || installer == state.glabInstalled)
             }
         }
         when {
@@ -304,7 +304,7 @@ private fun SignInCard(state: GitLabManager.State, cardBg: Color, cardBorder: Bo
                     }
                     Hint(L.settings.gitLab.n1TapTheButtonBelowThe)
                     Button(onClick = {
-                        com.sonic.super.fast.ai.data.security.SecretClipboard.copy(context, L.settings.gitLab.yourOneTimeCode, login.code)
+                        com.sonic.`super`.fast.ai.data.security.SecretClipboard.copy(context, L.settings.gitLab.yourOneTimeCode, login.code)
                         openUrl(context, login.url)
                     }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Outlined.OpenInBrowser, null, Modifier.size(18.dp))
@@ -322,7 +322,7 @@ private fun SignInCard(state: GitLabManager.State, cardBg: Color, cardBorder: Bo
 @Composable
 private fun TokenLogin(host: String, hostValid: Boolean) {
     val context = LocalContext.current
-    val target = com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
+    val target = com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav.current?.target?.row
     var open by remember { mutableStateOf(target in setOf("settings.gitLab.token", "settings.gitLab.signInWithToken")) }
     var token by remember { mutableStateOf("") }
     TextButton(onClick = { open = !open }, contentPadding = PaddingValues(0.dp)) {
@@ -450,7 +450,7 @@ private fun GitSetupCard(state: GitLabManager.State, cardBg: Color) {
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(L.settings.gitHub.git, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
-            com.sonic.super.fast.ai.ui.settings.search.searchDependency(!state.gitInstalled, "settings.gitHub.git", L.settings.gitHub.git) { true }
+            com.sonic.`super`.fast.ai.ui.settings.search.searchDependency(!state.gitInstalled, "settings.gitHub.git", L.settings.gitHub.git) { true }
             if (!state.gitInstalled) {
                 Text(when {
                     GitLabManager.remote -> L.settings.connections.serverGit

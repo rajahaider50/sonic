@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.browser.mcp
+package com.sonic.`super`.fast.ai.ui.browser.mcp
 
 import android.os.Handler
 import android.os.Looper
@@ -48,7 +48,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
 import kotlinx.coroutines.delay
 import kotlin.math.max
 import kotlin.math.roundToInt

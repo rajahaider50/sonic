@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.remote.core
+package com.sonic.`super`.fast.ai.data.remote.core
 
 import okhttp3.ConnectionPool
 import okhttp3.Dispatcher

@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.homescreen
+package com.sonic.`super`.fast.ai.data.homescreen
 
 import android.content.Context
 import android.graphics.Bitmap

@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.desktop
+package com.sonic.`super`.fast.ai.desktop
 
-import com.sonic.super.fast.ai.data.remote.core.hubws.HubProtoJson
+import com.sonic.`super`.fast.ai.data.remote.core.hubws.HubProtoJson
 import com.squareup.wire.GrpcClient
 import com.squareup.wire.GrpcException
 import com.squareup.wire.GrpcStatus

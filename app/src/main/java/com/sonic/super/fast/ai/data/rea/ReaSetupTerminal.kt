@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.data.rea
+package com.sonic.`super`.fast.ai.data.rea
 
 import android.content.Context
 import android.os.SystemClock
-import com.sonic.super.fast.ai.data.local.LocalPtySession
-import com.sonic.super.fast.ai.data.local.chroot.ChrootInstall
-import com.sonic.super.fast.ai.data.local.chroot.ChrootSetup
-import com.sonic.super.fast.ai.data.run.RunManager
+import com.sonic.`super`.fast.ai.data.local.LocalPtySession
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstall
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootSetup
+import com.sonic.`super`.fast.ai.data.run.RunManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * The terminal REA's install steps run in (Settings → REA shows it): a real shell, so the user sees everything the

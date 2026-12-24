@@ -1,12 +1,12 @@
-package com.sonic.super.fast.ai.desktop.transport
+package com.sonic.`super`.fast.ai.desktop.transport
 
-import com.sonic.super.fast.ai.data.remote.core.BridgeProtocol
-import com.sonic.super.fast.ai.desktop.profile.Access
-import com.sonic.super.fast.ai.desktop.profile.DesktopProfiles
-import com.sonic.super.fast.ai.desktop.profile.EndpointId
-import com.sonic.super.fast.ai.desktop.profile.SessionOwner
-import com.sonic.super.fast.ai.desktop.profile.WorkspaceId
-import com.sonic.super.fast.ai.data.devicelink.PairFailure
+import com.sonic.`super`.fast.ai.data.remote.core.BridgeProtocol
+import com.sonic.`super`.fast.ai.desktop.profile.Access
+import com.sonic.`super`.fast.ai.desktop.profile.DesktopProfiles
+import com.sonic.`super`.fast.ai.desktop.profile.EndpointId
+import com.sonic.`super`.fast.ai.desktop.profile.SessionOwner
+import com.sonic.`super`.fast.ai.desktop.profile.WorkspaceId
+import com.sonic.`super`.fast.ai.data.devicelink.PairFailure
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer

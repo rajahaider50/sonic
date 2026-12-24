@@ -1,16 +1,16 @@
-package com.sonic.super.fast.ai.ui.homescreen
+package com.sonic.`super`.fast.ai.ui.homescreen
 
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.data.homescreen.HomeIcons
-import com.sonic.super.fast.ai.data.homescreen.ShortcutIconPicker
-import com.sonic.super.fast.ai.data.homescreen.ShortcutIcons
-import com.sonic.super.fast.ai.data.jarvis.JarvisAvatar
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.jarvis.AvatarCropDialog
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.data.homescreen.HomeIcons
+import com.sonic.`super`.fast.ai.data.homescreen.ShortcutIconPicker
+import com.sonic.`super`.fast.ai.data.homescreen.ShortcutIcons
+import com.sonic.`super`.fast.ai.data.jarvis.JarvisAvatar
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.jarvis.AvatarCropDialog
 import android.content.Context
 import android.graphics.Bitmap
 import android.widget.Toast
-import com.sonic.super.fast.ai.ui.components.rememberFilePickerLauncher
+import com.sonic.`super`.fast.ai.ui.components.rememberFilePickerLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image

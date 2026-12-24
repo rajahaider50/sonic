@@ -1,18 +1,18 @@
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
-package com.sonic.super.fast.ai.ui.settings
+package com.sonic.`super`.fast.ai.ui.settings
 
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.semantics.Role
-import com.sonic.super.fast.ai.ui.settings.search.LocalSettingsSearchNav
-import com.sonic.super.fast.ai.ui.settings.search.searchDependency
+import com.sonic.`super`.fast.ai.ui.settings.search.LocalSettingsSearchNav
+import com.sonic.`super`.fast.ai.ui.settings.search.searchDependency
 
-import com.sonic.super.fast.ai.ui.settings.components.*
-import com.sonic.super.fast.ai.ui.components.bouncyVerticalScroll
-import com.sonic.super.fast.ai.ui.components.mergedIntoRow
-import com.sonic.super.fast.ai.ui.components.toggleRowSemantics
+import com.sonic.`super`.fast.ai.ui.settings.components.*
+import com.sonic.`super`.fast.ai.ui.components.bouncyVerticalScroll
+import com.sonic.`super`.fast.ai.ui.components.mergedIntoRow
+import com.sonic.`super`.fast.ai.ui.components.toggleRowSemantics
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -42,19 +42,19 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.app.NotificationManagerCompat
-import com.sonic.super.fast.ai.data.adb.AdbConnectManager
-import com.sonic.super.fast.ai.data.adb.AdbConnectManager.Pairing
-import com.sonic.super.fast.ai.data.adb.DeviceAccess
-import com.sonic.super.fast.ai.data.adb.RootShell
-import com.sonic.super.fast.ai.data.adb.ShizukuShell
-import com.sonic.super.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.data.adb.AdbConnectManager
+import com.sonic.`super`.fast.ai.data.adb.AdbConnectManager.Pairing
+import com.sonic.`super`.fast.ai.data.adb.DeviceAccess
+import com.sonic.`super`.fast.ai.data.adb.RootShell
+import com.sonic.`super`.fast.ai.data.adb.ShizukuShell
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.settings.search.SearchableSetting
-import com.sonic.super.fast.ai.ui.settings.search.searchableSetting
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.settings.search.SearchableSetting
+import com.sonic.`super`.fast.ai.ui.settings.search.searchableSetting
 
-internal val Amber: androidx.compose.ui.graphics.Color get() = com.sonic.super.fast.ai.theme.AppColors.warning
+internal val Amber: androidx.compose.ui.graphics.Color get() = com.sonic.`super`.fast.ai.theme.AppColors.warning
 
 @Composable
 fun AdbConnectScreen(cardBg: Color, cardBorder: BorderStroke) {
@@ -158,7 +158,7 @@ private fun AdbSection(cardBg: Color, cardBorder: BorderStroke) {
         StatusCard(state, cardBg, cardBorder)
         SettingsCardRow {
             HintInCard(when {
-                com.sonic.super.fast.ai.data.preferences.AuthPreferences.currentRemoteMode -> L.settings.setup.serverAdb
+                com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.currentRemoteMode -> L.settings.setup.serverAdb
                 AdbConnectManager.inChroot -> L.settings.setup.deviceChroot
                 else -> L.settings.setup.deviceTerminal
             })

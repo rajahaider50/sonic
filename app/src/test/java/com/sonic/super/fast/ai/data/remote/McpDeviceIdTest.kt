@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.remote
+package com.sonic.`super`.fast.ai.data.remote
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.theme.AppColors
-import com.sonic.super.fast.ai.theme.ModernUi
+import com.sonic.`super`.fast.ai.theme.AppColors
+import com.sonic.`super`.fast.ai.theme.ModernUi
 import androidx.compose.ui.platform.LocalView
-import com.sonic.super.fast.ai.theme.isAppInDarkTheme
+import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*

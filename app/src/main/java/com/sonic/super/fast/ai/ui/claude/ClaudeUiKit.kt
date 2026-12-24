@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.claude
+package com.sonic.`super`.fast.ai.ui.claude
 
-import com.sonic.super.fast.ai.theme.ChatType
+import com.sonic.`super`.fast.ai.theme.ChatType
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,18 +36,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.theme.ClaudeDarkSurface
-import com.sonic.super.fast.ai.theme.QuotaAmber
-import com.sonic.super.fast.ai.theme.QuotaGreen
-import com.sonic.super.fast.ai.theme.QuotaRed
-import com.sonic.super.fast.ai.theme.isAppInDarkTheme
-import com.sonic.super.fast.ai.ui.components.ClaudeAccent
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.theme.ClaudeDarkSurface
+import com.sonic.`super`.fast.ai.theme.QuotaAmber
+import com.sonic.`super`.fast.ai.theme.QuotaGreen
+import com.sonic.`super`.fast.ai.theme.QuotaRed
+import com.sonic.`super`.fast.ai.theme.isAppInDarkTheme
+import com.sonic.`super`.fast.ai.ui.components.ClaudeAccent
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
 
 @Composable
-fun claudeCardColor(): Color = com.sonic.super.fast.ai.theme.AppColors.card
+fun claudeCardColor(): Color = com.sonic.`super`.fast.ai.theme.AppColors.card
 
 /** Navigation card matching the existing settings cards. */
 @Composable
@@ -98,9 +98,9 @@ fun ClaudeNavCard(
 /** Plain content card. */
 @Composable
 fun ClaudeCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    if (com.sonic.super.fast.ai.ui.settings.components.inSettingsPage()) {
+    if (com.sonic.`super`.fast.ai.ui.settings.components.inSettingsPage()) {
         androidx.compose.foundation.layout.Box(modifier.fillMaxWidth()) {
-            com.sonic.super.fast.ai.ui.settings.components.SettingsCardRow {
+            com.sonic.`super`.fast.ai.ui.settings.components.SettingsCardRow {
                 Column(Modifier.padding(16.dp)) { content() }
             }
         }

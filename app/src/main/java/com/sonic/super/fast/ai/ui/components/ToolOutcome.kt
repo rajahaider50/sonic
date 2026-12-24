@@ -1,7 +1,7 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.domain.model.ToolCall
-import com.sonic.super.fast.ai.domain.model.ToolType
+import com.sonic.`super`.fast.ai.domain.model.ToolCall
+import com.sonic.`super`.fast.ai.domain.model.ToolType
 
 /** Presentation only. A subsequent success does not establish that the command was retried. */
 internal enum class ToolOutcome { SUCCESS, NON_ZERO, FAILED, STOPPED, OTHER }

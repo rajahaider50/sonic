@@ -1,6 +1,6 @@
-package com.sonic.super.fast.ai.ui.teams
+package com.sonic.`super`.fast.ai.ui.teams
 
-import com.sonic.super.fast.ai.ui.components.pageImePadding
+import com.sonic.`super`.fast.ai.ui.components.pageImePadding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,15 +44,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.sonic.super.fast.ai.data.teams.ChatKind
-import com.sonic.super.fast.ai.data.teams.TaskStatus
-import com.sonic.super.fast.ai.data.teams.TeamCore
-import com.sonic.super.fast.ai.data.teams.TeamTask
-import com.sonic.super.fast.ai.data.teams.tasks.TaskEngine
-import com.sonic.super.fast.ai.ui.chat.ChatViewModel
-import com.sonic.super.fast.ai.i18n.L
-import com.sonic.super.fast.ai.ui.components.LocalTalkBackOn
-import com.sonic.super.fast.ai.ui.components.a11yMinTouchTarget
+import com.sonic.`super`.fast.ai.data.teams.ChatKind
+import com.sonic.`super`.fast.ai.data.teams.TaskStatus
+import com.sonic.`super`.fast.ai.data.teams.TeamCore
+import com.sonic.`super`.fast.ai.data.teams.TeamTask
+import com.sonic.`super`.fast.ai.data.teams.tasks.TaskEngine
+import com.sonic.`super`.fast.ai.ui.chat.ChatViewModel
+import com.sonic.`super`.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.ui.components.LocalTalkBackOn
+import com.sonic.`super`.fast.ai.ui.components.a11yMinTouchTarget
 
 /** Chip filters of the task lists (remembered per list). */
 private val FILTERS = listOf("open", "mine", "todo", "doing", "waiting", "needs_you", "review", "done")
@@ -132,10 +132,10 @@ fun TaskPage(vm: ChatViewModel, taskId: String, onBack: () -> Unit, onTask: (Str
     val version by TeamCore.version.collectAsState()
     val t = remember(taskId, version) { TeamCore.db.task(taskId) }
     if (t == null) {
-        val active = com.sonic.super.fast.ai.ui.navigation.LocalBranchActive.current
+        val active = com.sonic.`super`.fast.ai.ui.navigation.LocalBranchActive.current
         LaunchedEffect(active) {
             if (active) {
-                com.sonic.super.fast.ai.ui.components.AppToastHelper.showToast(L.teams.screen.targetUnavailable)
+                com.sonic.`super`.fast.ai.ui.components.AppToastHelper.showToast(L.teams.screen.targetUnavailable)
                 onBack()
             }
         }
@@ -171,7 +171,7 @@ fun TaskPage(vm: ChatViewModel, taskId: String, onBack: () -> Unit, onTask: (Str
                     Text(L.teams.tasksUi.nameofSOwnWordsNotChecked(TaskEngine.nameOf(t.owner)), style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
                     Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)).padding(10.dp)) {
-                        com.sonic.super.fast.ai.ui.components.MarkdownContent(content = t.result)
+                        com.sonic.`super`.fast.ai.ui.components.MarkdownContent(content = t.result)
                     }
                 }
             }

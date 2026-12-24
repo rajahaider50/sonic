@@ -1,11 +1,11 @@
-package com.sonic.super.fast.ai.desktop.profile
+package com.sonic.`super`.fast.ai.desktop.profile
 
-import com.sonic.super.fast.ai.theme.Accent
-import com.sonic.super.fast.ai.theme.EtaAppearance
-import com.sonic.super.fast.ai.theme.FontOption
-import com.sonic.super.fast.ai.theme.FontScaleDefaults
-import com.sonic.super.fast.ai.theme.GlassStrength
-import com.sonic.super.fast.ai.theme.Palette
+import com.sonic.`super`.fast.ai.theme.Accent
+import com.sonic.`super`.fast.ai.theme.EtaAppearance
+import com.sonic.`super`.fast.ai.theme.FontOption
+import com.sonic.`super`.fast.ai.theme.FontScaleDefaults
+import com.sonic.`super`.fast.ai.theme.GlassStrength
+import com.sonic.`super`.fast.ai.theme.Palette
 import kotlinx.serialization.Serializable
 
 internal object DesktopThemeMode {

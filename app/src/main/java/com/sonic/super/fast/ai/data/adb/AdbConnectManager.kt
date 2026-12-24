@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.data.adb
+package com.sonic.`super`.fast.ai.data.adb
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -24,14 +24,14 @@ import androidx.annotation.MainThread
 import androidx.core.app.NotificationCompat
 import androidx.core.app.RemoteInput
 import androidx.core.content.ContextCompat
-import com.sonic.super.fast.ai.R
-import com.sonic.super.fast.ai.data.local.LocalCommandResult
-import com.sonic.super.fast.ai.data.local.LocalEnvironmentManager
-import com.sonic.super.fast.ai.data.local.chroot.ChrootInstall
-import com.sonic.super.fast.ai.data.local.chroot.ChrootSetup
-import com.sonic.super.fast.ai.data.preferences.AuthPreferences
-import com.sonic.super.fast.ai.data.remote.AdbTunnel
-import com.sonic.super.fast.ai.data.remote.RemoteServerManager
+import com.sonic.`super`.fast.ai.R
+import com.sonic.`super`.fast.ai.data.local.LocalCommandResult
+import com.sonic.`super`.fast.ai.data.local.LocalEnvironmentManager
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootInstall
+import com.sonic.`super`.fast.ai.data.local.chroot.ChrootSetup
+import com.sonic.`super`.fast.ai.data.preferences.AuthPreferences
+import com.sonic.`super`.fast.ai.data.remote.AdbTunnel
+import com.sonic.`super`.fast.ai.data.remote.RemoteServerManager
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -56,7 +56,7 @@ import java.net.InetAddress
 import java.net.NetworkInterface
 import java.util.UUID
 import kotlin.coroutines.resume
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 /**
  * Connects the terminal's adb to this device over Wireless debugging, the way Shizuku does:

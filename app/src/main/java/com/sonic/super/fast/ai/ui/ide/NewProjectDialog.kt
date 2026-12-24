@@ -1,4 +1,4 @@
-package com.sonic.super.fast.ai.ui.ide
+package com.sonic.`super`.fast.ai.ui.ide
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 data class ProjectTemplate(
     val id: String,
@@ -57,7 +57,7 @@ fun NewProjectDialog(
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     border = androidx.compose.foundation.BorderStroke(
                         1.dp,
-                        if (projectName.isNotBlank()) com.sonic.super.fast.ai.theme.ClaudeTerracotta.copy(alpha = 0.6f)
+                        if (projectName.isNotBlank()) com.sonic.`super`.fast.ai.theme.ClaudeTerracotta.copy(alpha = 0.6f)
                         else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                     ),
                     modifier = Modifier.fillMaxWidth()
@@ -71,7 +71,7 @@ fun NewProjectDialog(
                             fontSize = 13.5.sp,
                             lineHeight = 18.sp
                         ),
-                        cursorBrush = androidx.compose.ui.graphics.SolidColor(com.sonic.super.fast.ai.theme.ClaudeTerracotta),
+                        cursorBrush = androidx.compose.ui.graphics.SolidColor(com.sonic.`super`.fast.ai.theme.ClaudeTerracotta),
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp, vertical = 11.dp),

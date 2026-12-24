@@ -1,9 +1,9 @@
-package com.sonic.super.fast.ai.ui.components
+package com.sonic.`super`.fast.ai.ui.components
 
-import com.sonic.super.fast.ai.data.clipboard.SafeClipboard
-import com.sonic.super.fast.ai.theme.ChatType
-import com.sonic.super.fast.ai.ui.components.feedselect.isInFeedSelection
-import com.sonic.super.fast.ai.ui.components.feedselect.rememberFeedText
+import com.sonic.`super`.fast.ai.data.clipboard.SafeClipboard
+import com.sonic.`super`.fast.ai.theme.ChatType
+import com.sonic.`super`.fast.ai.ui.components.feedselect.isInFeedSelection
+import com.sonic.`super`.fast.ai.ui.components.feedselect.rememberFeedText
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -60,19 +60,19 @@ import coil.compose.AsyncImage
 import android.net.Uri
 import android.content.Intent
 import java.io.File
-import com.sonic.super.fast.ai.data.remote.HubMediaResolver
+import com.sonic.`super`.fast.ai.data.remote.HubMediaResolver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.sonic.super.fast.ai.domain.model.ChatMessage
-import com.sonic.super.fast.ai.domain.model.MessageRole
-import com.sonic.super.fast.ai.theme.ClaudeTerracotta
-import com.sonic.super.fast.ai.theme.GeminiBlue
+import com.sonic.`super`.fast.ai.domain.model.ChatMessage
+import com.sonic.`super`.fast.ai.domain.model.MessageRole
+import com.sonic.`super`.fast.ai.theme.ClaudeTerracotta
+import com.sonic.`super`.fast.ai.theme.GeminiBlue
 import androidx.compose.material.icons.rounded.HeadsetMic
 import kotlinx.coroutines.delay
 import java.util.Locale
-import com.sonic.super.fast.ai.i18n.L
+import com.sonic.`super`.fast.ai.i18n.L
 
 @Composable
 fun MessageBubble(
@@ -81,11 +81,11 @@ fun MessageBubble(
     isDevModeEnabled: Boolean = false,
     onEdit: (ChatMessage) -> Unit = {},
     onRetry: (ChatMessage) -> Unit = {},
-    onApproveTool: ((com.sonic.super.fast.ai.domain.model.ToolCall, String) -> Unit)? = null,
-    onRejectTool: ((com.sonic.super.fast.ai.domain.model.ToolCall, String) -> Unit)? = null,
-    onTerminateTool: ((com.sonic.super.fast.ai.domain.model.ToolCall, String) -> Unit)? = null,
-    onSubmitChoices: ((com.sonic.super.fast.ai.domain.model.ToolCall, String, List<com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto>, String) -> Unit)? = null,
-    onSkipChoices: ((com.sonic.super.fast.ai.domain.model.ToolCall, String, List<com.sonic.super.fast.ai.data.remote.dto.AskQuestionResponseItemDto>) -> Unit)? = null,
+    onApproveTool: ((com.sonic.`super`.fast.ai.domain.model.ToolCall, String) -> Unit)? = null,
+    onRejectTool: ((com.sonic.`super`.fast.ai.domain.model.ToolCall, String) -> Unit)? = null,
+    onTerminateTool: ((com.sonic.`super`.fast.ai.domain.model.ToolCall, String) -> Unit)? = null,
+    onSubmitChoices: ((com.sonic.`super`.fast.ai.domain.model.ToolCall, String, List<com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto>, String) -> Unit)? = null,
+    onSkipChoices: ((com.sonic.`super`.fast.ai.domain.model.ToolCall, String, List<com.sonic.`super`.fast.ai.data.remote.dto.AskQuestionResponseItemDto>) -> Unit)? = null,
     onUpdateSummary: ((String) -> Unit)? = null,
     onDeleteSummary: (() -> Unit)? = null,
     onViewRawPayload: ((String) -> Unit)? = null,
@@ -97,7 +97,7 @@ fun MessageBubble(
     showStats: Boolean = true,
     modifier: Modifier = Modifier
 ) {
-    val copyText = com.sonic.super.fast.ai.ui.components.rememberChatCopy()
+    val copyText = com.sonic.`super`.fast.ai.ui.components.rememberChatCopy()
     val context = LocalContext.current
 
     if (message.role == MessageRole.SUMMARY) {
@@ -123,7 +123,7 @@ fun MessageBubble(
     }
 
     val isUser = message.role == MessageRole.USER
-    val inChat = com.sonic.super.fast.ai.theme.LocalChatType.current != null
+    val inChat = com.sonic.`super`.fast.ai.theme.LocalChatType.current != null
     var showUserActions by remember { mutableStateOf(false) }
 
     Column(
@@ -163,7 +163,7 @@ fun MessageBubble(
                     modifier = Modifier
                         .widthIn(max = 320.dp)
                         .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 5.dp))
-                        .background(com.sonic.super.fast.ai.theme.AppColors.userBubble)
+                        .background(com.sonic.`super`.fast.ai.theme.AppColors.userBubble)
                         // TalkBack: the actions under the bubble are also in its actions menu (no need to open the row).
                         // A heading: TalkBack's heading navigation jumps prompt to prompt in a long chat (the reply follows each)
                         .semantics {
@@ -273,7 +273,7 @@ fun MessageBubble(
                                 Icon(
                                     imageVector = Icons.Outlined.DataObject,
                                     contentDescription = L.components.messageBubble.viewRawRequestPayload,
-                                    tint = com.sonic.super.fast.ai.theme.AppColors.accentTeal,
+                                    tint = com.sonic.`super`.fast.ai.theme.AppColors.accentTeal,
                                     modifier = Modifier.size(16.dp)
                                 )
                             }
@@ -371,7 +371,7 @@ fun MessageBubble(
                                     Icon(
                                         imageVector = Icons.Outlined.DataObject,
                                         contentDescription = L.components.messageBubble.viewRawRequestPayload,
-                                        tint = com.sonic.super.fast.ai.theme.AppColors.accentTeal,
+                                        tint = com.sonic.`super`.fast.ai.theme.AppColors.accentTeal,
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -410,14 +410,14 @@ fun UserMessageBubble(
     /** false in a read-only chat: no "undo and edit". */
     canEdit: Boolean = true,
     /** The project checkpoint saved right before this message (Settings → Project checkpoints), if any. */
-    checkpoint: com.sonic.super.fast.ai.data.checkpoint.CheckpointSummary? = null,
+    checkpoint: com.sonic.`super`.fast.ai.data.checkpoint.CheckpointSummary? = null,
     /** Opens "go back to before this message" (files and/or chat). */
     onRestoreCheckpoint: ((ChatMessage) -> Unit)? = null,
     modifier: Modifier = Modifier,
     editing: Boolean = false,
     canRetry: Boolean = false
 ) {
-    val copyText = com.sonic.super.fast.ai.ui.components.rememberChatCopy()
+    val copyText = com.sonic.`super`.fast.ai.ui.components.rememberChatCopy()
     val context = LocalContext.current
     var showUserActions by remember(message.id) { mutableStateOf(false) }
     var previewImageUrl by remember { mutableStateOf<String?>(null) }
@@ -567,7 +567,7 @@ fun UserMessageBubble(
                     // Slash commands that expanded (plugins, custom commands) stand out from the typed text
                     val linkColor = MaterialTheme.colorScheme.primary
                     val styledContent = remember(displayContent, linkColor, ClaudeTerracotta) {
-                        val ranges = com.sonic.super.fast.ai.data.remote.PromptExpansion.commandRanges(displayContent)
+                        val ranges = com.sonic.`super`.fast.ai.data.remote.PromptExpansion.commandRanges(displayContent)
                         androidx.compose.ui.text.buildAnnotatedString {
                             append(displayContent)
                             if ("://" in displayContent) {
@@ -796,7 +796,7 @@ fun UserMessageBubble(
                         Icon(
                             imageVector = Icons.Outlined.History,
                             contentDescription = L.components.messageBubble.restoreToBeforeThisMessage,
-                            tint = com.sonic.super.fast.ai.theme.AppColors.info,
+                            tint = com.sonic.`super`.fast.ai.theme.AppColors.info,
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -815,7 +815,7 @@ fun UserMessageBubble(
                         Icon(
                             imageVector = Icons.Outlined.DataObject,
                             contentDescription = L.components.messageBubble.viewRawRequestPayload,
-                            tint = com.sonic.super.fast.ai.theme.AppColors.accentTeal,
+                            tint = com.sonic.`super`.fast.ai.theme.AppColors.accentTeal,
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -948,7 +948,7 @@ fun AssistantMessageFooter(
                     Icon(
                         imageVector = Icons.Outlined.DataObject,
                         contentDescription = L.components.messageBubble.viewRawRequestPayload,
-                        tint = com.sonic.super.fast.ai.theme.AppColors.accentTeal,
+                        tint = com.sonic.`super`.fast.ai.theme.AppColors.accentTeal,
                         modifier = Modifier.size(16.dp)
                     )
                 }
@@ -1077,13 +1077,13 @@ fun ContextSummaryCheckpointBanner(
 private fun formatUserDisplayContent(content: String): String = content.trim()
 
 /** Where a picture attachment is read from: its local copy, its bridge address, or its path. */
-internal fun attachmentRawUri(attachment: com.sonic.super.fast.ai.domain.model.ChatAttachment, includeData: Boolean = true): String {
+internal fun attachmentRawUri(attachment: com.sonic.`super`.fast.ai.domain.model.ChatAttachment, includeData: Boolean = true): String {
     val path = attachment.path
     val localUri = attachment.localUri
     val url = attachment.url
     return when {
         !localUri.isNullOrBlank() -> localUri
-        !url.isNullOrBlank() -> com.sonic.super.fast.ai.data.preferences.AuthPreferences.rebaseBridgeUrl(url)
+        !url.isNullOrBlank() -> com.sonic.`super`.fast.ai.data.preferences.AuthPreferences.rebaseBridgeUrl(url)
         path.startsWith("data:image/") || path.startsWith("http://") || path.startsWith("https://") || path.startsWith("content://") -> path
         path.startsWith("file://") -> path
         path.isNotBlank() -> "file://$path"
@@ -1099,7 +1099,7 @@ internal fun attachmentRawUri(attachment: com.sonic.super.fast.ai.domain.model.C
  */
 @Composable
 internal fun UserMessageImageItem(
-    attachment: com.sonic.super.fast.ai.domain.model.ChatAttachment,
+    attachment: com.sonic.`super`.fast.ai.domain.model.ChatAttachment,
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Crop,
     imageModifier: Modifier = Modifier.fillMaxSize(),
@@ -1188,7 +1188,7 @@ private fun ImageFailureWatch(load: ImageLoadState, data: Any?, onFailed: () -> 
 /** Pictures as a grid (one large, two side by side, more in rows of two). */
 @Composable
 private fun UserMessageImagesGrid(
-    attachments: List<com.sonic.super.fast.ai.domain.model.ChatAttachment>,
+    attachments: List<com.sonic.`super`.fast.ai.domain.model.ChatAttachment>,
     onImageClick: (String) -> Unit
 ) {
     if (attachments.isEmpty()) return
@@ -1249,7 +1249,7 @@ private fun UserMessageImagesGrid(
 
 @Composable
 private fun UserMessageDocumentItem(
-    attachment: com.sonic.super.fast.ai.domain.model.ChatAttachment
+    attachment: com.sonic.`super`.fast.ai.domain.model.ChatAttachment
 ) {
     val context = LocalContext.current
     val fileLinkHandler = LocalFileLinkHandler.current
