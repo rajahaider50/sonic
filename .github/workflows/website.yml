@@ -1,8 +1,8 @@
-# Builds the Sonic website (its own repository, santoshkurmi/sonic_website) and publishes it to this repository's
-# GitHub Pages: https://santoshkurmi.github.io/sonic/
+# Builds the Sonic website from this repository's docs/ folder and publishes it to GitHub Pages:
+# https://rajahaider50.github.io/sonic/
 #
-# The website's source is not in this repository: this workflow checks it out, builds it and deploys the result.
-# Runs when you press "Run workflow" (Actions → Website → Run workflow), after pushing changes to the website.
+# The website is a static site in docs/ and is deployed when you press
+# "Run workflow" (Actions → Website → Run workflow), after pushing website changes.
 #
 # One-time setup in this repository: Settings → Pages → Build and deployment → Source: GitHub Actions.
 name: Website
@@ -24,36 +24,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the website
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          repository: santoshkurmi/sonic_website
-          ref: main
-          path: website
-
-      - name: Set up pnpm
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
-        with:
-          version: 11
-
-      - name: Set up Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-          cache: pnpm
-          cache-dependency-path: website/pnpm-lock.yaml
-
-      - name: Install
-        working-directory: website
-        run: pnpm install --frozen-lockfile
-
-      # The site's base path (/sonic/) and address (website/.env) already match this repository's Pages.
-      - name: Build
-        working-directory: website
-        env:
-          SITE_BASE: /sonic/
-          VITE_SITE_URL: https://santoshkurmi.github.io/sonic
-        run: pnpm build
 
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
@@ -61,7 +31,7 @@ jobs:
       - name: Upload the site
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
-          path: website/dist
+          path: docs
 
   deploy:
     needs: build
