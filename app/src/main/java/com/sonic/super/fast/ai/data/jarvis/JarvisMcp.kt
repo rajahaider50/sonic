@@ -1543,7 +1543,7 @@ object JarvisMcp {
                 set = { v ->
                     val t = com.sonic.fast.ai.theme.ThemeManager.find(v)
                     if (t != null) { com.sonic.fast.ai.theme.ThemeManager.select(t); null }
-                    else "No theme \"$v\". Themes: ${com.sonic.super.fast.ai.theme.ThemeManager.all().joinToString { "${it.name} (${it.id})" }}"
+                    else "No theme \"$v\". Themes: ${com.sonic.fast.ai.theme.ThemeManager.all().joinToString { "${it.name} (${it.id})" }}"
                 }),
             Setting("app_language", "The app's language by id or name (en = English). Translating: the language_mcp tools.",
                 "en|or a language's id or name", false,
