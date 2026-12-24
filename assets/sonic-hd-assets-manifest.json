@@ -1,0 +1,308 @@
+{
+  "brand": "Sonic",
+  "palette": {
+    "background_dark": "#0E131B",
+    "primary_blue": "#2563EB",
+    "chrome_silver": "#CBD5E1",
+    "glow_amber": "#F59E0B"
+  },
+  "total_files": 74,
+  "files": [
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "bytes": 5504
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+      "bytes": 5471
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+      "bytes": 5051
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "bytes": 11190
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "bytes": 10823
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+      "bytes": 10168
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "bytes": 18812
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "bytes": 17695
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+      "bytes": 16908
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "bytes": 39520
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "bytes": 35587
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "bytes": 35032
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "bytes": 68661
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "bytes": 58485
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "bytes": 60051
+    },
+    {
+      "path": "app/src/main/res/drawable-mdpi/ic_notif_attention.png",
+      "bytes": 306
+    },
+    {
+      "path": "app/src/main/res/drawable-mdpi/ic_notif_check.png",
+      "bytes": 293
+    },
+    {
+      "path": "app/src/main/res/drawable-mdpi/ic_notif_sonic.png",
+      "bytes": 1069
+    },
+    {
+      "path": "app/src/main/res/drawable-mdpi/ic_notif_sonic_assistant.png",
+      "bytes": 504
+    },
+    {
+      "path": "app/src/main/res/drawable-mdpi/ic_notif_task.png",
+      "bytes": 517
+    },
+    {
+      "path": "app/src/main/res/drawable-mdpi/ic_notif_terminal.png",
+      "bytes": 373
+    },
+    {
+      "path": "app/src/main/res/drawable-hdpi/ic_notif_attention.png",
+      "bytes": 402
+    },
+    {
+      "path": "app/src/main/res/drawable-hdpi/ic_notif_check.png",
+      "bytes": 352
+    },
+    {
+      "path": "app/src/main/res/drawable-hdpi/ic_notif_sonic.png",
+      "bytes": 1945
+    },
+    {
+      "path": "app/src/main/res/drawable-hdpi/ic_notif_sonic_assistant.png",
+      "bytes": 759
+    },
+    {
+      "path": "app/src/main/res/drawable-hdpi/ic_notif_task.png",
+      "bytes": 820
+    },
+    {
+      "path": "app/src/main/res/drawable-hdpi/ic_notif_terminal.png",
+      "bytes": 559
+    },
+    {
+      "path": "app/src/main/res/drawable-xhdpi/ic_notif_attention.png",
+      "bytes": 467
+    },
+    {
+      "path": "app/src/main/res/drawable-xhdpi/ic_notif_check.png",
+      "bytes": 421
+    },
+    {
+      "path": "app/src/main/res/drawable-xhdpi/ic_notif_sonic.png",
+      "bytes": 3161
+    },
+    {
+      "path": "app/src/main/res/drawable-xhdpi/ic_notif_sonic_assistant.png",
+      "bytes": 963
+    },
+    {
+      "path": "app/src/main/res/drawable-xhdpi/ic_notif_task.png",
+      "bytes": 1051
+    },
+    {
+      "path": "app/src/main/res/drawable-xhdpi/ic_notif_terminal.png",
+      "bytes": 626
+    },
+    {
+      "path": "app/src/main/res/drawable-xxhdpi/ic_notif_attention.png",
+      "bytes": 683
+    },
+    {
+      "path": "app/src/main/res/drawable-xxhdpi/ic_notif_check.png",
+      "bytes": 565
+    },
+    {
+      "path": "app/src/main/res/drawable-xxhdpi/ic_notif_sonic.png",
+      "bytes": 5733
+    },
+    {
+      "path": "app/src/main/res/drawable-xxhdpi/ic_notif_sonic_assistant.png",
+      "bytes": 1335
+    },
+    {
+      "path": "app/src/main/res/drawable-xxhdpi/ic_notif_task.png",
+      "bytes": 1576
+    },
+    {
+      "path": "app/src/main/res/drawable-xxhdpi/ic_notif_terminal.png",
+      "bytes": 1002
+    },
+    {
+      "path": "app/src/main/res/drawable-xxxhdpi/ic_notif_attention.png",
+      "bytes": 907
+    },
+    {
+      "path": "app/src/main/res/drawable-xxxhdpi/ic_notif_check.png",
+      "bytes": 742
+    },
+    {
+      "path": "app/src/main/res/drawable-xxxhdpi/ic_notif_sonic.png",
+      "bytes": 8123
+    },
+    {
+      "path": "app/src/main/res/drawable-xxxhdpi/ic_notif_sonic_assistant.png",
+      "bytes": 1804
+    },
+    {
+      "path": "app/src/main/res/drawable-xxxhdpi/ic_notif_task.png",
+      "bytes": 2241
+    },
+    {
+      "path": "app/src/main/res/drawable-xxxhdpi/ic_notif_terminal.png",
+      "bytes": 1327
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/agent_logo_antigravity.png",
+      "bytes": 16454
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/agent_logo_claude_code.png",
+      "bytes": 13145
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/agent_logo_codex.png",
+      "bytes": 9513
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/agent_logo_deepseek_harness.png",
+      "bytes": 9272
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/agent_logo_opencode_on_dark.png",
+      "bytes": 790
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/agent_logo_opencode_on_light.png",
+      "bytes": 835
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/agent_logo_sonic.png",
+      "bytes": 12347
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/splash_logo_sonic.png",
+      "bytes": 102086
+    },
+    {
+      "path": "docs/readme/hero.webp",
+      "bytes": 353962
+    },
+    {
+      "path": "docs/readme/icon.svg",
+      "bytes": 615749
+    },
+    {
+      "path": "docs/readme/screens/agent_picker.webp",
+      "bytes": 85208
+    },
+    {
+      "path": "docs/readme/screens/browser_live_preview.webp",
+      "bytes": 148620
+    },
+    {
+      "path": "docs/readme/screens/chat_agent_summary.webp",
+      "bytes": 264660
+    },
+    {
+      "path": "docs/readme/screens/chat_agent_working.webp",
+      "bytes": 201194
+    },
+    {
+      "path": "docs/readme/screens/code_editor.webp",
+      "bytes": 324780
+    },
+    {
+      "path": "docs/readme/screens/mcp_presets.webp",
+      "bytes": 145512
+    },
+    {
+      "path": "docs/readme/screens/model_picker_usage.webp",
+      "bytes": 109344
+    },
+    {
+      "path": "docs/readme/screens/solar_system.webp",
+      "bytes": 98300
+    },
+    {
+      "path": "docs/readme/screens/sonic_assistant_settings.webp",
+      "bytes": 163398
+    },
+    {
+      "path": "docs/readme/screens/terminal_fastfetch.webp",
+      "bytes": 169492
+    },
+    {
+      "path": "docs/readme/screens/themes_light.webp",
+      "bytes": 109200
+    },
+    {
+      "path": "docs/resources/account_profile_quota.jpg",
+      "bytes": 367451
+    },
+    {
+      "path": "docs/resources/chat_screen.jpg",
+      "bytes": 593196
+    },
+    {
+      "path": "docs/resources/ide_code_editor.jpg",
+      "bytes": 593329
+    },
+    {
+      "path": "docs/resources/integrated_browser.jpg",
+      "bytes": 294987
+    },
+    {
+      "path": "docs/resources/linux_terminal.jpg",
+      "bytes": 435729
+    },
+    {
+      "path": "docs/resources/settings_preferences.jpg",
+      "bytes": 421503
+    },
+    {
+      "path": "docs/resources/sidebar_navigation.jpg",
+      "bytes": 393415
+    },
+    {
+      "path": "docs/resources/ui-design-liquid.jpg",
+      "bytes": 228091
+    }
+  ]
+}
