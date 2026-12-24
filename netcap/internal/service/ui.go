@@ -12,8 +12,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/query"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/query"
 )
 
 // The native GUI's use cases (JSON shapes for /v1/ui/…). The GUI is the user: nothing here hides secrets.

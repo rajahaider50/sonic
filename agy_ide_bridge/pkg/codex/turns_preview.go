@@ -8,7 +8,7 @@ import (
 
 // Previews of big tool outputs in a thread/turns/list answer (POST /rpc?preview=1, the app's chat screen): long
 // strings of tool items (a command's output, a file change's diffs, an MCP result) are cut (package preview) and the
-// item gets "antigem_full_size". An opened card reads the turn's items whole (thread/items/list). Replies, reasoning
+// item gets "sonic_full_size". An opened card reads the turn's items whole (thread/items/list). Replies, reasoning
 // and prompts are never cut; neither is what a closed card shows (the command, the paths).
 
 var previewItemTypes = map[string]bool{"commandExecution": true, "fileChange": true, "mcpToolCall": true, "dynamicToolCall": true}

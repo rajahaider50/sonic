@@ -15,7 +15,7 @@ member's profile says "limits are asked through the app on this agent".
 
 - Each member has a level and a **highest level** (ceiling). The user can raise the whole company for a while (Teams ⋮
   → "Let members work without asking: Auto / Full, until I turn it off"); never above a member's ceiling.
-- **Folders a member may change at Edit:** its task's folder, its team's folder, its own `~/.antigem/teams/members/<id>/`
+- **Folders a member may change at Edit:** its task's folder, its team's folder, its own `~/.sonic/teams/members/<id>/`
   (notes only through tools; direct edits there are refused). Anything else asks.
 
 ## The approval broker

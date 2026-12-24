@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/view"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/view"
 )
 
 // Status is a short state report.

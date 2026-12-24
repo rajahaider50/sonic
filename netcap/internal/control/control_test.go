@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"antigem/netcap/internal/service"
+	"sonic/netcap/internal/service"
 )
 
-// fakeApp plays the AntiGem app's side of the channel (what ui/data/netcap/NetcapControl.kt must do).
+// fakeApp plays the Sonic app's side of the channel (what ui/data/netcap/NetcapControl.kt must do).
 type fakeApp struct {
 	t    *testing.T
 	conn *net.UnixConn

@@ -46,7 +46,7 @@ import (
 )
 
 func printUsage() {
-	fmt.Println(`antiGem Go IDE Server & AGY Hub Supervisor
+	fmt.Println(`sonic Go IDE Server & AGY Hub Supervisor
 
 Usage:
   go run main.go [flags]
@@ -59,7 +59,7 @@ Flags:
   --codex-bin <path>        Custom path to the Codex CLI (default: codex on PATH or ~/.local/bin)
   --dsh-bin <path>          Custom DeepSeek Harness dsh executable (default: the app-installed one in ~/.local/share/dsh)
   -t, --token <token>       12-character security token for API & AGY CSRF obfuscation
-                            (without it: the one saved in ~/.antigem_bridge/csrf_token.txt, or a new one)
+                            (without it: the one saved in ~/.sonic_bridge/csrf_token.txt, or a new one)
   --show-token              Print the full token in the banner even when the output is not a terminal
   --no-proxy-headers        Never take the client address from X-Forwarded-For (for the phone: no reverse proxy there)
   -f, --force, --f          Force start AGY Hub automatically without prompting
@@ -77,7 +77,7 @@ Flags:
   --no-telemetry            Block AGY hub Clearcut uploads through an authenticated loopback proxy
   --agy-data-dir <name>     agy history folder under ~/.gemini (default antigravity-cli; antigravity, antigravity-ide)
   --native-host [--socket <path>]
-                            Chrome native messaging host of the AntiGem browser extension (started by Chrome)
+                            Chrome native messaging host of the Sonic browser extension (started by Chrome)
   -d, --dir <path>          Custom workspace directory
   --link-console STATE KEYS PROFILE  Offline Linux enrollment console (private terminal only)
   --link-admin STATE PROFILE         Live Linux operator console (private terminal only)
@@ -404,7 +404,7 @@ func run(options devicelink.Options, args []string) int {
 		}
 		patchTarget := hub.ResolvePatchTarget(resolvedBin)
 		fmt.Println("\033[1;36m============================================================\033[0m")
-		fmt.Println("\033[1;33m  ⚡ antiGem AGY Binary Header Unpatcher\033[0m")
+		fmt.Println("\033[1;33m  ⚡ sonic AGY Binary Header Unpatcher\033[0m")
 		fmt.Println("\033[1;36m============================================================\033[0m")
 		fmt.Printf("  \033[1m• Target Binary:\033[0m  %s\n", patchTarget)
 
@@ -490,7 +490,7 @@ func run(options devicelink.Options, args []string) int {
 
 	// Stylized Banner
 	fmt.Println("\033[1;36m============================================================\033[0m")
-	fmt.Println("\033[1;32m  ⚡ antiGem Go IDE Server & AGY Hub Supervisor\033[0m")
+	fmt.Println("\033[1;32m  ⚡ sonic Go IDE Server & AGY Hub Supervisor\033[0m")
 	fmt.Println("\033[1;36m============================================================\033[0m")
 	fmt.Printf("  \033[1m• IDE Server Port:\033[0m  http://%s:%s\n", cfg.Bind, cfg.Port)
 	fmt.Printf("  \033[1m• Projects Dir:\033[0m     %s\n", cfg.ProjectsBaseDir)
@@ -599,10 +599,10 @@ func run(options devicelink.Options, args []string) int {
 	// Project checkpoints: a hidden copy of the project before each chat message (any agent), restore with preview
 	mux.Handle("/api/checkpoints/", checkpoint.NewManager(cfg.HomeDir))
 
-	// Agent memory: memory files and chat history the agents read (~/.antigem/memory), shared by every agent
+	// Agent memory: memory files and chat history the agents read (~/.sonic/memory), shared by every agent
 	mux.Handle("/api/memory/", memory.NewManager(cfg.HomeDir))
 
-	// Custom AntiGem plugins on disk: list, install (ZIP or GitHub repository), update, remove, export
+	// Custom Sonic plugins on disk: list, install (ZIP or GitHub repository), update, remove, export
 	pluginMgr := plugins.NewManager(cfg.HomeDir)
 	mux.Handle("/api/custom-plugins/", pluginMgr)
 
@@ -724,7 +724,7 @@ func run(options devicelink.Options, args []string) int {
 	mux.HandleFunc("/api/file/delete", h.FileDeleteHandler)
 	mux.HandleFunc("/api/file/rename", h.FileRenameHandler)
 	mux.HandleFunc("/api/file/copy", h.FileCopyHandler)
-	// the browser version's Terminal panel (antigem-web only; pkg/term): shells that outlive a page reload
+	// the browser version's Terminal panel (sonic-web only; pkg/term): shells that outlive a page reload
 	mux.HandleFunc("/api/term/ws", term.WSHandler)
 	mux.HandleFunc("/api/term/list", term.ListHandler)
 	mux.HandleFunc("/api/term/kill", term.KillHandler)
@@ -808,7 +808,7 @@ func run(options devicelink.Options, args []string) int {
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/" {
 			w.Header().Set("Content-Type", "text/plain")
-			_, _ = w.Write([]byte(fmt.Sprintf("antiGem IDE Server running on :%s\n", cfg.Port)))
+			_, _ = w.Write([]byte(fmt.Sprintf("sonic IDE Server running on :%s\n", cfg.Port)))
 			return
 		}
 		http.NotFound(w, r)
@@ -954,7 +954,7 @@ func run(options devicelink.Options, args []string) int {
 		}
 	}
 
-	phoneServer := !options.Managed && os.Getenv("ANTIGEM_SERVER_RUN") != ""
+	phoneServer := !options.Managed && os.Getenv("SONIC_SERVER_RUN") != ""
 	if phoneServer {
 		// A second runner must fail before it can launch another hub.
 		var err error
@@ -972,7 +972,7 @@ func run(options devicelink.Options, args []string) int {
 		}()
 	}
 
-	fmt.Printf(" \033[32m🚀 antiGem IDE Server running at http://%s:%s\033[0m\n\n", cfg.Bind, cfg.Port)
+	fmt.Printf(" \033[32m🚀 sonic IDE Server running at http://%s:%s\033[0m\n\n", cfg.Bind, cfg.Port)
 
 	// Determine if AGY Hub should be started
 	shouldStartHub := false
@@ -1113,7 +1113,7 @@ func run(options devicelink.Options, args []string) int {
 	if link != nil {
 		link.Drain()
 	}
-	fmt.Println("\n🛑 Shutting down antiGem server gracefully...")
+	fmt.Println("\n🛑 Shutting down sonic server gracefully...")
 
 	// 1. Close all active WebSocket client connections immediately
 	h.StopAgyAccountWatcher()
@@ -1143,7 +1143,7 @@ func run(options devicelink.Options, args []string) int {
 	_ = server.Shutdown(ctx)
 	_ = server.Close()
 
-	fmt.Println("✅ antiGem Go server stopped.")
+	fmt.Println("✅ sonic Go server stopped.")
 	runLogFile.Close()
 	return result
 }

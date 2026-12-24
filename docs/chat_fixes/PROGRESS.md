@@ -198,7 +198,7 @@ the Codex refresh after a reply asks 3 turns. Clients got `rpcSized` / `getSized
 **Phase 4 (previews of big tool outputs, full text when a card is opened):**
 - Shared bridge package `agy_ide_bridge/pkg/preview`: `Text` (first 4 KB + last 1 KB with "⋯ N KB more ⋯", never
   inside a UTF-8 character), `Cut` (long strings in a JSON value, with skipped keys), `CutArray` (first 150 + last 20
-  entries with a marker), `FullSizeKey` = `antigem_full_size`.
+  entries with a marker), `FullSizeKey` = `sonic_full_size`.
 - App: `AgentChatBackend.requestToolDetail(toolCall)`; `ChatViewModel` init sets `ToolDetailRequests.handler` to the
   open chat's backend (Antigravity's own handler moved there: `AgyChatBackend.requestToolDetail` = `loadFullStep`).
   Each backend has `toolPreviews` (constructor, default false); only `ChatViewModel`'s backends pass true, so Jarvis,
@@ -213,7 +213,7 @@ the Codex refresh after a reply asks 3 turns. Clients got `rpcSized` / `getSized
   command, paths). App: previews only on full loads (not the refresh after a reply); detail = Codex's own
   `thread/items/list` for the item's turn → `CodexTranscript.applyFullItem`.
 - **OpenCode — done, compiled, Go test passes.** Bridge `messages_preview.go`: the proxy, for `GET /session/{id}/message`
-  with `antigem_preview=1` (removed before OpenCode sees it), cuts tool parts. App: detail = OpenCode's
+  with `sonic_preview=1` (removed before OpenCode sees it), cuts tool parts. App: detail = OpenCode's
   `GET /session/{id}/message/{messageID}` → `OpenCodeTranscript.applyFullMessage`.
 - **DeepSeek Harness — done, compiled (2026-12-07), Go test passes.** Bridge `transcript_preview.go`:
   `/transcript?…&preview=1` cuts `tool/result` events (content texts, edit texts; `meta.lines`, `meta.paths`, grep

@@ -38,7 +38,7 @@ func (m *Manager) streamSync(w http.ResponseWriter, r *http.Request) (SyncResult
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return empty, err
 	}
-	f, err := os.CreateTemp(dir, "antigem-sync-*")
+	f, err := os.CreateTemp(dir, "sonic-sync-*")
 	if err != nil {
 		return empty, err
 	}

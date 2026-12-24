@@ -18,7 +18,7 @@ import (
 //	versions/<version>/      `pnpm add @deepseek-ai/dsh@<version>` folder (only one version is kept)
 //	versions/.<v>.partial/   an install in progress, renamed into place only when it is complete and checked
 //	current -> versions/<v>  the version in use
-//	antigem/                 files the bridge writes for dsh: preload with the Android fixes, install check,
+//	sonic/                 files the bridge writes for dsh: preload with the Android fixes, install check,
 //	                         companion plugin, profile patch, control socket
 //	pnpm-store/, pnpm-cache/ pnpm's package store and metadata cache while installing (deleted afterwards)
 //	npm-cache/               npm's cache of installs made before pnpm (deleted on the next install)
@@ -29,16 +29,16 @@ func (l layout) versionsDir() string        { return filepath.Join(l.root, "vers
 func (l layout) versionDir(v string) string { return filepath.Join(l.root, "versions", v) }
 func (l layout) stageDir(v string) string   { return filepath.Join(l.root, "versions", "."+v+".partial") }
 func (l layout) current() string            { return filepath.Join(l.root, "current") }
-func (l layout) rtDir() string              { return filepath.Join(l.root, "antigem") }
+func (l layout) rtDir() string              { return filepath.Join(l.root, "sonic") }
 func (l layout) npmCache() string           { return filepath.Join(l.root, "npm-cache") }
 func (l layout) pnpmStore() string          { return filepath.Join(l.root, "pnpm-store") }
 func (l layout) pnpmCache() string          { return filepath.Join(l.root, "pnpm-cache") }
 func (l layout) preload() string            { return filepath.Join(l.rtDir(), "preload.cjs") }
-func (l layout) checkScript() string        { return filepath.Join(l.rtDir(), "antigem-check.cjs") }
+func (l layout) checkScript() string        { return filepath.Join(l.rtDir(), "sonic-check.cjs") }
 func (l layout) configFile() string         { return filepath.Join(l.root, "config.json") }
 func (l layout) metaFile() string           { return filepath.Join(l.root, "meta.json") }
-func (l layout) patchFile() string          { return filepath.Join(l.rtDir(), "antigem.patch.yml") }
-func (l layout) pluginFile() string         { return filepath.Join(l.rtDir(), "antigem-dsh-control.mjs") }
+func (l layout) patchFile() string          { return filepath.Join(l.rtDir(), "sonic.patch.yml") }
+func (l layout) pluginFile() string         { return filepath.Join(l.rtDir(), "sonic-dsh-control.mjs") }
 func (l layout) controlSocket() string      { return filepath.Join(l.rtDir(), "ctl.sock") }
 
 // binJS is dsh's CLI entry inside a version folder.
@@ -180,7 +180,7 @@ type CustomModel struct {
 
 // customKeyEnv is the variable a custom provider's key reaches dsh through.
 func customKeyEnv(id string) string {
-	return "ANTIGEM_DSH_KEY_" + strings.ToUpper(strings.ReplaceAll(id, "-", "_"))
+	return "SONIC_DSH_KEY_" + strings.ToUpper(strings.ReplaceAll(id, "-", "_"))
 }
 
 // noKeyValue stands in for the key of a custom provider saved without one (a local server): pi-ai's clients need some

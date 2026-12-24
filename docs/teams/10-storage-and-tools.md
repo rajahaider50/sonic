@@ -2,11 +2,11 @@
 
 ## Files
 
-On the phone, home is `filesDir/home`, so this is `filesDir/home/.antigem/teams/`. Members on the same phone can read it
+On the phone, home is `filesDir/home`, so this is `filesDir/home/.sonic/teams/`. Members on the same phone can read it
 (useful for "read your team notes"); the core owns writes.
 
 ```
-~/.antigem/teams/
+~/.sonic/teams/
   company.json                 schema, settings (working at once, notifications, budgets, growth defaults, fresh-chat
                                rules per agent / model), chiefId
   YOU.md                       what every member knows about the user (lines carry who added them)
@@ -60,7 +60,7 @@ and every call carries `me: "<sessionId>.<mac>"`, which the persona block gives 
 has no turn running (+15 s grace) is refused: "Not a team member's turn."
 
 Every tool name starts with `team_` (one allow / deny pattern covers them on every agent: Claude `mcp__team`, OpenCode
-`antigem_team_*`). The other docs say `message`, `task`, `note`… for short. Descriptions are short and exact; inputs are lenient (names or ids, "tomorrow 9", stringified JSON); wrong inputs get
+`sonic_team_*`). The other docs say `message`, `task`, `note`… for short. Descriptions are short and exact; inputs are lenient (names or ids, "tomorrow 9", stringified JSON); wrong inputs get
 corrective errors listing valid shapes. The tool list is identical for every member (byte-for-byte), so prompt caches
 stay warm; refusals come at call time.
 
@@ -102,7 +102,7 @@ the native backend. A screen DM keeps its own choices when the member's group co
 ## Code layout (app)
 
 ```
-ai.antigem.data.teams/
+ai.sonic.data.teams/
   TeamCore.kt              start/stop, state flows, actions (the only entry for UI)
   store/                   TeamsDb (SQLite), MemberFiles, TeamFiles, migrations, redaction
   mail/                    Letters, Scheduler, priorities, coalescing
@@ -116,7 +116,7 @@ ai.antigem.data.teams/
   timers/                  routines, WorkManager / AlarmManager glue
   mcp/                     TeamMcp session checks, TeamTools and read-only TeamHistory
   safety/                  broker, outward rules, guards, budgets
-ai.antigem.ui.teams/       TeamsPage, TeamPage, MemberPage, TeamChatScreen, NeedsYouSheet, TaskPage, editors, OfficeStrip
+ai.sonic.ui.teams/       TeamsPage, TeamPage, MemberPage, TeamChatScreen, NeedsYouSheet, TaskPage, editors, OfficeStrip
 ```
 
 Rule: no file above ~600 lines; every module has JVM unit tests with a fake engine (`app/src/test`, junit +
@@ -129,7 +129,7 @@ kotlinx-coroutines-test are already set up).
 | `JarvisTasks` | its per-agent "start a hidden chat / reply / stop / watch" code moves into `EngineRunner`; Jarvis calls it (behaviour unchanged) |
 | `ChatViewModel.conversations`, `AgentNotifier.eligible`, `ChatCompletionMonitor.onFinished`, `PackSignals` | ask `HiddenChats.isHidden(id)` (06-notifications.md § Step 1) |
 | `AndroidLocalBridgeServer` | `McpEndpoint.TEAM`, route `/team` and `/team/s/*` |
-| `AntiGemService` | appends the Teams status to its ongoing line |
+| `SonicService` | appends the Teams status to its ongoing line |
 | `PetAttentionEffects`, `PetGlancePanel`, pet menu | Teams signals and entries (07-pets.md) |
 | `HomeLinks` / `HomeRouter` | Teams targets |
 | `MainActivity`, `FloatingSwitcherWidget`, `PageOverview`, `AuthPreferences.floatingSwitcherItems` | the Teams page |
@@ -138,7 +138,7 @@ kotlinx-coroutines-test are already set up).
 
 ## Bridge (Go) changes
 
-- `pkg/claude`: port `CrewSpawn` from `antigem-vscode/bridge/pkg/claude/crew.go` as `TeamSpawn`
+- `pkg/claude`: port `CrewSpawn` from `sonic-vscode/bridge/pkg/claude/crew.go` as `TeamSpawn`
   (append_system_prompt_file, mcp_servers, strict_mcp, tools, allowed / disallowed tools, add_dirs, ask_tools →
   `--settings`), plus `--system-prompt-snapshot off`. Restart-for-new-setup keeps the session (resume).
 - `pkg/opencode`: port the fork's `/crew` handler as `/api/opencode/team` (hidden agent per session with `system` and
@@ -149,13 +149,13 @@ kotlinx-coroutines-test are already set up).
 
 ## Export / import
 
-- **Export** (Teams ⋮ → Export everyone, team ⋮ → Export team): one Markdown file `<name>.antigem-team.md` saved where
-  the user picks: front matter `antigem-team: 1` / `name` / `exported`, a readable body (teams, members with role and
-  soul, routines), and the data in one ```` ```json antigem-team ```` block (`TeamPlan`: teams with lead, members and
+- **Export** (Teams ⋮ → Export everyone, team ⋮ → Export team): one Markdown file `<name>.sonic-team.md` saved where
+  the user picks: front matter `sonic-team: 1` / `name` / `exported`, a readable body (teams, members with role and
+  soul, routines), and the data in one ```` ```json sonic-team ```` block (`TeamPlan`: teams with lead, members and
   TEAM.md notes; members with role, about, soul, look, agent + model as suggestions, access; routines). Never chats,
   letters, life log or secrets (keys and passwords are redacted); Self / People / Memory only with "Include memory and
   lessons".
 - **Import** (Teams ⋮ → Import a team): the file is only read; the same review screen as templates (agents kept when
   on here, else the user's new-chat agent with a red note; models kept only with their agent), access capped at Edit,
   routines arrive **paused**, memory only with "Bring their memory and lessons too". Nothing is made until Create.
-- Later: read the VS Code Crew package (`antigem-crew: 1`) and OpenMausBot / BotMRR packages, mapping their fields.
+- Later: read the VS Code Crew package (`sonic-crew: 1`) and OpenMausBot / BotMRR packages, mapping their fields.

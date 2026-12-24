@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 var (

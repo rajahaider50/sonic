@@ -1,4 +1,4 @@
-// Package plugins manages custom AntiGem plugins (browser extensions with MCP tools and/or skills) on disk:
+// Package plugins manages custom Sonic plugins (browser extensions with MCP tools and/or skills) on disk:
 // listing, installing from ZIPs or GitHub repositories, updating, removing and exporting them. The app's
 // Node extension host loads them; the app tells it to load or unload after each change made here.
 package plugins
@@ -19,9 +19,9 @@ import (
 )
 
 const (
-	sourceFile  = ".antigem-source.json"
-	backupDir   = ".antigem-backup"
-	stagingDir  = ".antigem-staging"
+	sourceFile  = ".sonic-source.json"
+	backupDir   = ".sonic-backup"
+	stagingDir  = ".sonic-staging"
 	disabledCfg = "extensions.json"
 )
 
@@ -51,7 +51,7 @@ type Plugin struct {
 	NeedsApproval bool `json:"needsApproval,omitempty"`
 }
 
-// Source is written as .antigem-source.json into repository installs so updates can be found later.
+// Source is written as .sonic-source.json into repository installs so updates can be found later.
 type Source struct {
 	Repo string `json:"repo"`
 	Ref  string `json:"ref"`
@@ -85,12 +85,12 @@ func NewManager(home string) *Manager {
 	files := filepath.Dir(home)
 	if runtime.GOOS != "android" {
 		// On a server the home's parent is /home (not writable, shared by every user): keep the plugin
-		// folders and the extension host's storage in the user's own ~/.antigem instead.
-		files = filepath.Join(home, ".antigem")
+		// folders and the extension host's storage in the user's own ~/.sonic instead.
+		files = filepath.Join(home, ".sonic")
 	}
 	return &Manager{
 		home:     home,
-		stateDir: filepath.Join(files, "browser-extensions", ".antigem-state"),
+		stateDir: filepath.Join(files, "browser-extensions", ".sonic-state"),
 		// ~/extensions (every install goes there) and the app's built-in plugins, nothing else: no folder in shared
 		// storage (any app with storage access could put a plugin there)
 		roots: []root{

@@ -17,7 +17,7 @@ pages (faster open on remote bridges).
 - a text field longer than `PREVIEW_HEAD + PREVIEW_TAIL` (4 KB + 1 KB) is cut to its first 4 KB and last 1 KB with a
   marker line between them (`… 1.2 MB more …`), cut on a line boundary when one is near and never inside a UTF-8 /
   surrogate pair;
-- the item gets `"antigem_full_size": <bytes>` (bridge) → Kotlin `ToolCall.fullSize` (new field in
+- the item gets `"sonic_full_size": <bytes>` (bridge) → Kotlin `ToolCall.fullSize` (new field in
   `app/…/domain/model/Models.kt`) and `detailPending = true` (exists, `Models.kt:58-62`).
 
 **Never cut** (a closed card shows them): command line, status, exit code, file path, diff **stats**, todo / plan list,

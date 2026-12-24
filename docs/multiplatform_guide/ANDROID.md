@@ -6,7 +6,7 @@ Phone performance has priority over reuse. Apply this document at every phase af
 
 ## Existing evidence
 
-Read [chat measurements](../chat_fixes/PROGRESS.md), [measurement plan](../chat_fixes/03-phase0-measure.md), [memory issues](../chat_fixes/OOM_PROGRESS.md), [Eta progress](../eta_ui_guide/PROGRESS.md) and [ChatPerf](../../app/src/main/java/ai/antigem/ui/chat/ChatPerf.kt). Historic cold versus reopened results were collected before later optimizations. They help identify slow stages but cannot be used as today's baseline. Existing untested changes and the Termux X11 restore issue in notes.md stay separate.
+Read [chat measurements](../chat_fixes/PROGRESS.md), [measurement plan](../chat_fixes/03-phase0-measure.md), [memory issues](../chat_fixes/OOM_PROGRESS.md), [Eta progress](../eta_ui_guide/PROGRESS.md) and [ChatPerf](../../app/src/main/java/ai/sonic/ui/chat/ChatPerf.kt). Historic cold versus reopened results were collected before later optimizations. They help identify slow stages but cannot be used as today's baseline. Existing untested changes and the Termux X11 restore issue in notes.md stay separate.
 
 ChatPerf is debug-only. Its CHAT_PERF messages cover tap, request, bytes, conversion, emission, rows, first frame, periodic parse and heap summaries. Use that for attribution. Compare user-facing frame and startup performance using equivalent optimized evidence where available. Debug timings and optimized timings cannot be substituted for one another. [Android benchmark metrics](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-metrics) describe relevant startup and frame metrics.
 

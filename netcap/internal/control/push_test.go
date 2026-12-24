@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"antigem/netcap/internal/ingress/proxy"
-	"antigem/netcap/internal/service"
+	"sonic/netcap/internal/ingress/proxy"
+	"sonic/netcap/internal/service"
 )
 
 // connect sets up the engine end and the fake app end of a control channel.

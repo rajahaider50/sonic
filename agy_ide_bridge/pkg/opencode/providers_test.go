@@ -304,9 +304,9 @@ func TestCrewAgentsAndServerGoIntoTheConfig(t *testing.T) {
 	}
 	res := doJSON(t, m, http.MethodPost, "/api/opencode/crew", `{
 		"agents": {"crew-s_ada": {"system": "You are Ada.", "mode": "primary", "hidden": true,
-			"permissions": [{"action": "*", "resource": "*", "effect": "deny"}, {"action": "antigem_team_*", "resource": "*", "effect": "allow"}]}},
-		"servers": {"antigem_team": {"type": "remote", "url": "http://127.0.0.1:1/team"}},
-		"deny": ["antigem_team_*"]}`)
+			"permissions": [{"action": "*", "resource": "*", "effect": "deny"}, {"action": "sonic_team_*", "resource": "*", "effect": "allow"}]}},
+		"servers": {"sonic_team": {"type": "remote", "url": "http://127.0.0.1:1/team"}},
+		"deny": ["sonic_team_*"]}`)
 	if res["success"] != true {
 		t.Fatalf("crew: %v", res)
 	}
@@ -328,26 +328,26 @@ func TestCrewAgentsAndServerGoIntoTheConfig(t *testing.T) {
 	if cfg.Agents["crew-s_ada"]["system"] != "You are Ada." || cfg.Agents["crew-s_ada"]["hidden"] != true {
 		t.Fatalf("agent: %s", data)
 	}
-	if cfg.Mcp.Servers["antigem_team"] == nil || cfg.Mcp.Servers["notes_mcp"] == nil {
+	if cfg.Mcp.Servers["sonic_team"] == nil || cfg.Mcp.Servers["notes_mcp"] == nil {
 		t.Fatalf("servers: %s", data)
 	}
-	if len(cfg.Permissions) != 1 || cfg.Permissions[0]["action"] != "antigem_team_*" || cfg.Permissions[0]["effect"] != "deny" {
+	if len(cfg.Permissions) != 1 || cfg.Permissions[0]["action"] != "sonic_team_*" || cfg.Permissions[0]["effect"] != "deny" {
 		t.Fatalf("deny: %s", data)
 	}
 	if len(cfg.Policies) != 1 || cfg.Policies[0]["action"] != "skill.use" || cfg.Policies[0]["resource"] != "pdf" {
 		t.Fatalf("the turned-off skill was lost: %s", data)
 	}
 	// the user's own server of the same name wins
-	doJSON(t, m, http.MethodPut, "/api/opencode/mcp/antigem_team", `{"type":"remote","url":"http://127.0.0.1:2/mine"}`)
+	doJSON(t, m, http.MethodPut, "/api/opencode/mcp/sonic_team", `{"type":"remote","url":"http://127.0.0.1:2/mine"}`)
 	data, _ = os.ReadFile(m.configPath())
 	if !strings.Contains(string(data), "127.0.0.1:2/mine") || strings.Contains(string(data), "127.0.0.1:1/team") {
 		t.Fatalf("the user's server was replaced: %s", data)
 	}
-	doJSON(t, m, http.MethodDelete, "/api/opencode/mcp/antigem_team", "")
+	doJSON(t, m, http.MethodDelete, "/api/opencode/mcp/sonic_team", "")
 	// null removes; the user's server list is untouched
-	doJSON(t, m, http.MethodPost, "/api/opencode/crew", `{"agents": {"crew-s_ada": null}, "servers": {"antigem_team": null}, "deny": []}`)
+	doJSON(t, m, http.MethodPost, "/api/opencode/crew", `{"agents": {"crew-s_ada": null}, "servers": {"sonic_team": null}, "deny": []}`)
 	data, _ = os.ReadFile(m.configPath())
-	if strings.Contains(string(data), "crew-s_ada") || strings.Contains(string(data), "antigem_team") || !strings.Contains(string(data), "notes_mcp") {
+	if strings.Contains(string(data), "crew-s_ada") || strings.Contains(string(data), "sonic_team") || !strings.Contains(string(data), "notes_mcp") {
 		t.Fatalf("after removal: %s", data)
 	}
 }

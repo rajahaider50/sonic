@@ -27,7 +27,7 @@ const (
 	TLSPlain       = "plain"
 	TLSDecrypted   = "decrypted"
 	TLSPassthrough = "passthrough"
-	TLSUntrusted   = "untrusted" // the app refused the AntiGem certificate
+	TLSUntrusted   = "untrusted" // the app refused the Sonic certificate
 	TLSFailed      = "failed"
 )
 

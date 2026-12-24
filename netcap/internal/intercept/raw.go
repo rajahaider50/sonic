@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/sniff"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/sniff"
 )
 
 const (

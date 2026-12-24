@@ -11,9 +11,9 @@ import (
 	"gemini-server/pkg/preview"
 )
 
-// Previews of big tool outputs in a session's message list (GET /session/{id}/message?antigem_preview=1, the app's
+// Previews of big tool outputs in a session's message list (GET /session/{id}/message?sonic_preview=1, the app's
 // chat screen): long strings of tool parts (a command's output, a read file, an edit's texts) are cut (package
-// preview) and the part gets "antigem_full_size". An opened card reads its message whole
+// preview) and the part gets "sonic_full_size". An opened card reads its message whole
 // (GET /session/{id}/message/{messageID}, OpenCode's own). Text and reasoning parts are never cut; neither is what a
 // closed card shows (the command, the paths, the status).
 
@@ -24,7 +24,7 @@ var toolPartSkip = map[string]bool{"id": true, "type": true, "status": true, "na
 
 // stripPreviewDataUris clears large inline data: URIs on tool file parts instead of slicing their base64 in half
 // (which would send ~5 KB of corrupted data per screenshot). Keeps type, mime and name so the collapsed card still
-// shows its picture count, and adds the stripped bytes to *cut so the part gets antigem_full_size.
+// shows its picture count, and adds the stripped bytes to *cut so the part gets sonic_full_size.
 func stripPreviewDataUris(part map[string]interface{}, cut *int64) bool {
 	state, _ := part["state"].(map[string]interface{})
 	items, _ := state["content"].([]interface{})

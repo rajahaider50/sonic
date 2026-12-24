@@ -58,7 +58,7 @@ def scroll_pass():
     time.sleep(2)
 # 1. cold start, nothing open
 sh('am', 'force-stop', PKG); time.sleep(2)
-sh('am', 'start', '-n', f'{PKG}/ai.antigem.MainActivity'); time.sleep(25)
+sh('am', 'start', '-n', f'{PKG}/ai.sonic.MainActivity'); time.sleep(25)
 mem('empty app (25 s after cold start)')
 # 2. open the chat (first open after a cold start)
 open_chat(title); perf('open (cold)'); mem('after open')

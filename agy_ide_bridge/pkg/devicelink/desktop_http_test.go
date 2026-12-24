@@ -46,7 +46,7 @@ func TestDesktopHTTPFixture(t *testing.T) {
 	if resp.StatusCode != http.StatusUnauthorized {
 		t.Fatal("missing credential accepted")
 	}
-	if os.Getenv("ANTIGEM_TEST_HTTP_PIPE") != "1" {
+	if os.Getenv("SONIC_TEST_HTTP_PIPE") != "1" {
 		return
 	}
 	buildinfo.Override = "fixture"

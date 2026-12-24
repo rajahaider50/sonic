@@ -12,7 +12,7 @@ import (
 // Previews of big tool results in a history page (?preview=1, the app's chat screen): a tool's output often holds a
 // whole file or a long command output that a closed card never shows. Every long string inside a line's tool results
 // (the tool_result blocks of message.content and the toolUseResult value) is cut (package preview); the line gets
-// "antigem_full_size". The app asks for the line in full (/tool-result) when a card is opened. Left whole:
+// "sonic_full_size". The app asks for the line in full (/tool-result) when a card is opened. Left whole:
 // structuredPatch (a diff card reads it), "type" fields and picture data ("source").
 
 // claudeSkip: left whole when a tool result is cut (a diff card reads structuredPatch; picture data is "source").
@@ -37,7 +37,7 @@ func previewToolResults(raw []byte) []byte {
 		ParentTool string `json:"parent_tool_use_id,omitempty"`
 		Sidechain  bool   `json:"isSidechain,omitempty"`
 		Timestamp  string `json:"timestamp,omitempty"`
-		Size       int    `json:"antigem_full_size"`
+		Size       int    `json:"sonic_full_size"`
 		Message    struct {
 			Content []struct {
 				Type    string          `json:"type"`

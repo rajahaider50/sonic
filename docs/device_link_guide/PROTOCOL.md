@@ -10,7 +10,7 @@ The [DL02 local IPC contract](DL02.md#private-protocol-v1) has separate limits a
 |---|---|
 | Default reachable pair | One configurable UDP listener on the host for QUIC. Multiplex streams for all permitted services. Both peers can initiate operations over one established session. The connecting party does not need public inbound agent ports. |
 | UDP unavailable | Explicitly enabled TLS/TCP listener, optionally using the same numeric port. UDP and TCP are distinct firewall permissions. Use the same authentication, operations and authorization. Keep interactive traffic separate from bulk queues. |
-| Nearby discovery | Scoped mDNS/DNS-SD on `_antigem-link._udp.local.` with a temporary instance name and TXT `v=1`. Manual endpoints and address QR codes work independently. Always authenticate the selected pin. |
+| Nearby discovery | Scoped mDNS/DNS-SD on `_sonic-link._udp.local.` with a temporary instance name and TXT `v=1`. Manual endpoints and address QR codes work independently. Always authenticate the selected pin. |
 | Real-time A/V | Link carries consent and negotiation. Native WebRTC can require other paths, including ICE candidates or TURN. One-port-only environments should expose the supported feature subset honestly. |
 | Optional internet relay | Opaque, authenticated peer-to-peer traffic through configured infrastructure. Distinct from WebRTC TURN and from generic proxying. Local-only mode works without rendezvous servers. |
 | Internal services | Owner-restricted local IPC, loopback bridge, private hub and local agent processes. No per-agent public listener and no inbound raw port selection by a peer. |
@@ -21,7 +21,7 @@ Use QUIC's [independent streams](https://www.rfc-editor.org/rfc/rfc9000.html) an
 
 [Authentication](../../agy_ide_bridge/pkg/devicelink/transport_auth.go) · [Negotiation](../../agy_ide_bridge/pkg/devicelink/network.go) · [Framing](../../agy_ide_bridge/pkg/devicelink/session.go) · [Fixtures](../../agy_ide_bridge/pkg/devicelink/network_test.go)
 
-Both paths require TLS 1.3, ALPN `antigem-link/1`, and authenticated installation keys on both sides. Only completed handshakes may exchange hellos. The 32-byte generation comes from TLS ExportKeyingMaterial with label `EXPORTER-AntiGem-Link-v1` and absent context on the first connection. Never reuse it as a credential. Reconnect and ticket resumption derive new generations. Keep the profile, local owner and agent generation local.
+Both paths require TLS 1.3, ALPN `sonic-link/1`, and authenticated installation keys on both sides. Only completed handshakes may exchange hellos. The 32-byte generation comes from TLS ExportKeyingMaterial with label `EXPORTER-Sonic-Link-v1` and absent context on the first connection. Never reuse it as a credential. Reconnect and ticket resumption derive new generations. Keep the profile, local owner and agent generation local.
 
 Each stream starts with exactly 43 bytes in network byte order. Seven single bytes carry major 1, minimum minor 0, maximum minor 0, required features 3 (control and bulk), stream count 4, transport (1 QUIC or 2 TLS/TCP) and lane 0–3. Next come the unsigned 32-bit maximum payload 32768 and the generation. A minor range must contain 0. Require the exact features and limits for v1.0. Reject unknown versions and capabilities with QUIC application errors 2 and 3 or an authenticated TCP reply with zero major or zero features respectively. No path retry for a rejection.
 
@@ -53,7 +53,7 @@ For minor 1 only, follow the four base lanes with six more reliable lanes. Their
 
 ## Route selection and recovery
 
-An address code is the ASCII string `antigem-route-v1|expiry|literal|port`, at most 128 characters. Expiry is Unix seconds with a maximum remaining lifetime of 120 seconds. No brackets, zone, DNS name, device key or invitation in the literal. Apply the receiving interface to IPv6 link-local addresses. Discovery, manual DNS and QR provide candidates only. Never match a peer by service name, address or TXT metadata.
+An address code is the ASCII string `sonic-route-v1|expiry|literal|port`, at most 128 characters. Expiry is Unix seconds with a maximum remaining lifetime of 120 seconds. No brackets, zone, DNS name, device key or invitation in the literal. Apply the receiving interface to IPv6 link-local addresses. Discovery, manual DNS and QR provide candidates only. Never match a peer by service name, address or TXT metadata.
 
 DL02 capability 3 operation 1 adds local `probe` and accepts the DL03 `Revision` on connect, connection and probe. Older explicit single-dial callers may omit it. Recovery callers must supply it. The on-wire operation remains the v1 connectivity probe. A probe checks the current pin and generation without exercising a service grant. Simultaneous handshakes use the lexicographically smaller initiating installation fingerprint, then the smaller exporter generation for a tie. Each registry entry owns its own teardown. Retiring an old generation must never remove its replacement.
 
@@ -67,7 +67,7 @@ DL02 capability 3 operation 1 adds local `probe` and accepts the DL03 `Revision`
 
 ## Named reads on v1.1
 
-[Dispatcher](../../agy_ide_bridge/pkg/devicelink/dispatch.go) · [Registry](../../agy_ide_bridge/pkg/devicelink/services.go) · [Kotlin codec](../../app/src/main/java/ai/antigem/data/devicelink/LinkedServices.kt)
+[Dispatcher](../../agy_ide_bridge/pkg/devicelink/dispatch.go) · [Registry](../../agy_ide_bridge/pkg/devicelink/services.go) · [Kotlin codec](../../app/src/main/java/ai/sonic/data/devicelink/LinkedServices.kt)
 
 Use the reliable chat lane in the requesting direction, except for unsubscribe which uses the reserved control stop slot. Both directions work independently. Older readers reject the extension. Never retry on a different route. The private IPC v1 capability 4 operation 1 carries the local installation, pinned peer, pin revision and connection generation as four 32-byte values before the record. Validate against the active enrollment, profile and live connection. Only the 84-byte record crosses the peer link. The receiver derives the requesting device actor, profile, installation and generation from the authenticated session. No actor override, custom headers, path, endpoint or embedded RPC.
 
@@ -97,7 +97,7 @@ Errors carry the request ID when the envelope is recognized. The local adapter r
 
 ## Borrowed desktop reader
 
-[Phase 09](../multiplatform_guide/09.md#source-handoff) · [Owner](../../agy_ide_bridge/pkg/devicelink/desktop.go) · [Client](../../desktop/desktopApp/src/main/kotlin/ai/antigem/desktop/transport/PeerReader.kt)
+[Phase 09](../multiplatform_guide/09.md#source-handoff) · [Owner](../../agy_ide_bridge/pkg/devicelink/desktop.go) · [Client](../../desktop/desktopApp/src/main/kotlin/ai/sonic/desktop/transport/PeerReader.kt)
 
 This is local DL02 IPC only. The v1.1 peer protocol and host authorization are unchanged. An existing desktop pairing owner may explicitly lend one active permanent peer generation. No launch, promotion, redial, listener on startup, TCP fallback, Android activation or headless operator access.
 

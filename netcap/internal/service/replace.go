@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/view"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/view"
 )
 
 // Full replacements of a paused request or response: the GUI's breakpoint editor sends the whole header list and

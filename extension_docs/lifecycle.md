@@ -11,7 +11,7 @@
 | `background.type` | `"module"` enables relative ES-module imports. Otherwise classic script execution. |
 | `background.scripts` | MV2 classic script array, in execution order; use instead of service_worker. No HTML background pages. |
 | `mcp_tools` | Nonempty array, required for ZIP install unless the package has [`skills/*.md`](skills.md); a skills-only package needs no background worker. Each entry has a unique `name`, `description`, `inputSchema` JSON schema. Names are unique within this extension; another extension may reuse them. The worker must validate its actual arguments. |
-| `permissions` | Permission names: `storage`, `scripting`, `debugger`, `downloads`, `alarms`, `cookies`, `antigemFiles`; `activeTab` allows the active tab. `tabs` is accepted for compatibility; basic tab enumeration does not currently enforce it. MV2 URL patterns are accepted here. |
+| `permissions` | Permission names: `storage`, `scripting`, `debugger`, `downloads`, `alarms`, `cookies`, `sonicFiles`; `activeTab` allows the active tab. `tabs` is accepted for compatibility; basic tab enumeration does not currently enforce it. MV2 URL patterns are accepted here. |
 | `host_permissions` | URL match patterns for page scripting/debugging/cookies/automation. Prefer the narrow origins needed. |
 | `content_scripts` | `matches`, `exclude_matches`, relative `js`/`css` arrays, `run_at`, `all_frames`, `world`. See limitations below. |
 | `default_locale` | Loads `_locales/<locale>/messages.json`. Only that locale is selected; no locale fallback negotiation. |
@@ -29,11 +29,11 @@ The bundled Flow package comes from `extensions/google-flow/`. Installed ZIPs go
 1. `~/extensions` (every install goes here)
 2. bundled private `files/browser-extensions` (the app's built-in plugins, refreshed from the APK)
 
-Shared storage (`/sdcard/antiGem/extensions`) is not a plugin folder: any app with storage access could write there.
+Shared storage (`/sdcard/sonic/extensions`) is not a plugin folder: any app with storage access could write there.
 
 Plugins in `~/extensions` run only after the user approved their files: installs through the app are approved, a folder that appears there by other means (or a plugin whose files changed) is listed as not approved and stays off until the user turns it on and confirms. The approvals (plugin ID + a hash of its files) are kept outside the plugin folders.
 
-The first manifest with a given ID wins. A home package can override a bundled package without modifying the APK. The per-root `extensions.json` file stores disabled IDs. The host's private `.antigem-state/<ID>.json` stores `local`, locally persisted `sync`, version and alarms. Folder renaming does not change the ID or state filename.
+The first manifest with a given ID wins. A home package can override a bundled package without modifying the APK. The per-root `extensions.json` file stores disabled IDs. The host's private `.sonic-state/<ID>.json` stores `local`, locally persisted `sync`, version and alarms. Folder renaming does not change the ID or state filename.
 
 ZIP extraction rejects traversal, absolute/drive paths, canonical duplicates and ambiguous enclosing packages. Limits: 5,000 entries, 32 MiB per unpacked file, 128 MiB total. Installation validates the manifest and background files before replacing a package. An enabled replacement must load successfully; otherwise the previous files and worker are restored. Updating a disabled package validates its package but does not execute its worker until enabled.
 

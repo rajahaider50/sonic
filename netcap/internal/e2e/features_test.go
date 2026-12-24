@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/netsim"
-	"antigem/netcap/internal/rules"
-	"antigem/netcap/internal/service"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/netsim"
+	"sonic/netcap/internal/rules"
+	"sonic/netcap/internal/service"
 )
 
 func flagged(r service.UIRow, flag string) bool {

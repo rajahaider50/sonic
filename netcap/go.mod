@@ -1,4 +1,4 @@
-module antigem/netcap
+module sonic/netcap
 
 go 1.26.12
 

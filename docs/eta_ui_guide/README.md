@@ -1,16 +1,16 @@
-# Bringing Eta’s design to AntiGem chat and Settings
+# Bringing Eta’s design to Sonic chat and Settings
 
 **Implementation plan · Android · [Chat and history](#work-in-this-order) · [Settings redesign](08-settings.md) · [Settings design rules](08-settings/design.md) · [8.alpha](08-settings/alpha.md)**
 
-Open the same conversation on the same phone in both apps. At default text size, the answer should wrap at the same words. As you scroll, the same amount of text should soften behind the header. Tap a control and the choices should grow out of it. You should still be able to pick an AntiGem project, review a diff and stop an agent without relearning the app.
+Open the same conversation on the same phone in both apps. At default text size, the answer should wrap at the same words. As you scroll, the same amount of text should soften behind the header. Tap a control and the choices should grow out of it. You should still be able to pick an Sonic project, review a diff and stop an agent without relearning the app.
 
 [Eta by Mangi-11](https://github.com/Mangi-11/Eta/tree/0fbbd4b0b1a3559815bbc3f2cb830db529775e95) is the visual and interaction reference. This plan uses revision `0fbbd4b` and [Miuix](https://github.com/compose-miuix-ui/miuix) `0.9.5-rc06`. The [coding chat screenshot](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/docs/Screenshots/vibe_coding.jpg) illustrates the effect. Use the pinned source for measurements and behavior. Older screenshots show different controls.
 
-AntiGem baseline `b57fddc7`. The [previous design guide](../ui_design.md) describes the earlier glass treatment and preferences. This plan supersedes those visual choices for chat and history. It describes future work. No phase has shipped as part of this document.
+Sonic baseline `b57fddc7`. The [previous design guide](../ui_design.md) describes the earlier glass treatment and preferences. This plan supersedes those visual choices for chat and history. It describes future work. No phase has shipped as part of this document.
 
 ## What stays where
 
-| Area | Match Eta | Keep from AntiGem |
+| Area | Match Eta | Keep from Sonic |
 | --- | --- | --- |
 | Header | Floating circular controls, centered title, smaller second line, progressive blur | Project and agent status dot on the second line. Model stays in the composer. |
 | Navigation | Sidebar symbol, More menu, New Message symbol and transitions | Existing back stack, new-chat callback, shortcuts, floating window controls |
@@ -21,11 +21,11 @@ AntiGem baseline `b57fddc7`. The [previous design guide](../ui_design.md) descri
 
 **Theme decision.** Deprecate the entire old theme system. Eta is the only long-term appearance system. During development, keep the two existing defaults as private fallbacks for screens still using the old APIs. Keep Settings and its theme links operational throughout the [handoff](01-appearance.md). Retire the fallbacks once the last consumer has migrated. Wallpaper is out of the new design.
 
-**Boundary.** Phases 0–7 cover chat, history and their appearance controls. [Phase 8](08-settings.md) extends the design to Settings, its nested pages, editors, setup flows and dialogs. [8.0A](08-settings/architecture.md) requires refactoring throughout that migration. [8.0B](08-settings/navigation.md) covers navigation in both windows, including standalone pages and their Back handlers. Keep AntiGem’s agents, storage, permissions and rendering engines. Scope shared styling changes to the intended callers.
+**Boundary.** Phases 0–7 cover chat, history and their appearance controls. [Phase 8](08-settings.md) extends the design to Settings, its nested pages, editors, setup flows and dialogs. [8.0A](08-settings/architecture.md) requires refactoring throughout that migration. [8.0B](08-settings/navigation.md) covers navigation in both windows, including standalone pages and their Back handlers. Keep Sonic’s agents, storage, permissions and rendering engines. Scope shared styling changes to the intended callers.
 
 **Release boundary.** These phases are internal milestones. Finishing the chat pass does not trigger a public release. Wait for the remaining app surfaces and final theme cleanup.
 
-**Dependencies through Phase 7.** The app and probe share `libs.bundles.eta.chat` from [the catalog](../../gradle/libs.versions.toml). Use its Miuix UI, core, symbols, squircle, material, blur and glass APIs for the remaining surfaces and AndroidX Navigation Event for pane Back handling. Keep AntiGem’s existing Markdown, math, media, navigation and test infrastructure. The remaining phases need no planned Gradle edits. Group any newly discovered requirements before changing the classpath.
+**Dependencies through Phase 7.** The app and probe share `libs.bundles.eta.chat` from [the catalog](../../gradle/libs.versions.toml). Use its Miuix UI, core, symbols, squircle, material, blur and glass APIs for the remaining surfaces and AndroidX Navigation Event for pane Back handling. Keep Sonic’s existing Markdown, math, media, navigation and test infrastructure. The remaining phases need no planned Gradle edits. Group any newly discovered requirements before changing the classpath.
 
 ## AI workflow and phone testing
 
@@ -66,12 +66,12 @@ Each phase ends with a check. Keep the previous rendering path available during 
 
 See [the baseline record](00-baseline.md) for the isolated debug build, current control measurements and remaining phone checks.
 
-1. **Pin both sides.** Use the separate, Git-ignored checkout at `.references/Eta/` described in [AGENTS.md](../../AGENTS.md). Read [Eta’s dependency versions](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/gradle/libs.versions.toml), [AntiGem’s catalog](../../gradle/libs.versions.toml) and [Android configuration](../../app/build.gradle.kts). Keep the reference revision with the captures. Recheck values if changing library versions.
+1. **Pin both sides.** Use the separate, Git-ignored checkout at `.references/Eta/` described in [AGENTS.md](../../AGENTS.md). Read [Eta’s dependency versions](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/gradle/libs.versions.toml), [Sonic’s catalog](../../gradle/libs.versions.toml) and [Android configuration](../../app/build.gradle.kts). Keep the reference revision with the captures. Recheck values if changing library versions.
 2. **Record comparable screens.** Use a physical Android 14+ phone supported by both apps. Match orientation, language, navigation mode, display size, Android font scale and system animation speed. Start at 100% app and chat text size, default density and classic colors. Capture light and dark at rest, halfway through scrolling, at the bottom, with the keyboard open, with a menu open and with history revealed. Use synthetic conversations. See the [fixture list](07-verification.md).
-3. **Measure AntiGem’s differences before editing.** Record the one-line composer surface height excluding system bars, action sizes, editor line count, and jump button position. Save the current default header and a customized one. Inventory the conditional actions for each enabled agent, new and running chats, read-only chats and the floating window. Preserve each action’s callback, visibility rule and accessible label.
-4. **Check the library in isolation.** Eta uses Kotlin 2.5.0. AntiGem pins 2.3.20. Resolve a debug build with the exact Miuix Android modules for UI, icons, material, glass and blur. Inspect Kotlin metadata, Compose dependency resolution, compiler compatibility and the merged manifest. Use [Phase 2](02-glass-and-interactions.md) for the API 24 constraint. Verify a small header, popup and input before introducing them into the feed. Keep navigation and preferences on the existing app APIs where possible. Document any necessary toolchain change separately.
-5. **Measure current behavior.** Capture the [chat performance counters](../../app/src/main/java/ai/antigem/ui/chat/ChatPerf.kt), frame times and memory for the same scroll, history load, typing and streaming runs in Phase 7. Record the state of the draft, visible message key and scroll offset before each interruption.
-6. **Track provenance.** When adapting Eta source, record the upstream file, revision, author, modification and date. Keep applicable GPLv3 notices and corresponding source with distribution. Retain Miuix’s Apache 2.0 notices and check individual font and icon licenses. Keep AntiGem branding. This plan requires no Eta runtime, account or service code.
+3. **Measure Sonic’s differences before editing.** Record the one-line composer surface height excluding system bars, action sizes, editor line count, and jump button position. Save the current default header and a customized one. Inventory the conditional actions for each enabled agent, new and running chats, read-only chats and the floating window. Preserve each action’s callback, visibility rule and accessible label.
+4. **Check the library in isolation.** Eta uses Kotlin 2.5.0. Sonic pins 2.3.20. Resolve a debug build with the exact Miuix Android modules for UI, icons, material, glass and blur. Inspect Kotlin metadata, Compose dependency resolution, compiler compatibility and the merged manifest. Use [Phase 2](02-glass-and-interactions.md) for the API 24 constraint. Verify a small header, popup and input before introducing them into the feed. Keep navigation and preferences on the existing app APIs where possible. Document any necessary toolchain change separately.
+5. **Measure current behavior.** Capture the [chat performance counters](../../app/src/main/java/ai/sonic/ui/chat/ChatPerf.kt), frame times and memory for the same scroll, history load, typing and streaming runs in Phase 7. Record the state of the draft, visible message key and scroll offset before each interruption.
+6. **Track provenance.** When adapting Eta source, record the upstream file, revision, author, modification and date. Keep applicable GPLv3 notices and corresponding source with distribution. Retain Miuix’s Apache 2.0 notices and check individual font and icon licenses. Keep Sonic branding. This plan requires no Eta runtime, account or service code.
 
 **Exit check.** A reviewer can repeat the comparisons, identify intentional differences from the table above and verify the chosen dependencies on both the enhanced and basic rendering paths.
 

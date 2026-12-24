@@ -16,7 +16,7 @@ import (
 	"syscall"
 	"time"
 
-	"antigem/netcap/internal/intercept"
+	"sonic/netcap/internal/intercept"
 )
 
 // Group is one app uid (several packages can share one) with its own port.

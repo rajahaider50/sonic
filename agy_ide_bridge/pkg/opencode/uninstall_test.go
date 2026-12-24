@@ -16,7 +16,7 @@ func TestOpenCodeUninstallKeepAndDeleteData(t *testing.T) {
 	bin := filepath.Join(home, ".opencode", "bin", "opencode")
 	db := filepath.Join(home, ".local", "share", "opencode", "opencode.db")
 	cfg := filepath.Join(home, ".config", "opencode", "opencode.json")
-	bridgeCfg := filepath.Join(home, ".antigem_bridge", "opencode", "opencode.json")
+	bridgeCfg := filepath.Join(home, ".sonic_bridge", "opencode", "opencode.json")
 	for _, f := range []string{bin, db, cfg, bridgeCfg} {
 		if err := os.MkdirAll(filepath.Dir(f), 0o755); err != nil {
 			t.Fatal(err)
@@ -57,7 +57,7 @@ func TestOpenCodeUninstallKeepAndDeleteData(t *testing.T) {
 	for _, gone := range []string{
 		filepath.Join(home, ".local", "share", "opencode"),
 		filepath.Join(home, ".config", "opencode"),
-		filepath.Join(home, ".antigem_bridge", "opencode"),
+		filepath.Join(home, ".sonic_bridge", "opencode"),
 	} {
 		if _, err := os.Lstat(gone); !os.IsNotExist(err) {
 			t.Fatalf("expected %s removed", gone)

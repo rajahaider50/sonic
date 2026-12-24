@@ -126,7 +126,7 @@ func NewManager(homeDir string) *Manager {
 	return &Manager{HomeDir: homeDir, jobs: map[string]*job{}}
 }
 
-func (m *Manager) dataDir() string { return filepath.Join(m.HomeDir, ".antigem_bridge", "localllm") }
+func (m *Manager) dataDir() string { return filepath.Join(m.HomeDir, ".sonic_bridge", "localllm") }
 
 func (m *Manager) settingsPath() string { return filepath.Join(m.dataDir(), "settings.json") }
 

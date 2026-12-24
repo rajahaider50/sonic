@@ -9,7 +9,7 @@ func TestDetailsFromManifest(t *testing.T) {
 	d, err := detailsFromManifest([]byte(`{
 		"id": "demo", "name": "Demo", "version": "1.2.0", "description": "Does things",
 		"author": {"name": "Ada", "url": "https://example.com"}, "license": "MIT",
-		"permissions": ["storage", "antigemFiles"], "host_permissions": ["https://example.com/*"],
+		"permissions": ["storage", "sonicFiles"], "host_permissions": ["https://example.com/*"],
 		"content_scripts": [{"matches": ["https://a.com/*", "https://b.com/*"]}, {"matches": ["https://a.com/*"]}],
 		"mcp_tools": [{"name": "one"}, {"name": ""}, {"name": "two"}]
 	}`))
@@ -19,7 +19,7 @@ func TestDetailsFromManifest(t *testing.T) {
 	if d.Author != "Ada" || d.ID != "demo" || d.Version != "1.2.0" || d.License != "MIT" {
 		t.Fatalf("fields: %+v", d)
 	}
-	if !reflect.DeepEqual(d.Permissions, []string{"storage", "antigemFiles"}) || !reflect.DeepEqual(d.HostPermissions, []string{"https://example.com/*"}) {
+	if !reflect.DeepEqual(d.Permissions, []string{"storage", "sonicFiles"}) || !reflect.DeepEqual(d.HostPermissions, []string{"https://example.com/*"}) {
 		t.Fatalf("permissions: %v %v", d.Permissions, d.HostPermissions)
 	}
 	if !reflect.DeepEqual(d.Sites, []string{"https://a.com/*", "https://b.com/*"}) {

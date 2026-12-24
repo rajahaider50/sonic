@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 // SessionPrefix starts the ids of the engine sessions that hold the workspaces' sends.

@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# AntiGem chroot control. Runs as root (Magisk / KernelSU / APatch su); the app writes it to files/chroot/ and runs
+# Sonic chroot control. Runs as root (Magisk / KernelSU / APatch su); the app writes it to files/chroot/ and runs
 #   su -c 'sh <files>/chroot/chrootctl.sh <command> --root <rootfs> [options]'
 # Every argument is a plain path / name / number or base64 (commands, folders), so nothing is re-quoted by a shell.
 #
@@ -13,7 +13,7 @@
 #   global            the mounts are made in init's namespace (visible to the whole phone) until stop or reboot.
 CTL_VERSION=1
 SELF="$0"
-BASE_DIR=/data/local/antigem
+BASE_DIR=/data/local/sonic
 REGISTRY=$BASE_DIR/registry
 CPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
@@ -98,12 +98,12 @@ check_root_path() {
         /data/data/*|/data/user/*|/data/user/*/*) die "refusing to use $R as a rootfs";;
     esac
     ROOT="$R"
-    META="$ROOT/.antigem"
+    META="$ROOT/.sonic"
     RUN="$META/run"
     CONF="$META/chroot.conf"
 }
 
-# ---------------------------------------------------------------- the chroot's settings (.antigem/chroot.conf)
+# ---------------------------------------------------------------- the chroot's settings (.sonic/chroot.conf)
 NS_MODE=private; SDCARD=1; SDCARD_RO=0; STORAGE=1; SHM_MB=256; DNS_MODE=auto; DNS_CUSTOM=""; BINDS=""
 read_conf() {
     [ -f "$CONF" ] || return 0
@@ -245,7 +245,7 @@ sdcard_link() {
     t="$ROOT/sdcard"
     if [ -L "$t" ]; then
         [ "$(readlink "$t")" = "$SDCARD_LINK" ] && return 0
-        echo "$t is a symlink AntiGem did not make: leaving it" >&2
+        echo "$t is a symlink Sonic did not make: leaving it" >&2
         return 1
     fi
     if [ -d "$t" ]; then
@@ -258,7 +258,7 @@ sdcard_link() {
 sdcard_bind() {
     t="$ROOT/sdcard"
     if [ -L "$t" ]; then
-        [ "$(readlink "$t")" = "$SDCARD_LINK" ] || { echo "$t is a symlink AntiGem did not make: not mounting /sdcard" >&2; return 0; }
+        [ "$(readlink "$t")" = "$SDCARD_LINK" ] || { echo "$t is a symlink Sonic did not make: not mounting /sdcard" >&2; return 0; }
         rm -f "$t"
     fi
     src=$(sdcard_source)
@@ -488,13 +488,13 @@ b64d() { printf '%s' "$1" | $BASE64 -d 2>/dev/null; }
 write_exec_file() {  # $1 = uid, $2 = gid
     [ -d "$ROOT/tmp" ] || mkdir -p "$ROOT/tmp"
     chmod 1777 "$ROOT/tmp" 2>/dev/null
-    name=".antigem-exec.$$.$RANDOM"
+    name=".sonic-exec.$$.$RANDOM"
     f="$ROOT/tmp/$name"
     rm -f "$f" 2>/dev/null
     ( set -C; : > "$f" ) 2>/dev/null || die "cannot create $f"
     cwd=""
     [ -n "$CWD_B64" ] && cwd=$(b64d "$CWD_B64")
-    # ls's colors, once per user (a marker in .antigem, made like the file above: never through a symlink): see below
+    # ls's colors, once per user (a marker in .sonic, made like the file above: never through a symlink): see below
     lsfix=0
     if [ "$1" != 0 ] && [ -d "$META" ] && [ ! -e "$META/dircolors.$1" ] && [ ! -L "$META/dircolors.$1" ]; then
         ( set -C; : > "$META/dircolors.$1" ) 2>/dev/null && lsfix=1
@@ -509,7 +509,7 @@ write_exec_file() {  # $1 = uid, $2 = gid
         if [ "$lsfix" = 1 ]; then
             cat <<'EOS'
 if [ ! -e "$HOME/.dircolors" ] && command -v dircolors >/dev/null 2>&1; then
-    { echo "# ls colors made by AntiGem: the defaults without colored boxes behind some names. Edit or delete it freely."
+    { echo "# ls colors made by Sonic: the defaults without colored boxes behind some names. Edit or delete it freely."
       dircolors -p | sed -e 's/^OTHER_WRITABLE .*/OTHER_WRITABLE 01;34/' -e 's/^STICKY_OTHER_WRITABLE .*/STICKY_OTHER_WRITABLE 01;34/' \
           -e 's/^STICKY .*/STICKY 01;34/' -e 's/^SETUID .*/SETUID 01;31/' -e 's/^SETGID .*/SETGID 01;33/' \
           -e 's/^ORPHAN .*/ORPHAN 01;31/' -e 's/^BLK .*/BLK 01;33/' -e 's/^CHR .*/CHR 01;33/' -e 's/^FIFO .*/FIFO 33/'
@@ -549,7 +549,7 @@ write_resolv() {  # $1 = comma separated servers
     mkdir -p "$ROOT/etc"
     # replaced in one step (rewritten while programs run when the phone's network changes: a lookup never finds it
     # missing); a dead server (the last network's) costs 2 s instead of glibc's 5 s
-    tmp="$ROOT/etc/.resolv.conf.antigem.$$"  # own name: start and dns may run at the same time
+    tmp="$ROOT/etc/.resolv.conf.sonic.$$"  # own name: start and dns may run at the same time
     rm -f "$tmp"
     {
         for s in "$@"; do [ -n "$s" ] && echo "nameserver $s"; done
@@ -592,7 +592,7 @@ require_rootfs() {
 }
 
 owned_rootfs() {
-    [ -f "$META/manifest" ] || [ -f "$ROOT/.antigem_chroot_user" ] || [ -f "$ROOT/start-ubuntu.sh" ]
+    [ -f "$META/manifest" ] || [ -f "$ROOT/.sonic_chroot_user" ] || [ -f "$ROOT/start-ubuntu.sh" ]
 }
 
 # ---------------------------------------------------------------- commands
@@ -635,10 +635,10 @@ cmd_scan() {
         if [ -e "$d/lib/ld-linux-aarch64.so.1" ] || [ -e "$d/usr/lib/ld-linux-aarch64.so.1" ]; then echo "ARCH=aarch64"
         elif [ -e "$d/lib64/ld-linux-x86-64.so.2" ] || [ -e "$d/usr/lib64/ld-linux-x86-64.so.2" ]; then echo "ARCH=x86_64"
         fi
-        [ -f "$d/.antigem/manifest" ] && sed 's/^/M_/' "$d/.antigem/manifest"
-        [ -f "$d/.antigem/chroot.conf" ] && echo "CONF=1"
-        [ -f "$d/.antigem_chroot_user" ] && echo "LEGACY_USER=$(head -1 "$d/.antigem_chroot_user")"
-        ROOT="$d"; META="$d/.antigem"; RUN="$META/run"
+        [ -f "$d/.sonic/manifest" ] && sed 's/^/M_/' "$d/.sonic/manifest"
+        [ -f "$d/.sonic/chroot.conf" ] && echo "CONF=1"
+        [ -f "$d/.sonic_chroot_user" ] && echo "LEGACY_USER=$(head -1 "$d/.sonic_chroot_user")"
+        ROOT="$d"; META="$d/.sonic"; RUN="$META/run"
         # running = processes inside; mounted = mounts left anywhere (e.g. by an older launcher) with nothing running
         sc_procs=$(chroot_pids | wc -l | tr -d ' ')
         echo "PROCS=$sc_procs"
@@ -684,7 +684,7 @@ cmd_extract() {  # stdin = an uncompressed tar stream
     echo "extracted"
 }
 
-cmd_put_meta() {  # stdin = content of .antigem/manifest or .antigem/chroot.conf
+cmd_put_meta() {  # stdin = content of .sonic/manifest or .sonic/chroot.conf
     case "$META_NAME" in manifest|chroot.conf) ;; *) die "unknown file: $META_NAME";; esac
     mkdir -p "$META" "$RUN"
     chmod 755 "$META"
@@ -840,7 +840,7 @@ cmd_mounts_all() {
 }
 
 # stdout = an uncompressed tar of the rootfs (the app compresses it). --clean: a shareable image without the homes,
-# logins, history, logs, apt lists and AntiGem's own files. Messages go to stderr only: stdout is the archive.
+# logins, history, logs, apt lists and Sonic's own files. Messages go to stderr only: stdout is the archive.
 cmd_backup() {
     read_conf
     # private mode: the chroot's mounts are not in this namespace, so tar sees plain empty folders even while it runs.
@@ -917,7 +917,7 @@ backup_tar() {
     rm -f "$ex"
     {
         for d in proc sys dev tmp var/tmp sdcard storage; do echo "./$d/*"; done
-        echo "./.antigem/run/*"
+        echo "./.sonic/run/*"
         echo "./var/cache/apt/archives/*.deb"
         echo "./var/cache/apt/*.bin"
         # shared folders (their mount points stay, empty)
@@ -930,11 +930,11 @@ backup_tar() {
             for e in "$@"; do bt=${e#*|}; bt=${bt%%|*}; bt=${bt%/}; plain "$bt" && [ -n "$bt" ] && echo ".$bt/*"; done
         fi
         if [ "$CLEAN" = 1 ]; then
-            echo "./.antigem"
+            echo "./.sonic"
             echo "./home/*"
             for f in .bash_history .zsh_history .zhistory .lesshst .viminfo .python_history .node_repl_history .wget-hsts \
                 .mysql_history .psql_history .sqlite_history .sudo_as_admin_successful \
-                .cache .local .config .npm .ssh .gnupg .claude .claude.json .codex .gemini .opencode .antigem .agy; do echo "./root/$f"; done
+                .cache .local .config .npm .ssh .gnupg .claude .claude.json .codex .gemini .opencode .sonic .agy; do echo "./root/$f"; done
             echo "./var/lib/apt/lists/*"
             echo "./var/cache/apt/*"
             echo "./var/log/*.log"
@@ -944,7 +944,7 @@ backup_tar() {
             echo "./var/log/*.[0-9]"
             echo "./var/log/apt/*"
             echo "./var/log/journal/*"
-            echo "./etc/sudoers.d/90-antigem"
+            echo "./etc/sudoers.d/90-sonic"
             echo "./etc/ssh/ssh_host_*"
             # the "-" copies tools leave hold the old account files (password hashes)
             for f in passwd shadow group gshadow subuid subgid; do echo "./etc/$f-"; done
@@ -964,7 +964,7 @@ cmd_kill() {
 }
 
 cmd_delete() {
-    owned_rootfs || die "$ROOT has no AntiGem manifest: refusing to delete it"
+    owned_rootfs || die "$ROOT has no Sonic manifest: refusing to delete it"
     ( cmd_stop ) >/dev/null 2>&1
     umount_everywhere
     left=$(mounts_anywhere)
@@ -998,7 +998,7 @@ cmd__mount() {
     do_mounts
 }
 
-# The X11 desktop: AntiGem's Termux:X11 X server runs as the app, outside the chroot, and puts its socket in a folder of
+# The X11 desktop: Sonic's Termux:X11 X server runs as the app, outside the chroot, and puts its socket in a folder of
 # the app's own storage (--path). Bound onto the chroot's /tmp/.X11-unix (in the chroot's mount namespace), X programs
 # in the chroot reach it as display :0. The chroot user has the app's uid, so the socket is theirs to use.
 cmd_x11_bind() {
@@ -1029,7 +1029,7 @@ cmd__bridge_run() {
     leave_app_cgroup
     read_conf
     pre=$(ns_prefix) || exit 1
-    exec $ENV -i PATH="$CPATH" TERM=xterm-256color LANG=C.UTF-8 $pre $CHROOT "$ROOT" /bin/su -l "$USER_NAME" -c "export ANTIGEM_CHROOT=1; . $EXEC_FILE"
+    exec $ENV -i PATH="$CPATH" TERM=xterm-256color LANG=C.UTF-8 $pre $CHROOT "$ROOT" /bin/su -l "$USER_NAME" -c "export SONIC_CHROOT=1; . $EXEC_FILE"
 }
 
 [ "$(id -u)" = 0 ] || die "chrootctl must run as root"

@@ -1,6 +1,6 @@
-# ProGuard & R8 optimization rules for AntiGem
+# ProGuard & R8 optimization rules for Sonic
 
-# Match the focus workaround in AntiGemApplication in optimized release builds (b/469958424).
+# Match the focus workaround in SonicApplication in optimized release builds (b/469958424).
 -assumevalues class androidx.compose.ui.ComposeUiFlags {
     public static boolean isBypassUnfocusableComposeViewEnabled return false;
 }
@@ -92,10 +92,10 @@
 -keep class * extends androidx.room.RoomDatabase { <init>(); }
 
 # Shizuku starts this class by name (from this APK) in a process of its own
--keep class ai.antigem.data.adb.DeviceShellService { <init>(...); }
+-keep class ai.sonic.data.adb.DeviceShellService { <init>(...); }
 # The virtual screen helper: Shizuku starts the service by name, app_process the main class (docs/vscreen)
--keep class ai.antigem.data.vscreen.VScreenService { <init>(...); }
--keep class ai.antigem.data.vscreen.VScreenMain { public static void main(java.lang.String[]); }
+-keep class ai.sonic.data.vscreen.VScreenService { <init>(...); }
+-keep class ai.sonic.data.vscreen.VScreenMain { public static void main(java.lang.String[]); }
 
 # Keep CREATOR on every Parcelable, so view states saved by library or system views
 # (e.g. androidx ViewPager$SavedState) can be read back when the activity is recreated
@@ -108,7 +108,7 @@
 
 # Home-screen widgets: Glance tells widget types apart by their GlanceAppWidget class name, and starts a widget
 # button's ActionCallback by its class name. v2.0.5-beta.10 merged ChatsWidget, ActionsWidget and ScriptsWidget into
-# one class, so redrawing "the Chats widgets" drew every AntiGem widget as Chats. Keep each one whole and named.
+# one class, so redrawing "the Chats widgets" drew every Sonic widget as Chats. Keep each one whole and named.
 -keep class * extends androidx.glance.appwidget.GlanceAppWidget { <init>(); }
 -keep class * implements androidx.glance.appwidget.action.ActionCallback { <init>(); }
 

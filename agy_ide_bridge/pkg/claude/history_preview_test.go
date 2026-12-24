@@ -40,7 +40,7 @@ func TestPreviewToolResults(t *testing.T) {
 				Lines []string `json:"lines"`
 			} `json:"structuredPatch"`
 		} `json:"toolUseResult"`
-		FullSize int64 `json:"antigem_full_size"`
+		FullSize int64 `json:"sonic_full_size"`
 	}
 	if err := json.Unmarshal(out, &got); err != nil {
 		t.Fatal(err)

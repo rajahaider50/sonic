@@ -16,8 +16,8 @@ import (
 	"time"
 )
 
-const alpn = "antigem-link/1"
-const delegation = "AntiGem-Link-TLS-v1."
+const alpn = "sonic-link/1"
+const delegation = "Sonic-Link-TLS-v1."
 
 var errVersion = errors.New("unsupported_version")
 var errCapability = errors.New("unsupported_capability")

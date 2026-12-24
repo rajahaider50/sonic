@@ -11,11 +11,11 @@ The matching Linux `agy_ide_bridge` runs without a desktop, Kotlin process, VS C
 1. Keep an independent recovery channel such as the provider console. Verify the operator-approved Linux artifact for the host CPU against a trusted signature or digest. Use a dedicated unprivileged account, a stable working directory, trusted executable paths and a private writable absolute HOME owned by that account. Keep the program and supervisor configuration outside writable workspaces. Use a synchronized clock.
 2. Choose a fresh canonical lowercase profile UUID. Create separate canonical absolute directories for state and installation keys, each owned by the service account with mode 0700. Keep them short enough for the Unix socket at `STATE/PROFILE.admin` (at most 107 path bytes). Keep both outside workspace trees. Exclude keys from ordinary exports and protect backups. The P-256 file is unencrypted at rest and relies on OS access controls. A copied key and matching state can impersonate the installation.
 3. Stop the service before provisioning. As the service user on a private unrecorded terminal, use the offline command below with the chosen paths and UUID. Enter `create` once, then a local display name. Record the public fingerprint privately, then `quit`. Use `load` for later inspection. The daemon never creates a missing signing identity.
-4. Retain the existing local bridge credential separately. The service creates a missing token exclusively in `$HOME/.antigem_bridge/csrf_token.txt`. It expects an owner-only 0700 directory, regular single-link 0600 file and 12 ASCII letters, digits, hyphens or underscores. Fix a bad owner, mode or damaged credential offline. Never supply secrets in argv or copy the token to a Link client. The operator key, pin and policy files also require regular single-link 0600 storage.
+4. Retain the existing local bridge credential separately. The service creates a missing token exclusively in `$HOME/.sonic_bridge/csrf_token.txt`. It expects an owner-only 0700 directory, regular single-link 0600 file and 12 ASCII letters, digits, hyphens or underscores. Fix a bad owner, mode or damaged credential offline. Never supply secrets in argv or copy the token to a Link client. The operator key, pin and policy files also require regular single-link 0600 storage.
 5. For selected agents, provision the CLI and complete the provider's supported headless login separately under the service account. Keep provider credentials in its protected store. Check backend sandboxing and tool approval settings independently. An executable on disk says nothing about account validity or the reach of its tools.
 
 ```sh
-/opt/antigem/agy_ide_bridge --link-console /var/lib/antigem/state /var/lib/antigem/keys "$PROFILE"
+/opt/sonic/agy_ide_bridge --link-console /var/lib/sonic/state /var/lib/sonic/keys "$PROFILE"
 ```
 
 ## Supervisor and configuration
@@ -24,7 +24,7 @@ Example [systemd service](https://man7.org/linux/man-pages/man5/systemd.service.
 
 ```ini
 [Unit]
-Description=AntiGem Device Link
+Description=Sonic Device Link
 After=network-online.target
 Wants=network-online.target
 StartLimitIntervalSec=120
@@ -32,9 +32,9 @@ StartLimitBurst=4
 
 [Service]
 Type=exec
-User=antigem
-WorkingDirectory=/var/lib/antigem
-Environment=HOME=/var/lib/antigem
+User=sonic
+WorkingDirectory=/var/lib/sonic
+Environment=HOME=/var/lib/sonic
 Environment=PATH=/usr/local/bin:/usr/bin:/bin
 UMask=0077
 NoNewPrivileges=yes
@@ -45,7 +45,7 @@ LimitNOFILE=1024
 StandardInput=null
 StandardOutput=journal
 StandardError=journal
-ExecStart=/opt/antigem/agy_ide_bridge --headless --headless-agents=none --link-state /var/lib/antigem/state --link-identity /var/lib/antigem/keys --link-profile 56389884-2ef9-41cd-8ef2-bd14a3210823 --link-bind 10.20.0.7:4242 --bind 127.0.0.1 --tz UTC
+ExecStart=/opt/sonic/agy_ide_bridge --headless --headless-agents=none --link-state /var/lib/sonic/state --link-identity /var/lib/sonic/keys --link-profile 56389884-2ef9-41cd-8ef2-bd14a3210823 --link-bind 10.20.0.7:4242 --bind 127.0.0.1 --tz UTC
 Restart=on-failure
 RestartSec=15s
 RestartPreventExitStatus=2
@@ -89,7 +89,7 @@ Invalid launch settings and local credential errors exit 2. Listener, lease, ope
 Run the following as the same unprivileged service account on a private terminal with no recording. The live control socket is mode 0600 and checks [Linux peer credentials](https://man7.org/linux/man-pages/man7/unix.7.html) at both ends. Any program with the same OS authority must be trusted. One operator session at a time, five minutes maximum. Reopen to refresh effective configuration.
 
 ```sh
-/opt/antigem/agy_ide_bridge --link-admin /var/lib/antigem/state "$PROFILE"
+/opt/sonic/agy_ide_bridge --link-admin /var/lib/sonic/state "$PROFILE"
 ```
 
 1. Check the profile, effective listeners, versions, agents and roots. Enter the server display name and match the local fingerprint. Use `list`, `sessions` and `permissions` to inspect known devices, active connections and grants.

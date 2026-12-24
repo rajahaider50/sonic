@@ -13,7 +13,7 @@ The following evidence describes the code before command tracking was added. Fil
 ## 1. Protocol & Transport (Evidence)
 - **Server:** One managed `opencode serve` process serves all OpenCode chats (`agy_ide_bridge/pkg/opencode/manager.go:3-8, 358`).
 - **Bridge proxy:** `/api/opencode/x/{path}` → OpenCode v2 `/api/{path}` with `FlushInterval: -1` for SSE (`manager.go:478, 566-604`).
-- **Android client:** `OpenCodeBridgeClient` (`app/src/main/java/ai/antigem/data/agent/opencode/OpenCodeBridgeClient.kt:106-237`) sends REST calls to `/api/opencode/x/...` and reads a single global SSE stream at `GET /api/opencode/x/event`.
+- **Android client:** `OpenCodeBridgeClient` (`app/src/main/java/ai/sonic/data/agent/opencode/OpenCodeBridgeClient.kt:106-237`) sends REST calls to `/api/opencode/x/...` and reads a single global SSE stream at `GET /api/opencode/x/event`.
 - **Attention watcher:** `agy_ide_bridge/pkg/opencode/attention.go:53` also subscribes to `GET /api/event`.
 
 ## 2. Foreground Command Detection
@@ -33,7 +33,7 @@ The following evidence describes the code before command tracking was added. Fil
   - Timing: `time.created`, `time.ran`, `time.completed` (epoch ms).
 
 ## 3. Background Command Detection
-- **No `/pty` or `/shell` endpoints exist** anywhere in `app/src/main/java/ai/antigem/data/agent/opencode/` or `agy_ide_bridge/pkg/opencode/`.
+- **No `/pty` or `/shell` endpoints exist** anywhere in `app/src/main/java/ai/sonic/data/agent/opencode/` or `agy_ide_bridge/pkg/opencode/`.
 - **How OpenCode v2 reports background shells** (`OpenCodeTranscript.kt:1297, 1037-1039` & `OpenCodeP4Test.kt`):
   - The `shell` tool call finishes immediately with `state.status == "completed"`:
     - `state.content[0].text`: `"Command moved to the background (shell ID: sh_7)\nPID: 1\nYou will be notified automatically when the command finishes."`

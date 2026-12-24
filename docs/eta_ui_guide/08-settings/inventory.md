@@ -2,7 +2,7 @@
 
 [Progress](../PROGRESS.md) · [Coverage map](acceptance.md#coverage-map) · [Return cases](navigation.md#return-cases) · [Refactoring](architecture.md)
 
-Source baseline on 16 December 2026, before 8.0A. Read paths under [ai/antigem](../../../app/src/main/java/ai/antigem/). This ledger supplements the coverage map with the old entry and state contracts. Add the destination and any moved row IDs to that map as each feature migrates. Keep the enum names and storage keys stable.
+Source baseline on 16 December 2026, before 8.0A. Read paths under [ai/sonic](../../../app/src/main/java/ai/sonic/). This ledger supplements the coverage map with the old entry and state contracts. Add the destination and any moved row IDs to that map as each feature migrates. Keep the enum names and storage keys stable.
 
 ## How to follow a route
 
@@ -20,7 +20,7 @@ Source baseline on 16 December 2026, before 8.0A. Read paths under [ai/antigem](
 | Permissions strip, slash commands, provider errors | COMMANDS, Claude MCP or DEFAULTS, CODEX or Codex MCP, OpenCode PROVIDERS, DSH or its MCP / PROVIDERS | Preserve exact agent and target, including a second request while Settings is open. |
 | PC quick sheet / chat setup, first setup in Main | CONNECT_PC or SERVERS | Keep the invoking setup step. App font restart independently requests APPEARANCE once. |
 | Main and floating Terminal gears, chat terminal, Network settings / certificate, pet actions | TERMINAL, NETWORK_INTERCEPTOR, PETS | Several paths force Chat first. N06–N07 require the original session or pane. |
-| `HomeLinks.Target.Settings` → `HomeRouter` | `antigem://settings/<section>` uppercased or MAIN | Keep signed link handling and existing string callers. The router requests Chat first. |
+| `HomeLinks.Target.Settings` → `HomeRouter` | `sonic://settings/<section>` uppercased or MAIN | Keep signed link handling and existing string callers. The router requests Chat first. |
 | Jarvis launcher, overlay, panel, command center, quick settings | JARVIS, JARVIS_AGENT, JARVIS_SETUP, JARVIS_LISTEN | `JarvisController.requestSettings` closes the panel and requests Chat when attached. |
 | `JarvisMcp.openSettings` / `JarvisAppGuide.settingsPages` | Name, title, partial match, then aliases including font, dark_mode and approvals | The old lists exclude CLAUDE_PAGE, TERMUX_ONLY and disabled DONATE. The guide also excludes MAIN. Neither list supplies arbitrary entity IDs. Preserve valid shortcuts and reject unavailable pages at presentation. |
 | `ManageSpaceActivity`, Android permission and document pickers | Independent storage / system UI | Keep Android's caller, selected URI and pending operation. Do not replay a permission, destructive action or install on return. |
@@ -46,7 +46,7 @@ Source baseline on 16 December 2026, before 8.0A. Read paths under [ai/antigem](
 
 | ID | Parent | Current body, extra callers, conditions and state | Search anchors |
 | --- | --- | --- | --- |
-| ADB_CONNECT | H | AdbConnectScreen. Automation, X11, REA and Android dev link here. Method, pairing, Shizuku, root and grants | installAdb, pairThisDevice, reconnectAutomatically, allowAntigemRoot |
+| ADB_CONNECT | H | AdbConnectScreen. Automation, X11, REA and Android dev link here. Method, pairing, Shizuku, root and grants | installAdb, pairThisDevice, reconnectAutomatically, allowSonicRoot |
 | ANDROID_AUTOMATION | H | AndroidAutomationScreen, accessibility and capture consent, optional ADB | accessibilityService, screenshots, shellAccessOptional, thenAddTheMcp |
 | NETWORK_INTERCEPTOR | H | NetcapSettingsScreen, Network direct link. Capture selection, installer, certificate and access prompts | appsToCapture, allowAgentsStart, showSecrets, certificate, rootTitle |
 | REA | H | ReaScreen. MCP presets and groups link here. Manager job, live terminal, access, website setup, remove confirmation | setupFiles, install, toolGroups, checkItWorks, removeRea2 |
@@ -58,7 +58,7 @@ Source baseline on 16 December 2026, before 8.0A. Read paths under [ai/antigem](
 | GITHUB | H | GitHubScreen, effective runtime, sign-in, identity and repo. Clone and open activates project and closes Settings | installGithubCli, signInToGithub, account, commitIdentity |
 | TERMINAL | H | TerminalSubScreen, gear. Remote forces SSH. Local SSH draft, terminal preferences and ExtraKeysEditor. Launch Terminal Now used to leave Settings mounted | useTerminalViaSsh, fontSize, cursorStyle, scrollbackBuffer, extraKeysAndShortcuts, characterBasedInput |
 | TERMUX_SUPPORT | H | TermuxSupportMenu, replaced by X11 on local chroot | — |
-| TERMUX_API | TERMUX_SUPPORT | TermuxApiSubScreen, companion / built-in mode, command output | builtIn, antigemsTermuxApiApp |
+| TERMUX_API | TERMUX_SUPPORT | TermuxApiSubScreen, companion / built-in mode, command output | builtIn, sonicsTermuxApiApp |
 | X11_DESKTOP | TERMUX_SUPPORT or H on local chroot | X11DesktopScreen, server state, setup and ADB link | termuxX11App, desktop, startTheDesktop, setUpManually |
 | TERMUX_ONLY | H | Notice replaces TERMUX_SUPPORT, TERMUX_API, BACKUPS and GITHUB on local chroot. Keep requested title and link to SERVERS | Excluded |
 | UTILITIES | H | utilityRows is empty. No home row. Old search can still list the empty page | — |
@@ -116,7 +116,7 @@ The Jarvis hub waits for controller attachment. Each JARVIS_ child maps to the m
 
 | ID | Parent | Current body, extra callers, conditions and state | Search anchors |
 | --- | --- | --- | --- |
-| FILE_PICKER | H | FilePickerSettingsCard, provider roots and hidden folders | showAntigemInTheFilePicker, showHiddenFolders, antigemHome, showUbuntusHome |
+| FILE_PICKER | H | FilePickerSettingsCard, provider roots and hidden folders | showSonicInTheFilePicker, showHiddenFolders, sonicHome, showUbuntusHome |
 | BACKUPS | H | BackupsSubScreen, installed local tools outside remote mode. Environment, chats, project selection, URI, destination, stop server and restore confirmations | backUpEnvironment, backUpChats, restoreChats, manageProjects |
 | DATA_PROTECTION | H | DataProtectionSubScreen and independent Manage Space activity. Device admin, protection and reset guards | accidentalUninstallProtection, appInfoClearDataShield |
 | PROJECT_CHECKPOINTS | H | ProjectCheckpointsScreen, selected projects, limits and cleanup | checkpoints, deleteCheckpointsOlderThan, atMostPerChat, spacePerProject, skipFilesLargerThan |

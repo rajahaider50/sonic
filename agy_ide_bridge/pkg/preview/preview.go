@@ -17,7 +17,7 @@ const (
 )
 
 // FullSizeKey is added to an object whose strings were cut: the bytes of those strings before the cut.
-const FullSizeKey = "antigem_full_size"
+const FullSizeKey = "sonic_full_size"
 
 // Text is s's first Head and last Tail bytes (ended / started at a line break when one is near, never inside a UTF-8
 // sequence) with a note of how much is left out between them; s itself when it is not longer than Min.

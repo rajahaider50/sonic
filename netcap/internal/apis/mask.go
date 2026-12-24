@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"antigem/netcap/internal/redact"
+	"sonic/netcap/internal/redact"
 )
 
 // What agents see of the files when the user has not allowed secrets (network_mcp's api_* tools): auth credentials,

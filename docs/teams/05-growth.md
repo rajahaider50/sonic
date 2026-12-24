@@ -74,7 +74,7 @@ together 7× · last 3 Dec · your reviews of them: 5 pass, 1 issues". Cheap, tr
 
 ## Members' own memory vs the app's Agent Memory
 
-The app's Agent Memory (`~/.antigem/memory`, sent on a normal chat's first message) is **not** sent to team sessions:
+The app's Agent Memory (`~/.sonic/memory`, sent on a normal chat's first message) is **not** sent to team sessions:
 members have their own memory, and sending both would double the context. Settings → Teams → **Import from Agent
 Memory** copies the user's global memories into `YOU.md` once (each line says where it came from, removable).
 
@@ -86,7 +86,7 @@ breaks** (two members who worked together chat 2–4 lines about how it went), a
 things" line, and forgetting by reflection (notes unused for 60 days folded or removed).
 
 **Dropped from the phone plan on 2026-12-05** because of the phone's limits:
-- Android stops background apps at night (Doze, makers' app killers): a nightly run only happens while AntiGem's
+- Android stops background apps at night (Doze, makers' app killers): a nightly run only happens while Sonic's
   foreground service survives, otherwise it slips to the next time the app opens.
 - Each run is an extra agent turn per member per day (tokens, battery) for work the user never sees; coffee breaks
   spend tokens on flavour.

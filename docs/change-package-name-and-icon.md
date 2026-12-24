@@ -1,4 +1,4 @@
-# Customize the AntiGem package ID, app name and icon
+# Customize the Sonic package ID, app name and icon
 
 You can change the package ID and launcher name with build flags. Leave the source files in place.
 After [setting up the build tools](../README.md#building-from-source), run **one** of these commands from the repository root.
@@ -28,7 +28,7 @@ Gradle checks the ID before building. The same rules apply to debug and release 
 
 For example, `io.mycoder` and `dev.agentx` both fit. `my.app` is too short and `com.example.myapp` is too long.
 
-Termux binaries contain paths such as `/data/data/com.termux/files/usr`. AntiGem replaces the package ID
+Termux binaries contain paths such as `/data/data/com.termux/files/usr`. Sonic replaces the package ID
 byte for byte when setting up Linux. Matching the length of `com.termux` lets it rewrite paths without moving
 the rest of the binary.
 
@@ -42,18 +42,18 @@ build commands.
 
 | Build | Package ID | Launcher name |
 |---|---|---|
-| Debug, arm64 | `ai.antidev` | AntiGem Dev |
-| Debug, x86_64 | `ai.antigem` | AntiGem Dev |
-| Stable release | `ai.antigem` | AntiGem |
-| Beta release | `ai.antigem` | AntiGem Beta |
+| Debug, arm64 | `ai.antidev` | Sonic Dev |
+| Debug, x86_64 | `ai.sonic` | Sonic Dev |
+| Stable release | `ai.sonic` | Sonic |
+| Beta release | `ai.sonic` | Sonic Beta |
 | Alpha release | `ai.antialp` | Alpha |
 
 The highest `version_code` in [version.json](../version.json) selects the release channel. Changing the ID
 or label leaves the channel unchanged. An Alpha release with a custom name still shows the tester notice
 on first launch and checks only for Alpha updates. Debug builds skip update checks.
 
-[ReleaseConfig.kt](../buildSrc/src/main/kotlin/ai/antigem/build/ReleaseConfig.kt) supplies the same ID to the
-app and its bundled `am.apk`. Keep the Kotlin namespace `ai.antigem`, manifest class names and source folders
+[ReleaseConfig.kt](../buildSrc/src/main/kotlin/ai/sonic/build/ReleaseConfig.kt) supplies the same ID to the
+app and its bundled `am.apk`. Keep the Kotlin namespace `ai.sonic`, manifest class names and source folders
 as they are. Keep the original package in `TermuxRelocation.kt` so restores can recognize stable backup paths.
 
 ### Release builds and GitHub Actions
@@ -75,7 +75,7 @@ ALPHA_APP_NAME: "My Coder"
 ```
 
 The workflow passes them to all three Alpha APK builds. Stable and beta use the defaults above.
-APK filenames keep the `AntiGem-v<version>` prefix so the updater can locate each variant.
+APK filenames keep the `Sonic-v<version>` prefix so the updater can locate each variant.
 
 ## 3. Change the app name
 
@@ -115,9 +115,9 @@ Optional, for a complete rebrand:
 
 | File | What it is |
 |---|---|
-| `app/src/main/res/drawable-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_notif_antigem.png` | the small notification icon (white-on-transparent PNGs; avoid XML vectors/adaptive icons so OEM SystemUIs like Infinix XOS don't reject them) |
+| `app/src/main/res/drawable-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_notif_sonic.png` | the small notification icon (white-on-transparent PNGs; avoid XML vectors/adaptive icons so OEM SystemUIs like Infinix XOS don't reject them) |
 | `app/src/main/res/drawable/splash_prism_animated.xml` | the animated logo of the start screen |
-| `app/src/main/res/drawable/splash_wordmark.xml` | the "AntiGem" wordmark under it (Android 12+) |
+| `app/src/main/res/drawable/splash_wordmark.xml` | the "Sonic" wordmark under it (Android 12+) |
 | `app/src/main/res/drawable/splash_background.xml`, `res/values/splash_colors.xml` | the start screen's background |
 | `app/src/main/res/drawable/ic_termux_foreground.xml`, `ic_termux_background.xml` | the icon of the "Termux" classic terminal entry |
 
@@ -137,38 +137,38 @@ or its passwords. Debug builds use Android Studio's debug key and need nothing.
 
 ---
 
-## 6. Running next to the real AntiGem on one phone
+## 6. Running next to the real Sonic on one phone
 
-The build selects local ports automatically. A custom release can run alongside stable AntiGem and AntiGem Dev.
+The build selects local ports automatically. A custom release can run alongside stable Sonic and Sonic Dev.
 
 | Build | Bridge | Hub | Browser MCP |
 |---|---:|---:|---:|
-| Release with `ai.antigem` | 1236 | 1237 | 8767 |
+| Release with `ai.sonic` | 1236 | 1237 | 8767 |
 | Any debug build | 1238 | 1239 | 8768 |
 | Alpha or any other release ID | 1240 | 1241 | 8769 |
 
 Two apps in the same row can compete for the same ports. For example, a custom debug app shares ports
-with AntiGem Dev, and a custom release shares ports with Alpha. Stop one before running the other.
-On rooted phones, the Ubuntu chroot also uses the shared base directory `/data/local/antigem`.
+with Sonic Dev, and a custom release shares ports with Alpha. Stop one before running the other.
+On rooted phones, the Ubuntu chroot also uses the shared base directory `/data/local/sonic`.
 
-## 7. Other things that still point at AntiGem
+## 7. Other things that still point at Sonic
 
 Before distributing your own build, review these separately.
 
-- **Updates.** [AppUpdateManager.kt](../app/src/main/java/ai/antigem/data/updater/AppUpdateManager.kt) still
-  reads AntiGem’s version feed and downloads its APKs. For your own updates, point both the feed and APK URLs
+- **Updates.** [AppUpdateManager.kt](../app/src/main/java/ai/sonic/data/updater/AppUpdateManager.kt) still
+  reads Sonic’s version feed and downloads its APKs. For your own updates, point both the feed and APK URLs
   at releases signed with your key and built with your ID.
-- **Links.** The Alpha notice, About page and crash reporter still link to AntiGem’s releases and issue tracker.
+- **Links.** The Alpha notice, About page and crash reporter still link to Sonic’s releases and issue tracker.
 - **Companion apps.** The flags apply to the main app. Termux:X11 and Termux:API are separate projects.
 
 ## 8. After installing the app
 
-Open the new app and set up Linux in its own data directory. AntiGem adapts the Termux bootstrap, paths in
-stable AntiGem backups and the bundled backup, restore and Git helper scripts to the installed ID.
+Open the new app and set up Linux in its own data directory. Sonic adapts the Termux bootstrap, paths in
+stable Sonic backups and the bundled backup, restore and Git helper scripts to the installed ID.
 
 Some `termux-tools` scripts in a restored environment may still refer to the original app. Reinstalling
 `termux-tools` can refresh those scripts. Commands that explicitly target a class such as
-`io.mycoder.app.TermuxService` can still fail because the Android classes remain under `ai.antigem.app`.
+`io.mycoder.app.TermuxService` can still fail because the Android classes remain under `ai.sonic.app`.
 
 ## 9. Check that it works
 
@@ -188,4 +188,4 @@ The expected path is `/data/data/io.mycoder/files/usr`. Substitute your own pack
 | The name changes but there is no second app | Set a distinct `--app-id` as well as `--app-name`. |
 | A later build uses the default ID or name | Pass the flags again on each build. |
 | Android reports an incompatible update or shared user | Use the signing key of the installed app, or choose a new ID for a separate installation. |
-| The bridge fails while another build is running | Compare the [port assignments](#6-running-next-to-the-real-antigem-on-one-phone). |
+| The bridge fails while another build is running | Compare the [port assignments](#6-running-next-to-the-real-sonic-on-one-phone). |

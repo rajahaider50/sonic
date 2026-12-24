@@ -1,4 +1,4 @@
-// The Network Interceptor test app: its own small build (not part of the AntiGem app).
+// The Network Interceptor test app: its own small build (not part of the Sonic app).
 pluginManagement {
     repositories {
         google()

@@ -1,6 +1,6 @@
 # 03 — AI Agents & Models
 
-AntiGem is unique because it is not tied to a single AI engine. It provides integrated access to three distinct coding agent systems: **Antigravity**, **Claude Code**, and **OpenCode**, along with live model selection, reasoning budget controls, and security approval levels.
+Sonic is unique because it is not tied to a single AI engine. It provides integrated access to three distinct coding agent systems: **Antigravity**, **Claude Code**, and **OpenCode**, along with live model selection, reasoning budget controls, and security approval levels.
 
 ---
 
@@ -41,7 +41,7 @@ When starting a conversation or looking at the top bar, you will see the **Agent
 
 ## 🎛️ 3. How Models, Thinking, and Reasoning Effort Work
 
-Model lists are **never hardcoded** in AntiGem. They are fetched dynamically in real time from the active agent backend. Each agent handles thinking and reasoning effort in its own way:
+Model lists are **never hardcoded** in Sonic. They are fetched dynamically in real time from the active agent backend. Each agent handles thinking and reasoning effort in its own way:
 
 ### A. Antigravity Models & Thinking Effort
 1. Tap the model selector pill in the top bar of the Chat screen.
@@ -77,8 +77,8 @@ Above the keyboard in any Claude chat, a horizontal controls strip provides imme
 On a phone using the built-in Android bridge, open **Settings → Agents → Antigravity → Custom provider**. The Google account option is selected by default and works with free and paid plans.
 
 1. In [Google AI Studio](https://aistudio.google.com/apikey), choose **Create API key**, select the project you want to bill and copy the key.
-2. Paste it into **API key** and tap **Save key**. AntiGem encrypts the key on this phone. Saving it leaves the account option selected.
-3. When Antigravity finishes its replies, choose **Gemini API key** and confirm **Restart Antigravity**. This changes all local Antigravity chats together. AntiGem remembers the choice after you close the app.
+2. Paste it into **API key** and tap **Save key**. Sonic encrypts the key on this phone. Saving it leaves the account option selected.
+3. When Antigravity finishes its replies, choose **Gemini API key** and confirm **Restart Antigravity**. This changes all local Antigravity chats together. Sonic remembers the choice after you close the app.
 4. Pick a model in chat. The list comes from the running Antigravity CLI. A listed model can still reject a request if your project lacks access or quota.
 
 [Gemini API billing](https://aistudio.google.com/docs/billing) applies to the key’s project. Check credit eligibility and spend limits there. Key mode supports local Gemini chats only. A rejected key or exhausted quota does not trigger a switch to your plan.
@@ -95,10 +95,10 @@ Connect any external endpoint speaking the Anthropic Messages API (e.g. OpenRout
    - **Base URL**: The API root (e.g. `https://openrouter.ai/api`).
    - **API key**: Your secret key.
    - **Auth Mode**: Choose between **Bearer token** (`Authorization: Bearer <key>`) or **x-api-key header**.
-   - Tap **Apply & fetch** to test connectivity. AntiGem will ping the endpoint and display **Connected · N ms** (or **Connection failed** with the HTTP error code).
+   - Tap **Apply & fetch** to test connectivity. Sonic will ping the endpoint and display **Connected · N ms** (or **Connection failed** with the HTTP error code).
 4. Tap **Choose from the provider's models** or tap **Add model** to specify model IDs.
 5. In **Advanced**, optionally configure **Context window (tokens)** and a **Background model (optional)** for generating chat titles and summaries.
-6. **Switching Providers in Active Chats (`ClaudeProviderSwitchDialog`)**: If you switch an active conversation between Claude's official account and a custom provider, AntiGem warns you with *"⚠️ Switch provider in this chat?"*. Because switching restarts Claude Code and resends the entire conversation without cache (incurring extra costs), AntiGem gives you the choice to **Start a new chat with it**, **Cancel**, or wait 3 seconds and choose **Switch anyway**.
+6. **Switching Providers in Active Chats (`ClaudeProviderSwitchDialog`)**: If you switch an active conversation between Claude's official account and a custom provider, Sonic warns you with *"⚠️ Switch provider in this chat?"*. Because switching restarts Claude Code and resends the entire conversation without cache (incurring extra costs), Sonic gives you the choice to **Start a new chat with it**, **Cancel**, or wait 3 seconds and choose **Switch anyway**.
 
 ### 2. OpenCode Custom Providers (`Settings → OpenCode → Custom providers`)
 Connect OpenAI-compatible endpoints or local servers (such as Ollama):
@@ -122,7 +122,7 @@ Each agent authenticates separately:
 
 ## 🛡️ 6. Permission Modes & Approvals
 
-AI agents need to run terminal commands, create files, and inspect code. To protect your phone, AntiGem provides comprehensive security policies and interactive approval cards:
+AI agents need to run terminal commands, create files, and inspect code. To protect your phone, Sonic provides comprehensive security policies and interactive approval cards:
 
 ### Global Security & Policies (Settings → Commands & Permissions)
 *Subtitle: "Controls terminal command execution and file access outside working directory."*

@@ -4,7 +4,7 @@
 
 | Process | Language | Job |
 |---|---|---|
-| App (`ai.antigem`) | Kotlin | VPN service, starts and stops the engine, certificate install (root), tells the engine which app owns a connection, local server route `/network` for MCP, Network settings and screen |
+| App (`ai.sonic`) | Kotlin | VPN service, starts and stops the engine, certificate install (root), tells the engine which app owns a connection, local server route `/network` for MCP, Network settings and screen |
 | `netcap` engine | Go | everything else: TCP/IP stack, TLS, protocols, rules, scripts, storage, MCP, API |
 | Agents (Claude Code, Codex, OpenCode, AGY) | — | call `network_mcp` through the app's local server |
 
@@ -87,7 +87,7 @@ netcap/
 ## Data folder
 
 ```
-$HOME/.antigem/netcap/
+$HOME/.sonic/netcap/
   config.json             global settings: limits, default ignore list, AI options
   ca/ca.crt               public certificate (export, install)
   ca/ca.key.enc           private key, encrypted with an Android Keystore key (only the app can open it)
@@ -103,7 +103,7 @@ $HOME/.antigem/netcap/
     out/                  script outputs, reports, exports
 ```
 
-On a PC (VS Code, desktop) the same layout lives under `~/.antigem/netcap/`; there the CA key is protected by the
+On a PC (VS Code, desktop) the same layout lives under `~/.sonic/netcap/`; there the CA key is protected by the
 OS keychain instead of the Android Keystore.
 
 ## Reuse beyond Android

@@ -13,7 +13,7 @@ import (
 
 	"golang.org/x/net/dns/dnsmessage"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 // Names maps IP addresses to the last name they were an answer for.

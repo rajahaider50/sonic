@@ -2,7 +2,7 @@
 
 ## Implemented backend
 
-[CodexTranscript](../../app/src/main/java/ai/antigem/data/agent/codex/CodexTranscript.kt) indexes active command items by turn and item ID, preserving the first observed start time across history merges. Only in-progress items with an in-progress parent qualify. Pending approvals are hidden. An idle notification clears foreground state. Separately, `CodexProcesses` tracks live unified exec starts with process IDs. On turn completion it displays remaining entries as background until item completion. Server exit or a gap beyond replay coverage clears this inventory.
+[CodexTranscript](../../app/src/main/java/ai/sonic/data/agent/codex/CodexTranscript.kt) indexes active command items by turn and item ID, preserving the first observed start time across history merges. Only in-progress items with an in-progress parent qualify. Pending approvals are hidden. An idle notification clears foreground state. Separately, `CodexProcesses` tracks live unified exec starts with process IDs. On turn completion it displays remaining entries as background until item completion. Server exit or a gap beyond replay coverage clears this inventory.
 
 The backend rechecks the selected thread, original turn and live item before sending `turn/interrupt` with that exact turn ID. It never resolves an old command to the newest turn. Detached commands are read-only. A live item that the server has not saved cannot always be recovered after a lost event stream.
 
@@ -17,7 +17,7 @@ The following evidence describes the code before command tracking was added. Fil
   - `GET /api/codex/ws?since=N` streaming `bridge_state` and sequence-numbered `bridge_line` events (ring buffer: 20,000 events / 48 MiB, `manager.go:39-40`).
   - `GET /api/codex/requests` & `POST /api/codex/requests/{key}/reply` (approval/question requests).
   - `GET /api/codex/status`, `POST /api/codex/start`, `POST /api/codex/restart`, `GET /api/codex/turns-meta?thread=ID`.
-- **Android client:** `app/src/main/java/ai/antigem/data/agent/codex/CodexBridgeClient.kt` and `CodexChatBackend.kt`.
+- **Android client:** `app/src/main/java/ai/sonic/data/agent/codex/CodexBridgeClient.kt` and `CodexChatBackend.kt`.
 - **Experimental API enabled:** `capabilities.experimentalApi = true` (`manager.go:474`).
 
 ## 2. Foreground Command Detection
@@ -35,7 +35,7 @@ The following evidence describes the code before command tracking was added. Fil
 - **Shadow transcripts:** Inactive/non-selected threads keep a `CodexTranscript` in `shadows` while active (`CodexChatBackend.kt:2298-2305`).
 
 ## 3. Background Command Detection
-- **None implemented in AntiGem.** Zero occurrences of `command/exec`, `write_stdin`, `unified_exec`, `terminalInteraction`, `processId`, or `pty` exist in `app/src/main/java/ai/antigem/data/agent/codex/` or `agy_ide_bridge/pkg/codex/`.
+- **None implemented in Sonic.** Zero occurrences of `command/exec`, `write_stdin`, `unified_exec`, `terminalInteraction`, `processId`, or `pty` exist in `app/src/main/java/ai/sonic/data/agent/codex/` or `agy_ide_bridge/pkg/codex/`.
 - `thread/shellCommand` appears only in `needsSubscription` (`manager.go:75`), meaning the bridge would auto-subscribe if called, but nothing calls it.
 - **No process-listing endpoint** exists on the bridge (the idle `reaper` at `manager.go:845-895` only checks `thread.status.type == "active"` via `thread/read`).
 
@@ -56,4 +56,4 @@ The following evidence describes the code before command tracking was added. Fil
 
 ### Gaps
 - **No per-command / background process kill** exists in `CodexBridgeClient`, `CodexChatBackend`, or `agy_ide_bridge/pkg/codex`.
-- Note: Because `codex app-server` is an external binary not vendored in this repo, any Codex-native RPCs beyond what AntiGem calls (e.g. `command/exec/terminate`, `write_stdin`) are unverified until checked against the installed binary's schema.
+- Note: Because `codex app-server` is an external binary not vendored in this repo, any Codex-native RPCs beyond what Sonic calls (e.g. `command/exec/terminate`, `write_stdin`) are unverified until checked against the installed binary's schema.

@@ -47,7 +47,7 @@ func NewCA() (*CA, error) {
 	now := time.Now()
 	tmpl := &x509.Certificate{
 		SerialNumber:          serial,
-		Subject:               pkix.Name{CommonName: "AntiGem Network Interceptor " + short, Organization: []string{"AntiGem"}},
+		Subject:               pkix.Name{CommonName: "Sonic Network Interceptor " + short, Organization: []string{"Sonic"}},
 		NotBefore:             now.Add(-48 * time.Hour),
 		NotAfter:              now.AddDate(10, 0, 0),
 		IsCA:                  true,

@@ -15,7 +15,7 @@ import (
 
 	"github.com/itchyny/gojq"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 // Bodies gives a flow's decoded body text for body:/json: terms (nil when not available).

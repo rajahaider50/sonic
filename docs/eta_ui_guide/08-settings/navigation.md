@@ -6,13 +6,13 @@
 
 ## Why this belongs in the redesign
 
-The supplied reports concern AntiGem 2.0.9-beta.7 (168), standalone `a8045999`, vivo V2352GA, Android 16. They describe top-level history, Settings return paths, hidden handlers and nested UI. The offscreen report appears twice. The cases below consolidate the supplied examples and include the referenced Settings stack issue. These are reported behaviors and source findings. Reproduction on the current version remains pending.
+The supplied reports concern Sonic 2.0.9-beta.7 (168), standalone `a8045999`, vivo V2352GA, Android 16. They describe top-level history, Settings return paths, hidden handlers and nested UI. The offscreen report appears twice. The cases below consolidate the supplied examples and include the referenced Settings stack issue. These are reported behaviors and source findings. Reproduction on the current version remains pending.
 
 | Current source | Risk to address |
 | --- | --- |
-| [MainActivity.kt](../../../app/src/main/java/ai/antigem/MainActivity.kt) | One `previousViewMode` loses multi-hop history. Browser has a special exclusion. The Chat root fallback can background a chat opened by Teams. |
-| [FloatingChatActivity.kt](../../../app/src/main/java/ai/antigem/ui/bubble/FloatingChatActivity.kt) | Some Back paths force Chat. Terminal Settings selects Chat before the request. The floating window needs its own history. |
-| [ChatScreen.kt](../../../app/src/main/java/ai/antigem/ui/chat/ChatScreen.kt), [SettingsDialog.kt](../../../app/src/main/java/ai/antigem/ui/settings/SettingsDialog.kt) | Settings is hosted by Chat. Opening Teams or the Ubuntu terminal dismisses Settings. Launch Terminal Now can leave Settings mounted. `LocalSettingsPresented` covers presentation and preparation, but it does not describe the foreground app visit. Static parents also lose the path taken through cross-links. |
+| [MainActivity.kt](../../../app/src/main/java/ai/sonic/MainActivity.kt) | One `previousViewMode` loses multi-hop history. Browser has a special exclusion. The Chat root fallback can background a chat opened by Teams. |
+| [FloatingChatActivity.kt](../../../app/src/main/java/ai/sonic/ui/bubble/FloatingChatActivity.kt) | Some Back paths force Chat. Terminal Settings selects Chat before the request. The floating window needs its own history. |
+| [ChatScreen.kt](../../../app/src/main/java/ai/sonic/ui/chat/ChatScreen.kt), [SettingsDialog.kt](../../../app/src/main/java/ai/sonic/ui/settings/SettingsDialog.kt) | Settings is hosted by Chat. Opening Teams or the Ubuntu terminal dismisses Settings. Launch Terminal Now can leave Settings mounted. `LocalSettingsPresented` covers presentation and preparation, but it does not describe the foreground app visit. Static parents also lose the path taken through cross-links. |
 | `ui/components/A11y.kt`, `ui/ide/IdeScreen.kt`, `ui/netcap/ApiRequest.kt` and `ApiScreens.kt` | Moving a pane offscreen or hiding its semantics does not unregister its Back handlers. Nested editors, drawers and dialogs can independently own callbacks. |
 | `ui/teams/TeamsScreen.kt` and `TeamPage.kt` | External and internal requests share paths. Task links can append to stale routes, direct edit has its own return flag and Needs is observed inside Home. |
 

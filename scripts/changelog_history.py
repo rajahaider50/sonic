@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes CHANGELOG.md: every change of every AntiGem version, including betas and alphas, newest first.
+"""Writes CHANGELOG.md: every change of every Sonic version, including betas and alphas, newest first.
 
 version.json only holds the current release for each channel, so the history comes from git: every commit of
 version.json, with the same rules as the app's "What's new" page (app/build.gradle.kts, GenerateChangelogTask): the
@@ -74,14 +74,14 @@ def main(argv):
             entries.setdefault(code, (*version, channel))
 
     lines = [
-        "# AntiGem changelog",
+        "# Sonic changelog",
         "",
-        "Every change in every AntiGem release, newest first. Prereleases are marked *alpha* or *beta*.",
+        "Every change in every Sonic release, newest first. Prereleases are marked *alpha* or *beta*.",
         "This file is made from the history of `version.json` by `scripts/changelog_history.py` after each release: don't",
         "edit it by hand.",
         "",
-        "For what the app can do today, see the [README](README.md) and the [docs](https://antigem.github.io/docs/). The whole",
-        "documentation as one text file, for AI tools: [llms-full.txt](https://antigem.github.io/llms-full.txt).",
+        "For what the app can do today, see the [README](README.md) and the [docs](https://rajahaider50.github.io/sonic/docs/). The whole",
+        "documentation as one text file, for AI tools: [llms-full.txt](https://rajahaider50.github.io/sonic/llms-full.txt).",
         "",
     ]
     for code in sorted(entries, reverse=True):

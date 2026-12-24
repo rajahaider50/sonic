@@ -40,7 +40,7 @@ helper), `koffi`, `node-pty`, `protobufjs`.
 | start (`initialize` answered) | 11–16 s |
 | memory, idle, one chat loaded | ~300 MB RSS |
 | `dsh --version` | 0.7 s |
-| reading a saved chat (zstd log → JSON lines, old `antigem-read.cjs`) | 0.4 s for a small chat |
+| reading a saved chat (zstd log → JSON lines, old `sonic-read.cjs`) | 0.4 s for a small chat |
 | input tokens per request | ~10k (tool schemas 7.4k, system 1.2k); DeepSeek served ~95 % from cache after the first step |
 
 ## Protocol facts (SDK JSON-RPC over stdin/stdout, one message per line)

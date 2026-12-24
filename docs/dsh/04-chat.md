@@ -1,6 +1,6 @@
 # 04 · Chat: dsh events → today's chat
 
-App side lives in `app/src/main/java/ai/antigem/data/agent/dsh/` (`DshBridgeClient`, `DshChatBackend`,
+App side lives in `app/src/main/java/ai/sonic/data/agent/dsh/` (`DshBridgeClient`, `DshChatBackend`,
 `DshTranscript`, `DshPreferences`) and `ui/dsh/` (controls strip, model sheet, settings pages). **Template: Codex**
 (`data/agent/codex/`, `ui/codex/`), the closest agent today (JSON-RPC through the bridge, shadows for chats running off
 screen, paged history, approvals/questions). The old branch's `DshTranscript.kt` (`git show f5e59dea:…/dsh/DshTranscript.kt`)
@@ -115,7 +115,7 @@ Android runs "full access", so `approval/request` is rare (dsh asks only for act
 **Built 2026-12-04 — approval modes:** the companion plugin's `tools/pre-execute` listener returns `{kind:"ask"}` for
 tools the chat's mode does not let run (Ask first: everything but reads/searches/todos/questions/plan; Auto-accept
 edits: also write/edit/apply_patch/str_replace_editor run; Full access: nothing asks), and dsh's approval service sends
-`approval/request` to the bridge. Modes and "always allow" lists live in the bridge's `antigem/approvals.json`.
+`approval/request` to the bridge. Modes and "always allow" lists live in the bridge's `sonic/approvals.json`.
 Subagents: dsh pins their approval policy to "never", so the plugin denies their gated calls with a reason that sends
 the step back to the main agent.
 

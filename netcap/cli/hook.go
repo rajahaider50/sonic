@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"antigem/netcap/internal/hookclient"
+	"sonic/netcap/internal/hookclient"
 )
 
 // hook runs a command as an external hook of the running engine.

@@ -6,7 +6,7 @@
 |---|---|---|
 | `~/.local/share/dsh/versions/<version>/` | `pnpm add @deepseek-ai/dsh@<version>` folder (`node_modules/…/dsh/lib/bin.js`, a link into `node_modules/.pnpm`) | bridge installer |
 | `~/.local/share/dsh/current` → `versions/<version>` | the version in use; switched only after a complete install | bridge installer |
-| `~/.local/share/dsh/antigem/` | files the bridge writes on every start: preload, companion plugin, profile patch, log reader, control socket `ctl.sock` | bridge |
+| `~/.local/share/dsh/sonic/` | files the bridge writes on every start: preload, companion plugin, profile patch, log reader, control socket `ctl.sock` | bridge |
 | `~/.local/share/dsh/config.json` (0600) | provider, model, effort, max tokens, API keys, custom providers, MCP servers | bridge (from the app) |
 | `~/.local/share/dsh/meta.json` | chat titles and archive flags set in the app | bridge |
 | `~/.dsh/` (`$DSH_HOME`) | dsh's own data: sessions, attachments, storages, skills | dsh |
@@ -47,7 +47,7 @@ Remove: stop dsh, delete `~/.local/share/dsh` except `config.json`/`meta.json` (
 
 - The bridge has one constant `pinnedDshVersion` (and the matching sharp version). "Update" installs exactly that.
 - A newer dsh is adopted by: install it in the study folder on the phone, run the phone checklist (06-phases.md),
-  update the constant and 01-study.md. The app may show "dsh X is available, AntiGem supports Y".
+  update the constant and 01-study.md. The app may show "dsh X is available, Sonic supports Y".
 - The fixes check what they replace (exported names, file paths). If a check fails the install stops with "this dsh
   version is not supported yet" instead of installing something broken.
 
@@ -57,7 +57,7 @@ Remove: stop dsh, delete `~/.local/share/dsh` except `config.json`/`meta.json` (
 |---|---|---|
 | Node internals | start with `node --expose-internals`; overwrite `node_modules/node-addon-require-builtin/lib/index.js` with a JS version (`requireBuiltin(id)` = `createRequire(__filename)(id)`, `isAllowedInternalId`, `getBindingInfo`) | the original exports these 3 names |
 | File lock | overwrite `node_modules/@deepseek-ai/node-addon-system/lib/flock.js` with a no-op `export async function tryLockExclusive(fd)` | the original exports `tryLockExclusive` |
-| Hard links, folder sync | preload `antigem/preload.cjs` passed with `--require`: `fs.link*` → `copyFile(COPYFILE_EXCL)` on EACCES/EPERM; read-only open of an unreadable directory → no-op handle; then `syncBuiltinESMExports()` | none needed (wraps Node itself, works for any dsh version) |
+| Hard links, folder sync | preload `sonic/preload.cjs` passed with `--require`: `fs.link*` → `copyFile(COPYFILE_EXCL)` on EACCES/EPERM; read-only open of an unreadable directory → no-op handle; then `syncBuiltinESMExports()` | none needed (wraps Node itself, works for any dsh version) |
 | ripgrep | create `node_modules/@vscode/ripgrep-<platform>-<arch>/package.json` + `bin/rg` → `$PREFIX/bin/rg` (`process.platform` is `android` on Termux) | `@vscode/ripgrep` resolves `rgPath` |
 | Images | `@img/sharp-wasm32` installed next to dsh | `require("sharp")` makes a 4×4 PNG |
 
@@ -70,12 +70,12 @@ one); watch stderr for "not supported on android" after each version change.
 ## Starting dsh
 
 ```
-node --expose-internals --require ~/.local/share/dsh/antigem/preload.cjs \
+node --expose-internals --require ~/.local/share/dsh/sonic/preload.cjs \
      ~/.local/share/dsh/current/node_modules/@deepseek-ai/dsh/lib/bin.js \
-     --profile sdk --patch ~/.local/share/dsh/antigem/antigem.patch.yml
+     --profile sdk --patch ~/.local/share/dsh/rajahaider50/sonic.patch.yml
 ```
 
-Env: `ANTIGEM_DSH_CONTROL=<ctl.sock>`, provider keys (`DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY`, custom ones),
+Env: `SONIC_DSH_CONTROL=<ctl.sock>`, provider keys (`DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY`, custom ones),
 `DSH_HOME` only if the user moved it, `TMPDIR=$PREFIX/tmp`. Working directory: the workspace (or home). Start took
 11–16 s on the phone with the npm install, about half with pnpm; `initialize` waits for the plugin tree (browser
 access adds ~1.4 s, each MCP server ~0.15 s).
@@ -88,7 +88,7 @@ Inside the chroot dsh is a normal Linux glibc install: the official prebuilds ex
 - Node ≥ 24.22.3 inside Ubuntu (24.04's apt Node is too old): the official tarball from nodejs.org with its
   SHASUMS256 check (the old branch's `ensureNode` code can be reused) or NodeSource.
 - npm install scripts allowed for `@vscode/ripgrep` (or the fake-package trick with Ubuntu's `rg`).
-- Test whether `link()` works on `/data/local/antigem` as the app uid inside the chroot; keep the preload either way.
+- Test whether `link()` works on `/data/local/sonic` as the app uid inside the chroot; keep the preload either way.
 - Agents never run under proot (only the real chroot).
 
 ## x86_64 build (later)
@@ -99,6 +99,6 @@ shim. Test on the emulator when x86_64 is in scope.
 
 ## Generated files (rewritten on every start)
 
-- `preload.cjs` (fixes 3/4), `antigem-dsh-control.mjs` (companion plugin v2, 03-bridge.md), `antigem-read.cjs`
+- `preload.cjs` (fixes 3/4), `sonic-dsh-control.mjs` (companion plugin v2, 03-bridge.md), `sonic-read.cjs`
   (session log reader, from the old branch: zstd JSON lines without system prompts, tool schemas and raw streams;
-  works on Termux Node, `zlib.createZstdDecompress`), `antigem.patch.yml` (profile patch, 03-bridge.md).
+  works on Termux Node, `zlib.createZstdDecompress`), `sonic.patch.yml` (profile patch, 03-bridge.md).

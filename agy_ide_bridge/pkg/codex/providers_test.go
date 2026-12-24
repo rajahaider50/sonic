@@ -143,18 +143,18 @@ func TestEffortsAndCatalogEntry(t *testing.T) {
 
 func TestOfficialClientHeaders(t *testing.T) {
 	m := testManager(t)
-	m.initInfo = json.RawMessage(`{"userAgent":"antigem/0.173.0 (Android 14; aarch64) xterm-256color (antigem; 1.0.0)"}`)
+	m.initInfo = json.RawMessage(`{"userAgent":"sonic/0.173.0 (Android 14; aarch64) xterm-256color (sonic; 1.0.0)"}`)
 	ua := m.officialUserAgent()
 	if ua != "codex_cli_rs/0.173.0 (Android 14; aarch64) xterm-256color" {
 		t.Fatalf("user agent %q", ua)
 	}
-	p := Provider{Name: "Relay", Headers: map[string]string{"X-Title": "AntiGem"}}
+	p := Provider{Name: "Relay", Headers: map[string]string{"X-Title": "Sonic"}}
 	if h := providerHeaders(p, ua); len(h) != 1 {
 		t.Fatalf("switch off adds headers: %v", h)
 	}
 	p.OfficialClient = true
 	h := providerDef(p, 0, ua)["http_headers"].(map[string]string)
-	if h["originator"] != "codex_cli_rs" || h["User-Agent"] != ua || h["X-Title"] != "AntiGem" {
+	if h["originator"] != "codex_cli_rs" || h["User-Agent"] != ua || h["X-Title"] != "Sonic" {
 		t.Fatalf("headers %v", h)
 	}
 	p.Headers = map[string]string{"user-agent": "codex_vscode/0.173.0"}

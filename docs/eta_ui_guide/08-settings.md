@@ -10,7 +10,7 @@ Someone changing chat text should see it change in a sample message. Someone set
 
 - Apply the [Settings design rules](08-settings/design.md) on every page. [8.alpha](08-settings/alpha.md) supersedes earlier Appearance and Chat layouts. Keep the same title-only navigation, unboxed icons and grouped card colors at every depth.
 - Refactor each feature as it moves. Follow the [8.0A ownership and cleanup rules](08-settings/architecture.md#completion-rule-for-every-slice) in every subphase. Reduce `SettingsDialog.kt` to a thin compatibility entry point or retire it.
-- **All user-facing Settings text must use AntiGem’s i18n system.** Whenever you encounter hardcoded text during Phase 8, migrate it in the same change, including text left behind by earlier work. Follow the [localization rules](08-settings/architecture.md#settings-localization) for every page and shared component.
+- **All user-facing Settings text must use Sonic’s i18n system.** Whenever you encounter hardcoded text during Phase 8, migrate it in the same change, including text left behind by earlier work. Follow the [localization rules](08-settings/architecture.md#settings-localization) for every page and shared component.
 - Follow the [8.0B navigation contract](08-settings/navigation.md) in both windows. Back follows the actual caller through Settings and standalone pages. Only the active branch handles it. This supersedes forced Chat returns and static-parent Back on cross-links.
 - Follow Eta’s phone Settings header. Glass back chevron at the start, **Search** at the end, large title below. Scroll to bring the title to the center between the controls. Content softens behind them when glass is available. Use one header per page, including deeply nested pages.
 - No permanent search field, entrance cascade, artificial delay or reveal on scroll. Present the visible choices immediately. Use Eta’s opaque page push with a slight displacement of the previous screen. This supersedes the Phase 6 Settings fade and the earlier concept’s row/group experiment **for Phase 8**. Ordinary chat and drawer behavior stays as agreed.
@@ -64,7 +64,7 @@ Theme opens Theme & colors directly. Appearance remains the first row in Persona
     │ ♧  Notifications & alerts ›│     │    ─────────────────────── │
 ```
 
-Symbols show placement only. Use Miuix symbols and the shared AntiGem icon adapters in production. A short page stays expanded on a phone. A wide layout uses a compact title and a constrained reading width. Search is available from both states.
+Symbols show placement only. Use Miuix symbols and the shared Sonic icon adapters in production. A short page stays expanded on a phone. A wide layout uses a compact title and a constrained reading width. Search is available from both states.
 
 ## Subphases and handoff
 

@@ -28,8 +28,8 @@ func TestPreviewTurns(t *testing.T) {
 	if items[0]["text"] != big {
 		t.Fatal("a reply must never be cut")
 	}
-	if s, _ := items[1]["aggregatedOutput"].(string); !strings.Contains(s, " more ⋯") || items[1]["antigem_full_size"] == nil || items[1]["command"] != "cat x" || items[1]["exitCode"] != float64(0) {
-		t.Fatalf("command item: %v", items[1]["antigem_full_size"])
+	if s, _ := items[1]["aggregatedOutput"].(string); !strings.Contains(s, " more ⋯") || items[1]["sonic_full_size"] == nil || items[1]["command"] != "cat x" || items[1]["exitCode"] != float64(0) {
+		t.Fatalf("command item: %v", items[1]["sonic_full_size"])
 	}
 	diff := items[2]["changes"].([]interface{})[0].(map[string]interface{})
 	if s, _ := diff["diff"].(string); !strings.Contains(s, " more ⋯") || diff["path"] != "/a" {

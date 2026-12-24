@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "ai.antigem.wireproto"
+    namespace = "ai.sonic.wireproto"
     compileSdk = 37
     compileSdkMinor = 2
     defaultConfig {

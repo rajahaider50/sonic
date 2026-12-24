@@ -85,8 +85,8 @@ func within(root, path string) bool {
 func protected(rel string) bool {
 	first, _, _ := strings.Cut(filepath.ToSlash(rel), "/")
 	switch strings.ToLower(first) {
-	case ".", ".ssh", ".gnupg", ".termux", ".config", ".antigem", ".antigem_bridge", ".aws", ".kube",
-		".netrc", ".git-credentials", ".bashrc", ".profile", ".zshrc", ".codex", ".claude", ".gemini", ".antigem-recycle",
+	case ".", ".ssh", ".gnupg", ".termux", ".config", ".sonic", ".sonic_bridge", ".aws", ".kube",
+		".netrc", ".git-credentials", ".bashrc", ".profile", ".zshrc", ".codex", ".claude", ".gemini", ".sonic-recycle",
 		"appdata", "library", "ntuser.dat":
 		return true
 	}
@@ -109,7 +109,7 @@ func (h *Host) writable(path string) bool {
 	return true
 }
 
-func (h *Host) private() string { return filepath.Join(h.Home, ".antigem_bridge", "storage") }
+func (h *Host) private() string { return filepath.Join(h.Home, ".sonic_bridge", "storage") }
 
 func (h *Host) allowed(path string) bool {
 	if !filepath.IsAbs(path) || within(h.private(), path) {
@@ -141,7 +141,7 @@ func (h *Host) allowed(path string) bool {
 		} else {
 			return false
 		}
-		if len(parts) > 0 && strings.EqualFold(parts[0], ".AntiGem-Recycle") {
+		if len(parts) > 0 && strings.EqualFold(parts[0], ".Sonic-Recycle") {
 			return false
 		}
 		return len(parts) < 2 || !strings.EqualFold(parts[0], "Android") || !(strings.EqualFold(parts[1], "data") || strings.EqualFold(parts[1], "obb"))

@@ -174,7 +174,7 @@ func (h *Handler) AgyCliInstallHandler(w http.ResponseWriter, r *http.Request) {
 	cmd := exec.Command("bash", "-lc", agyInstallCommand)
 	if hub.UsesAgyLinuxBuild() {
 		// Google's installer asks for android_amd64, which does not exist: install the Linux x64 build behind
-		// AntiGem's launcher at the agy path the app uses (`agy update` there downloads and checks it)
+		// Sonic's launcher at the agy path the app uses (`agy update` there downloads and checks it)
 		launcher := h.agyPath()
 		if err := hub.EnsureAgyLauncher(launcher); err != nil {
 			writeJSON(w, http.StatusOK, map[string]interface{}{"success": false, "error": err.Error()})
@@ -326,7 +326,7 @@ func (h *Handler) agyUninstallTargets() (info cliutil.UninstallInfo, binPaths []
 		rawData = []string{
 			filepath.Join(home, ".gemini"),
 			filepath.Join(home, ".config", "antigravity"),
-			filepath.Join(home, ".antigem_bridge", "agy_web.json"),
+			filepath.Join(home, ".sonic_bridge", "agy_web.json"),
 		}
 	}
 	dataPaths = cliutil.DedupExisting(rawData)

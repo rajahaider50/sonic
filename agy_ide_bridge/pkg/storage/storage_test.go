@@ -145,7 +145,7 @@ func TestStorageProtectedAndLinked(t *testing.T) {
 	if e := os.Symlink(outside, filepath.Join(home, "link")); e != nil {
 		t.Fatal(e)
 	}
-	for _, p := range []string{home, h.Projects, filepath.Join(home, ".ssh", "key"), filepath.Join(home, "link", "photo"), filepath.Join(outside, "photo"), filepath.Join(home, ".antigem_bridge", "storage")} {
+	for _, p := range []string{home, h.Projects, filepath.Join(home, ".ssh", "key"), filepath.Join(home, "link", "photo"), filepath.Join(outside, "photo"), filepath.Join(home, ".sonic_bridge", "storage")} {
 		if _, e := h.Inspect(p); e == nil {
 			t.Fatal(p)
 		}

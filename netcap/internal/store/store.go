@@ -16,7 +16,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 // Store is one session's database.

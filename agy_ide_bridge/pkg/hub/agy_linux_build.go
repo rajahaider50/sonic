@@ -10,7 +10,7 @@ import (
 
 // Android x86_64 (emulators, Intel/AMD Chromebooks): Google publishes agy for Android on arm64 only (its installer asks
 // for android_amd64, which does not exist), so the bridge installs agy's Linux x64 build and runs it the way the app
-// runs Claude Code: through the app's glibc loader, with the app's libantigem_sigsys.so for the syscalls Android's
+// runs Claude Code: through the app's glibc loader, with the app's libsonic_sigsys.so for the syscalls Android's
 // x86_64 seccomp filter blocks. The agy path the app uses (~/.local/bin/agy) is a small launcher; agy itself is
 // agy.va39 next to it, the file ResolvePatchTarget patches.
 
@@ -23,9 +23,9 @@ func AgyLinuxBinary(path string) string { return filepath.Join(filepath.Dir(path
 // agy's own updater is off in the launcher: run under the loader it would take the loader for itself and replace it.
 // `agy update` installs the newest Linux x64 build instead (Google's linux_amd64 manifest, checked against its sha512).
 const agyLauncherScript = `#!{{PREFIX}}/bin/sh
-# agy launcher written by the AntiGem bridge (it rewrites this file: edits are lost).
+# agy launcher written by the Sonic bridge (it rewrites this file: edits are lost).
 # Google publishes no Android x86_64 build of agy, so this runs its Linux x64 build, agy.va39 next to this file,
-# through the app's glibc loader with libantigem_sigsys.so, which rewrites the syscalls Android blocks on x86_64.
+# through the app's glibc loader with libsonic_sigsys.so, which rewrites the syscalls Android blocks on x86_64.
 # agy's own updater stays off (run under the loader it would replace the loader): ` + "`agy update`" + ` installs the
 # newest Linux x64 build here instead.
 BIN="{{DIR}}/agy.va39"
@@ -48,11 +48,11 @@ if [ "$1" = update ]; then
     exit 0
 fi
 if [ ! -f "$BIN" ]; then
-    echo "agy is not installed ($BIN is missing): install it in AntiGem (Settings > Antigravity > Account & CLI)." >&2
+    echo "agy is not installed ($BIN is missing): install it in Sonic (Settings > Antigravity > Account & CLI)." >&2
     exit 127
 fi
 unset LD_PRELOAD
-export LD_AUDIT="$GLIBC_LIB/libantigem_sigsys.so" AGY_CLI_DISABLE_AUTO_UPDATE=1
+export LD_AUDIT="$GLIBC_LIB/libsonic_sigsys.so" AGY_CLI_DISABLE_AUTO_UPDATE=1
 exec "$GLIBC_LIB/ld-linux-x86-64.so.2" --library-path "$GLIBC_LIB" "$BIN" "$@"
 `
 
@@ -70,7 +70,7 @@ func EnsureAgyLauncher(path string) error {
 			return nil
 		}
 		if !strings.HasPrefix(string(old), "#!") {
-			return fmt.Errorf("%s is not AntiGem's agy launcher; move it away to install agy here", path)
+			return fmt.Errorf("%s is not Sonic's agy launcher; move it away to install agy here", path)
 		}
 	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {

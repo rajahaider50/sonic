@@ -162,7 +162,7 @@ func TestLiveCacheBudgetsAndToolPreview(t *testing.T) {
 		strings.Repeat(`"line",`, 160000) + `"end"]}}`
 	s.appendLine([]byte(large), 0)
 	st, _, _ := s.historySnapshot()
-	if len(st.Turn.Recent) != 1 || !bytes.Contains(st.Turn.Recent[0], []byte("antigem_full_size")) {
+	if len(st.Turn.Recent) != 1 || !bytes.Contains(st.Turn.Recent[0], []byte("sonic_full_size")) {
 		t.Fatal("large structured result was not previewed")
 	}
 	c := &s.mgr.cache

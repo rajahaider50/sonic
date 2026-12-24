@@ -65,7 +65,7 @@ type Provider struct {
 	// Query is added to every request URL (Azure's api-version, …).
 	Query map[string]string `json:"query_params,omitempty"`
 	// OfficialClient sends the Codex CLI's own client name (originator and User-Agent "codex_cli_rs") to this
-	// provider instead of "antigem", for relays that only let official Codex clients in.
+	// provider instead of "sonic", for relays that only let official Codex clients in.
 	OfficialClient bool `json:"official_client,omitempty"`
 	// MaxRetries: 0 = Codex's default, -1 = never retry, otherwise 1..10.
 	MaxRetries int `json:"max_retries,omitempty"`
@@ -216,10 +216,10 @@ func (p Provider) model(id string) (ProviderModel, bool) {
 // officialOriginator is the Codex CLI's own client name.
 const officialOriginator = "codex_cli_rs"
 
-var clientSuffixRe = regexp.MustCompile(` \(antigem; [^)]*\)$`)
+var clientSuffixRe = regexp.MustCompile(` \(sonic; [^)]*\)$`)
 
 // officialUserAgent is the User-Agent the Codex CLI sends itself: app-server's own one (version, OS, terminal) with
-// its "antigem" parts taken out, else one made from `codex --version` (before app-server has started).
+// its "sonic" parts taken out, else one made from `codex --version` (before app-server has started).
 func (m *Manager) officialUserAgent() string {
 	m.mu.Lock()
 	info := m.initInfo
@@ -228,7 +228,7 @@ func (m *Manager) officialUserAgent() string {
 		UserAgent string `json:"userAgent"`
 	}
 	if len(info) > 0 && json.Unmarshal(info, &init) == nil {
-		if rest, ok := strings.CutPrefix(init.UserAgent, "antigem/"); ok {
+		if rest, ok := strings.CutPrefix(init.UserAgent, "sonic/"); ok {
 			return officialOriginator + "/" + clientSuffixRe.ReplaceAllString(rest, "")
 		}
 	}

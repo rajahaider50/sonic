@@ -13,7 +13,7 @@ func TestStorageEndpoint(t *testing.T) {
 	h, root := fsTestHandler(t)
 	t.Setenv("USERPROFILE", filepath.Join(root, "home"))
 	t.Setenv("PREFIX", "")
-	t.Setenv("ANTIGEM_CHROOT", "")
+	t.Setenv("SONIC_CHROOT", "")
 	handler := h.StorageHandler()
 	owner := fsCall(t, handler, "POST", "/", map[string]string{"op": "owner"})
 	instance, ok := owner["instance"].(string)
@@ -45,7 +45,7 @@ func TestStorageHostRecoveryProtocol(t *testing.T) {
 	h, root := fsTestHandler(t)
 	t.Setenv("USERPROFILE", filepath.Join(root, "home"))
 	t.Setenv("PREFIX", "")
-	t.Setenv("ANTIGEM_CHROOT", "")
+	t.Setenv("SONIC_CHROOT", "")
 	handler := h.StorageHandler()
 	listing := fsCall(t, h.FsBrowseHandler, "GET", "/", nil)
 	inst := listing["storageInstance"]

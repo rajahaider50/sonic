@@ -439,7 +439,7 @@ func sailProvider() CustomProvider {
 func TestCustomProviderRoute(t *testing.T) {
 	r := sailProvider().piAiRoute()
 	b, _ := json.Marshal(r)
-	for _, want := range []string{`"apiKeyEnv":"ANTIGEM_DSH_KEY_SAIL"`, `"api":"openai-completions"`, `"baseURL":"https://api.sailresearch.com/v1"`,
+	for _, want := range []string{`"apiKeyEnv":"SONIC_DSH_KEY_SAIL"`, `"api":"openai-completions"`, `"baseURL":"https://api.sailresearch.com/v1"`,
 		`"input":["text","image"]`, `"off":"none"`, `"high":"high"`, `"contextWindow":1048576`, `"supportsStore":false`} {
 		if !strings.Contains(string(b), want) {
 			t.Fatalf("route misses %s: %s", want, b)
@@ -484,12 +484,12 @@ func TestProfilePatch(t *testing.T) {
 	cfg.normalize()
 	patch := m.profilePatch(cfg)
 	for _, want := range []string{"- id: session-title-llm", `"openrouter":{"apiKeyEnv":"OPENROUTER_API_KEY"}`, `"sail":{`,
-		"name: './antigem-dsh-control.mjs'", `- id: "antigem-mcp-rea"`, `"command":"rea-mcp"`} {
+		"name: './sonic-dsh-control.mjs'", `- id: "sonic-mcp-rea"`, `"command":"rea-mcp"`} {
 		if !strings.Contains(patch, want) {
 			t.Fatalf("patch misses %s:\n%s", want, patch)
 		}
 	}
-	for _, unwanted := range []string{"antigem-mcp-off", `"anthropic"`} {
+	for _, unwanted := range []string{"sonic-mcp-off", `"anthropic"`} {
 		if strings.Contains(patch, unwanted) {
 			t.Fatalf("patch has %s:\n%s", unwanted, patch)
 		}
@@ -545,12 +545,12 @@ func TestConfigRouteKeepsKeysPrivate(t *testing.T) {
 		return out
 	}
 	p, _ := json.Marshal(sailProvider())
-	out := post(`{"provider":"sail","custom_providers":[` + string(p) + `],"keys":{"ANTIGEM_DSH_KEY_SAIL":"secret-1","OPENROUTER_API_KEY":"secret-1"}}`)
+	out := post(`{"provider":"sail","custom_providers":[` + string(p) + `],"keys":{"SONIC_DSH_KEY_SAIL":"secret-1","OPENROUTER_API_KEY":"secret-1"}}`)
 	if out["success"] != true {
 		t.Fatalf("%v", out)
 	}
 	cfg := m.cfg.load()
-	if cfg.Model != "deepseek-ai/DeepSeek-V4.1-Flash-1017" || cfg.Keys["ANTIGEM_DSH_KEY_SAIL"] != "secret-1" || !cfg.hasKey("sail") {
+	if cfg.Model != "deepseek-ai/DeepSeek-V4.1-Flash-1017" || cfg.Keys["SONIC_DSH_KEY_SAIL"] != "secret-1" || !cfg.hasKey("sail") {
 		t.Fatalf("saved %+v", cfg)
 	}
 	if fi, err := os.Stat(m.l.configFile()); err != nil || fi.Mode().Perm() != 0o600 {
@@ -561,7 +561,7 @@ func TestConfigRouteKeepsKeysPrivate(t *testing.T) {
 		t.Fatal("removing the selected provider was accepted")
 	}
 	post(`{"provider":"openrouter","custom_providers":[]}`)
-	if cfg := m.cfg.load(); cfg.Keys["ANTIGEM_DSH_KEY_SAIL"] != "" || cfg.Keys["OPENROUTER_API_KEY"] == "" || cfg.Model != "deepseek/deepseek-v4-flash" {
+	if cfg := m.cfg.load(); cfg.Keys["SONIC_DSH_KEY_SAIL"] != "" || cfg.Keys["OPENROUTER_API_KEY"] == "" || cfg.Model != "deepseek/deepseek-v4-flash" {
 		t.Fatalf("after removal %+v", cfg)
 	}
 	if out := post(`{"keys":{"bad name":"x"}}`); out["success"] == true {
@@ -810,7 +810,7 @@ func TestAttachmentFile(t *testing.T) {
 
 func TestCustomProviderOptions(t *testing.T) {
 	p := sailProvider()
-	p.Headers = map[string]string{"X-Gateway-Key": "g", "HTTP-Referer": "https://antigem.ai"}
+	p.Headers = map[string]string{"X-Gateway-Key": "g", "HTTP-Referer": "https://sonic.ai"}
 	p.DefaultContext, p.DefaultMaxTokens, p.DefaultImages = 128000, 8192, true
 	p.CacheRetention, p.TimeoutSec, p.IdleTimeoutSec = "long", 600, 120
 	p.Models[0].EffortValues = map[string]string{"off": "disabled", "max": "ultra"}
@@ -818,7 +818,7 @@ func TestCustomProviderOptions(t *testing.T) {
 		t.Fatal(err)
 	}
 	b, _ := json.Marshal(p.piAiRoute())
-	for _, want := range []string{`"headers":{"HTTP-Referer":"https://antigem.ai","X-Gateway-Key":"g"}`, `"defaultContextWindow":128000`,
+	for _, want := range []string{`"headers":{"HTTP-Referer":"https://sonic.ai","X-Gateway-Key":"g"}`, `"defaultContextWindow":128000`,
 		`"defaultMaxTokens":8192`, `"defaultInput":["text","image"]`, `"cacheRetention":"long"`, `"timeoutMs":600000`,
 		`"streamIdleTimeoutMs":120000`, `"off":"disabled"`, `"max":"ultra"`, `"low":"low"`} {
 		if !strings.Contains(string(b), want) {
@@ -901,7 +901,7 @@ func TestStartEnv(t *testing.T) {
 	cfg := Config{Provider: "ollama", Keys: map[string]string{customKeyEnv("sail"): "s"}, CustomProviders: []CustomProvider{sailProvider(), local}}
 	cfg.normalize()
 	env := strings.Join(cfg.startEnv(), "|")
-	if !strings.Contains(env, "ANTIGEM_DSH_KEY_SAIL=s") || !strings.Contains(env, "ANTIGEM_DSH_KEY_OLLAMA="+noKeyValue) {
+	if !strings.Contains(env, "SONIC_DSH_KEY_SAIL=s") || !strings.Contains(env, "SONIC_DSH_KEY_OLLAMA="+noKeyValue) {
 		t.Fatalf("env %s", env)
 	}
 }
@@ -1033,7 +1033,7 @@ func TestProfile(t *testing.T) {
 		t.Fatal(err)
 	}
 	doc, bundles := readManifest(m.profileDir())
-	if doc["name"] != "dsh-profile-antigem" || strings.Join(bundles, ",") != bundleBase+","+bundleSDK {
+	if doc["name"] != "dsh-profile-sonic" || strings.Join(bundles, ",") != bundleBase+","+bundleSDK {
 		t.Fatalf("new profile: %v %v", doc, bundles)
 	}
 	for _, f := range []string{"pnpm-workspace.yaml", "cordis.yml", "cordis.patch.yml"} {
@@ -1042,7 +1042,7 @@ func TestProfile(t *testing.T) {
 		}
 	}
 	// a plugin the user installed (with dsh's plugin manager) stays, after the bridge's bundles
-	writeFile(t, filepath.Join(m.profileDir(), "package.json"), `{"name":"dsh-profile-antigem","dependencies":{"dsh-plugin-x":"^1.0.0"},
+	writeFile(t, filepath.Join(m.profileDir(), "package.json"), `{"name":"dsh-profile-sonic","dependencies":{"dsh-plugin-x":"^1.0.0"},
 		"dsh":{"profile":{"bundles":["dsh-plugin-x","@deepseek-ai/dsh-base","@deepseek-ai/dsh-sdk-app"]}},"extra":1}`)
 	before := m.fingerprint(cfg)
 	cfg.Web, cfg.WebPort = true, 38123
@@ -1087,7 +1087,7 @@ func TestProfile(t *testing.T) {
 }
 
 func TestWebLinkAndGuards(t *testing.T) {
-	if got := webLink("http://127.0.0.1:38123/?dsh-token=abc", "session-1"); got != "http://127.0.0.1:38123/?dsh-token=abc#antigem-session=session-1" {
+	if got := webLink("http://127.0.0.1:38123/?dsh-token=abc", "session-1"); got != "http://127.0.0.1:38123/?dsh-token=abc#sonic-session=session-1" {
 		t.Fatal(got)
 	}
 	if got := webLink("http://127.0.0.1:38123/?t=1", ""); got != "http://127.0.0.1:38123/?t=1" {
@@ -1106,7 +1106,7 @@ func TestWebLinkAndGuards(t *testing.T) {
 		t.Fatalf("web off: %v", out)
 	}
 	for _, body := range []string{`{"name":"@deepseek-ai/dsh-sdk-app","enabled":false}`, `{"name":"@deepseek-ai/dsh-web-app","enabled":true}`} {
-		if out := call(http.MethodPost, "/api/dsh/plugins/bundle", body); out["success"] != false || !strings.Contains(fmt.Sprint(out["error"]), "AntiGem") {
+		if out := call(http.MethodPost, "/api/dsh/plugins/bundle", body); out["success"] != false || !strings.Contains(fmt.Sprint(out["error"]), "Sonic") {
 			t.Fatalf("managed bundle: %v", out)
 		}
 	}
@@ -1294,7 +1294,7 @@ func TestApprovals(t *testing.T) {
 		t.Fatalf("after forget: %+v", a)
 	}
 	// the plugin has both hooks and reads this file
-	for _, want := range []string{`ctx.on("tools/pre-execute"`, `ctx.on("agent/created"`, "ANTIGEM_DSH_APPROVALS", "recompose("} {
+	for _, want := range []string{`ctx.on("tools/pre-execute"`, `ctx.on("agent/created"`, "SONIC_DSH_APPROVALS", "recompose("} {
 		if !strings.Contains(controlPluginJS, want) {
 			t.Fatalf("plugin lacks %s", want)
 		}

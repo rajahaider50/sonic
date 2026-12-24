@@ -85,7 +85,7 @@ For each boundary specify who creates it, who cancels it and whether it can outl
 
 ## External browser
 
-The Kotlin desktop app supplies the peer currently provided by the existing desktop integration. The user-installed extension talks to the registered com.antigem.browser_bridge native messaging host. The host relays messages over a per-user Unix socket on macOS/Linux or a named pipe on Windows. Kotlin speaks the host-side application protocol on that endpoint. Do not send browser-native framing directly to the local socket. Respect existing message framing and chunk boundaries.
+The Kotlin desktop app supplies the peer currently provided by the existing desktop integration. The user-installed extension talks to the registered com.sonic.browser_bridge native messaging host. The host relays messages over a per-user Unix socket on macOS/Linux or a named pipe on Windows. Kotlin speaks the host-side application protocol on that endpoint. Do not send browser-native framing directly to the local socket. Respect existing message framing and chunk boundaries.
 
 Preserve the native host and extension contract. Confirm endpoint naming, ownership, protocol version, chunk assembly and timeout behavior from the existing contract before implementation. Support clean native-host registration without VS Code and handle stale registrations on migration. When routing is exclusive, show a visible busy status instead of hijacking the session. Keep host registration ownership separate from client selection. Never silently open a TCP fallback. The normal system URL launcher needs no extension.
 

@@ -17,8 +17,8 @@ import (
 
 	"golang.org/x/net/websocket"
 
-	"antigem/netcap/internal/hookclient"
-	"antigem/netcap/internal/httpapi"
+	"sonic/netcap/internal/hookclient"
+	"sonic/netcap/internal/httpapi"
 )
 
 func loadScript(t *testing.T, e *env, name, code string) string {
@@ -424,7 +424,7 @@ func TestExternalHook(t *testing.T) {
 	hs := httptest.NewServer(api.Handler())
 	defer hs.Close()
 	bin := filepath.Join(t.TempDir(), "hook-example")
-	if out, err := exec.Command("go", "build", "-o", bin, "antigem/netcap/cmd/netcap-hook-example").CombinedOutput(); err != nil {
+	if out, err := exec.Command("go", "build", "-o", bin, "sonic/netcap/cmd/netcap-hook-example").CombinedOutput(); err != nil {
 		t.Fatalf("build the example hook: %v %s", err, out)
 	}
 	ctx, cancel := context.WithCancel(context.Background())

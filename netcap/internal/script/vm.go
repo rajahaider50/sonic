@@ -11,7 +11,7 @@ import (
 
 	"github.com/dop251/goja"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 // worker is one goja runtime with the script loaded. A runtime is used by one goroutine at a time; a script has a

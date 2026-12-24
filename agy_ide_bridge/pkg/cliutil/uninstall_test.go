@@ -159,8 +159,8 @@ func TestValidateRemovePathBlocksProtectedPaths(t *testing.T) {
 		filepath.Join(home, ".local", "share"),
 		filepath.Join(home, ".config"),
 		filepath.Join(home, ".cache"),
-		filepath.Join(home, ".antigem"),
-		filepath.Join(home, ".antigem_bridge"),
+		filepath.Join(home, ".sonic"),
+		filepath.Join(home, ".sonic_bridge"),
 	}
 	for _, p := range blocked {
 		if err := ValidateRemovePath(home, prefix, p); err == nil {
@@ -171,8 +171,8 @@ func TestValidateRemovePathBlocksProtectedPaths(t *testing.T) {
 		filepath.Join(home, ".codex"),
 		filepath.Join(home, ".local", "bin", "agy"),
 		filepath.Join(home, ".local", "share", "claude"),
-		filepath.Join(home, ".antigem", "claude-attachments"),
-		filepath.Join(home, ".antigem_bridge", "opencode"),
+		filepath.Join(home, ".sonic", "claude-attachments"),
+		filepath.Join(home, ".sonic_bridge", "opencode"),
 		filepath.Join(prefix, "bin", "claude"),
 	}
 	for _, p := range allowed {

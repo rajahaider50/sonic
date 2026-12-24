@@ -8,7 +8,7 @@ One compact **Running on** card names the active phone environment, remote serve
 
 ### Where agents run
 
-Start in [ServersSettingsScreen.kt](../../../app/src/main/java/ai/antigem/ui/settings/ServersSettingsScreen.kt) and `SettingsDialog.leave`. Preserve `SERVERS` requests and the `PcServersNotice` takeover. When a PC controls the runtime, show the PC’s name and a route to manage it. Never let a disabled local form appear to change the PC.
+Start in [ServersSettingsScreen.kt](../../../app/src/main/java/ai/sonic/ui/settings/ServersSettingsScreen.kt) and `SettingsDialog.leave`. Preserve `SERVERS` requests and the `PcServersNotice` takeover. When a PC controls the runtime, show the PC’s name and a route to manage it. Never let a disabled local form appear to change the PC.
 
 - **Location** — a single choice between this phone’s available environments and a remote server. Each row has an icon, plain reason to choose it and a status. Mark **In use** separately from an unsaved selection. Display which agent tools, projects and terminal defaults are affected. Keep the current Apply and restart/reopen behavior.
 - **Profiles** — saved local and server configurations, active/draft badge, load into draft, Save as, Update and Delete. Make secret inclusion an explicit opt-in with the existing warning. Preserve overwrite confirmation. Loading a profile must not silently commit it.
@@ -23,7 +23,7 @@ Start in [ServersSettingsScreen.kt](../../../app/src/main/java/ai/antigem/ui/set
 | **Security** | Separate app connection token, proxy access header, and phone tools key. Preserve generation, copy, reset, optional proxy example and the warning about repairing existing MCP connections. Show secrets only on request. Keep credentials out of breadcrumbs, saved screenshots of previews and diagnostic exports. |
 | **Advanced paths** | Binary locations conditional on phone, chroot or server. Preserve Bridge, Hub and supported agent overrides, remote folders, advanced paths/ports and target-specific reset behavior. Clearly mark changes requiring Save or restart. |
 
-### This phone → AntiGem environment
+### This phone → Sonic environment
 
 Use `TermuxRuntimeCard` and `LocalToolsInstallDialog.kt`. Show Current environment, location and readiness. A new install opens **Choose source** with the existing supported automatic download, local ZIP, minimal base and Ubuntu path. Put architecture, compatibility, package/release and destination under Details. Highlight missing prerequisites next to the source.
 
@@ -43,7 +43,7 @@ Keep `UBUNTU_CHROOT`, `ChrootRuntimeCard`, `ChrootBuildScreen.kt`, `ChrootSetupS
 
 **Manage selected Ubuntu** opens a status card with installation name, lifecycle, bridge state and free space when known. Present related tasks in these pages.
 
-- **Session** — start, stop, restart bridge, terminal, clearly labeled root shell and Refresh. **When AntiGem exits** preserves the existing lifecycle choice.
+- **Session** — start, stop, restart bridge, terminal, clearly labeled root shell and Refresh. **When Sonic exits** preserves the existing lifecycle choice.
 - **Storage & mounts** — size breakdown, remeasure, cache cleanup and mounted paths. Show namespaces and unmount impact. **Shared folders** shows device → Ubuntu mapping, read-only state, presets or browse, target validation and removal. Separate Android storage, USB volumes and USB devices. Explain dependencies when read-only is selected.
 - **Network & isolation** — automatic/custom DNS and mount namespace. Surface only applicable choices. Show when a complete stop is needed for saved changes to take effect.
 - **Packages & account** — package list input with validation, install, update/upgrade, output, password change and sudo rules. Put credentials in an isolated form.
@@ -84,7 +84,7 @@ Use `TerminalSubScreen`, `ExtraKeysEditor.kt` and the existing terminal preferen
 
 **Extra keys editor.** A compact keyboard preview selects one key or row. Keep add, reorder, move, delete and the minimum key rule. Key detail has categories, custom text or macro, optional label and swipe-up behavior. Session shortcut assignment shows the exact conflict before saving. Keep Termux import with parse errors, copy/export and confirmed reset. Provide button alternatives to drag. Preserve the draft through the picker and keyboard.
 
-**Termux support** (`TERMUX_SUPPORT` → `TERMUX_API`). Separate handler choice from installation status. Compare the built-in handler with the AntiGem companion and explain what changes. Show terminal package and companion availability separately with existing Install or Get app actions and real output. Maintain the existing restoration of the selected handler after package changes.
+**Termux support** (`TERMUX_SUPPORT` → `TERMUX_API`). Separate handler choice from installation status. Compare the built-in handler with the Sonic companion and explain what changes. Show terminal package and companion availability separately with existing Install or Get app actions and real output. Maintain the existing restoration of the selected handler after package changes.
 
 **Linux desktop** (`X11_DESKTOP`). A desktop-shaped readiness card leads to app compatibility, runtime-specific companion, desktop selection and Start/Open/Stop. Preserve build mismatch guidance, install/update, XFCE and LXQt choices, optional browser, progress, repair and manual instructions. If a desktop closes unexpectedly, show the existing help and Device access link. Skip companion steps the active Ubuntu environment does not need. Back returns to the calling runtime or Terminal.
 

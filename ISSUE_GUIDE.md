@@ -1,20 +1,20 @@
 # Before you open an issue
 
-Issues are how we find and fix real problems in AntiGem. A small team reads every one, so we can only work on issues that give us what we need. **Please read this page before you open an issue.** Every issue form asks you to confirm that you did.
+Issues are how we find and fix real problems in Sonic. A small team reads every one, so we can only work on issues that give us what we need. **Please read this page before you open an issue.** Every issue form asks you to confirm that you did.
 
 **Issues that don't follow this guide are closed without an answer.** That includes "it doesn't work" with no details, forms filled in with placeholder or copied text, and issues where we asked a question and got no reply.
 
 ## 1. Is it really an issue?
 
 - **A question** ("How do I…?", "Why does…?") is not an issue. Ask on [Discord](https://discord.gg/pJvvTDTc6G) or in the [WhatsApp community](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV): you get an answer faster there.
-- **Read the docs first.** The [guides on the website](https://antigem.github.io/docs/) explain every screen and setting, and [Troubleshooting](https://antigem.github.io/docs/help/troubleshooting/) and the [FAQ](https://antigem.github.io/docs/help/faq/) answer the common problems.
+- **Read the docs first.** The [guides on the website](https://rajahaider50.github.io/sonic/docs/) explain every screen and setting, and [Troubleshooting](https://rajahaider50.github.io/sonic/docs/help/troubleshooting/) and the [FAQ](https://rajahaider50.github.io/sonic/docs/help/faq/) answer the common problems.
 - **A security problem** must not go in a public issue: report it privately (see [CONTRIBUTING.md](CONTRIBUTING.md#security-problems)).
-- **A translation** goes to [AntiGem Languages](https://github.com/antigem/antigem_languages). A **plugin, mini app or pet** goes to its own repository.
+- **A translation** goes to [Sonic Languages](https://github.com/rajahaider50/sonic_languages). A **plugin, mini app or pet** goes to its own repository.
 
 ## 2. Check before you write
 
-- **Update first.** Install the [latest release](https://github.com/antigem/antigem/releases/latest) and try again. Many problems are already fixed.
-- **Search the [existing issues](https://github.com/antigem/antigem/issues?q=is%3Aissue)**, open and closed. If yours is there, add a 👍 to it, or a comment with **new** details (your phone, your version, what you found). Don't open a second issue, and don't comment only "same here".
+- **Update first.** Install the [latest release](https://github.com/rajahaider50/sonic/releases/latest) and try again. Many problems are already fixed.
+- **Search the [existing issues](https://github.com/rajahaider50/sonic/issues?q=is%3Aissue)**, open and closed. If yours is there, add a 👍 to it, or a comment with **new** details (your phone, your version, what you found). Don't open a second issue, and don't comment only "same here".
 - **One problem per issue.** Two problems are two issues.
 
 ## 3. Give us what we need
@@ -41,12 +41,12 @@ Pick the form that fits and fill in **every field with real information**. Our m
 
 ## 5. Feature requests
 
-- Read [what we focus on](CONTRIBUTING.md#what-we-focus-on): performance, security and usability come first. Visual restyles and features far from AntiGem's purpose are usually declined.
+- Read [what we focus on](CONTRIBUTING.md#what-we-focus-on): performance, security and usability come first. Visual restyles and features far from Sonic's purpose are usually declined.
 - Explain the **problem** you want solved and how you would use it, not only the solution.
 - Ask only for things you have **used yourself**. "Add X" with no reason is closed.
 
 ## What happens next
 
-A maintainer reads the issue, adds labels and may ask questions. A confirmed bug is fixed when we can, by order of how many people it affects and how serious it is. We may close an issue as a duplicate, as "won't fix" when it doesn't fit AntiGem, or as invalid when it doesn't follow this guide. You can reply on a closed issue if you think we got it wrong.
+A maintainer reads the issue, adds labels and may ask questions. A confirmed bug is fixed when we can, by order of how many people it affects and how serious it is. We may close an issue as a duplicate, as "won't fix" when it doesn't fit Sonic, or as invalid when it doesn't follow this guide. You can reply on a closed issue if you think we got it wrong.
 
 Be respectful. Everyone here, maintainers included, gives their own time.

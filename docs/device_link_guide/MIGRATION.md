@@ -2,13 +2,13 @@
 
 [Guide](README.md) · [DL29](DL29.md) · [Standalone server](SERVER.md)
 
-**Release decision** — the new AntiGem release requires the integrated Device Link protocol for app-to-app and app-to-server connections. Retire the VS Code extension connectivity path and old transport rather than maintaining two permanent systems. Do not delete the VS Code project, uninstall user software or publish a retirement announcement as part of the migration code change. The browser extension is a distinct product dependency and continues to operate independently.
+**Release decision** — the new Sonic release requires the integrated Device Link protocol for app-to-app and app-to-server connections. Retire the VS Code extension connectivity path and old transport rather than maintaining two permanent systems. Do not delete the VS Code project, uninstall user software or publish a retirement announcement as part of the migration code change. The browser extension is a distinct product dependency and continues to operate independently.
 
 ## Responsibility map
 
 Use the [DL00 source inventory](DL00-inventory.md) for the current endpoint defaults, profile overrides, queue hazards, identity scopes and 32-bit delivery decision.
 
-Paths under data and ui are relative to [the Android Kotlin source root](../../app/src/main/java/ai/antigem). Study the current [PC pairing](../connect-to-pc-protocol.md) and [server guide](../remote-server.md) for prior behavior. Their claims do not describe the new protocol.
+Paths under data and ui are relative to [the Android Kotlin source root](../../app/src/main/java/ai/sonic). Study the current [PC pairing](../connect-to-pc-protocol.md) and [server guide](../remote-server.md) for prior behavior. Their claims do not describe the new protocol.
 
 | Existing owner | Destination and required decision |
 |---|---|

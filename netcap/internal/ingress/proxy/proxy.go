@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"antigem/netcap/internal/intercept"
-	"antigem/netcap/internal/sniff"
+	"sonic/netcap/internal/intercept"
+	"sonic/netcap/internal/sniff"
 )
 
 // Server listens on Addr.
@@ -112,11 +112,11 @@ func (s *Server) handle(ctx context.Context, c net.Conn) {
 func (s *Server) local(c net.Conn, req *http.Request) {
 	defer c.Close()
 	if strings.HasPrefix(req.URL.Path, "/ca") && len(s.CertPEM) > 0 {
-		fmt.Fprintf(c, "HTTP/1.1 200 OK\r\nContent-Type: application/x-x509-ca-cert\r\nContent-Disposition: attachment; filename=\"antigem-netcap-ca.crt\"\r\nContent-Length: %d\r\nConnection: close\r\n\r\n", len(s.CertPEM))
+		fmt.Fprintf(c, "HTTP/1.1 200 OK\r\nContent-Type: application/x-x509-ca-cert\r\nContent-Disposition: attachment; filename=\"sonic-netcap-ca.crt\"\r\nContent-Length: %d\r\nConnection: close\r\n\r\n", len(s.CertPEM))
 		c.Write(s.CertPEM)
 		return
 	}
-	page := "AntiGem Network Interceptor proxy.\n\nUse this address as an HTTP or SOCKS5 proxy.\n" +
+	page := "Sonic Network Interceptor proxy.\n\nUse this address as an HTTP or SOCKS5 proxy.\n" +
 		"To see HTTPS, trust the CA certificate: http://" + req.Host + "/ca.crt\n"
 	fmt.Fprintf(c, "HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: %d\r\nConnection: close\r\n\r\n%s", len(page), page)
 }

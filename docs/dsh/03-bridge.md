@@ -37,22 +37,22 @@ is marked **new**.
   **Kept (new):** `request/context` (it carries the context window for the meter; the old branch dropped it).
   `assistant/message.data.stream` and `assistant/attempt.data.stream` are removed (often larger than the message).
 - **Live-only frames** (not buffered, not replayed): the companion plugin's stream batches, sent as
-  `{"type":"bridge_live","data":{"method":"antigem/stream","params":{"items":[…]}}}`.
+  `{"type":"bridge_live","data":{"method":"sonic/stream","params":{"items":[…]}}}`.
 - State frames: `bridge_state {event: attached | starting | spawned | exited | installed, pending[], statuses{}, next_seq,
   buffer_start, error?}`.
 - Pending `approval/request` / `user-question/ask` wait in the bridge until answered (`POST /requests/{key}/reply`),
-  so a second device sees them; answered → `antigem/request-resolved {key}` to everyone. `user-question.cancelled`
+  so a second device sees them; answered → `sonic/request-resolved {key}` to everyone. `user-question.cancelled`
   removes the pending one.
 
-## Companion plugin v2 (`antigem-dsh-control.mjs`, loaded through the patch)
+## Companion plugin v2 (`sonic-dsh-control.mjs`, loaded through the patch)
 
-Unix socket `ANTIGEM_DSH_CONTROL`, newline JSON `{id, method, params}` → `{id, result | error}`. Uses dsh internals,
+Unix socket `SONIC_DSH_CONTROL`, newline JSON `{id, method, params}` → `{id, result | error}`. Uses dsh internals,
 so every method is re-checked when the pinned version changes.
 
 | Method | What | Status |
 |---|---|---|
 | `ping`, `live` | alive check, loaded session ids | as old |
-| `cancel {sessionId}` | `agent.cancel({kind:"user"})` **and new: kill the session's running jobs** (`ctx.get("jobs").list(owner)` → `kill(jobId, owner, "stopped from AntiGem")`, the same call dsh uses when a chat is archived) | changed |
+| `cancel {sessionId}` | `agent.cancel({kind:"user"})` **and new: kill the session's running jobs** (`ctx.get("jobs").list(owner)` → `kill(jobId, owner, "stopped from Sonic")`, the same call dsh uses when a chat is archived) | changed |
 | `killJob {sessionId, jobId}` | stop one background shell (job cards get a stop button) | **new** |
 | `setModel {sessionId, provider, model, reasoningEffort?}` | `agent.model.select` | as old |
 | `currentModel {sessionId}` | | as old |
@@ -62,12 +62,12 @@ so every method is re-checked when the pinned version changes.
 
 Later (optional, 04-chat.md § Approvals): `ask` hook for an app-side "Ask before running" mode.
 
-## Profile patch (`antigem.patch.yml`, rewritten on every start)
+## Profile patch (`sonic.patch.yml`, rewritten on every start)
 
 - `session-title-llm` enabled (the SDK profile turns titles off). Option in settings to turn model titles off (one
   extra request per chat; matters on rate-limited keys).
 - `llm-pi-ai` providers: every built-in provider with a key, the selected one, and **every custom provider**
-  (`displayName`, `apiKeyEnv: ANTIGEM_DSH_KEY_<ID>`, `api`, `baseURL`, `compat`, `models[]`). The study's Sail entry
+  (`displayName`, `apiKeyEnv: SONIC_DSH_KEY_<ID>`, `api`, `baseURL`, `compat`, `models[]`). The study's Sail entry
   is the template (01-study.md § Providers).
 - Android: `sandbox-policy {mode: danger-full-access}`, `approval {policy: ask}`, `permission.presets {full:
   {sandbox: danger-full-access, approval: ask}}`. Chroot: same at first (bubblewrap/Landlock availability to test).
@@ -80,7 +80,7 @@ Later (optional, 04-chat.md § Approvals): `ask` hook for an app-side "Ask befor
 {
   "provider": "deepseek-official", "model": "…", "reasoning_effort": "medium", "max_tokens": 32768,
   "permission": "full",
-  "keys": {"DEEPSEEK_API_KEY": "…", "OPENROUTER_API_KEY": "…", "ANTIGEM_DSH_KEY_SAIL": "…"},
+  "keys": {"DEEPSEEK_API_KEY": "…", "OPENROUTER_API_KEY": "…", "SONIC_DSH_KEY_SAIL": "…"},
   "custom_providers": [
     {"id": "sail", "name": "Sail", "base_url": "https://api.sailresearch.com/v1", "api": "openai-completions",
      "compat": {"supportsStore": false, "supportsReasoningEffort": true},

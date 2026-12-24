@@ -12,7 +12,7 @@ for; everything else is there to look at, silently.**
   (HIGH) and `agent_finished` (DEFAULT). Chat on screen → nothing; app in front → `AttentionBanner` (one slot); app in
   background → notification. Actions: Approve / Deny / question options / Reply (RemoteInput) / Open. No grouping.
 - The only filter is `AgentNotifier.eligible()`: it skips Jarvis chats, Jarvis tasks, Jarvis managers, and any chat
-  that is not in `vm.allConversations`. The same filter feeds the banner, the "Working: …" line in `AntiGemService`'s
+  that is not in `vm.allConversations`. The same filter feeds the banner, the "Working: …" line in `SonicService`'s
   notification, and the pet (`petEvents`, `waitingChats`, `glanceChats`).
 - `ChatCompletionMonitor` buzzes (pref `vibrate_on_complete`) and feeds `HomeSnapshot` (widget "done" ticks),
   `MemorySync` and Jarvis announcements when any chat goes busy → idle; it only skips Jarvis chats.
@@ -113,7 +113,7 @@ Android channels (users can tune each one in system settings):
 | `teams_messages` | DEFAULT | level 2 replies and results |
 | `teams_updates` | LOW | routine "notify me", morning summary, "N more updates" summary |
 
-The ongoing status uses **no new notification**: `AntiGemService`'s existing line gets "Teams: 2 working · 1 needs you"
+The ongoing status uses **no new notification**: `SonicService`'s existing line gets "Teams: 2 working · 1 needs you"
 (updated at most every 5 s, only while something works or waits).
 
 Actions:
@@ -137,7 +137,7 @@ Taps open exactly the chat, task or Needs-you item, through signed `HomeLinks` (
 | Notify me | **Smart** (the table above) / Needs you only / Off | Smart |
 | Quiet hours | Follow Do Not Disturb · plus my own hours (from–to) | follow DND, own hours off |
 | During quiet hours | Hold everything until the end (then one summary) / Still tell me when work is blocked | hold everything |
-| Morning summary | off / at a time: one quiet notification (channel `teams_updates`) within 2 h after it, once a day, only when something happened ("3 tasks done · 1 needs you · 5 unread messages"); only while AntiGem runs | off |
+| Morning summary | off / at a time: one quiet notification (channel `teams_updates`) within 2 h after it, once a day, only when something happened ("3 tasks done · 1 needs you · 5 unread messages"); only while Sonic runs | off |
 | Read Needs you aloud with Jarvis | when hands-free is on | off |
 
 **Per chat** (chat ⋮ → Notifications): Default / Mute 1 h / 8 h / Until I unmute / Every message (levels 1 → 2).

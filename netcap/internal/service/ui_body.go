@@ -18,8 +18,8 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/view"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/view"
 )
 
 // The GUI's body viewer pages through bodies of any size. A body is decoded once and kept (with the line index of

@@ -13,7 +13,7 @@ When you are on the Chat screen, you will see:
    - **Choose project**: Tap the folder icon (**Choose project**) to open the workspace folder browser (**Choose the project folder**). This tells the AI which folder on your phone or server contains your code.
    - **Agent Selector**: A pill at the top allowing you to switch between **Antigravity**, **Claude Code**, or **OpenCode**.
    - **Model Selector**: Displays the currently selected model. Tapping it opens the Model Selector bottom sheet with live quotas and thinking effort levels.
-   - **Minimize to Bubble**: Tap the bubble icon in the top bar to shrink AntiGem into a floating Android overlay window (`FloatingChatActivity`), letting you chat while using other apps.
+   - **Minimize to Bubble**: Tap the bubble icon in the top bar to shrink Sonic into a floating Android overlay window (`FloatingChatActivity`), letting you chat while using other apps.
    - **Chat Telemetry & Tokens**: Tap the info / telemetry icon to view token usage, latency, and context window limits.
 2. **System Status Banners**:
    - **Antigravity Disconnected**: Displays at the top if the connection to the AGY Hub is lost, alongside an automatic reconnection indicator (*"Connecting to Antigravity..."*).
@@ -43,7 +43,7 @@ Tapping the **Menu Icon (☰)** in the top-left corner slides out the Chat Histo
   - **Copy Conversation ID**: Copies the internal session identifier to your clipboard.
   - **Export Markdown (.md)**: Saves the chat messages and code blocks as a standard markdown file.
   - **Export Standalone HTML**: Generates a self-contained, beautifully styled HTML document you can open in any browser.
-  - **Share**: Bundles the session into an interactive replay package (shows toast: *"Preparing .antigem share..."*).
+  - **Share**: Bundles the session into an interactive replay package (shows toast: *"Preparing .sonic share..."*).
   - **Delete Conversation**: Opens the *"Delete Conversation?"* confirmation dialog to permanently remove the chat.
 - **Bottom Drawer Bar**:
   - 👤 **Accounts**: Shows who is signed in for each agent, current subscription tier, and sign-in status.
@@ -117,7 +117,7 @@ For online speech, choose **Voice engine**, tap **API key**, save the provider�
 | [Fish Audio](https://docs.fish.audio/features/text-to-speech) | Tap **Browse voices** to search the [voice library](https://docs.fish.audio/api-reference/endpoint/model/list-models). Turn on **Browse only my workspace voices** for your own voices. You can also paste a reference ID. Language affects how numbers and dates are read. |
 | [ElevenLabs](https://elevenlabs.io/docs/api-reference/text-to-speech/convert) | Choose an [account voice](https://elevenlabs.io/docs/api-reference/voices/search) or paste its ID. Multilingual v2 detects the language. To set a language code, try Flash v2.5. The 192 kbps option requires Creator or higher. |
 | [Google Cloud](https://docs.cloud.google.com/text-to-speech/docs/reference/rest/v1/voices/list) | Choose a voice to set its language automatically. Changing the language clears the previous voice. |
-| [OpenAI-compatible](https://developers.openai.com/api/docs/guides/text-to-speech/) | Use the default server or enter the service’s base URL, including the API version. AntiGem appends `/audio/speech`. The list offers OpenAI voice names. You can type another voice or model ID supported by your server. |
+| [OpenAI-compatible](https://developers.openai.com/api/docs/guides/text-to-speech/) | Use the default server or enter the service’s base URL, including the API version. Sonic appends `/audio/speech`. The list offers OpenAI voice names. You can type another voice or model ID supported by your server. |
 | Custom voice API | Follow the example below for a service that accepts a JSON POST. |
 
 Each provider remembers its own settings. [Jarvis](11-jarvis-voice-assistant.md) and Read aloud have separate choices. When both use the same provider and server, the API key dialog can copy the other profile’s key. Later edits and deletions affect only the profile you change.
@@ -142,7 +142,7 @@ Match the JSON request body to the service’s documentation. For example, a ser
 }
 ```
 
-Only `[[text]]` is required. Remove fields your server does not use. AntiGem escapes text automatically. A quoted `[[bitrate]]` or `[[speed]]` value becomes a number. Chat requests normal speed and adjusts playback locally. Jarvis passes its delivery speed. A path such as `/speak/[[voice]]` accepts an ID made of letters, digits, underscores or hyphens.
+Only `[[text]]` is required. Remove fields your server does not use. Sonic escapes text automatically. A quoted `[[bitrate]]` or `[[speed]]` value becomes a number. Chat requests normal speed and adjusts playback locally. Jarvis passes its delivery speed. A path such as `/speak/[[voice]]` accepts an ID made of letters, digits, underscores or hyphens.
 
 Leave **Base64 audio field** blank for a playable audio file such as MP3. For a JSON response like `{"data":{"audio":"…"}}`, enter `data.audio`. The custom adapter expects one audio response per POST. Streaming events, separate download URLs and asynchronous job polling require a different adapter.
 
@@ -200,7 +200,7 @@ Whenever you type a forward slash (`/`) into the chat input bar, an auto-complet
 ### ❌ Symptom: Live dictation hears nothing or shows "No speech recognized".
 - **What to check**: Check microphone permission and ensure dictation is not paused.
 - **How to fix**:
-  1. Grant microphone permission in Android **Settings → Apps → AntiGem → Permissions → Microphone**.
+  1. Grant microphone permission in Android **Settings → Apps → Sonic → Permissions → Microphone**.
   2. If the banner shows *"Dictation paused (tap resume to speak)"*, tap the **Resume** button.
   3. Speak close to the phone microphone and avoid noisy background environments.
 

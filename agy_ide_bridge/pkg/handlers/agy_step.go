@@ -92,7 +92,7 @@ func (h *Handler) AgyStepHandler(w http.ResponseWriter, r *http.Request) {
 	var out []byte
 	reader := bufio.NewReaderSize(resp.Body, 64<<10)
 	if memory && r.URL.Query().Get("stream") == "1" {
-		w.Header().Set("Content-Type", "application/x-antigem-steps")
+		w.Header().Set("Content-Type", "application/x-sonic-steps")
 		w.Header().Set("Cache-Control", "no-store")
 		bw := bufio.NewWriterSize(w, 64<<10)
 		if err := sendMemorySteps(bw, reader, r.URL.Query().Get("tail") == "1"); err == nil {

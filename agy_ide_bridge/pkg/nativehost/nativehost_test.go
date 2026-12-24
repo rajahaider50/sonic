@@ -78,12 +78,12 @@ func TestFramesChunking(t *testing.T) {
 }
 
 func TestParseArgs(t *testing.T) {
-	t.Setenv("ANTIGEM_BROWSER_SOCKET", "")
+	t.Setenv("SONIC_BROWSER_SOCKET", "")
 	o := ParseArgs([]string{"--native-host", "chrome-extension://abc/", "--socket", "/tmp/x.sock"})
 	if o.Origin != "chrome-extension://abc/" || o.Socket != "/tmp/x.sock" {
 		t.Fatalf("%+v", o)
 	}
-	t.Setenv("ANTIGEM_BROWSER_SOCKET", "/run/y.sock")
+	t.Setenv("SONIC_BROWSER_SOCKET", "/run/y.sock")
 	if o := ParseArgs(nil); o.Socket != "/run/y.sock" {
 		t.Fatalf("env socket not used: %+v", o)
 	}

@@ -190,7 +190,7 @@ func TestWebProxy(t *testing.T) {
 	if got := <-seen; got != "ws-origin=http://127.0.0.1:"+hubPort {
 		t.Fatalf("ws origin at hub: %s", got)
 	}
-	start := `{"id":1,"procedure":"/x/Y","headers":{"Content-Type":["application/json"],"x-codeium-csrf-token":["antigem-proxy"]},"payload":{"text":"headers <b>"}}`
+	start := `{"id":1,"procedure":"/x/Y","headers":{"Content-Type":["application/json"],"x-codeium-csrf-token":["sonic-proxy"]},"payload":{"text":"headers <b>"}}`
 	if err := ws.WriteMessage(websocket.TextMessage, []byte(start)); err != nil {
 		t.Fatal(err)
 	}

@@ -104,7 +104,7 @@ func (m *Manager) updateMcpDeviceID(req mcpDeviceIDRequest) error {
 	headers["X-Device-Id"] = req.DeviceID
 
 	// A temporary file in the same directory keeps the update atomic and the key private.
-	tmp, err := os.CreateTemp(filepath.Dir(path), ".antigem-mcp-*")
+	tmp, err := os.CreateTemp(filepath.Dir(path), ".sonic-mcp-*")
 	if err != nil {
 		return err
 	}

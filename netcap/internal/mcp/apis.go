@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"antigem/netcap/internal/apis"
-	"antigem/netcap/internal/redact"
-	"antigem/netcap/internal/service"
+	"sonic/netcap/internal/apis"
+	"sonic/netcap/internal/redact"
+	"sonic/netcap/internal/service"
 )
 
 // The APIs tab for agents (group "apis"): collections, environments, sends, runs, import / export. Secrets in the
@@ -37,7 +37,7 @@ func apiTools(svc *service.Service) []Tool {
 		{
 			Name: "api_tree", Group: "apis",
 			Desc: "The APIs tab (a Postman-like client): the workspace's collections → folders → requests with their ids (paths like collections/shop/auth/login.request.json), the active environment and the other workspaces. " +
-				"Items are plain JSON files under ~/.antigem/apis/<workspace>/ (file format: api_get). Collections and folders give their requests auth, variables (collections) and pre-request/test scripts (pm.* like Postman, run outer → inner).",
+				"Items are plain JSON files under ~/.sonic/apis/<workspace>/ (file format: api_get). Collections and folders give their requests auth, variables (collections) and pre-request/test scripts (pm.* like Postman, run outer → inner).",
 			Props: map[string]any{"workspace": ws, "id": str("Only this collection or folder")},
 			Run: func(ctx context.Context, a Args) (string, error) {
 				t, err := m.Tree(a.Str("workspace"))

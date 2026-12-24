@@ -1,16 +1,16 @@
-# AntiGem changelog
+# Sonic changelog
 
-Every change in every AntiGem release, newest first. Prereleases are marked *alpha* or *beta*.
+Every change in every Sonic release, newest first. Prereleases are marked *alpha* or *beta*.
 This file is made from the history of `version.json` by `scripts/changelog_history.py` after each release: don't
 edit it by hand.
 
-For what the app can do today, see the [README](README.md) and the [docs](https://antigem.github.io/docs/). The whole
-documentation as one text file, for AI tools: [llms-full.txt](https://antigem.github.io/llms-full.txt).
+For what the app can do today, see the [README](README.md) and the [docs](https://rajahaider50.github.io/sonic/docs/). The whole
+documentation as one text file, for AI tools: [llms-full.txt](https://rajahaider50.github.io/sonic/llms-full.txt).
 
 ## 3.0.0-beta.5 (beta) · 2026-12-23
 
 1. Added Storage Analyzer to the file explorer. Open Files → Places → Storage Analyzer to find large files and folders, see what grew since your last scan and move unwanted items to the Recycle bin
-2. Added Settings → Battery & background. Choose how long AntiGem keeps the phone awake for active work, manage battery optimization and control whether the screen stays on during replies
+2. Added Settings → Battery & background. Choose how long Sonic keeps the phone awake for active work, manage battery optimization and control whether the screen stays on during replies
 3. Improved background reliability for agent replies, Teams, Jarvis tasks and Read Aloud when the screen is off or you switch apps
 4. Fixed Codex startup failures caused by missing OpenSSL libraries on older Termux installations. Open Settings → Agents → Codex → Account & CLI and tap Check for updates to repair an existing installation
 5. Fixed Shizuku shell commands and Virtual screen timing out on some Infinix, Tecno and Itel phones
@@ -42,7 +42,7 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 ## 3.0.0-beta.2 (beta) · 2026-12-21
 
 1. Customize your chat background in Settings → Appearance → Chat wallpaper. Preview 18 built-in scenes, follow light and dark mode, or choose your own photo. Adjust the fade or soften your photo
-2. Type /antigem followed by a question in chat to get help with settings, shortcuts and troubleshooting from the built-in guide for your version of AntiGem
+2. Type /sonic followed by a question in chat to get help with settings, shortcuts and troubleshooting from the built-in guide for your version of Sonic
 3. Choose and test voices from Fish Audio, ElevenLabs or a custom API in Settings → Chat & navigation → Read aloud. Chat and Jarvis can use separate voices and providers
 4. Read aloud now loads the next part of a reply while you listen and caches online audio so you can skip back or replay it without another API request during the same session
 5. A counter appears in chat when commands run for more than five seconds. Tap it to see each command, its status and elapsed time, or stop it where supported
@@ -56,7 +56,7 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 
 ## 3.0.0-beta.1 (beta) · 2026-12-20
 
-1. First AntiGem v3 beta with a redesigned UI across the app
+1. First Sonic v3 beta with a redesigned UI across the app
 2. Added opt-in Liquid Glass with blur, saturation, refraction, and tint controls and a live preview in Settings → Appearance → Glass & motion
 3. Added Custom fonts in Settings → Appearance → Custom fonts to set separate fonts for the app, chat, code editor, and terminal
 4. Updated Navigation pills in Settings → Chat & navigation → Navigation pills with six edge handle styles, four expansion layouts, idle opacity, independent handle and icon sizing, and three clear tap modes
@@ -86,12 +86,12 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 
 ## 3.0.0-alpha.1 (alpha) · 2026-12-17
 
-1. First AntiGem v3 alpha preview (installs side-by-side as Alpha / ai.antialp)
+1. First Sonic v3 alpha preview (installs side-by-side as Alpha / ai.antialp)
 2. Improved chat screen,sidebar(setting is in partial pending)
 
 ## 2.0.9 · 2026-12-23
 
-1. This is the final update for AntiGem v2: development is now shifting to AntiGem v3 (alpha testing starting soon), and the next update will go straight to v3
+1. This is the final update for Sonic v2: development is now shifting to Sonic v3 (alpha testing starting soon), and the next update will go straight to v3
 2. Queue follow-up messages while any agent is replying. Edit, reorder or remove messages, pause the queue, or send each one manually
 3. In Settings → Agents → Message queue, choose how long to wait before sending the next message and whether to keep queued messages and attachments after a restart. Restored queues start paused for review
 4. Use Read aloud on a chat reply or selected text. Pause, resume, stop, or change the playback speed from 0.5× to 2×
@@ -101,11 +101,11 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 8. One-to-one Teams chats now use the agent and model you choose in New Chat. Group chats and tasks keep each member's configured agent and model, and changing a member's model or provider takes effect on their next reply in an existing chat
 9. Your first message and a working indicator now appear while a Teams DM opens, group chats have more space around the text you type, picking an @mention places the cursor after the name and a space, and Teams overflow menus open next to their buttons
 10. Built-in browser now supports file uploads with the system file picker (single and multiple files, accept-type filtering, and camera capture). Toggle it anytime under File uploads in the browser menu; the menu button now uses a three-line menu icon
-11. Plain web links in chat are now tappable. Choose AntiGem's built-in browser or your phone's default browser and optionally remember your choice. Change it in Settings → Appearance → Open chat links in
+11. Plain web links in chat are now tappable. Choose Sonic's built-in browser or your phone's default browser and optionally remember your choice. Change it in Settings → Appearance → Open chat links in
 12. Added a draggable button that opens the live Virtual screen preview while the display is running. Minimize the preview to return to the button
 13. Preview and choose a custom font in Settings → Terminal. The terminal also reads ~/.termux/font.ttf and uses ~/.termux/colors.properties when Use app theme is off
 14. Fixed accidental Page Up and Page Down presses when swiping across the terminal's extra keys to the text input page. The sessions drawer now has one Settings button, and you can hide the left-edge marker in Settings → Terminal → Show drawer swipe hint
-15. Uninstall the CLI for Antigravity, Claude Code, Codex, OpenCode, or DeepSeek Harness from that agent's settings to free up storage. AntiGem keeps your chats, settings, and saved logins unless you choose to delete them too
+15. Uninstall the CLI for Antigravity, Claude Code, Codex, OpenCode, or DeepSeek Harness from that agent's settings to free up storage. Sonic keeps your chats, settings, and saved logins unless you choose to delete them too
 16. Agent logos now appear in New Chat, Settings, onboarding, and the Sessions drawer (with icon filters), and Jarvis is available in the New Chat agent picker
 17. Unsent New Chat drafts are now preserved when switching conversations, and the chat input card is slightly translucent when a theme wallpaper is active
 18. Added a 0+ option for tool call grouping (previously 1+), and refreshed the token usage pill with a borderless look, softer colors, and exact cache counts for input, output, cache hits, cost, and model name
@@ -118,22 +118,22 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 25. You can open the model picker and check usage during a reply, then switch models once the reply finishes or you stop it. Fixed idle chats showing a reply in progress after switching conversations in OpenCode, Codex, or DeepSeek Harness
 26. Antigravity now refreshes its model list and quotas on account switch, clears stale quotas on sign-out, lets you retry sign-in cleanly after canceling the browser prompt, and adds an optional Disable AGY telemetry uploads setting for metered connections
 27. If you skipped Linux setup during onboarding, Antigravity chat now offers to install the bootstrap. On devices without local setup support, it offers a shortcut to Connect to PC
-28. The floating pet now comes back after Android closes AntiGem or you swipe the app out of Recents, and opens the floating chat properly. With Always enabled, it also returns after a reboot; choosing Exit hides it until you reopen AntiGem
-29. Fixed a startup crash and an issue that prevented agents from starting when you opened AntiGem through a floating chat
-30. Fixed crashes that could happen when AntiGem ran out of memory while loading long Antigravity chats, displaying large images or using the browser
+28. The floating pet now comes back after Android closes Sonic or you swipe the app out of Recents, and opens the floating chat properly. With Always enabled, it also returns after a reboot; choosing Exit hides it until you reopen Sonic
+29. Fixed a startup crash and an issue that prevented agents from starting when you opened Sonic through a floating chat
+30. Fixed crashes that could happen when Sonic ran out of memory while loading long Antigravity chats, displaying large images or using the browser
 31. Chats now load smaller image previews in the background so scrolling stays responsive. Antigravity shows previews of long notices and task results and frees memory when a reply finishes
 32. Agent Memory now skips unchanged history and saves only new exchanges. Fixed duplicate saves and cases where an older copy could overwrite newer messages
 33. Fixed missing prompts in OpenCode and brief flashes of the previous conversation when starting a new chat
 34. MCP servers using an outdated device ID now show a warning, and editing and saving the server updates it to this phone's current device ID
 35. Menus and dialogs now follow the layout direction of your chosen app language even when your phone uses a different direction. Fixed crashes in cloud previews and mini apps in some languages
 36. Fixed Android foreground service startup crashes affecting the terminal, ADB, Jarvis, Network Interceptor, and voice calls, as well as startup crashes on some Android WebView versions, during beta update initialization, and when the Teams database fails to open (with a new Retry button on the Teams page)
-37. Added file picker fallbacks for chat attachments, browser uploads, and imports (with a message if no picker can open), and fixed crashes when installing or updating AntiGem plugins from ZIP files on devices without a file picker
+37. Added file picker fallbacks for chat attachments, browser uploads, and imports (with a message if no picker can open), and fixed crashes when installing or updating Sonic plugins from ZIP files on devices without a file picker
 38. Fixed an error when the connection to the agent bridge closed while a request was finishing
 39. Security hardening: prevented git argument injection and diff path traversal in the bridge, added size limits and staged extraction for archive installs and conversation restores, and updated the bridge and netcap Go toolchain to 1.26.12
 
 ## 2.0.9-beta.7 (beta) · 2026-12-17
 
-1. Fixed crashes that could happen when AntiGem ran out of memory while loading long Antigravity chats, displaying large images or using the browser
+1. Fixed crashes that could happen when Sonic ran out of memory while loading long Antigravity chats, displaying large images or using the browser
 2. Chats now load smaller image previews in the background so scrolling stays responsive. Antigravity shows previews of long notices and task results and frees memory when a reply finishes
 3. Your first message and a working indicator now appear while a Teams DM opens. Fixed missing prompts in OpenCode and brief flashes of the previous conversation when starting a new chat
 4. Queue follow-up messages while any agent is replying. Edit, reorder or remove messages, pause the queue, or send each one manually
@@ -151,8 +151,8 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 1. Redesigned group and team chats. They now appear alongside other conversations in the sidebar, and the sidebar and New Chat offer shortcuts to start a group, message a member, or open Teams Hub
 2. Changing a team member's model or provider now takes effect on their next reply in an existing chat. Teams overflow menus now open next to their buttons
 3. Added a draggable button that opens the live Virtual screen preview while the display is running. Minimize the preview to return to the button
-4. The floating pet now comes back after Android closes AntiGem or you swipe the app out of Recents. With Always enabled, it also returns after a reboot. Choosing Exit hides it until you reopen AntiGem
-5. Fixed a startup crash and an issue that prevented agents from starting when you opened AntiGem through a floating chat
+4. The floating pet now comes back after Android closes Sonic or you swipe the app out of Recents. With Always enabled, it also returns after a reboot. Choosing Exit hides it until you reopen Sonic
+5. Fixed a startup crash and an issue that prevented agents from starting when you opened Sonic through a floating chat
 6. Codex and Claude Code now show when a custom API is configured. If your selected model requires sign-in, New Chat offers configured API models and keeps your draft. Codex also shows when you're using an OpenAI API key and offers Switch to ChatGPT in Account & CLI
 7. OpenCode now loads its models automatically, including when you use another agent by default. Model and provider switches take effect before the next message, including after a rate-limit error
 8. You can open the model picker and check usage during a reply, then switch models once the reply finishes or you stop it. Fixed idle chats showing a reply in progress after switching conversations in OpenCode, Codex, or DeepSeek Harness
@@ -163,7 +163,7 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 1. Fixed Android foreground service startup crashes affecting the terminal, ADB, Jarvis, Network Interceptor, and voice calls
 2. Fixed a startup crash when the Teams database fails to open and added a Retry button on the Teams page
 3. Added file picker fallbacks for chat attachments, browser uploads, and imports, with a message if no picker can open
-4. Fixed crashes when installing or updating AntiGem plugins from ZIP files on devices without a file picker
+4. Fixed crashes when installing or updating Sonic plugins from ZIP files on devices without a file picker
 5. Added 0+ option for tool call grouping(previously it was 1+)
 6. Added refresh stale device ids warning and on edit to fix it
 7. Fixed token usage styling to netural color and better icon
@@ -187,8 +187,8 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 
 1. Use Read aloud on a chat reply or selected text. Pause, resume, stop, or change the playback speed from 0.5× to 2×
 2. The full-screen reader highlights the current sentence and word as it reads. Tap a sentence to jump to it, skip to the previous or next sentence, or turn auto-scroll off
-3. Uninstall the CLI for Antigravity, Claude Code, Codex, OpenCode, or DeepSeek Harness from that agent's settings to free up storage. AntiGem keeps your chats, settings, and saved logins unless you choose to delete them too
-4. Plain web links in chat are now tappable. Choose AntiGem's built-in browser or your phone's default browser and optionally remember your choice. Change it in Settings → Appearance → Open chat links in
+3. Uninstall the CLI for Antigravity, Claude Code, Codex, OpenCode, or DeepSeek Harness from that agent's settings to free up storage. Sonic keeps your chats, settings, and saved logins unless you choose to delete them too
+4. Plain web links in chat are now tappable. Choose Sonic's built-in browser or your phone's default browser and optionally remember your choice. Change it in Settings → Appearance → Open chat links in
 5. Floating switcher and page overview settings are now in Settings → Appearance → Navigation pills. The switcher has a sparkles icon by default and an optional right-edge handle you can resize and drag up or down
 6. You can long-press the navigation pill to lock or unlock its position, adjust the hold duration, and choose whether to show the lock button in the open panel
 7. Fixed accidental Page Up and Page Down presses when swiping across the terminal's extra keys to the text input page. The sessions drawer now has one Settings button, and you can hide the left-edge marker in Settings → Terminal → Show drawer swipe hint
@@ -209,16 +209,16 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 3. Chats always open at their end (the remembered scroll position is gone). Whenever you have scrolled up, a ↓ button in the middle takes you back to the end; the ↑ button is gone
 4. Scrolling very far up a huge chat now stops loading older messages before the app could run out of memory, with a note saying so. Going back to the end of the chat frees that memory again
 5. Fixed "Loading earlier messages" spinning forever in some long chats: Claude Code chats whose process is still running (also after Stop), and Claude Code, Codex and OpenCode chats with very big turns (for Claude Code over Connect to PC, the PC side needs updating too)
-6. Custom AntiGem Plugins: a plugin now has a details page before you install it: who made and listed it, its source, license, size and links, and in plain words what it can do (the websites it can act on, its permissions, tools and skills). An update shows what it asks for that is new
+6. Custom Sonic Plugins: a plugin now has a details page before you install it: who made and listed it, its source, license, size and links, and in plain words what it can do (the websites it can act on, its permissions, tools and skills). An update shows what it asks for that is new
 7. Developer options (tap the version in Settings → About 7 times): always get beta updates, the app's live log with a filter (shared logs hide keys, e-mail and IP addresses), runtime info (memory, threads, open ports, folder sizes), a CPU & processes pill, a pseudo-language to check translations, replay the first-run setup, show one-time notices again and restart the app. And a small surprise
 8. TalkBack: small buttons all over the app (chat, agents, Settings, Teams) are at least 48dp while TalkBack is on, every row with a switch, checkbox or radio button is one item with its name and state, and Settings search reads the number of results and keeps your place when you go back
 9. Teams: approvals now judge a member's whole command, not just its first line (a commit message followed by git push on a later line now asks first), the Needs you row shows all of it, and Always remembers chained or multi-line commands exactly
-10. Connect to PC: the PC lists each paired app by phone and app ("… · AntiGem" or "… · AntiGem Dev"), so both apps on one phone can be paired and told apart
+10. Connect to PC: the PC lists each paired app by phone and app ("… · Sonic" or "… · Sonic Dev"), so both apps on one phone can be paired and told apart
 11. Settings search: Clear recent searches
 12. Fixed Jarvis reporting an error after it had changed a setting successfully
 13. Notes: export and import your notes from the Notes menu to back them up or move them to another phone
 14. Terminal: now uses Termux's classic black look by default; turn on Use app theme in Settings → Terminal to use the app's theme colors and wallpaper again
-15. Antigravity: if Google asks to verify your account while chatting (HTTP 403 VALIDATION_REQUIRED), AntiGem now opens the Verify Account dialog to verify in your browser
+15. Antigravity: if Google asks to verify your account while chatting (HTTP 403 VALIDATION_REQUIRED), Sonic now opens the Verify Account dialog to verify in your browser
 16. Teams: Codex members using a custom provider model now run even when signed out of ChatGPT
 17. Voice call: fixed speakerphone echo loops on Qualcomm and other phones by enabling hardware echo cancellation and 48 kHz playback
 18. Terminal: fixed crashes on 16 KB page-size Android devices and emulators with 16 KB-aligned Termux native libraries
@@ -232,11 +232,11 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 3. Chats always open at their end (the remembered scroll position is gone). Whenever you have scrolled up, a ↓ button in the middle takes you back to the end; the ↑ button is gone
 4. Scrolling very far up a huge chat now stops loading older messages before the app could run out of memory, with a note saying so. Going back to the end of the chat frees that memory again
 5. Fixed "Loading earlier messages" spinning forever in some long chats: Claude Code chats whose process is still running (also after Stop), and Claude Code, Codex and OpenCode chats with very big turns (for Claude Code over Connect to PC, the PC side needs updating too)
-6. Custom AntiGem Plugins: a plugin now has a details page before you install it: who made and listed it, its source, license, size and links, and in plain words what it can do (the websites it can act on, its permissions, tools and skills). An update shows what it asks for that is new
+6. Custom Sonic Plugins: a plugin now has a details page before you install it: who made and listed it, its source, license, size and links, and in plain words what it can do (the websites it can act on, its permissions, tools and skills). An update shows what it asks for that is new
 7. Developer options (tap the version in Settings → About 7 times): always get beta updates, the app's live log with a filter (shared logs hide keys, e-mail and IP addresses), runtime info (memory, threads, open ports, folder sizes), a CPU & processes pill, a pseudo-language to check translations, replay the first-run setup, show one-time notices again and restart the app. And a small surprise
 8. TalkBack: small buttons all over the app (chat, agents, Settings, Teams) are at least 48dp while TalkBack is on, every row with a switch, checkbox or radio button is one item with its name and state, and Settings search reads the number of results and keeps your place when you go back
 9. Teams: approvals now judge a member's whole command, not just its first line (a commit message followed by git push on a later line now asks first), the Needs you row shows all of it, and Always remembers chained or multi-line commands exactly
-10. Connect to PC: the PC lists each paired app by phone and app ("… · AntiGem" or "… · AntiGem Dev"), so both apps on one phone can be paired and told apart
+10. Connect to PC: the PC lists each paired app by phone and app ("… · Sonic" or "… · Sonic Dev"), so both apps on one phone can be paired and told apart
 11. Settings search: Clear recent searches
 12. Fixed Jarvis reporting an error after it had changed a setting successfully
 
@@ -245,14 +245,14 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 1. Added Teams (page switcher → Teams): AI members you work with like colleagues. Each member has a name, a face, a role, a personality, its own agent and model, and its own memory. Members belong to teams, talk with you one to one, in groups and team chats, hand each other work and slowly learn from your feedback. Start from a template (Dev squad, Research desk, Review pair) or make your own. Nothing in Teams runs on its own: members only work when you write to them, give them a task or set up a routine. Its settings are in Settings → Teams
 2. Added DeepSeek Harness (dsh), DeepSeek's coding agent, as a new chat agent. Use DeepSeek or any other provider: 24 are built in, or add your own OpenAI, Anthropic or Gemini compatible endpoint. The app installs it for you (about half a minute, 0.7 GB) in Settings → DeepSeek Harness, which also has providers and models, MCP servers, plugins and skills. For now it is only in the normal build, not yet in the Ubuntu chroot or x86_64 builds
 3. Browser access for DeepSeek Harness and Antigravity (off by default): the Browser chip in a chat opens the agent's own web page, with the same chats, in a browser on this phone. For Antigravity, turn it on in Settings → Antigravity → Account & CLI → Browser access. Only a browser that opened the app's one-time link gets in
-4. Chat notifications for all the agents: when a chat needs your approval or an answer (with Approve and Deny right in the notification), and when a chat finishes or stops with an error (with the start of its answer and a Reply field). While AntiGem is open, a small banner at the top shows it instead; swipe it away to the left, right or up. Settings → Agents → Chat notifications turns them on or off
-5. Your pet can now leave the app: Settings → Pets → Outside AntiGem shows it over the home screen and other apps, always or only while an agent works. It needs the "Display over other apps" permission, and Hide on its menu puts it away until you open AntiGem again
-6. Your pet shows how many chats wait for you with a badge, and reacts when another chat needs you, finishes or fails. Over other apps, Settings → Pets → Outside AntiGem → Double-tap can open the chat that needs you most in a floating window or in AntiGem, and its long-press menu has Open chat and Float
+4. Chat notifications for all the agents: when a chat needs your approval or an answer (with Approve and Deny right in the notification), and when a chat finishes or stops with an error (with the start of its answer and a Reply field). While Sonic is open, a small banner at the top shows it instead; swipe it away to the left, right or up. Settings → Agents → Chat notifications turns them on or off
+5. Your pet can now leave the app: Settings → Pets → Outside Sonic shows it over the home screen and other apps, always or only while an agent works. It needs the "Display over other apps" permission, and Hide on its menu puts it away until you open Sonic again
+6. Your pet shows how many chats wait for you with a badge, and reacts when another chat needs you, finishes or fails. Over other apps, Settings → Pets → Outside Sonic → Double-tap can open the chat that needs you most in a floating window or in Sonic, and its long-press menu has Open chat and Float
 7. Long-press the pet over other apps for a glance panel without leaving the app you are in: the chats that are waiting, working or just finished, with their status, current step or the start of their answer. Approve, Deny or answer a simple question right there, or open, float or stop the chat
 8. Picture pets: import pet packs (dsh-Go zips and Codex pets) or let an AI agent make one, in Settings → Pets → Picture pets. Each pack has its own page to try every state and change its name, looks, colors, speed and size, or export it. While an agent works they can move Full, Calm or Still, and they keep still on Battery Saver
 9. AI agents can create, change and play pets through the new Pets MCP (a Pets preset on every agent's MCP page), from pixel grids, SVG, pictures, sprite sheets, GIF or APNG
-10. Added the Pet Store (Settings → Pets → Pet Store): get community pets from the AntiGem Pets repository on GitHub (6 new pets to start: Pip, Inky, Sprout, Hoot, Capy and Nibble), update them when a new version is out, or add other pet repositories by link. Make your own and share it there
-11. Community plugins, pets and mini apps: Custom AntiGem Plugins, the Pet Store and Get apps can now list items that stay in their makers' GitHub repositories, reviewed and pinned to one version. The app downloads them from the maker's repository and refuses any file that differs from the reviewed one. Community plugins show who made them
+10. Added the Pet Store (Settings → Pets → Pet Store): get community pets from the Sonic Pets repository on GitHub (6 new pets to start: Pip, Inky, Sprout, Hoot, Capy and Nibble), update them when a new version is out, or add other pet repositories by link. Make your own and share it there
+11. Community plugins, pets and mini apps: Custom Sonic Plugins, the Pet Store and Get apps can now list items that stay in their makers' GitHub repositories, reviewed and pinned to one version. The app downloads them from the maker's repository and refuses any file that differs from the reviewed one. Community plugins show who made them
 12. Codex: Settings → Codex → Custom providers runs Codex chats on other OpenAI-compatible APIs (Sail, OpenRouter, Ollama, LM Studio or your own endpoint). Their models show in the Codex model picker next to ChatGPT's. Presets, Fetch models, Test connection, and import of a provider set up by hand in config.toml. A chat can also move to another provider. For relays that only accept the official Codex app, turn on Official Codex client identity (edit a provider → Advanced)
 13. Android Automation: added Virtual screen (Settings → Android Automation, Android 11 and newer, needs ADB, Shizuku or root). The AI opens and uses apps on a hidden second screen while you keep using your phone. Watch it live, touch it, type into it, and move an app to your screen or back. Works best on Android 14 and newer
 14. Added a one-time Security Review: a short quiz on the risks of AI agents (destructive commands, secrets and unknown free APIs, untrusted MCP servers, plugins and prompt injection), with a Safety Guide to read if you miss some answers
@@ -268,19 +268,19 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 24. The theme wallpaper now also shows on Notes, Private Space, Files, the Network Interceptor, Settings, the sidebar and the terminal (following Settings → Themes → Chat wallpaper). It is drawn once for the whole app, so it uses less memory
 25. Theme cards in Settings → Themes now show the theme's wallpaper, your own picture too
 26. Floating App Switcher: the first switcher's arrow pill is back as a pill icon, and while you type in a chat the pills stay just above the keyboard again. Keep above the input box (Settings → Appearance → Floating App Switcher) moves them above the input box instead
-27. If the installed agy is older than 1.5.20, AntiGem asks once to update the Antigravity CLI
+27. If the installed agy is older than 1.5.20, Sonic asks once to update the Antigravity CLI
 28. The Context Memory card (after /compact) has a copy button when it is open
 29. An Antigravity step that read a picture shows the picture badge on its card before you open it
 30. ADB Connect now tells you when the Shizuku app is frozen or disabled, and opens its App info
 31. The app update, Beta off, shared files, settings reset and IDE bridge update dialogs no longer close from a stray tap outside them
-32. If the phone turns off while AntiGem saves its settings and the file gets damaged, the app no longer crashes at every start: it rebuilds the settings, brings back the ones it has a copy of, and tells you which to check
-33. AntiGem moved to the antigem organization on GitHub (github.com/antigem): the update check, downloads and links in the app now use it. Old links keep working
+32. If the phone turns off while Sonic saves its settings and the file gets damaged, the app no longer crashes at every start: it rebuilds the settings, brings back the ones it has a copy of, and tells you which to check
+33. Sonic moved to the sonic organization on GitHub (github.com/sonic): the update check, downloads and links in the app now use it. Old links keep working
 34. Fixed a crash on some phones when the app showed a notification
 35. Fixed the keyboard closing in chat or Jarvis while an agent or a plugin used the browser in the background
 36. Fixed voice dictation repeating the text twice when you stop it
 37. Fixed a crash in the file explorer when Android lists the same file twice (seen with the Android folder in internal storage)
-38. Fixed a crash when the phone refuses AntiGem's Wi-Fi search for wireless debugging: it now says which permission to allow
-39. Fixed a crash when termux-open or xdg-open opened a file from a folder Android doesn't let AntiGem share: it now says to copy the file to Download first
+38. Fixed a crash when the phone refuses Sonic's Wi-Fi search for wireless debugging: it now says which permission to allow
+39. Fixed a crash when termux-open or xdg-open opened a file from a folder Android doesn't let Sonic share: it now says to copy the file to Download first
 40. Fixed On-device models saying a link is invalid when adding your own model, and the Hugging Face token not being saved
 41. Fixed the home-screen Terminal window shortcut doing nothing
 42. Fixed agents failing to run system commands like which, toybox and wm in Termux mode
@@ -303,15 +303,15 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 ## 2.0.7-beta.4 (beta) · 2026-12-06
 
 1. Added Teams (page switcher → Teams): AI members you work with like colleagues. Each member has a name, a face, a role, a personality, its own agent and model, and its own memory. Members belong to teams, talk with you one to one, in groups and team chats, hand each other work and slowly learn from your feedback. Start from a template (Dev squad, Research desk, Review pair) or make your own. Nothing in Teams runs on its own: members only work when you write to them, give them a task or set up a routine. Its settings are in Settings → Teams
-2. Community plugins, pets and mini apps: Custom AntiGem Plugins, the Pet Store and Get apps can now list items that stay in their makers' GitHub repositories, reviewed and pinned to one version. The app downloads them from the maker's repository and refuses any file that differs from the reviewed one. Community plugins show who made them
+2. Community plugins, pets and mini apps: Custom Sonic Plugins, the Pet Store and Get apps can now list items that stay in their makers' GitHub repositories, reviewed and pinned to one version. The app downloads them from the maker's repository and refuses any file that differs from the reviewed one. Community plugins show who made them
 3. DeepSeek Harness now installs with pnpm: installing and updating take about half a minute instead of about 6 minutes, it starts 2 to 2.5 times faster, and it takes 0.7 GB instead of 1.1 GB. If you installed it with the previous beta, the app offers to reinstall it (or later: Settings → DeepSeek Harness → Install & server → Check / repair). Your chats, settings, keys and plugins stay
 4. The banner that tells you a chat needs you can now be swiped away to the left, right or up. A short swipe springs back, and swiping no longer presses its buttons
-5. AntiGem moved to the antigem organization on GitHub (github.com/antigem): the update check, downloads and links in the app now use it. Old links keep working
+5. Sonic moved to the sonic organization on GitHub (github.com/sonic): the update check, downloads and links in the app now use it. Old links keep working
 6. Fixed a crash on some phones when the app showed a notification
 
 ## 2.0.7-beta.3 (beta) · 2026-12-04
 
-1. Added antigravity website mode too to use antigravity in a browser(people who dont like antigem for them
+1. Added antigravity website mode too to use antigravity in a browser(people who dont like sonic for them
 2. Added DeepSeek Harness (dsh), DeepSeek's coding agent, as a new chat agent. Use DeepSeek or any other provider: 24 are built in, or add your own OpenAI, Anthropic or Gemini compatible endpoint. The app installs it for you (about 6 minutes, 1.1 GB) in Settings → DeepSeek Harness, which also has providers and models, MCP servers, plugins and skills. For now it is only in the normal build, not yet in the Ubuntu chroot or x86_64 builds
 3. Browser access for DeepSeek Harness and Antigravity (off by default): the Browser chip in a chat opens the agent's own web page, with the same chats, in a browser on this phone. For Antigravity, turn it on in Settings → Antigravity → Account & CLI → Browser access. Only a browser that opened the app's one-time link gets in
 4. Android Automation: added Virtual screen (Settings → Android Automation, Android 11 and newer, needs ADB, Shizuku or root). The AI opens and uses apps on a hidden second screen while you keep using your phone. Watch it live, touch it, type into it, and move an app to your screen or back. Works best on Android 14 and newer
@@ -322,24 +322,24 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 
 ## 2.0.7-beta.2 (beta) · 2026-12-03
 
-1. Chat notifications for all the agents: when a chat needs your approval or an answer (with Approve and Deny right in the notification), and when a chat finishes or stops with an error (with the start of its answer and a Reply field). While AntiGem is open, a small banner at the top shows it instead. Settings → Agents → Chat notifications turns them on or off
-2. Your pet shows how many chats wait for you with a badge, and reacts when another chat needs you, finishes or fails. Over other apps, Settings → Pets → Outside AntiGem → Double-tap can open the chat that needs you most in a floating window or in AntiGem, and its long-press menu has Open chat and Float
+1. Chat notifications for all the agents: when a chat needs your approval or an answer (with Approve and Deny right in the notification), and when a chat finishes or stops with an error (with the start of its answer and a Reply field). While Sonic is open, a small banner at the top shows it instead. Settings → Agents → Chat notifications turns them on or off
+2. Your pet shows how many chats wait for you with a badge, and reacts when another chat needs you, finishes or fails. Over other apps, Settings → Pets → Outside Sonic → Double-tap can open the chat that needs you most in a floating window or in Sonic, and its long-press menu has Open chat and Float
 3. Long-press the pet over other apps for a glance panel without leaving the app you are in: the chats that are waiting, working or just finished, with their status, current step or the start of their answer. Approve, Deny or answer a simple question right there, or open, float or stop the chat
 4. Picture pets: import pet packs (dsh-Go zips and Codex pets) or let an AI agent make one, in Settings → Pets → Picture pets. Each pack has its own page to try every state and change its name, looks, colors, speed and size, or export it. While an agent works they can move Full, Calm or Still, and they keep still on Battery Saver
 5. AI agents can create, change and play pets through the new Pets MCP (a Pets preset on every agent's MCP page), from pixel grids, SVG, pictures, sprite sheets, GIF or APNG
-6. Added the Pet Store (Settings → Pets → Pet Store): get community pets from the AntiGem Pets repository on GitHub (6 new pets to start: Pip, Inky, Sprout, Hoot, Capy and Nibble), update them when a new version is out, or add other pet repositories by link. Make your own and share it there
+6. Added the Pet Store (Settings → Pets → Pet Store): get community pets from the Sonic Pets repository on GitHub (6 new pets to start: Pip, Inky, Sprout, Hoot, Capy and Nibble), update them when a new version is out, or add other pet repositories by link. Make your own and share it there
 7. Codex: Settings → Codex → Custom providers runs Codex chats on other OpenAI-compatible APIs (Sail, OpenRouter, Ollama, LM Studio or your own endpoint). Their models show in the Codex model picker next to ChatGPT's. Presets, Fetch models, Test connection, and import of a provider set up by hand in config.toml. A chat can also move to another provider
 8. The theme wallpaper now also shows on Notes, Private Space, Files, the Network Interceptor, Settings, the sidebar and the terminal (following Settings → Themes → Chat wallpaper). It is drawn once for the whole app, so it uses less memory
 9. Theme cards in Settings → Themes now show the theme's wallpaper, your own picture too
-10. If the installed agy is older than 1.5.20, AntiGem asks once to update the Antigravity CLI
+10. If the installed agy is older than 1.5.20, Sonic asks once to update the Antigravity CLI
 11. The wallpaper themes intro no longer closes from a stray tap outside it
 12. Fixed the keyboard closing in chat or Jarvis while an agent or a plugin used the browser in the background
-13. Fixed a crash when termux-open or xdg-open opened a file from a folder Android doesn't let AntiGem share: it now says to copy the file to Download first
+13. Fixed a crash when termux-open or xdg-open opened a file from a folder Android doesn't let Sonic share: it now says to copy the file to Download first
 14. Fixed On-device models saying a link is invalid when adding your own model, and the Hugging Face token not being saved
 
 ## 2.0.7-beta.1 (beta) · 2026-12-02
 
-1. Your pet can now leave the app: Settings → Pets → Outside AntiGem shows it over the home screen and other apps, always or only while an agent works. It needs the "Display over other apps" permission, and Hide on its menu puts it away until you open AntiGem again
+1. Your pet can now leave the app: Settings → Pets → Outside Sonic shows it over the home screen and other apps, always or only while an agent works. It needs the "Display over other apps" permission, and Hide on its menu puts it away until you open Sonic again
 2. Added an expand button to the chat's text box: from the third line of text, a button in its top-right corner makes the box fill the screen for long prompts, and shrinks it again
 3. Added a Chat menu (⋮) to the chat header, with the same actions as a long press on the chat in the sidebar (rename, pin, share, export, delete…). Turn it on in Settings → Appearance → Chat Header Icons
 4. Browser: an Automation endpoint in the browser's menu lets Playwright, Puppeteer and other DevTools scripts drive its tabs, in the terminal or from a computer over adb. A secret token in its URL keeps other apps out
@@ -352,10 +352,10 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 11. Floating App Switcher: the first switcher's arrow pill is back as a pill icon, and while you type in a chat the pills stay just above the keyboard again. Keep above the input box (Settings → Appearance → Floating App Switcher) moves them above the input box instead
 12. The Context Memory card (after /compact) has a copy button when it is open
 13. An Antigravity step that read a picture shows the picture badge on its card before you open it
-14. If the phone turns off while AntiGem saves its settings and the file gets damaged, the app no longer crashes at every start: it rebuilds the settings, brings back the ones it has a copy of, and tells you which to check
+14. If the phone turns off while Sonic saves its settings and the file gets damaged, the app no longer crashes at every start: it rebuilds the settings, brings back the ones it has a copy of, and tells you which to check
 15. Fixed voice dictation repeating the text twice when you stop it
 16. Fixed a crash in the file explorer when Android lists the same file twice (seen with the Android folder in internal storage)
-17. Fixed a crash when the phone refuses AntiGem's Wi-Fi search for wireless debugging: it now says which permission to allow
+17. Fixed a crash when the phone refuses Sonic's Wi-Fi search for wireless debugging: it now says which permission to allow
 18. Fixed the home-screen Terminal window shortcut doing nothing
 19. Fixed agents failing to run system commands like which, toybox and wm in Termux mode
 
@@ -390,8 +390,8 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 27. Antigravity cloud agents: fixed switching between cloud accounts, and a clearer message when cloud agents aren't available for an account
 28. Fixed a rare Antigravity "missing CSRF" error
 29. Fixed crashes when selecting text (smart text selection is turned off for now)
-30. Fixed a rare crash when opening the browser after AntiGem was closed by Android
-31. Fixed a crash when Android starts AntiGem in the background in an unusual way
+30. Fixed a rare crash when opening the browser after Sonic was closed by Android
+31. Fixed a crash when Android starts Sonic in the background in an unusual way
 32. Fixed file paths when connected to a Windows PC
 33. Fixed a crash when two skills with the same name showed in the slash menu
 34. Fixed prices like $5 and $6 being shown as a math formula
@@ -433,8 +433,8 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 1. Antigravity: /compact now really compacts the chat and shows a Context Memory row where it happened, /context shows what fills the context window, and new chips above the input show the permission preset, the thinking level and how full the context is (tap it for details; Compact now asks first). The slash menu lists the hub's own commands and skills
 2. Added Settings → Antigravity → Account & CLI → WebSocket connection (off by default): Google's Antigravity is moving to a WebSocket connection, and a future agy version may drop the current one (gRPC). If Antigravity stops connecting after an agy update, turn it on
 3. Added the Network Interceptor (Settings → Network Interceptor, off by default): see what the apps on your phone send and receive, edit and replay requests, try your own API calls, get a privacy report, and let AI agents look at the traffic. Works through a VPN, or without one on rooted phones (Root mode). The engine downloads when you press Download
-4. Fixed a rare crash when opening the browser after AntiGem was closed by Android
-5. Fixed a crash when Android starts AntiGem in the background in an unusual way
+4. Fixed a rare crash when opening the browser after Sonic was closed by Android
+5. Fixed a crash when Android starts Sonic in the background in an unusual way
 6. Fixed connect to pc file path issue in windows
 7. Added backup for chats for all the agents
 
@@ -451,16 +451,16 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 4. With the keyboard open, the floating switcher now stays above the chat's input bar instead of covering it, and its pill shows a ripple when you press it
 5. Added home-screen widgets: Chats (your newest chats), Quick actions, and Scripts
 6. Put any chat on your home screen as its own icon: ⋮ on a chat in the sidebar → Add to home screen, or long-press the chat's title. Browser pages, pages of the app and scripts can get an icon too
-7. Long-press AntiGem's app icon to jump straight into your recent chats
-8. Added Settings → Home screen: add widgets and icons, widget colors (AntiGem theme or wallpaper), background opacity, and an option to hide chat names
-9. Home-screen scripts, like Termux:Widget: run your ~/.shortcuts scripts from the Scripts widget, a home-screen icon or "AntiGem script" in your launcher's widget list (Settings → Home screen). Scripts can stay in ~/scripts through a link, get their own icons from ~/.shortcuts/icons, and work in the Ubuntu chroot too
-10. Scripts can also go in the AntiGem icon's long-press menu, and on Android 11+ be Device controls buttons that show when a background script is done
-11. Your AntiGem files now show up in Android's file picker and Files app, so other apps can open and save them. The Ubuntu chroot's home folder shows up too. Turn it on or off in Settings → Files in other apps
+7. Long-press Sonic's app icon to jump straight into your recent chats
+8. Added Settings → Home screen: add widgets and icons, widget colors (Sonic theme or wallpaper), background opacity, and an option to hide chat names
+9. Home-screen scripts, like Termux:Widget: run your ~/.shortcuts scripts from the Scripts widget, a home-screen icon or "Sonic script" in your launcher's widget list (Settings → Home screen). Scripts can stay in ~/scripts through a link, get their own icons from ~/.shortcuts/icons, and work in the Ubuntu chroot too
+10. Scripts can also go in the Sonic icon's long-press menu, and on Android 11+ be Device controls buttons that show when a background script is done
+11. Your Sonic files now show up in Android's file picker and Files app, so other apps can open and save them. The Ubuntu chroot's home folder shows up too. Turn it on or off in Settings → Files in other apps
 12. Added Settings → Troubleshoot: check the bridge, agents, ports and logs, and share a report
 13. Added Settings → Pets: Gemmy now has 7 friends: Kitsu the nine-tailed fox, Frost the polar bear cub, Beep the robot, Mochi the cat, Cinder the baby dragon, Mist the ghost and Lotl the axolotl. Each has its own reactions, a signature move and a favourite treat
 14. Added the Discord theme: Discord's dark look with deep greys and a blurple accent. It's now the default dark theme, followed by Obsidian and Midnight Aurora (a dark theme you already picked stays)
 15. Added Settings → Language: make your own language for the app, edit its texts, and import, export or share language files. Switching languages changes the app at once, no restart
-16. Added Get more languages in Settings → Language: download languages made by people who use AntiGem from the AntiGem Languages repository on GitHub. They show who made them and get updates right in the app. The app itself now ships only English
+16. Added Get more languages in Settings → Language: download languages made by people who use Sonic from the Sonic Languages repository on GitHub. They show who made them and get updates right in the app. The app itself now ships only English
 17. Downloaded languages can't be edited, so an update never overwrites your changes: duplicate one to change it
 18. Name & details of your own language lists everyone who made it (with GitHub usernames), plus a description and a variant like Formal
 19. Added Send to the community in a language's ⋮ menu: share a language you made so everyone can download it
@@ -509,15 +509,15 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 62. Loading spinners in the IDE's file tree and when opening the terminal now show only when loading is actually slow, instead of flashing every time
 63. Fixed a strip of a different color next to the IDE's sidebar and behind the status bar
 64. Fixed Notes not scrolling to the cursor when you move it with the keyboard's arrow keys (Gboard, Ridmik), and note text no longer hides behind the keyboard
-65. AntiGem now checks free storage before installing the Linux environment, Android dev tools, REA, the desktop or an app update, and tells you how much to free up instead of failing halfway
+65. Sonic now checks free storage before installing the Linux environment, Android dev tools, REA, the desktop or an app update, and tells you how much to free up instead of failing halfway
 66. Running out of storage during an install now says so clearly, and the half-finished install is removed so it doesn't keep the phone full
-67. Fixed AntiGem crashing when the phone's storage is full
+67. Fixed Sonic crashing when the phone's storage is full
 68. Commands and scripts now show a clear message when the local environment isn't installed yet, instead of failing
-69. More security: plugins ask before every install and update, other apps can no longer make AntiGem open its private files, and home-screen shortcuts and widgets are signed (Settings → Home screen → Link key)
-70. Plugins in /sdcard/antiGem/extensions no longer load, because any app could put code there: install them again in Settings → Plugins
+69. More security: plugins ask before every install and update, other apps can no longer make Sonic open its private files, and home-screen shortcuts and widgets are signed (Settings → Home screen → Link key)
+70. Plugins in /sdcard/sonic/extensions no longer load, because any app could put code there: install them again in Settings → Plugins
 71. Backups without "include secrets" now leave out SSH keys, API keys, logins and shell histories, and crash reports hide paths, addresses and tokens before you see or send them
 72. Added a Phone tools key in Settings → Where agents run: make a new key if you think yours leaked. On servers, the bridge token no longer shows in the process list
-73. Wireless debugging that AntiGem turned on now turns itself off after 10 idle minutes, and a changed SSH host key now shows the new key's fingerprint
+73. Wireless debugging that Sonic turned on now turns itself off after 10 idle minutes, and a changed SSH host key now shows the new key's fingerprint
 74. Better TalkBack and keyboard support across the app: labelled buttons and keys, show/hide password buttons, and hidden pages are no longer read out
 75. TalkBack in chat: it says when a reply is finished, when the agent needs your approval or asks a question; your prompts are headings so you can jump between them; scrolling up stops following the agent; numbered and checklist items are read as one item each; choices and tabs say which one is selected; sign-in, setup and more screens read clearly
 76. Better Android 7 support: Java file features missing on Android 7 now come with the app
@@ -531,8 +531,8 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 
 ## 2.0.5-beta.11 (beta) · 2026-11-28
 
-1. Home-screen scripts, like Termux:Widget: run your ~/.shortcuts scripts from the Scripts widget, a home-screen icon or "AntiGem script" in your launcher's widget list (Settings → Home screen). Scripts can stay in ~/scripts through a link, get their own icons from ~/.shortcuts/icons, and work in the Ubuntu chroot too
-2. Scripts can also go in the AntiGem icon's long-press menu, and on Android 11+ be Device controls buttons that show when a background script is done
+1. Home-screen scripts, like Termux:Widget: run your ~/.shortcuts scripts from the Scripts widget, a home-screen icon or "Sonic script" in your launcher's widget list (Settings → Home screen). Scripts can stay in ~/scripts through a link, get their own icons from ~/.shortcuts/icons, and work in the Ubuntu chroot too
+2. Scripts can also go in the Sonic icon's long-press menu, and on Android 11+ be Device controls buttons that show when a background script is done
 3. Terminal: change the extra keys above the keyboard (more rows, any keys, a ☰ key for the sessions menu, swipe-up keys, macros) and the CTRL shortcuts for sessions in Settings → Terminal → Extra keys and shortcuts. Your Termux settings can be imported
 4. Beta updates now turn off by themselves once the next stable version is installed; turn them on again in Settings → Updates
 5. Fixed the home-screen widgets all turning into the Chats widget after a while
@@ -583,12 +583,12 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 2. Added on/off switches for each skill, MCP server and plugin of Antigravity, Claude Code, Codex and OpenCode: turn one off without removing it
 3. Web pages in chat can now be sites made of several files (HTML, CSS, JS) or a page saved on the phone, and the new /playground command makes live HTML/CSS/JS pages
 4. The IDE can show Markdown files as a formatted preview, and switch back to editing the source
-5. More security: plugins ask before every install and update, other apps can no longer make AntiGem open its private files, and home-screen shortcuts and widgets are signed (Settings → Home screen → Link key)
-6. Plugins in /sdcard/antiGem/extensions no longer load, because any app could put code there: install them again in Settings → Plugins
+5. More security: plugins ask before every install and update, other apps can no longer make Sonic open its private files, and home-screen shortcuts and widgets are signed (Settings → Home screen → Link key)
+6. Plugins in /sdcard/sonic/extensions no longer load, because any app could put code there: install them again in Settings → Plugins
 7. Jarvis: approve a command by voice ("yes, run it"), see everything Jarvis approved for you, and it asks before switching Claude Code to a mode that asks you less
 8. Backups without "include secrets" now leave out SSH keys, API keys, logins and shell histories, and crash reports hide paths, addresses and tokens before you see or send them
 9. Added a Phone tools key in Settings → Where agents run: make a new key if you think yours leaked. On servers, the bridge token no longer shows in the process list
-10. Wireless debugging that AntiGem turned on now turns itself off after 10 idle minutes, and a changed SSH host key now shows the new key's fingerprint
+10. Wireless debugging that Sonic turned on now turns itself off after 10 idle minutes, and a changed SSH host key now shows the new key's fingerprint
 11. Fixed connection (SSL) errors and a crash on Android 7 and 7.1
 12. Fixed a crash when changing the app's language while an agent was working
 13. Fixed exporting and sharing OpenCode chats from the chat list ("conversation not found")
@@ -599,7 +599,7 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 
 ## 2.0.5-beta.5 (beta) · 2026-11-25
 
-1. Added Get more languages in Settings → Language: download languages made by people who use AntiGem from the new AntiGem Languages repository on GitHub. The app itself now ships only English
+1. Added Get more languages in Settings → Language: download languages made by people who use Sonic from the new Sonic Languages repository on GitHub. The app itself now ships only English
 2. Downloaded languages show who made them, and show Update when their translation gets better. They can't be edited, so an update never overwrites your changes: duplicate one to change it
 3. Name & details of your own language now lists everyone who made it (with GitHub usernames), plus a description and a variant like Formal
 4. Added Send to the community in a language's ⋮ menu: share a language you made so everyone can download it
@@ -627,12 +627,12 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 
 1. Added home screen widgets: Chats (your newest chats), Quick actions, One chat, and Scripts (runs your ~/.shortcuts scripts, like Termux:Widget)
 2. Put any chat on your home screen as its own icon: ⋮ on a chat in the sidebar → Add to home screen, or long-press the chat's title. Browser pages, pages of the app and scripts can get an icon too
-3. Long-press AntiGem's app icon to jump straight into your recent chats
-4. Added Settings → Home screen: add widgets and icons, widget colors (AntiGem theme or wallpaper), background opacity, and an option to hide chat names
-5. Your AntiGem files now show up in Android's file picker and Files app, so other apps can open and save them. The Ubuntu chroot's home folder shows up too. Turn it on or off in Settings → Files in other apps
-6. AntiGem now checks free storage before installing the Linux environment, Android dev tools, REA, the desktop or an app update, and tells you how much to free up instead of failing halfway
+3. Long-press Sonic's app icon to jump straight into your recent chats
+4. Added Settings → Home screen: add widgets and icons, widget colors (Sonic theme or wallpaper), background opacity, and an option to hide chat names
+5. Your Sonic files now show up in Android's file picker and Files app, so other apps can open and save them. The Ubuntu chroot's home folder shows up too. Turn it on or off in Settings → Files in other apps
+6. Sonic now checks free storage before installing the Linux environment, Android dev tools, REA, the desktop or an app update, and tells you how much to free up instead of failing halfway
 7. Running out of storage during an install now says so clearly, and the half-finished install is removed so it doesn't keep the phone full
-8. Fixed AntiGem crashing when the phone's storage is full
+8. Fixed Sonic crashing when the phone's storage is full
 9. Commands and scripts now show a clear message when the local environment isn't installed yet, instead of failing
 10. Better Android 7 support: Java file features missing on Android 7 now come with the app
 11. Fixed the app icon on Android 7: it showed as a big dark square, now it's a rounded icon the same size as other apps
@@ -675,9 +675,9 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 7. Added Effort and Thinking controls to OpenCode chats for models that support them, and a warning when you attach an image to a model that can't read images
 8. Added a "Fold after" option for grouped agent steps: how many steps fold into one pill (2 by default)
 9. Agent memory is now on by default; saving chats for agents to look up is now off by default
-10. Added Settings → Updates: get beta updates, and choose how often AntiGem checks for updates in the background
+10. Added Settings → Updates: get beta updates, and choose how often Sonic checks for updates in the background
 11. Fixed the app not starting on Android 7 and 8
-12. Back on the main chat screen now moves AntiGem to the background instead of closing it
+12. Back on the main chat screen now moves Sonic to the background instead of closing it
 13. Fixed a crash on the Claude Code and Codex Plugins pages when the same plugin was installed more than once
 14. Added a Discord community link in Settings → About
 
@@ -690,7 +690,7 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 5. Added Effort and Thinking controls to OpenCode chats for models that support them
 6. The chat now warns when you attach an image to an OpenCode model that can't read images
 7. Fixed the app not starting on Android 7 and 8
-8. Back on the main chat screen now moves AntiGem to the background instead of closing it
+8. Back on the main chat screen now moves Sonic to the background instead of closing it
 
 ## 2.0.4-beta.1 (beta) · 2026-11-22
 
@@ -700,7 +700,7 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 4. Fixed Antigravity sign-in: when your Google account isn't allowed, the app now shows why instead of waiting forever
 5. Added a "Fold after" option for grouped agent steps: how many steps fold into one pill (2 by default)
 6. Agent memory is now on by default; saving chats for agents to look up is now off by default
-7. Added Settings → Updates: get beta updates, and choose how often AntiGem checks for updates in the background
+7. Added Settings → Updates: get beta updates, and choose how often Sonic checks for updates in the background
 8. Added a Discord community link in Settings → About
 
 ## 2.0.3 · 2026-11-23
@@ -720,9 +720,9 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 
 ## 2.0.0 · 2026-11-19
 
-1. New app package ai.antigem: AntiGem now runs its own Linux environment, the separate com.termux build is no longer needed
+1. New app package ai.sonic: Sonic now runs its own Linux environment, the separate com.termux build is no longer needed
 2. Added rootfs v2 (Nov 19) with a choice of GitHub or Hugging Face download, and a link to each page to download the zip by hand
-3. Added on-the-fly rewriting of Termux packages for AntiGem, so pkg/apt installs work under the new package name
+3. Added on-the-fly rewriting of Termux packages for Sonic, so pkg/apt installs work under the new package name
 4. Added Skills and Plugins management for Codex, OpenCode and Claude: install, update and remove from GitHub
 5. Added Setup with AI for skill and plugin repositories that cannot be added directly
 6. Added project checkpoints: snapshot a project and restore it later
@@ -741,16 +741,16 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 
 ## 2.0.0 · 2026-11-18
 
-1. Testing to work antigem without termux package name
+1. Testing to work sonic without termux package name
 
 ## 1.2.0 · 2026-11-12
 
 1. Added support for uploading image in chat using camera
-2. Added antigem mini app support to create app and install inside antigem or share to other(in beta state)
+2. Added sonic mini app support to create app and install inside sonic or share to other(in beta state)
 
 ## 1.1.8 · 2026-11-11
 
-1. Added Connect to PC: use the agents running in AntiGem for VS Code on your PC from your phone, with the same chats live on both. Pair once in Settings → Connect to PC (pick the PC from Nearby PCs and type the 6-digit code VS Code shows), then switch between your PCs and this phone from the new PC button in the side bar
+1. Added Connect to PC: use the agents running in Sonic for VS Code on your PC from your phone, with the same chats live on both. Pair once in Settings → Connect to PC (pick the PC from Nearby PCs and type the 6-digit code VS Code shows), then switch between your PCs and this phone from the new PC button in the side bar
 2. Added folder tabs in Files: open several folders side by side and copy between them (always on with a PC or server, turn them on with the new tabs button otherwise)
 3. Claude Code subagents are listed under their chat in the side bar and open read-only; the agents chip in the Claude strip shows how many run and lists them as a tree, nested ones under the agent that started them. OpenCode child sessions and Codex spawned agents nest under their chat too
 4. Fixed answered question cards: Claude Code no longer repeats every question in each answer, and OpenCode now shows each question with its own answer
@@ -808,7 +808,7 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 ## 1.1.0 · 2026-11-07
 
 1. Added Jarvis: hands-free voice control of the whole app, with tasks, voice approvals and a wake phrase
-2. Added Server mode: run the agents on your own server (VPS/PC) and use AntiGem as the app for it
+2. Added Server mode: run the agents on your own server (VPS/PC) and use Sonic as the app for it
 3. Added X11 Desktop: run a Linux desktop (XFCE or LXQt) and GUI apps with Termux:X11 (Shared UID build)
 4. Added github integration: clone, pull, push and manage your repositories from the app
 5. Added Termux Support in Settings: Termux:API and X11 Desktop in one place
@@ -828,7 +828,7 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 
 1. Added android automation support(MCP) in settings/utilities to let model control the phone
 2. Added adb connect and pairing support in settings/utilities
-3. WebView Extensions are now called Custom AntiGem Plugins
+3. WebView Extensions are now called Custom Sonic Plugins
 4. Plugins can include skills (guides that teach the model how to use the plugin's tools); a plugin can also be skills only
 5. New /plu: slash command in chat to point the model at a plugin or one of its skills
 6. New Settings → Slash Commands: create your own / commands, plus a built-in /custom_plugin that helps you create a plugin
@@ -917,17 +917,17 @@ documentation as one text file, for AI tools: [llms-full.txt](https://antigem.gi
 ## 1.0.2 · 2026-10-01
 
 1. Initial release with centralized versioning system
-2. Support for com.antigem and com.termux packages
+2. Support for com.sonic and com.termux packages
 3. In-app seamless auto-updater with live download progress
 
 ## 1.0.1 · 2026-09-30
 
 1. Initial release with centralized versioning system
-2. Support for com.antigem and com.termux packages
+2. Support for com.sonic and com.termux packages
 3. In-app seamless auto-updater with live download progress
 
 ## 1.0.0 · 2026-09-30
 
 1. Initial release with centralized versioning system
-2. Support for com.antigem and com.termux packages
+2. Support for com.sonic and com.termux packages
 3. In-app seamless auto-updater with live download progress

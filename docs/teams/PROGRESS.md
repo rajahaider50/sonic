@@ -71,7 +71,7 @@ first when picking the work up.
   start MainActivity, else the app talks to the old bridge ("unknown opencode endpoint").
 - DeepSeek Harness asks approval for MCP tools: `EngineSession.approveTeamTools()` answers team tool calls (dsh).
 - The local server cut a ~5 min HTTP call; long admin calls should poll in later tests.
-- Test data left on the phone (debug app): members Raj/Lin/Ola/Ava/Dee with 1 DM session each; `antigem_team` global
+- Test data left on the phone (debug app): members Raj/Lin/Ola/Ava/Dee with 1 DM session each; `sonic_team` global
   MCP entries in the debug app's Antigravity and dsh configs; `crew-s_…` agent in its OpenCode crew.json.
 
 ### Next
@@ -376,9 +376,9 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
 - **Nothing runs unless the user set it.** Routines only from the Routines page or an accepted suggestion; `team_later`
   only suggests (quiet Needs-you item, Accept / No); members can't schedule check-backs.
 - **No automatic re-run after a restart** (this also changes Phase 2's scheduler, which re-ran leftover letters on start):
-  letters from before this process are held; "N things wait from before AntiGem closed" with Continue / Drop.
-- Routines run only while AntiGem runs: minute clock + one alarm at the next routine's time (never starts Teams when
-  AntiGem was closed); no WorkManager wake-ups. Missed runs are skipped unless "Run a missed routine later" is on.
+  letters from before this process are held; "N things wait from before Sonic closed" with Continue / Drop.
+- Routines run only while Sonic runs: minute clock + one alarm at the next routine's time (never starts Teams when
+  Sonic was closed); no WorkManager wake-ups. Missed runs are skipped unless "Run a missed routine later" is on.
 - Morning summary: opt-in, one quiet notification, only when something happened, within 2 h after its time.
 - Docs 00 (decision 12), 02, 04, 06, 10, 11 updated.
 
@@ -399,11 +399,11 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
 - Unit tests TeamsPhase6Test (3).
 
 ### Phone test (2026-12-05, ai.antidev)
-- Background: routine "Clock" (once, 14:06) for Raj; AntiGem swiped from recents (process + service alive), screen
+- Background: routine "Clock" (once, 14:06) for Raj; Sonic swiped from recents (process + service alive), screen
   off → ran at 14:06:05, posted "It is 14:06." once in "⏰ Raj · Routines"; next: none.
-- Missed: routine due 14:09, app force-stopped 14:06:47, started 14:09:32 → "missed while AntiGem was closed", no run.
+- Missed: routine due 14:09, app force-stopped 14:06:47, started 14:09:32 → "missed while Sonic was closed", no run.
 - Killed mid-turn: Lin's task #12 force-stopped while doing → after the restart nothing ran (Lin "ready"), Teams home
-  showed "1 thing waits from before AntiGem closed · Lin · task #12 · Continue · Drop" → Continue → Lin finished it.
+  showed "1 thing waits from before Sonic closed · Lin · task #12 · Continue · Drop" → Continue → Lin finished it.
 - Suggestion: "Raj, every weekday at 9:00 … set that up" → Raj: "I've suggested … nothing is scheduled yet" → Needs
   you "Raj suggests a routine" (weekdays 09:00, his instructions incl. NOTHING NEW) → Accept → the routine existed.
 - NOTHING NEW: the first try posted Raj's finish summary → fixed (ROUTINE_RULES + finish refused); retest below.
@@ -412,7 +412,7 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
 ### Phase 6 leftovers
 - Not phone-tested: the Routines page and dialog by hand (made over adb), "Run a missed routine later" on, morning
   summary, low-power rules, Drop, 3 failures in a row.
-- AntiGem's service notification line "Teams: 2 working · 1 needs you" (02-runtime.md) not built: `AntiGemService.kt`
+- Sonic's service notification line "Teams: 2 working · 1 needs you" (02-runtime.md) not built: `SonicService.kt`
   is being changed by another session.
 - Test data on the phone: routines "Quiet check" and "Core open questions" (paused), "Clock" and "Missed test" (done).
 
@@ -422,9 +422,9 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
 - Templates pre-fill each member with the user's new-chat agent and **the agent's default model** (what the user
   already uses), not "strongest / fastest" (user, 2026-12-05: who picks models? → the user, nothing silent). Startup
   (Chief of staff + 2 teams) left out.
-- Export file: front matter + readable body + one ```` ```json antigem-team ```` block (`TeamPlan`), not YAML data.
+- Export file: front matter + readable body + one ```` ```json sonic-team ```` block (`TeamPlan`), not YAML data.
 - Jarvis gets Teams tools; Jarvis' own "teams" are **kept** (removing a working feature is the user's call).
-- Website: one draft page `antigem_website/src/content/docs/05-power-features/17-teams.md` (`draft: true`; Teams is
+- Website: one draft page `sonic_website/src/content/docs/05-power-features/17-teams.md` (`draft: true`; Teams is
   not released yet).
 
 ### Built
@@ -453,7 +453,7 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
 - Template: New → From a template → chips Dev squad / Research desk / Review pair; members pre-set to the new-chat
   agent (Antigravity) and "Agent's default"; switched Ben and Vera to Claude Code → Create → team "Review pair" (lead
   Ben) with their faces; Ben answered in persona naming Vera.
-- Export: team ⋮ → Export team → dialog (Include memory and lessons off) → system picker → `Review-pair.antigem-team.md`
+- Export: team ⋮ → Export team → dialog (Include memory and lessons off) → system picker → `Review-pair.sonic-team.md`
   (front matter, body, data block, no memory).
 - Import: Teams ⋮ → Import a team → the file (from Download) → review with taken names as Ben2 / Vera2, agents kept →
   Create → "Review pair 2", access edit. Then deleted again (team, Ben2, Vera2, the files).
@@ -470,15 +470,15 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
 - Test data on the phone: team Review pair (Ben, Vera), task #14.
 
 ## After Phase 7 (2026-12-05, user: "add those worth adding")
-- **AntiGem's own notification** gets "Teams: 2 working · 1 needs you" while members work or something waits on the
-  user (`TeamCore.statusLine`, observed in `AntiGemService.observeTeams`; only the text changes, only when it differs;
+- **Sonic's own notification** gets "Teams: 2 working · 1 needs you" while members work or something waits on the
+  user (`TeamCore.statusLine`, observed in `SonicService.observeTeams`; only the text changes, only when it differs;
   nothing shown when Teams is idle).
 - **Member chats in the chat list** show the member's face and "Raj · <title>" (`TeamCore.memberOfListedChat`, an
   in-memory map refreshed with the hidden-chat gate; other chats unchanged). Fixes the Phase 1 leftover "drawer rows
   of member DMs show the agent icon".
 - Not done on purpose: Startup template, removing Jarvis' own teams (user's call later).
 - Phone-tested: the chat list shows "Raj · Lin's Nepal capital question" / "Mia · Continue WebSockets chat" with their
-  faces, other chats unchanged; AntiGem's notification read "Teams: 1 working · 0 sessions" while Raj worked on #15 and
+  faces, other chats unchanged; Sonic's notification read "Teams: 1 working · 0 sessions" while Raj worked on #15 and
   "0 sessions" after. Faces under 30 dp were cut off (the pet is drawn at a fixed size) → `FaceArt` zooms out below
   30 dp to keep the 30 dp framing (faces of 30 dp and more unchanged).
 - Test data: task #15 (Raj).

@@ -52,7 +52,7 @@ The numbers illustrate layout. Use actual manager events. Preserve enough vertic
 
 ## 8.5b · REA
 
-Use [ReaScreen.kt](../../../app/src/main/java/ai/antigem/ui/settings/ReaScreen.kt), `ReaGroupsScreen.kt`, `ReaTerminalDialog.kt`, [ReaManager.kt](../../../app/src/main/java/ai/antigem/data/rea/ReaManager.kt), `ReaSetupTerminal.kt` and the agents’ REA preset callbacks. REA already opens a real setup shell for installs and removals. Its setup downloads, health check and tool refresh have different output paths. Show their real status in the common frame. Preserve the current per-job terminal opening rule and reattachment.
+Use [ReaScreen.kt](../../../app/src/main/java/ai/sonic/ui/settings/ReaScreen.kt), `ReaGroupsScreen.kt`, `ReaTerminalDialog.kt`, [ReaManager.kt](../../../app/src/main/java/ai/sonic/data/rea/ReaManager.kt), `ReaSetupTerminal.kt` and the agents’ REA preset callbacks. REA already opens a real setup shell for installs and removals. Its setup downloads, health check and tool refresh have different output paths. Show their real status in the common frame. Preserve the current per-job terminal opening rule and reattachment.
 
 ### Overview and guided setup
 
@@ -78,7 +78,7 @@ While this page is covered, suspend the screen’s current periodic status refre
 
 ## 8.5c · Device access
 
-`ADB_CONNECT` becomes **Device access**. Keep “ADB Connect” discoverable. Use `AdbConnectScreen.kt`, `DeviceAccess.kt`, `AdbConnectManager.kt`, `AdbPairingService.kt`, `RootShell.kt` and `ShizukuShell.kt`. Start with “How should AntiGem reach this phone?” and three selectable method rows. Each gives one short prerequisite and current availability. Open only the chosen method. Explain that Android automation uses the selected method. Preserve the existing selection rule and supported permissions.
+`ADB_CONNECT` becomes **Device access**. Keep “ADB Connect” discoverable. Use `AdbConnectScreen.kt`, `DeviceAccess.kt`, `AdbConnectManager.kt`, `AdbPairingService.kt`, `RootShell.kt` and `ShizukuShell.kt`. Start with “How should Sonic reach this phone?” and three selectable method rows. Each gives one short prerequisite and current availability. Open only the chosen method. Explain that Android automation uses the selected method. Preserve the existing selection rule and supported permissions.
 
 ### Wireless ADB
 
@@ -133,6 +133,6 @@ Follow `NetcapSettingsScreen.kt` and `NetcapCertSection.kt`. Preserve opt-in beh
 - **Scope** — separate app picker with search, optional system list, selected count and review. Load app names only on demand. Keep existing supported method choices and availability. Preserve scope and permission confirmations.
 - **Privacy & permissions** — keep agent start permission and secret visibility independent and explicit. Explain risks before sensitive changes. Avoid including captured traffic or secrets in previews or search.
 - **Certificate** — status and the existing applicability, consent, trust, review and removal flows grouped by environment. Keep advanced technical material behind deliberate navigation. Show revocation and restart implications.
-- **Shortcuts & advanced** — floating window on leave, overlay permission, launcher icon, development server list, proxy configuration and existing diagnostic detail. Keep this separate from Developer options → Diagnostics, which concerns AntiGem’s own telemetry.
+- **Shortcuts & advanced** — floating window on leave, overlay permission, launcher icon, development server list, proxy configuration and existing diagnostic detail. Keep this separate from Developer options → Diagnostics, which concerns Sonic’s own telemetry.
 
 **8.5 exit.** Follow a first setup, partially completed setup, external permission return, missed pairing attempt, connected device, stopped job, unavailable prerequisite, missing source and successful recovery. Closing output and reopening must preserve the original job. Inspect at large type, with the keyboard up, on a narrow floating window and while another chat is active. No operation runs merely from opening the flow.

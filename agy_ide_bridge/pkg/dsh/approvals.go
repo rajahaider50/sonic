@@ -14,7 +14,7 @@ import (
 
 // Approvals: how much a dsh chat may do before it asks. dsh has no sandbox on Android, so its own policy asks almost
 // never; the companion plugin gates tool calls itself (controlPluginJS, tools/pre-execute) and dsh's own approval
-// request carries the question to the app. The bridge keeps the modes in antigem/approvals.json, which the plugin reads
+// request carries the question to the app. The bridge keeps the modes in sonic/approvals.json, which the plugin reads
 // again whenever the file changed, so a switch applies to the next tool call without a restart:
 //
 //	{"default": "ask", "sessions": {"session-…": "full"}, "allow": {"session-…": ["bash"]}}
@@ -32,7 +32,7 @@ const (
 	ApprovalFull  = "full"
 )
 
-// Approvals is antigem/approvals.json.
+// Approvals is sonic/approvals.json.
 type Approvals struct {
 	Default  string              `json:"default"`
 	Sessions map[string]string   `json:"sessions"`

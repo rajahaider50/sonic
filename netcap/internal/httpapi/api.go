@@ -15,8 +15,8 @@ import (
 
 	"golang.org/x/net/websocket"
 
-	"antigem/netcap/internal/mcp"
-	"antigem/netcap/internal/service"
+	"sonic/netcap/internal/mcp"
+	"sonic/netcap/internal/service"
 )
 
 // API serves the routes.
@@ -95,7 +95,7 @@ func writeJSON(w http.ResponseWriter, v any) {
 
 func (a *API) cert(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/x-x509-ca-cert")
-	w.Header().Set("Content-Disposition", `attachment; filename="antigem-netcap-ca.crt"`)
+	w.Header().Set("Content-Disposition", `attachment; filename="sonic-netcap-ca.crt"`)
 	w.Write(a.Svc.CA.CertPEM)
 }
 

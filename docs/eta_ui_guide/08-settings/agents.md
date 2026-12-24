@@ -87,7 +87,7 @@ Keep `DSH` and `DSH_PAGE`, using `dsh/DshSettingsScreen.kt` and the sibling prov
 
 ## 8.9 · Extensions and agent tools
 
-The home destination **Extensions** is a directory with three clear routes. **Custom commands** expands text in chat. **App plugins** changes AntiGem. **Agent tools** opens a chooser for an enabled agent and the supported MCP, skills or plugin page. Show which agent will receive a tool before any changes. All paths reach the same editor. Keep the originating list when returning.
+The home destination **Extensions** is a directory with three clear routes. **Custom commands** expands text in chat. **App plugins** changes Sonic. **Agent tools** opens a chooser for an enabled agent and the supported MCP, skills or plugin page. Show which agent will receive a tool before any changes. All paths reach the same editor. Keep the originating list when returning.
 
 ### MCP servers
 

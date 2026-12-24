@@ -22,10 +22,10 @@ import (
 	"golang.org/x/net/http2/h2c"
 	"golang.org/x/net/websocket"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/ingress/proxy"
-	"antigem/netcap/internal/mcp"
-	"antigem/netcap/internal/service"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/ingress/proxy"
+	"sonic/netcap/internal/mcp"
+	"sonic/netcap/internal/service"
 )
 
 type env struct {
@@ -303,7 +303,7 @@ func TestUntrustedThenPassthrough(t *testing.T) {
 	e := setup(t)
 	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("ok")) }))
 	defer srv.Close()
-	// a client that does not trust the AntiGem CA
+	// a client that does not trust the Sonic CA
 	pu, _ := url.Parse("http://" + e.proxy)
 	strict := &http.Client{Transport: &http.Transport{Proxy: http.ProxyURL(pu), TLSClientConfig: &tls.Config{RootCAs: x509.NewCertPool()}}, Timeout: 5 * time.Second}
 	if _, err := strict.Get(srv.URL); err == nil {

@@ -61,9 +61,9 @@ Use a narrow internal package API. Suggested responsibilities are transport, ide
 | [Existing security](../../agy_ide_bridge/pkg/security/security.go) and HTTP mux | Local API token and response guard are different from peer authentication. Current diagnostics can include query and payload content. Do not channel private peer data through general request/error logs. |
 | [File handlers](../../agy_ide_bridge/pkg/handlers/fs_explorer.go) and [terminal](../../agy_ide_bridge/pkg/term/term.go) | Reuse scoped services where possible. Host-side authorization must happen before any file or terminal access. |
 | [Native host](../../agy_ide_bridge/pkg/nativehost/nativehost.go) | Chrome invokes this mode separately. Migrate registered host location and peer ownership without requiring VS Code. No cross-use of its endpoint for device control. |
-| [Android packaging](../../app/build.gradle.kts) and [launcher](../../app/src/main/java/ai/antigem/data/local/LocalServerManager.kt) | Preserve compressed assets, version sync and channel IDs. Avoid extracting unrelated scripts or copying a binary to public Downloads just to start lightweight sharing. |
-| [App ownership](../../app/src/main/java/ai/antigem/AntiGemApplication.kt) | Honor Android process guards and startup order. Off means no new service initialization. |
-| [Client state](../../app/src/main/java/ai/antigem/data/remote/AgyBridgeService.kt) | Replace machine-global assumptions in linked paths while preserving existing local client pools. |
+| [Android packaging](../../app/build.gradle.kts) and [launcher](../../app/src/main/java/ai/sonic/data/local/LocalServerManager.kt) | Preserve compressed assets, version sync and channel IDs. Avoid extracting unrelated scripts or copying a binary to public Downloads just to start lightweight sharing. |
+| [App ownership](../../app/src/main/java/ai/sonic/SonicApplication.kt) | Honor Android process guards and startup order. Off means no new service initialization. |
+| [Client state](../../app/src/main/java/ai/sonic/data/remote/AgyBridgeService.kt) | Replace machine-global assumptions in linked paths while preserving existing local client pools. |
 
 ## The remote-only Android gap
 

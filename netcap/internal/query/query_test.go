@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 func TestFilters(t *testing.T) {

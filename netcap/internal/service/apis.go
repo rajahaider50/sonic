@@ -18,11 +18,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"antigem/netcap/internal/analyze"
-	"antigem/netcap/internal/apis"
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/store"
-	"antigem/netcap/internal/view"
+	"sonic/netcap/internal/analyze"
+	"sonic/netcap/internal/apis"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/store"
+	"sonic/netcap/internal/view"
 )
 
 // The APIs tab (docs/network_interceptor/10-apis.md): the files and sends live in package apis; here are the parts

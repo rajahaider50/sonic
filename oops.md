@@ -1,6 +1,6 @@
 # OOM Crash Analysis & Fix Plan (`2.0.8 (161)`)
 
-Investigation notes from three release OOM crash reports on **AntiGem `2.0.8 (161)`** (`ai.antigem` release, `isChrootEnabled: false`, `Open chat agent: AGY`), which **already includes** the prior chat memory fixes (`23776a9d` `InlineMediaStore`/caches and `8fe846fc` windowed chat loading + `toolPreviews`).
+Investigation notes from three release OOM crash reports on **Sonic `2.0.8 (161)`** (`ai.sonic` release, `isChrootEnabled: false`, `Open chat agent: AGY`), which **already includes** the prior chat memory fixes (`23776a9d` `InlineMediaStore`/caches and `8fe846fc` windowed chat loading + `toolPreviews`).
 
 > **Key Android heap context:** All three crashes are on Android 9–16 (API 28–36), where `Bitmap` pixel buffers live in **native** memory. `Memory: used X MB of max 512 MB` in `CrashHandler.kt` (`Runtime.getRuntime().totalMemory() - freeMemory()`) and ART's `growth limit 536870912` measure **pure Java/Kotlin heap** (`ByteArray`, `ByteString`, `String`, Protobuf `Step`, `ByteArrayOutputStream`, `ChatMessage`, etc.).
 
@@ -76,8 +76,8 @@ Investigation notes from three release OOM crash reports on **AntiGem `2.0.8 (16
 ### Fix 1: Browser DevTools (CDP) Buffer Limits — *Fixes Crash 3*
 
 **Files:**
-- `app/src/main/java/ai/antigem/ui/browser/mcp/WebViewCdp.kt` (L55, L157–L203, L304, L409)
-- `app/src/main/java/ai/antigem/ui/browser/mcp/CdpBrowserMux.kt` (L77–L107, L182)
+- `app/src/main/java/ai/sonic/ui/browser/mcp/WebViewCdp.kt` (L55, L157–L203, L304, L409)
+- `app/src/main/java/ai/sonic/ui/browser/mcp/CdpBrowserMux.kt` (L77–L107, L182)
 
 **Root causes:**
 1. `WebViewCdp.MAX_FRAME` is `256L * 1024 * 1024` (256 MB) and `CdpBrowserMux.kt:182` uses `256L shl 20` (256 MB)—far too large for a 512 MB Java heap once converted to UTF-16 `String` + `JSONObject`.
@@ -110,12 +110,12 @@ Investigation notes from three release OOM crash reports on **AntiGem `2.0.8 (16
 ### Fix 2: Stop Main-Thread `Base64.decode` & Eliminate Duplicate Image Copies — *Fixes Crash 2*
 
 **Files:**
-- `app/src/main/java/ai/antigem/ui/components/MessageBubble.kt` (L1229–L1317, L1340–L1397)
-- `app/src/main/java/ai/antigem/ui/components/AgentToolCallCard.kt` (L434–L456)
-- `app/src/main/java/ai/antigem/ui/components/FullScreenImageDialog.kt` (L75–L90)
-- `app/src/main/java/ai/antigem/domain/chat/TrajectoryEngine.kt` (L392–L404, L2233–L2294)
-- `app/src/main/java/ai/antigem/data/agent/agy/AgyChatBackend.kt` (L2061, L2120–L2145)
-- `app/src/main/java/ai/antigem/data/remote/services/AgyProjectService.kt` (L98–L119)
+- `app/src/main/java/ai/sonic/ui/components/MessageBubble.kt` (L1229–L1317, L1340–L1397)
+- `app/src/main/java/ai/sonic/ui/components/AgentToolCallCard.kt` (L434–L456)
+- `app/src/main/java/ai/sonic/ui/components/FullScreenImageDialog.kt` (L75–L90)
+- `app/src/main/java/ai/sonic/domain/chat/TrajectoryEngine.kt` (L392–L404, L2233–L2294)
+- `app/src/main/java/ai/sonic/data/agent/agy/AgyChatBackend.kt` (L2061, L2120–L2145)
+- `app/src/main/java/ai/sonic/data/remote/services/AgyProjectService.kt` (L98–L119)
 
 **Root causes:**
 1. In `MessageBubble.kt:1259–1281` (`UserMessageImageItem`), `!attachment.base64.isNullOrBlank()` is checked **before** `finalUri.isNotBlank()`, so even when `localUri` (`content://` or `file://`) already exists, Compose synchronously calls `android.util.Base64.decode(...)` on the main thread during layout/measure and retains the decoded `ByteArray` in Compose's `remember` slot table. (Same main-thread `Base64.decode` anti-pattern exists in `AgentToolCallCard.kt:442` and `FullScreenImageDialog.kt:82`.)
@@ -155,25 +155,25 @@ Investigation notes from three release OOM crash reports on **AntiGem `2.0.8 (16
 
 #### 3a. `MemorySync` bypassing pagination and downloading FULL unpreviewed chats for **ALL 5 agents** (ON BY DEFAULT)
 - **Files:**
-  - `app/src/main/java/ai/antigem/data/memory/MemorySync.kt` (L58–L88, L118–L151)
-  - `app/src/main/java/ai/antigem/data/memory/AgentMemory.kt` (L31–L45)
+  - `app/src/main/java/ai/sonic/data/memory/MemorySync.kt` (L58–L88, L118–L151)
+  - `app/src/main/java/ai/sonic/data/memory/AgentMemory.kt` (L31–L45)
   - `agy_ide_bridge/pkg/memory/history.go` (L42–L94)
-  - `app/src/main/java/ai/antigem/data/remote/services/AgyConversationService.kt` (L296–L307)
-  - `app/src/main/java/ai/antigem/data/agent/claude/ClaudeChatBackend.kt` (L1025–L1031)
-  - `app/src/main/java/ai/antigem/data/agent/opencode/OpenCodeChatBackend.kt` (L1194–L1208)
-  - `app/src/main/java/ai/antigem/data/agent/codex/CodexChatBackend.kt` (L1260–L1268)
-  - `app/src/main/java/ai/antigem/data/agent/dsh/DshChatBackend.kt` (L1123–L1128)
+  - `app/src/main/java/ai/sonic/data/remote/services/AgyConversationService.kt` (L296–L307)
+  - `app/src/main/java/ai/sonic/data/agent/claude/ClaudeChatBackend.kt` (L1025–L1031)
+  - `app/src/main/java/ai/sonic/data/agent/opencode/OpenCodeChatBackend.kt` (L1194–L1208)
+  - `app/src/main/java/ai/sonic/data/agent/codex/CodexChatBackend.kt` (L1260–L1268)
+  - `app/src/main/java/ai/sonic/data/agent/dsh/DshChatBackend.kt` (L1123–L1128)
 - **Why this bug happens (exact mechanism):**
   1. `AgentMemory` is **ON by default** for all agents (`AgentMemory.kt:31–34`), while `saveHistory` ("Save chat history") is **OFF by default** (`L42–L44`).
   2. In `agy_ide_bridge/pkg/memory/history.go:59–87`:
-     - When `saveHistory == false`, the bridge writes **no history file at all**—it *only* scans assistant replies for new ```` ```antigem-memory ```` blocks (skipping already-applied blocks by hash).
+     - When `saveHistory == false`, the bridge writes **no history file at all**—it *only* scans assistant replies for new ```` ```sonic-memory ```` blocks (skipping already-applied blocks by hash).
      - When `saveHistory == true`, `writeHistoryLocked` overwrites the entire chat's `.md` history file from `req.Turns` (containing **plain text only**: `user` + `assistant` + `summary`; `MemorySync.turnsOf()` discards all tool calls, diffs, thinking, and images).
   3. Because `writeHistoryLocked` overwrote the whole file, when pagination was added (`8fe846fc`), `MemorySync.messagesOf()` (`L120`) added `!vm.hasOlderMessages(c.id)` so a paginated screen wouldn't truncate the saved `.md` file.
   4. **The bug:** `MemorySync.sync()` (`L78–L84`) calls `messagesOf(c)` **before** checking `saveHistory`! So on **any long paginated chat** (`hasOlderMessages == true`), **2.5 s after opening** and **1.5 s after every turn finishes**, `MemorySync` bypasses pagination and downloads the **entire unpreviewed history**—even when `saveHistory == false` and the chat has zero memory blocks!
   5. **Affects ALL 5 non-local agents** (only `LOCAL` is skipped):
      - **AGY** (`MemorySync.kt:130`, `AgyConversationService.kt:296–307`): `getCascadeTrajectorySteps(c.id)` -> **all steps 0..end, `UNSPECIFIED` full verbosity** (every diff, viewed file, full tool output, raw inline image/audio `ByteString`), then `TrajectoryEngine(toolPreviews = false).ingestStepsDirect(steps)` (no previews, decodes/writes inline media via `InlineMediaStore`).
      - **Claude Code** (`ClaudeChatBackend.kt:1025–1031`): `client.history(id, full = true)` -> **entire JSONL history**, no `tailBytes`, no `previews`.
-     - **OpenCode** (`OpenCodeChatBackend.kt:1194–1208`): loops up to **10 pages × 200 messages** (2,000 messages), **no `antigem_preview=1`**.
+     - **OpenCode** (`OpenCodeChatBackend.kt:1194–1208`): loops up to **10 pages × 200 messages** (2,000 messages), **no `sonic_preview=1`**.
      - **Codex** (`CodexChatBackend.kt:1260–1268`): `thread/turns/list` with `limit = 100`, **`itemsView = "full"`**, no `preview` (even though `itemsView = "summary"` already contains all user prompts + final replies!).
      - **DeepSeek Harness (DSH)** (`DshChatBackend.kt:1123–1128`): `client.transcript(id)` -> **entire transcript**, no `tail`, no `maxBytes`, no `previews`.
 - **Changes to make:**
@@ -186,7 +186,7 @@ Investigation notes from three release OOM crash reports on **AntiGem `2.0.8 (16
     3. **When `saveHistory == true` (needs full chat text):** never fetch full tool outputs / diffs / media just to discard them in `turnsOf()`:
        - AGY: request with **`CLIENT_TRAJECTORY_VERBOSITY_PROD_UI`** and extract `MemoryBridgeClient.Turn` (`user_input` + `planner_response.response`) directly from `Step`s without constructing `TrajectoryEngine` (no tool calls, no `InlineMediaStore`).
        - Codex: use **`itemsView = "summary"`** (user prompts + final replies only, ~10–15× smaller than `"full"`).
-       - Claude / OpenCode / DSH: pass **`previews = true`** (or `&antigem_preview=1`) when loading for `MemorySync` so giant tool outputs/diffs aren't transferred and parsed only to be thrown away.
+       - Claude / OpenCode / DSH: pass **`previews = true`** (or `&sonic_preview=1`) when loading for `MemorySync` so giant tool outputs/diffs aren't transferred and parsed only to be thrown away.
   - **Option B — Bridge-side AGY sync / incremental history (optional follow-up for `saveHistory == true` on giant chats):**
     - Add a bridge endpoint (e.g. `POST /api/memory/sync-agy`) where the phone sends only `{chat_id, title, project, history}` (~200 bytes) and `agy_ide_bridge` streams `GetCascadeTrajectorySteps` directly from `127.0.0.1:<hubPort>` (like `agy_ide_bridge/pkg/handlers/agy_step.go` does) extracting only user/assistant text—**0 MB on Android Java heap** even for 5,000-step AGY chats (with fallback to Option A on older bridges).
     - Longer term, `pkg/memory/history.go` could also support appending/updating individual turns instead of requiring the phone to send the entire chat on every sync.
@@ -194,11 +194,11 @@ Investigation notes from three release OOM crash reports on **AntiGem `2.0.8 (16
   - **Biggest single RAM reduction across ALL 5 agents (especially AGY).** Eliminates silent multi-hundred-MB spikes 2.5 s after opening any long chat and 1.5 s after every turn.
   - Cuts CPU, GC churn, and network traffic (especially in Server / Connect-to-PC mode).
 - **Cons / Trade-offs:**
-  - With `saveHistory == false`, if a very old `antigem-memory` block was written on another machine > 120 steps (or > 1 page) back before opening on the phone, it wouldn't be retroactively scanned on open (only blocks in the loaded tail are scanned).
+  - With `saveHistory == false`, if a very old `sonic-memory` block was written on another machine > 120 steps (or > 1 page) back before opening on the phone, it wouldn't be retroactively scanned on open (only blocks in the loaded tail are scanned).
   - With `saveHistory == true` using AGY `PROD_UI`, compaction checkpoint steps omit `session_summary` in `PROD_UI`, so saved history markdown files won't include compaction summary dividers (all user prompts and assistant replies remain intact).
 
 #### 3b. `getCheckpoint` downloading `stepIndex..end` at full verbosity
-- **Files:** `app/src/main/java/ai/antigem/data/remote/services/AgyConversationService.kt` (L281–L291)
+- **Files:** `app/src/main/java/ai/sonic/data/remote/services/AgyConversationService.kt` (L281–L291)
 - **Root cause:** Unlike `getFullStepCandidates` right above it (`L246–L259`), `getCheckpoint` does not call `bridgeStepCandidates(cascadeId, stepIndex)` (`/api/agy/step`, which streams on the bridge and sends only that single step) and instead requests `GetCascadeTrajectorySteps(step_offset = stepIndex, verbosity = UNSPECIFIED)` with no end limit—downloading every step from `stepIndex` to the end of the chat for **every** checkpoint.
 - **Changes:** Try `bridgeStepCandidates(cascadeId, stepIndex)` first in `getCheckpoint`, falling back to the direct hub RPC only when the bridge doesn't answer.
 - **Pros:** Shrinks each checkpoint fetch from potentially 50–300 MB down to a few KB using the already-tested `/api/agy/step` bridge handler.
@@ -206,8 +206,8 @@ Investigation notes from three release OOM crash reports on **AntiGem `2.0.8 (16
 
 #### 3c. Cold-start pagination race + unpaged metadata + step-based `trimToNewest`
 - **Files:**
-  - `app/src/main/java/ai/antigem/data/agent/agy/AgyChatBackend.kt` (L854–L861, L1532–L1537, L3324–L3328)
-  - `app/src/main/java/ai/antigem/data/remote/services/AgyChatService.kt` (L257–L271)
+  - `app/src/main/java/ai/sonic/data/agent/agy/AgyChatBackend.kt` (L854–L861, L1532–L1537, L3324–L3328)
+  - `app/src/main/java/ai/sonic/data/remote/services/AgyChatService.kt` (L257–L271)
 - **Root causes:**
   1. On cold launch / reconnect (`L854–L861`), `startPersistentStream(curId)` runs before `syncAgyConversations` populates `_conversations`, so `stepCount` (`L1532`) is `0` -> `stepsPage = null` -> Chunk 0 downloads the **entire chat from step 0**.
   2. `StreamAgentStateUpdatesRequest` (`AgyChatService.kt:263–269`) sets `initial_steps_page_bounds` but leaves `initial_generator_metadatas_page_bounds` and `initial_executor_metadatas_page_bounds` unset, so all historical generator/executor metadatas still arrive whole in Chunk 0 (also noted in `docs/chat_fixes/PROGRESS.md` Probe P1).
@@ -226,7 +226,7 @@ Investigation notes from three release OOM crash reports on **AntiGem `2.0.8 (16
   - More active `trimToNewest()` means scrolling back up after sitting idle 20 s at the bottom re-fetches older pages.
 
 #### 3d. Finalize `TrajectoryEngine.activeStepsMap` on idle + cap `SystemNotice` / `taskResults`
-- **Files:** `app/src/main/java/ai/antigem/domain/chat/TrajectoryEngine.kt` (L122, L563–L579, L869–L893, L901–L946, L1017–L1044, L1438–L1457)
+- **Files:** `app/src/main/java/ai/sonic/domain/chat/TrajectoryEngine.kt` (L122, L563–L579, L869–L893, L901–L946, L1017–L1044, L1438–L1457)
 - **Root causes:**
   1. `finalizeActiveTurn()` is only called on the *next* user prompt, never when `daemonIdle` becomes `true`. So `activeStepsMap` and `stepBlocksCache` retain every raw Wire protobuf `Step` of the last turn (uncut outputs, inline media `ByteString`s, unknown fields) indefinitely while idle.
   2. `SystemNotice` blocks and `taskResults` (subagent / background task outputs) bypass `previewLongOutputs()` and are appended full-length onto tool cards *after* previewing.
@@ -243,9 +243,9 @@ Investigation notes from three release OOM crash reports on **AntiGem `2.0.8 (16
 
 #### 3e. Long-uptime retainers (`ChatTails.written`, `IdeDaemonManager._logs`, `WebSocketGrpcClient`)
 - **Files:**
-  - `app/src/main/java/ai/antigem/ui/chat/ChatTails.kt` (L62, L265, L303, L336)
-  - `app/src/main/java/ai/antigem/data/daemon/IdeDaemonManager.kt` (L313–L317)
-  - `app/src/main/java/ai/antigem/data/remote/core/hubws/WebSocketGrpcClient.kt` (L207, L232)
+  - `app/src/main/java/ai/sonic/ui/chat/ChatTails.kt` (L62, L265, L303, L336)
+  - `app/src/main/java/ai/sonic/data/daemon/IdeDaemonManager.kt` (L313–L317)
+  - `app/src/main/java/ai/sonic/data/remote/core/hubws/WebSocketGrpcClient.kt` (L207, L232)
 - **Root causes:**
   1. `ChatTails.written` keeps a strong reference to `msgs.last()` (a full `ChatMessage` with `toolCalls` & text) for **every chat ever opened/backgrounded**, never cleared by `trimMemory()` or `prune()`.
   2. `IdeDaemonManager._logs` appends indefinitely with no cap.

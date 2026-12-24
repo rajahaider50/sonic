@@ -31,7 +31,7 @@ func TestPreviewResultEvent(t *testing.T) {
 				Lines []map[string]interface{} `json:"lines"`
 			} `json:"meta"`
 		} `json:"data"`
-		FullSize int64 `json:"antigem_full_size"`
+		FullSize int64 `json:"sonic_full_size"`
 	}
 	if err := json.Unmarshal(out, &got); err != nil {
 		t.Fatal(err)

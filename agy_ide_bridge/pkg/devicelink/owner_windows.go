@@ -30,7 +30,7 @@ func dialOwner(ctx context.Context, o Options) (io.ReadWriteCloser, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	name := `\\.\pipe\antigem-link-` + o.Profile
+	name := `\\.\pipe\sonic-link-` + o.Profile
 	path, err := windows.UTF16PtrFromString(name)
 	if err != nil {
 		return nil, err

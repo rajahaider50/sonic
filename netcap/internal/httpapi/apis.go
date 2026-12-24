@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"antigem/netcap/internal/apis"
+	"sonic/netcap/internal/apis"
 )
 
 // The APIs tab's routes under /v1/api/ (docs/network_interceptor/10-apis.md). Every route takes an optional

@@ -33,7 +33,7 @@ func TestPreviewMessages(t *testing.T) {
 	tool := got.Data[0].Content[1]
 	state := tool["state"].(map[string]interface{})
 	text := state["content"].([]interface{})[0].(map[string]interface{})["text"].(string)
-	if !strings.Contains(text, " more ⋯") || tool["antigem_full_size"] == nil || state["input"].(map[string]interface{})["filePath"] != "/x/y.go" || state["status"] != "completed" {
+	if !strings.Contains(text, " more ⋯") || tool["sonic_full_size"] == nil || state["input"].(map[string]interface{})["filePath"] != "/x/y.go" || state["status"] != "completed" {
 		t.Fatal("tool part not cut as expected")
 	}
 	if got.Cursor.Next != "n1" {
@@ -73,8 +73,8 @@ func TestPreviewMessagesStripsLargeToolDataUri(t *testing.T) {
 		t.Fatal(err)
 	}
 	bigTool := got.Data[0].Content[0]
-	if bigTool["antigem_full_size"] == nil {
-		t.Fatal("expected antigem_full_size on tool with stripped data URI")
+	if bigTool["sonic_full_size"] == nil {
+		t.Fatal("expected sonic_full_size on tool with stripped data URI")
 	}
 	items := bigTool["state"].(map[string]interface{})["content"].([]interface{})
 	f1 := items[1].(map[string]interface{})
@@ -86,7 +86,7 @@ func TestPreviewMessagesStripsLargeToolDataUri(t *testing.T) {
 		t.Fatalf("mime not preserved when stripping data URI: %#v", f2)
 	}
 	smallTool := got.Data[0].Content[1]
-	if smallTool["antigem_full_size"] != nil {
+	if smallTool["sonic_full_size"] != nil {
 		t.Fatal("small image tool should not be marked preview-cut")
 	}
 	sf := smallTool["state"].(map[string]interface{})["content"].([]interface{})[0].(map[string]interface{})

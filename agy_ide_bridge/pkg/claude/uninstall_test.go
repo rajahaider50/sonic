@@ -18,7 +18,7 @@ func TestClaudeUninstallKeepAndDeleteData(t *testing.T) {
 	settings := filepath.Join(home, ".claude", "settings.json")
 	dotJson := filepath.Join(home, ".claude.json")
 	dotTmp := filepath.Join(home, ".claude.json.tmp.99.abc")
-	att := filepath.Join(home, ".antigem", "claude-attachments", "a")
+	att := filepath.Join(home, ".sonic", "claude-attachments", "a")
 
 	for _, f := range []string{ver, settings, dotJson, dotTmp, att} {
 		if err := os.MkdirAll(filepath.Dir(f), 0o755); err != nil {
@@ -69,7 +69,7 @@ func TestClaudeUninstallKeepAndDeleteData(t *testing.T) {
 	if err := m.uninstall(&logBuf, true); err != nil {
 		t.Fatal(err)
 	}
-	for _, gone := range []string{filepath.Join(home, ".claude"), dotJson, dotTmp, filepath.Join(home, ".antigem", "claude-attachments")} {
+	for _, gone := range []string{filepath.Join(home, ".claude"), dotJson, dotTmp, filepath.Join(home, ".sonic", "claude-attachments")} {
 		if _, err := os.Lstat(gone); !os.IsNotExist(err) {
 			t.Fatalf("expected %s removed", gone)
 		}

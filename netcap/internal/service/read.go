@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/query"
-	"antigem/netcap/internal/redact"
-	"antigem/netcap/internal/view"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/query"
+	"sonic/netcap/internal/redact"
+	"sonic/netcap/internal/view"
 )
 
 // ParseID reads f123 / 123 / f123.m4 (returns flow id and message index or -1).

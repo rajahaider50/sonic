@@ -93,7 +93,7 @@ first steps.
 
 ## Path legend
 
-- `app/…` = `app/src/main/java/ai/antigem/…`
+- `app/…` = `app/src/main/java/ai/sonic/…`
 - `bridge/…` = `agy_ide_bridge/…`
 - Short names used everywhere: `ChatScreen` = `app/…/ui/chat/ChatScreen.kt`, `ChatFeedCache` =
   `app/…/ui/chat/ChatFeedCache.kt`, `Markdown` = `app/…/ui/components/MarkdownContent.kt`.

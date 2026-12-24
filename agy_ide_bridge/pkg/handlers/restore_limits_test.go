@@ -185,7 +185,7 @@ func TestRestoreRejectsTooLargeMultipartUpload(t *testing.T) {
 	for _, payloadSize := range []int{int(maxRestoreArchiveBytes) + 1, int(maxRestoreArchiveBytes) + (2 << 20)} {
 		var body bytes.Buffer
 		mw := multipart.NewWriter(&body)
-		part, err := mw.CreateFormFile("file", "chat.antigem")
+		part, err := mw.CreateFormFile("file", "chat.sonic")
 		if err != nil {
 			t.Fatal(err)
 		}

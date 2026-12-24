@@ -17,7 +17,7 @@ import (
 func Supported() error { return nil }
 
 // SocketPaths lists where the VS Code extension may listen, in the order it prefers them: the forced path alone, else
-// $XDG_RUNTIME_DIR/antigem/browser.sock and ~/.antigem/run/browser.sock. VS Code and Chrome may not share the same
+// $XDG_RUNTIME_DIR/sonic/browser.sock and ~/.sonic/run/browser.sock. VS Code and Chrome may not share the same
 // environment, so the host tries every candidate.
 func SocketPaths(forced string) []string {
 	if forced != "" {
@@ -25,10 +25,10 @@ func SocketPaths(forced string) []string {
 	}
 	var out []string
 	if rt := os.Getenv("XDG_RUNTIME_DIR"); rt != "" {
-		out = append(out, filepath.Join(rt, "antigem", "browser.sock"))
+		out = append(out, filepath.Join(rt, "sonic", "browser.sock"))
 	}
 	if home, err := os.UserHomeDir(); err == nil && home != "" {
-		out = append(out, filepath.Join(home, ".antigem", "run", "browser.sock"))
+		out = append(out, filepath.Join(home, ".sonic", "run", "browser.sock"))
 	}
 	return out
 }

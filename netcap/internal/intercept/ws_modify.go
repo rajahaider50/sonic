@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 // WSMessage is one WebSocket message given to a message hook.

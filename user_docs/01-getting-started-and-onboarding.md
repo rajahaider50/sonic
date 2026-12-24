@@ -1,12 +1,12 @@
 # 01 — Getting Started & First Launch
 
-This guide walks you through opening AntiGem for the first time, granting system permissions, choosing your coding agents, setting up the local Linux environment, and configuring your launcher icon.
+This guide walks you through opening Sonic for the first time, granting system permissions, choosing your coding agents, setting up the local Linux environment, and configuring your launcher icon.
 
 ---
 
-## 🚀 1. Welcome to AntiGem & Permissions (`AppPermissionsDialog`)
+## 🚀 1. Welcome to Sonic & Permissions (`AppPermissionsDialog`)
 
-When you open AntiGem for the first time, a full-screen prompt titled **Welcome to AntiGem** appears (*"Allow a few things so AntiGem can run in the background and work with your files."*).
+When you open Sonic for the first time, a full-screen prompt titled **Welcome to Sonic** appears (*"Allow a few things so Sonic can run in the background and work with your files."*).
 
 At the top, a progress indicator displays:
 - **Permissions**: *"$allowedCount of 3 allowed"*
@@ -14,7 +14,7 @@ At the top, a progress indicator displays:
 Below the progress bar are the three permission options:
 
 1. **Notifications** (*"Keeps the background service running and shows progress"*):
-   - **Required**. AntiGem runs background services (such as AI generation, local development servers, and shell commands). Without this permission, Android may terminate AntiGem's background process when you switch apps or lock your phone.
+   - **Required**. Sonic runs background services (such as AI generation, local development servers, and shell commands). Without this permission, Android may terminate Sonic's background process when you switch apps or lock your phone.
    - Tap **Allow**. If not yet granted, a prompt reads *"Allow notifications to continue"*. Once granted, the button switches to **Allowed** with a checkmark.
 2. **Files** (*"Open projects and files on your storage"*):
    - **Optional**. Allows the AI agents, the built-in IDE, and the File Explorer to open, edit, and save project files in your device storage and Downloads directory. Tap **Allow** to grant access.
@@ -57,7 +57,7 @@ You can reconfigure your active agents at any time in **Settings → Agents**:
 
 ## 📦 3. Setting up Linux on your phone
 
-Choose **Official Termux environment** to download the [latest compatible Termux bootstrap](https://github.com/termux/termux-packages/releases). The base is about 35 MB. AntiGem checks the download against the release size and SHA-256, then adapts Termux paths to its own app directory. The installation log can be expanded while files download and unpack.
+Choose **Official Termux environment** to download the [latest compatible Termux bootstrap](https://github.com/termux/termux-packages/releases). The base is about 35 MB. Sonic checks the download against the release size and SHA-256, then adapts Termux paths to its own app directory. The installation log can be expanded while files download and unpack.
 
 ### Choose your tools
 
@@ -67,7 +67,7 @@ The next page shows the release tag, available tools and package commands. Tools
 - **Restore recommended selection** also selects Python with pip, Node.js LTS with npm, Clang with Make and Termux:API. Go, Rust and OpenJDK 21 start unchecked.
 - Turning off Python or Node.js shows which scripts, tools or agents may stop working. Choose **Skip anyway** to confirm or **Cancel** to keep your selection. **Select core tools only** shows the same warning if it would drop either runtime. Dependencies can still bring in a tool you left unchecked.
 
-Choose **Upgrade and install** to run `pkg upgrade` followed by `pkg install` for the selected packages. AntiGem checks the packages before marking Linux ready. Setup adds the AntiGem Zsh prompt and keybindings and uses Git to fetch pinned revisions of [autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [syntax highlighting](https://github.com/zsh-users/zsh-syntax-highlighting). Existing `.zshrc` and shell choices are preserved.
+Choose **Upgrade and install** to run `pkg upgrade` followed by `pkg install` for the selected packages. Sonic checks the packages before marking Linux ready. Setup adds the Sonic Zsh prompt and keybindings and uses Git to fetch pinned revisions of [autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [syntax highlighting](https://github.com/zsh-users/zsh-syntax-highlighting). Existing `.zshrc` and shell choices are preserved.
 
 ### Watch or fix an installation
 
@@ -77,7 +77,7 @@ If setup stops, **Retry** opens a new shell and uses the existing bootstrap. Fin
 
 ### Other ways to install
 
-- **From a ZIP file** restores a backup or custom environment from your phone. Choose only archives you trust. Restoring a backup from an older `com.termux` build adapts paths to `ai.antigem` and keeps your shell configuration.
+- **From a ZIP file** restores a backup or custom environment from your phone. Choose only archives you trust. Restoring a backup from an older `com.termux` build adapts paths to `ai.sonic` and keeps your shell configuration.
 - **Ubuntu chroot** opens its own setup for rooted devices.
 - **Use a server or PC** lets you continue with a remote connection.
 - **Skip for now** leaves local tools and agents unavailable. On 64-bit phones, type `iwillinstallmyselflater` exactly and confirm to skip. You can install Linux later in **Settings → Where agents run**. On 32-bit phones, skipping takes one tap.
@@ -86,10 +86,10 @@ If setup stops, **Retry** opens a new shell and uses the existing bootstrap. Fin
 If your phone has an older 32-bit processor:
 - Title: **Not available on this phone**
 - Description: *"Your phone has a 32-bit processor. The local Linux environment (terminal, IDE backend and agents running on the phone) needs a 64-bit one, so it can't be installed here."*
-- Card: **You can still use AntiGem**:
+- Card: **You can still use Sonic**:
   - *"Server mode: run the agents on a computer or server and connect to it"*
   - *"SSH: work in a terminal on another machine"*
-- Action: Tap **Continue to AntiGem**.
+- Action: Tap **Continue to Sonic**.
 
 ---
 
@@ -98,7 +98,7 @@ If your phone has an older 32-bit processor:
 When step 2 of setup appears (or if triggered from settings), the dialog titled **Terminal App Setup** opens (*"Choose how you want to open the Linux command line on your device."*):
 
 - **HOME SCREEN PREVIEW Card**:
-  - Shows the main **AntiGem** app icon labeled *"Chat & IDE"*.
+  - Shows the main **Sonic** app icon labeled *"Chat & IDE"*.
   - Beside it, the terminal app preview icon:
     - When the toggle is OFF: Shows **Hidden** in red with *"In-App only"* underneath.
     - When the toggle is ON: Shows **Termux** or **AntiTerm** with *"Terminal"* underneath.
@@ -107,7 +107,7 @@ When step 2 of setup appears (or if triggered from settings), the dialog titled 
   - OFF by default.
 - **Icon Style Picker (`Select Icon & App Name:`)**:
   - Visible when the toggle is enabled:
-    - **AntiTerm**: *"Modern unified icon matching AntiGem"* (styled to match the app).
+    - **AntiTerm**: *"Modern unified icon matching Sonic"* (styled to match the app).
     - **Termux**: *"Classic terminal >_ prompt icon & familiar name"* (traditional black Termux icon).
 - **Actions**:
   - Tap **Save & Continue**.
@@ -119,7 +119,7 @@ When step 2 of setup appears (or if triggered from settings), the dialog titled 
 ## 🧭 5. Navigating with the Floating App Switcher
 
 After completing onboarding, you arrive at the **Chat** screen. A compact, floating dock hovers on your screen:
-- **What it is**: The **Floating App Switcher** (`FloatingSwitcherWidget`), providing 1-tap navigation between all AntiGem workspaces:
+- **What it is**: The **Floating App Switcher** (`FloatingSwitcherWidget`), providing 1-tap navigation between all Sonic workspaces:
   - 💬 **Chat**: Returns to your conversation with the AI.
   - 💻 **IDE**: Opens the code editor, project files, and Git tab.
   - ⌨️ **Terminal**: Opens your Linux command prompt.
@@ -133,7 +133,7 @@ After completing onboarding, you arrive at the **Chat** screen. A compact, float
 
 ## 🫧 6. Android System Floating Bubble (Floating Chat)
 
-Beyond the in-app switcher dock, AntiGem includes an Android system-level **Floating Bubble**:
+Beyond the in-app switcher dock, Sonic includes an Android system-level **Floating Bubble**:
 - **What it is**: An overlay bubble that hovers on top of *any* Android application on your device (browser, documentation viewer, chat, or social media).
 - **Permission**: Requires Android's **Display over other apps** permission.
 - **Interactions**:
@@ -145,7 +145,7 @@ Beyond the in-app switcher dock, AntiGem includes an Android system-level **Floa
 
 ## 🔄 7. App Updates (`AppUpdateDialog`)
 
-When a newer version of AntiGem is released:
+When a newer version of Sonic is released:
 - A prompt titled **"New update available"** appears showing the newest version tag, release date, and a scrollable **"What's new"** release changelog.
 - **Actions**:
   - **Update now**: Downloads the APK directly with live progress (*"Downloading update…"*) and prompts Android Package Installer (*"Installing update…"*) to update the app in-place.
@@ -158,14 +158,14 @@ When a newer version of AntiGem is released:
 
 ### ❌ Symptom: Only one setup step appeared during onboarding.
 - **What to check**: Check whether one of the steps was previously completed.
-- **Explanation**: The onboarding header displays **STEP 1 OF 2** only when both the agent choice and the terminal icon setup are pending. If one was already completed earlier, AntiGem shows only the remaining step as a single, unnumbered step.
+- **Explanation**: The onboarding header displays **STEP 1 OF 2** only when both the agent choice and the terminal icon setup are pending. If one was already completed earlier, Sonic shows only the remaining step as a single, unnumbered step.
 
 ### ❌ Symptom: I picked the wrong agents during first launch.
 - **How to fix**:
   1. Open **Settings → Agents**.
   2. Tick or untick your desired agents (**Antigravity**, **Claude Code**, or **OpenCode**).
   3. Tap **Apply and restart app**.
-  4. Confirm the prompt: **Restart to apply?** by tapping **Restart app**. AntiGem will cleanly restart the internal servers with your new agent selection.
+  4. Confirm the prompt: **Restart to apply?** by tapping **Restart app**. Sonic will cleanly restart the internal servers with your new agent selection.
 
 ### ❌ Symptom: I skipped local tools setup by mistake.
 - **How to fix**:
@@ -174,9 +174,9 @@ When a newer version of AntiGem is released:
   3. Tap it to re-open the full-screen installer and complete the setup.
 
 ### ❌ Symptom: The notification permission prompt does not appear, or background tasks stop when the screen turns off.
-- **What to check**: Check Android battery optimization settings. Android may be aggressively putting AntiGem to sleep.
+- **What to check**: Check Android battery optimization settings. Android may be aggressively putting Sonic to sleep.
 - **How to fix**:
-  1. Open your phone’s system **Settings → Apps → AntiGem**.
+  1. Open your phone’s system **Settings → Apps → Sonic**.
   2. Tap **Battery** (or **App battery usage**).
   3. Select **Unrestricted** (or turn off *Battery Optimization*).
   4. Ensure **Notifications** are set to **Allowed**.
@@ -186,8 +186,8 @@ When a newer version of AntiGem is released:
 - **How to fix**:
   1. Check your phone storage in Android Settings to ensure you have at least 2 GB of free space.
   2. Tap **Retry** on the installer screen.
-  3. If it remains stuck, restart the app, tap **Skip for now**, open **Android Settings → Apps → AntiGem → Storage → "Manage space" → AntiGem Space Manager**, tap **Clear Temporary Cache**, and then go to **Settings → Terminal & Shell → Download & Install Local Tools**.
+  3. If it remains stuck, restart the app, tap **Skip for now**, open **Android Settings → Apps → Sonic → Storage → "Manage space" → Sonic Space Manager**, tap **Clear Temporary Cache**, and then go to **Settings → Terminal & Shell → Download & Install Local Tools**.
 
 ### ❌ Symptom: The screen is completely blank on first launch.
 - **What to check**: The app may still be extracting internal startup assets into its private app directory.
-- **How to fix**: Wait 15 seconds. If it does not load, swipe AntiGem away from your Android Recent Apps list and open it once more.
+- **How to fix**: Wait 15 seconds. If it does not load, swipe Sonic away from your Android Recent Apps list and open it once more.

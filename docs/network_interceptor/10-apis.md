@@ -30,7 +30,7 @@ history (not in Traffic).
 
 ## Files (plain, so agents and git can use them)
 
-Root `~/.antigem/apis/` (the app home; the engine's data dir sibling). Names are slugs; the display name is inside.
+Root `~/.sonic/apis/` (the app home; the engine's data dir sibling). Names are slugs; the display name is inside.
 
 ```
 apis/
@@ -143,7 +143,7 @@ id), `api_history`, `api_import`, `api_export`. Secrets follow the interceptor's
   `internal/service/apis.go` (the workspaces' history sessions, the recording transport, history, from_flow),
   `internal/httpapi/apis.go` (routes), `internal/mcp/apis.go` (tools). Tests: `internal/apis/*_test.go`,
   `internal/service/apis_test.go`, `internal/e2e/apis_test.go`.
-- **Root**: `Options.APIsDir`, default `apis` next to the engine's data dir (`~/.antigem/apis`). Every call reads the
+- **Root**: `Options.APIsDir`, default `apis` next to the engine's data dir (`~/.sonic/apis`). Every call reads the
   files again (agents and git may change them); writes go through a temporary file and a rename. `files/`,
   `tmp/`, `state/`, `exports/` are never workspace ids. Ids are paths relative to the workspace; a missing
   `collections/` prefix is added.

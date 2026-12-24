@@ -355,7 +355,7 @@ func (m *Manager) serveVoiceWS(w http.ResponseWriter, r *http.Request) {
 
 		audioTrack, err := webrtc.NewTrackLocalStaticSample(
 			webrtc.RTPCodecCapability{MimeType: webrtc.MimeTypePCMU, ClockRate: 8000, Channels: 1},
-			"audio", "antigem-mic",
+			"audio", "sonic-mic",
 		)
 		if err != nil {
 			fail("other", "Failed to create microphone track: "+err.Error())

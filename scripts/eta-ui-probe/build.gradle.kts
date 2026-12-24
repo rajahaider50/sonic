@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "ai.antigem.uiprobe"
+    namespace = "ai.sonic.uiprobe"
     compileSdk = 37
     compileSdkMinor = 2
     defaultConfig {
@@ -15,7 +15,7 @@ android {
         versionName = "0.1"
     }
     buildFeatures { compose = true }
-    // This debug fixture mirrors AntiGem's window/IME behavior at target 28.
+    // This debug fixture mirrors Sonic's window/IME behavior at target 28.
     // There is no Play release variant. Keep all runtime API checks enabled.
     lint { disable += "ExpiredTargetSdkVersion" }
 }

@@ -40,7 +40,7 @@ type CrewSpawn struct {
 
 // crewDir holds a session's persona and MCP config files (private: the MCP config has the extension's device id).
 func (m *Manager) crewDir(sessionID string) string {
-	return filepath.Join(m.HomeDir, ".antigem_bridge", "crew", "claude", sessionID)
+	return filepath.Join(m.HomeDir, ".sonic_bridge", "crew", "claude", sessionID)
 }
 
 // crewArgs writes the setup's files and returns its CLI flags.

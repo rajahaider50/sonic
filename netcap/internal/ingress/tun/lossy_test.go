@@ -9,7 +9,7 @@ import (
 	"gvisor.dev/gvisor/pkg/tcpip/network/ipv4"
 	"gvisor.dev/gvisor/pkg/tcpip/stack"
 
-	"antigem/netcap/internal/netsim"
+	"sonic/netcap/internal/netsim"
 )
 
 type countDispatcher struct{ n int }

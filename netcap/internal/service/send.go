@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 // client sends requests the engine makes itself (net_send, map_remote): no compression added, no redirects,

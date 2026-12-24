@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "ai.antigem.chatengine"
+    namespace = "ai.sonic.chatengine"
     compileSdk = 37
     compileSdkMinor = 2
     defaultConfig {

@@ -12,7 +12,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 // Saving one flow to a file for the GUI ("Save as…" and share): the raw HTTP message as it was on the wire, the

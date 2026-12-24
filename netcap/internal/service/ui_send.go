@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/view"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/view"
 )
 
 // UISend is the GUI's request composer: a whole request, not a patch. With From, every field left out comes from

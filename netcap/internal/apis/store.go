@@ -26,7 +26,7 @@ const (
 
 // Options to make a Manager.
 type Options struct {
-	Root      string    // ~/.antigem/apis
+	Root      string    // ~/.sonic/apis
 	Transport Transport // sends (and records) requests; nil = a plain client that records nothing
 	// BeforeWorkspaceDelete is called before a workspace folder is removed (the service closes its history store).
 	BeforeWorkspaceDelete func(ws string)

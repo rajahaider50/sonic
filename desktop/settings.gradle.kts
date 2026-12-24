@@ -25,5 +25,5 @@ dependencyResolutionManagement {
 }
 
 // Each build has its own buildSrc. Share the language generator, parser and bridge version selection.
-rootProject.name = "AntiGemDesktop"
+rootProject.name = "SonicDesktop"
 include(":desktopApp", ":i18n-core", ":wire-proto", ":chat-models", ":chat-engine")

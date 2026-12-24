@@ -20,7 +20,7 @@ import (
 
 // Offline exchange. Only public SPKI and a signature cross the platform
 // boundary. Fixed JWS protected header, no algorithm or key URL negotiation.
-const protected = `{"alg":"ES256","typ":"antigem-link-pair-v1"}`
+const protected = `{"alg":"ES256","typ":"sonic-link-pair-v1"}`
 const windowSeconds = 120
 
 var rawURL = base64.RawURLEncoding.Strict()

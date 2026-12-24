@@ -192,7 +192,7 @@ func TestSupervisedService(t *testing.T) {
 	if incompatible.Wait() == nil || incompatible.ProcessState.ExitCode() != 2 || r.Health != "incompatible" || r.Ready {
 		t.Fatal("version gate")
 	}
-	if _, err := os.Stat(home + "/.antigem_bridge"); !os.IsNotExist(err) {
+	if _, err := os.Stat(home + "/.sonic_bridge"); !os.IsNotExist(err) {
 		t.Fatal("incompatible startup touched credentials")
 	}
 	child, r := start(args)

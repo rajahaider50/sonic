@@ -1,4 +1,4 @@
-# AntiGem Device Link
+# Sonic Device Link
 
 **18 December 2026 • [DL09 agent and workspace routing](DL09.md#source-handoff) • [Evidence pending](../multiplatform_guide/PROGRESS.md)**
 

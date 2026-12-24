@@ -52,12 +52,12 @@ import (
 )
 
 const (
-	webCookieName   = "antigem_agy_web"
+	webCookieName   = "sonic_agy_web"
 	webCookieMaxAge = 30 * 24 * time.Hour
 	webLoginTTL     = 2 * time.Minute
-	webLoginPath    = "/__antigem/login"
+	webLoginPath    = "/__sonic/login"
 	// webPlaceholder is the CSRF value the browser sees instead of the hub's real one
-	webPlaceholder = "antigem-proxy"
+	webPlaceholder = "sonic-proxy"
 	// webMaxHTML caps an HTML page the proxy rewrites in memory (the hub's index page is ~4 KB)
 	webMaxHTML = 8 << 20
 )
@@ -70,7 +70,7 @@ var (
 	errWebNoPort = errors.New("no free port for browser access")
 )
 
-// webConfig is saved in ~/.antigem_bridge/agy_web.json (0600).
+// webConfig is saved in ~/.sonic_bridge/agy_web.json (0600).
 type webConfig struct {
 	Enabled bool `json:"enabled"`
 	// Port: picked once and kept, the browser's cookie is bound to it
@@ -96,7 +96,7 @@ type webLogin struct {
 	expires time.Time
 }
 
-// NewWebProxy reads the saved settings from dir (the bridge's private folder, ~/.antigem_bridge).
+// NewWebProxy reads the saved settings from dir (the bridge's private folder, ~/.sonic_bridge).
 func NewWebProxy(dir string) *WebProxy {
 	p := &WebProxy{file: filepath.Join(dir, "agy_web.json"), logins: map[string]webLogin{}, sockets: map[*websocket.Conn]struct{}{}}
 	if b, err := os.ReadFile(p.file); err == nil {
@@ -111,7 +111,7 @@ func DefaultWebProxyDir() string {
 	if err != nil || home == "" {
 		home = "/data/data/com.termux/files/home"
 	}
-	return filepath.Join(home, ".antigem_bridge")
+	return filepath.Join(home, ".sonic_bridge")
 }
 
 // Attach links the hub manager and starts the proxy when browser access was left on.
@@ -405,12 +405,12 @@ func (p *WebProxy) serveProxy(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !p.cookieOK(r, key) {
-		webPage(w, http.StatusUnauthorized, "Open this from AntiGem",
-			"This page shows your Antigravity chats. Open it with the Browser chip in an Antigravity chat in AntiGem.")
+		webPage(w, http.StatusUnauthorized, "Open this from Sonic",
+			"This page shows your Antigravity chats. Open it with the Browser chip in an Antigravity chat in Sonic.")
 		return
 	}
 	if mgr == nil {
-		webPage(w, http.StatusBadGateway, "Antigravity is not running", "Start the Antigravity hub in AntiGem and reload this page.")
+		webPage(w, http.StatusBadGateway, "Antigravity is not running", "Start the Antigravity hub in Sonic and reload this page.")
 		return
 	}
 	csrf := mgr.CurrentCsrf()
@@ -446,7 +446,7 @@ func (p *WebProxy) serveLogin(w http.ResponseWriter, r *http.Request, key string
 			login = webLogin{}
 		} else {
 			webPage(w, http.StatusUnauthorized, "This link has expired",
-				"Open the page again with the Browser chip in an Antigravity chat in AntiGem.")
+				"Open the page again with the Browser chip in an Antigravity chat in Sonic.")
 			return
 		}
 	} else {
@@ -522,7 +522,7 @@ func (p *WebProxy) serveHTTP(w http.ResponseWriter, r *http.Request, hubHost, he
 		},
 		ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
 			log.Printf("[AGY Web] %s %s: %v", r.Method, r.URL.Path, err)
-			webPage(w, http.StatusBadGateway, "Antigravity is not running", "Start the Antigravity hub in AntiGem and reload this page.")
+			webPage(w, http.StatusBadGateway, "Antigravity is not running", "Start the Antigravity hub in Sonic and reload this page.")
 		},
 	}
 	rp.ServeHTTP(w, r)

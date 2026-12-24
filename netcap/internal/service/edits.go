@@ -16,9 +16,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/rules"
-	"antigem/netcap/internal/view"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/rules"
+	"sonic/netcap/internal/view"
 )
 
 // Breakpoint edits: when a paused flow is resolved with changes (or answered with a made-up response) the flow keeps

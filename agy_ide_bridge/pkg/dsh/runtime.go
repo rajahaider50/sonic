@@ -175,7 +175,7 @@ func piAiRoutes(cfg Config) map[string]interface{} {
 // profilePatch is the --patch layer over dsh's sdk profile (YAML; the values are JSON, which YAML reads as is).
 func (m *Manager) profilePatch(cfg Config) string {
 	var b strings.Builder
-	b.WriteString("# Written by AntiGem's bridge on every dsh start (edits are overwritten).\n\n")
+	b.WriteString("# Written by Sonic's bridge on every dsh start (edits are overwritten).\n\n")
 	if cfg.modelTitles() {
 		// the sdk profile turns model-written titles off (the SDK shows none); the app shows them
 		b.WriteString("- id: session-title-llm\n  disabled: false\n\n")
@@ -196,7 +196,7 @@ func (m *Manager) profilePatch(cfg Config) string {
 		fmt.Fprintf(&b, "- id: webserver\n  config:\n    host: 127.0.0.1\n    port: %d\n    compression: gzip\n    compressionLevel: 1\n    compressionThresholdBytes: 1024\n\n", cfg.WebPort)
 		b.WriteString("- id: web-runtime\n  config:\n    openBrowser: false\n    printUrl: false\n    surfaceContext: true\n\n")
 	}
-	b.WriteString("- insert:\n    - id: antigem-dsh-control\n      name: './antigem-dsh-control.mjs'\n")
+	b.WriteString("- insert:\n    - id: sonic-dsh-control\n      name: './sonic-dsh-control.mjs'\n")
 	if cfg.Web && cfg.WebPort > 0 {
 		b.WriteString(webLinkRow())
 	}
@@ -204,7 +204,7 @@ func (m *Manager) profilePatch(cfg Config) string {
 		if s.Disabled {
 			continue
 		}
-		fmt.Fprintf(&b, "    - id: %s\n      name: '@deepseek-ai/dsh-mcp-client'\n      config: %s\n", jsonText("antigem-mcp-"+s.Name), jsonText(s.mcpClientConfig()))
+		fmt.Fprintf(&b, "    - id: %s\n      name: '@deepseek-ai/dsh-mcp-client'\n      config: %s\n", jsonText("sonic-mcp-"+s.Name), jsonText(s.mcpClientConfig()))
 	}
 	return b.String()
 }
@@ -215,7 +215,7 @@ func jsonText(v interface{}) string {
 }
 
 // launcherMarker is in every `dsh` launcher the bridge writes: a ~/.local/bin/dsh without it belongs to the user.
-const launcherMarker = "# DeepSeek Harness launcher written by AntiGem's bridge"
+const launcherMarker = "# DeepSeek Harness launcher written by Sonic's bridge"
 
 func (m *Manager) launcherPath() string { return filepath.Join(m.HomeDir, ".local", "bin", "dsh") }
 
@@ -273,7 +273,7 @@ func versionAtLeast(have, want string) bool {
 
 // preloadJS is loaded into every dsh (and the install check) with `node --require`. It wraps Node itself, so it
 // works for any dsh version, and it only acts on errors Android's app storage raises (elsewhere it does nothing).
-const preloadJS = `// Written by AntiGem's bridge (rewritten on every start): Android fixes loaded into dsh with node --require.
+const preloadJS = `// Written by Sonic's bridge (rewritten on every start): Android fixes loaded into dsh with node --require.
 "use strict";
 const fs = require("fs");
 const { syncBuiltinESMExports } = require("module");
@@ -327,8 +327,8 @@ syncBuiltinESMExports();
 
 // checkJS checks an installed dsh version on this device before it is used: the parts the Android fixes replace and
 // the ones with no Android build. One JSON line per check: {"name","ok","detail"}.
-const checkJS = `// Written by AntiGem's bridge: checks a DeepSeek Harness install on this device before it is used.
-// usage: node --expose-internals --require preload.cjs antigem-check.cjs <version folder>
+const checkJS = `// Written by Sonic's bridge: checks a DeepSeek Harness install on this device before it is used.
+// usage: node --expose-internals --require preload.cjs sonic-check.cjs <version folder>
 "use strict";
 const fs = require("fs"), path = require("path");
 const { createRequire } = require("module");
@@ -338,7 +338,7 @@ const dir = path.resolve(process.argv[2]);
 // resolve from dsh's real folder, as dsh does: pnpm links only dsh at the top of node_modules (the rest sits in
 // node_modules/.pnpm), npm puts everything there
 const req = createRequire(fs.realpathSync(path.join(dir, "node_modules", "@deepseek-ai", "dsh", "lib", "bin.js")));
-const tmp = fs.mkdtempSync(path.join(dir, ".antigem-check-"));
+const tmp = fs.mkdtempSync(path.join(dir, ".sonic-check-"));
 const say = (name, ok, detail) => process.stdout.write(JSON.stringify({ name, ok, detail: String(detail == null ? "" : detail).slice(0, 600) }) + "\n");
 async function check(name, fn) {
   try { say(name, true, await fn()); } catch (e) { say(name, false, (e && (e.message || String(e))) || "failed"); }
@@ -406,13 +406,13 @@ async function check(name, fn) {
 // Two hooks need no call: "agent/created" gives a chat the SDK opens the agent preset the web UI would (with browser
 // access on, dsh's tools and commands live in presets), and "tools/pre-execute" asks before what the chat's approval
 // mode does not let run (approvals.go).
-const controlPluginJS = `// Written by AntiGem's bridge (rewritten on every start): what the SDK protocol lacks, on a socket for the bridge.
+const controlPluginJS = `// Written by Sonic's bridge (rewritten on every start): what the SDK protocol lacks, on a socket for the bridge.
 import net from "node:net";
 import fs from "node:fs";
-export const name = "antigem-dsh-control";
+export const name = "sonic-dsh-control";
 export const inject = ["agents"];
 export function apply(ctx, config) {
-  const sockPath = (config && config.socket) || process.env.ANTIGEM_DSH_CONTROL;
+  const sockPath = (config && config.socket) || process.env.SONIC_DSH_CONTROL;
   if (!sockPath) return;
   const service = (n) => { try { return ctx.get(n); } catch { return undefined; } };
   const message = (e) => String((e && e.message) || e);
@@ -492,7 +492,7 @@ export function apply(ctx, config) {
     const killed = [];
     for (const job of runningJobs(sessionId)) {
       if (ids && !ids.includes(job.id)) continue;
-      try { jobs.kill(job.id, sessionId, "stopped from AntiGem"); killed.push(job.id); } catch {}
+      try { jobs.kill(job.id, sessionId, "stopped from Sonic"); killed.push(job.id); } catch {}
     }
     return killed;
   };
@@ -513,7 +513,7 @@ export function apply(ctx, config) {
       const header = (agent.session && agent.session.header) || {};
       const id = presets.presetForSession(agent.session) || header.agentPreset || (await presets.resolve()).id;
       await presets.recompose(agent.ctx, id);
-    } catch (e) { process.stderr.write("antigem-dsh-control: preset for " + agent.id + ": " + message(e) + "\n"); }
+    } catch (e) { process.stderr.write("sonic-dsh-control: preset for " + agent.id + ": " + message(e) + "\n"); }
   });
   ctx.on("agent/disposed", ({ agent }) => { if (agent) appChats.delete(agent.id); });
   // The web bundle also hands approval and question requests to its browser pages before dsh's SDK server sees them
@@ -532,7 +532,7 @@ export function apply(ctx, config) {
   // dsh has no sandbox on Android, so its own policy almost never asks; this gate answers "ask" for the tools the
   // chat's mode does not let run, and dsh's approval request takes the question to the app. The file is read again
   // whenever it changed: a switch applies to the next tool call. A subagent's chat follows its root chat.
-  const approvalsPath = process.env.ANTIGEM_DSH_APPROVALS || "";
+  const approvalsPath = process.env.SONIC_DSH_APPROVALS || "";
   let approvals = { stamp: "", data: {} };
   const readApprovals = () => {
     if (!approvalsPath) return { default: "full" };
@@ -612,7 +612,7 @@ export function apply(ctx, config) {
     killJob: ({ sessionId, jobId }) => {
       const jobs = service("jobs");
       if (!jobs) throw new Error("dsh has no jobs service");
-      jobs.kill(jobId, sessionId, "stopped from AntiGem");
+      jobs.kill(jobId, sessionId, "stopped from Sonic");
       return { ok: true };
     },
     setModel: ({ sessionId, provider, model, reasoningEffort }) => {
@@ -692,7 +692,7 @@ export function apply(ctx, config) {
       });
       sock.on("error", () => {});
     });
-    server.on("error", (e) => process.stderr.write("antigem-dsh-control: " + e.message + "\n"));
+    server.on("error", (e) => process.stderr.write("sonic-dsh-control: " + e.message + "\n"));
     server.listen(sockPath);
     return () => {
       for (const s of subs) { try { s.destroy(); } catch {} }
@@ -701,6 +701,6 @@ export function apply(ctx, config) {
       server.close();
       try { fs.rmSync(sockPath, { force: true }); } catch {}
     };
-  }, "antigem-dsh-control");
+  }, "sonic-dsh-control");
 }
 `

@@ -78,7 +78,7 @@ def chat_metrics(since, until):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("package", choices=["ai.antidev", "ai.antigem", "ai.antigem.uiprobe", "io.github.mangi.eta"])
+    parser.add_argument("package", choices=["ai.antidev", "ai.sonic", "ai.sonic.uiprobe", "io.github.mangi.eta"])
     parser.add_argument("--seconds", type=int, default=30)
     parser.add_argument("--record", type=Path, help="Save one numeric run as a new JSON file")
     parser.add_argument("--mode", choices=["baseline", "basic", "glass"])

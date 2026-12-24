@@ -45,11 +45,11 @@ func defaultDataDir() string {
 		return d
 	}
 	home, _ := os.UserHomeDir()
-	return filepath.Join(home, ".antigem", "netcap")
+	return filepath.Join(home, ".sonic", "netcap")
 }
 
 func usage() {
-	fmt.Fprint(os.Stderr, `netcap: AntiGem Network Interceptor engine
+	fmt.Fprint(os.Stderr, `netcap: Sonic Network Interceptor engine
 
   netcap serve [--data DIR] [--api ADDR] [--proxy ADDR] [--capture]
   netcap tools                        list the tools

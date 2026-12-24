@@ -12,7 +12,7 @@ import (
 // Previews of big tool results in a transcript page (GET /transcript?…&preview=1, the app's chat screen): a
 // tool/result event's long texts (its content, an edit's old and new text) are cut, and its long lists (a read's
 // lines, a search's matches, a glob's paths) keep their first and last entries (package preview); the event gets
-// "antigem_full_size". An opened card reads the event whole (GET /event?session=&seq=). What a closed card shows (the
+// "sonic_full_size". An opened card reads the event whole (GET /event?session=&seq=). What a closed card shows (the
 // path, the url, the operation, the status code) is never cut.
 
 var resultSkip = map[string]bool{"type": true, "toolCallId": true, "callId": true, "path": true, "url": true,

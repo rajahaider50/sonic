@@ -2,7 +2,7 @@
 
 ## Implemented backend
 
-[DshCommands](../../app/src/main/java/ai/antigem/data/agent/dsh/DshCommands.kt) receives job registration and settlement from the existing WebSocket before transcript rendering. The bridge already relayed registration even though the visible event filter omitted it. Argument deltas do not start timers. The native job ID remains stable when the tool returns or the turn ends.
+[DshCommands](../../app/src/main/java/ai/sonic/data/agent/dsh/DshCommands.kt) receives job registration and settlement from the existing WebSocket before transcript rendering. The bridge already relayed registration even though the visible event filter omitted it. Argument deltas do not start timers. The native job ID remains stable when the tool returns or the turn ends.
 
 `GET /api/dsh/jobs?session_id=ID` reads the control plugin's session-owned running and stopping jobs. It returns optional start and call IDs. The backend refreshes on attach, reconnect, foregrounding and job changes, coalescing bursts. A delayed list cannot supersede a newer event. A failed read is not an empty snapshot. Single-job Stop uses the existing `killJob(sessionId, jobId)` and requests a fresh list.
 
@@ -12,10 +12,10 @@ The following evidence describes the code before command tracking was added. Fil
 
 ## 1. Protocol & Transport (Evidence)
 - **Bridge ↔ `dsh`:** Single `dsh --profile sdk` process speaking JSON-RPC 2.0 over stdin/stdout (`agy_ide_bridge/pkg/dsh/manager.go:7-15`).
-- **Control plugin:** `antigem-dsh-control` injected via profile patch (`agy_ide_bridge/pkg/dsh/runtime.go:400-668`), listening on Unix socket `ANTIGEM_DSH_CONTROL`.
+- **Control plugin:** `sonic-dsh-control` injected via profile patch (`agy_ide_bridge/pkg/dsh/runtime.go:400-668`), listening on Unix socket `SONIC_DSH_CONTROL`.
 - **App ↔ Bridge:**
   - REST under `/api/dsh/*` (`agy_ide_bridge/pkg/dsh/handlers.go:29-111`).
-  - WebSocket `/api/dsh/ws?since=N` (`handlers.go:794-828`) emitting `bridge_state`, `bridge_line` (`session.event`, `session.status`, `subagent.*`), and unbuffered `bridge_live` (`antigem/stream`).
+  - WebSocket `/api/dsh/ws?since=N` (`handlers.go:794-828`) emitting `bridge_state`, `bridge_line` (`session.event`, `session.status`, `subagent.*`), and unbuffered `bridge_live` (`sonic/stream`).
 
 ## 2. Foreground Command Detection
 - **Tool name:** `bash` (`ToolType.BASH` in `DshTranscript.kt:869, 912`; step kind `"run"` in `attention.go:185-186`).
@@ -54,7 +54,7 @@ In DSH, *"a shell command is a job the chat owns from its start; a cancelled tur
 ## 5. Killing / Stopping Commands
 ### Already Implemented
 - **Kill a single job (ready to wire, currently unused):**
-  - Control plugin `killJob` (`runtime.go:609-614`): `jobs.kill(jobId, sessionId, "stopped from AntiGem")`.
+  - Control plugin `killJob` (`runtime.go:609-614`): `jobs.kill(jobId, sessionId, "stopped from Sonic")`.
   - Bridge: `POST /api/dsh/kill-job {"session_id","job_id"}` (`handlers.go:46, 89-90, 441-455`).
   - Client: `DshBridgeClient.killJob(sessionId, jobId)` (`DshBridgeClient.kt:614-616`).
 - **Cancel turn AND all session jobs (Stop button):**

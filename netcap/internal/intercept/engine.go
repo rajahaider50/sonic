@@ -1,5 +1,5 @@
 // Package intercept is the core of the engine: it takes one client connection (from the VPN tunnel or the proxy
-// port), finds out what it speaks, decrypts TLS with the AntiGem CA when allowed, forwards everything to the real
+// port), finds out what it speaks, decrypts TLS with the Sonic CA when allowed, forwards everything to the real
 // server and reports what it saw to a Sink as flows.
 package intercept
 
@@ -17,11 +17,11 @@ import (
 
 	"golang.org/x/net/http2"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/netsim"
-	"antigem/netcap/internal/sniff"
-	"antigem/netcap/internal/tlsx"
-	"antigem/netcap/internal/view"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/netsim"
+	"sonic/netcap/internal/sniff"
+	"sonic/netcap/internal/tlsx"
+	"sonic/netcap/internal/view"
 )
 
 // Meta describes where a connection comes from.

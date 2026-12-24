@@ -15,12 +15,12 @@ import (
 	"sync"
 	"time"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/intercept"
-	"antigem/netcap/internal/query"
-	"antigem/netcap/internal/script"
-	"antigem/netcap/internal/store"
-	"antigem/netcap/internal/view"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/intercept"
+	"sonic/netcap/internal/query"
+	"sonic/netcap/internal/script"
+	"sonic/netcap/internal/store"
+	"sonic/netcap/internal/view"
 )
 
 // ---- the scripts' host (script.Host) ----

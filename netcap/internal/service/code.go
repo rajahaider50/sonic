@@ -12,7 +12,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 // Code export for the GUI: a flow's request exactly as the app sent it (secrets shown: the GUI is the user), as a

@@ -15,7 +15,7 @@ import (
 // One owner per Files mux, never a gateway to an arbitrary machine or Link peer.
 func (h *Handler) fileStorage() *storage.Host {
 	h.storageOnce.Do(func() {
-		h.storageHost = &storage.Host{Home: fsHome(h), Prefix: os.Getenv("PREFIX"), Chroot: os.Getenv("ANTIGEM_CHROOT") == "1",
+		h.storageHost = &storage.Host{Home: fsHome(h), Prefix: os.Getenv("PREFIX"), Chroot: os.Getenv("SONIC_CHROOT") == "1",
 			Projects: h.Cfg.ProjectsBaseDir, Workspace: h.Cfg.WorkspaceDir}
 	})
 	return h.storageHost

@@ -33,7 +33,7 @@ the number of messages (or parts / events / steps) in the chat.
   messages + 32, `:458-464`). Each slot holds the `ChatMessage` itself plus its `MarkdownBlock`s (a second copy of the
   text).
 - Up to `MAX_CHATS = 3` chats keep their slots (`:176`), counted by chats, not by size. Only `onTrimMemory` trims
-  (`AntiGemApplication.kt:67-90` → `trimToCurrent`); `ChatFeedCache.clear()` has no callers.
+  (`SonicApplication.kt:67-90` → `trimToCurrent`); `ChatFeedCache.clear()` has no callers.
 - When identity misses, `slotOf` hashes `content` and **deep-hashes `toolCalls`** (`:240-244`): for new strings that is
   O(text + all tool outputs) per message.
 - `prewarm` (last 12 messages, `:317-348`) is called by the screen (`ChatScreen:1511-1515`) and by the Antigravity
@@ -58,7 +58,7 @@ the number of messages (or parts / events / steps) in the chat.
 ### What is already bounded (no change needed)
 
 - `MarkdownTextCache` 8 MB LRU (`Markdown:2536-2590`), `CodeBlockCache` 16 MB LRU (`app/…/ui/components/CodeBlock.kt:740`).
-- Coil memory cache: a share of the heap (`AntiGemApplication.kt:53-59`).
+- Coil memory cache: a share of the heap (`SonicApplication.kt:53-59`).
 - `ChatWebViewCache`: ≤ 12 parked web views (6 on small phones), ≤ 3 pinned rows, all dropped on low memory
   (`app/…/ui/components/ChatWebViewCache.kt`). Its `heights` map grows by one int per block (tiny).
 - `data:image` decoding is done per composed row (bounded by the rows on screen).

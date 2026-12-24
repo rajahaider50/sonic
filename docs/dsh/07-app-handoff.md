@@ -39,7 +39,7 @@ file is what was built.
 | `GET /plugins` | {result:{bundles[], plugins[]}, managed[], unsupported[], cached?} (`cached:true`: the saved list while dsh starts) — bundle: name, description, enabled, installed, availability (installation \| profile \| missing), official, optional, removable, version, rows[], readOnlyReason; plugin row: entryId, moduleName, enabled, fiberPhase, readOnlyReason |
 | `POST /plugins/inspect {spec}`, `/install {spec, request_id?, registry?, approved_builds?}`, `/cancel {request_id}`, `/bundle {name, enabled}`, `/plugin {id, enabled}`, `/update {name, version, spec?}`, `/remove {name}`, `GET /plugins/versions?name=` | dsh's plugin manager results; `application: restart-required` → applies on restart; answer has restart_pending, request_id |
 | `GET/POST /approvals {default?, session_id?, mode?, allow_tool?, reset_allow?}` | approval modes: {approvals:{default, sessions{id→ask\|edits\|full}, allow{id→[tools]}}} (approvals.go; the plugin reads the file on each gated call) |
-| `GET /web[?session=ID]` | browser access: {success, url (login link + `#antigem-session=ID`), origin, port}; {web_enabled:false} when off; {restart_required:true} when it was just turned on while a reply runs |
+| `GET /web[?session=ID]` | browser access: {success, url (login link + `#sonic-session=ID`), origin, port}; {web_enabled:false} when off; {restart_required:true} when it was just turned on while a reply runs |
 
 ## Notifications, banner and the floating pet (attention feed)
 
@@ -63,9 +63,9 @@ dsh chat by id (root ids `session-…`).
   generation, buffer_start, next_seq, pending[], statuses{}},"error"?}`
 - `{"type":"bridge_line","seq":N,"key"?,"data":<JSON-RPC message>}` — notifications `session.event {sessionId,
   event:{type, seq, time, data}}`, `session.status {sessionId, status}`, `subagent.started|finished`,
-  `user-question.cancelled`, `antigem/request-resolved {key}`; requests `user-question/ask`, `approval/request` (with
+  `user-question.cancelled`, `sonic/request-resolved {key}`; requests `user-question/ask`, `approval/request` (with
   `key`). Reconnect with `?since=<last seq+1>`; if `buffer_start` is past it, reload the chat from `/transcript`.
-- `{"type":"bridge_live","data":{"method":"antigem/stream","params":{"items":[…]}}}` — never replayed. Items:
+- `{"type":"bridge_live","data":{"method":"sonic/stream","params":{"items":[…]}}}` — never replayed. Items:
   `{sessionId, type: start|end}`, `{…, type: text|reasoning, text}` (deltas), `{…, type: block, blockType}`,
   `{…, type: tool, callId, name, argsSoFar}` (tool call while written, ~0.7 s before `tool/call`), and plugin progress
   `{type: plugin, event: install-state|install-log|update-state, requestId, phase?, step?, stream?, output?}`.

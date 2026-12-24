@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"strings"
 
-	"antigem/netcap/internal/service"
+	"sonic/netcap/internal/service"
 )
 
 // Tool is one MCP tool.

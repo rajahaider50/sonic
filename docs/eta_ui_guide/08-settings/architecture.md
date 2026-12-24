@@ -6,13 +6,13 @@
 
 ## What to split
 
-[SettingsDialog.kt](../../../app/src/main/java/ai/antigem/ui/settings/SettingsDialog.kt) spans over 11,000 lines. It owns the section enum, search and Back, top bar, page selection, homepage, preferences, long editors, backups, security and diagnostics. [ChatScreen.kt](../../../app/src/main/java/ai/antigem/ui/chat/ChatScreen.kt) supplies a large mix of callbacks, data and agent dependencies. Moving the same argument list to a new file would leave these concerns coupled.
+[SettingsDialog.kt](../../../app/src/main/java/ai/sonic/ui/settings/SettingsDialog.kt) spans over 11,000 lines. It owns the section enum, search and Back, top bar, page selection, homepage, preferences, long editors, backups, security and diagnostics. [ChatScreen.kt](../../../app/src/main/java/ai/sonic/ui/chat/ChatScreen.kt) supplies a large mix of callbacks, data and agent dependencies. Moving the same argument list to a new file would leave these concerns coupled.
 
 Use small Kotlin files with one responsibility. **Aim for 150–400 lines when a feature warrants it.** Smaller files are fine. Split larger files at real state, lifecycle or task boundaries. Explain any substantial exception in the slice log. Avoid splitting one cohesive control into arbitrary fragments to meet a number.
 
 ### Target organization
 
-Proposed paths under `app/src/main/java/ai/antigem/`. Keep shared non-Settings code in its existing owning packages. Create each folder when its feature moves.
+Proposed paths under `app/src/main/java/ai/sonic/`. Keep shared non-Settings code in its existing owning packages. Create each folder when its feature moves.
 
 ```text
 ui/navigation/                     Shared app history and active Back owner
@@ -42,7 +42,7 @@ ui/settings/
   about/                           App information, updates, support and troubleshooting
 ```
 
-Keep `ai.antigem.ui.settings.SettingsSection` at its current package. The search generator imports that exact type. Keep enum names, page IDs, Jarvis keys and direct callers working during moves. Where a screen is also used by Teams, chat, onboarding or a quick panel, extract the common body once and keep thin adapters in its callers. A physical move is unnecessary if a feature already has a clear owner. Never copy shared logic to fill this tree.
+Keep `ai.sonic.ui.settings.SettingsSection` at its current package. The search generator imports that exact type. Keep enum names, page IDs, Jarvis keys and direct callers working during moves. Where a screen is also used by Teams, chat, onboarding or a quick panel, extract the common body once and keep thin adapters in its callers. A physical move is unnecessary if a feature already has a clear owner. Never copy shared logic to fill this tree.
 
 ## Ownership and data flow
 
@@ -62,11 +62,11 @@ Keep `ai.antigem.ui.settings.SettingsSection` at its current package. The search
 
 ## Settings localization
 
-Use `L.…` for every piece of text AntiGem writes for Settings, including text users hear through TalkBack. Apply this to new code and fix existing hardcoded text as soon as you encounter it, even in a shared component or a page scheduled for a later slice.
+Use `L.…` for every piece of text Sonic writes for Settings, including text users hear through TalkBack. Apply this to new code and fix existing hardcoded text as soon as you encounter it, even in a shared component or a page scheduled for a later slice.
 
 - Cover page titles and breadcrumbs, rows and choices, hints and placeholders, buttons, dialogs, previews, progress, errors, empty states, toasts and accessibility labels. Include conditional states and text assembled outside composables.
 - Reuse an existing key when its meaning matches. Otherwise add the user-facing text to [en.json](../../../app/src/main/assets/i18n/en.json) and use the generated `L.…` accessor. Use placeholders for values and plural forms for counts so translators can reorder the whole phrase.
-- Preserve user data, command syntax, raw tool output and stored identifiers verbatim. Localize the labels and explanations around them. Keep security-sensitive confirmation keys protected under [ProtectedTexts.kt](../../../app/src/main/java/ai/antigem/i18n/ProtectedTexts.kt).
+- Preserve user data, command syntax, raw tool output and stored identifiers verbatim. Localize the labels and explanations around them. Keep security-sensitive confirmation keys protected under [ProtectedTexts.kt](../../../app/src/main/java/ai/sonic/i18n/ProtectedTexts.kt).
 - Keep the visible row title and its [search tag](foundation.md#index-contract) on the same plain `L.…` key. Keep formatted values outside the tag. Never create a translation key solely for indexing.
 
 ## Extraction order

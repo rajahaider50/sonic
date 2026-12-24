@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"antigem/netcap/internal/resolve/dnstest"
+	"sonic/netcap/internal/resolve/dnstest"
 )
 
 func testResolver(servers ...netip.AddrPort) *Resolver {

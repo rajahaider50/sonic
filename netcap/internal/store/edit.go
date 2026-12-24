@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"antigem/netcap/internal/flow"
+	"sonic/netcap/internal/flow"
 )
 
 // Edit changes one stored flow (the GUI's pin, color and note) and returns the new snapshot. While the flow is

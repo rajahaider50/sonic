@@ -1,4 +1,4 @@
-// Package control is the engine's side of the channel to the AntiGem app on Android: JSON lines over an abstract
+// Package control is the engine's side of the channel to the Sonic app on Android: JSON lines over an abstract
 // Unix socket the app listens on. The app hands over the VPN tunnel (as a file descriptor), the CA key (it keeps
 // it encrypted with the Android Keystore), settings, and answers questions only Android can answer: which app owns a
 // connection, starting the VPN, installing the certificate with root.
@@ -21,13 +21,13 @@ import (
 	"syscall"
 	"time"
 
-	"antigem/netcap/internal/dnsx"
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/ingress/transparent"
-	"antigem/netcap/internal/ingress/tun"
-	"antigem/netcap/internal/resolve"
-	"antigem/netcap/internal/service"
-	"antigem/netcap/internal/tlsx"
+	"sonic/netcap/internal/dnsx"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/ingress/transparent"
+	"sonic/netcap/internal/ingress/tun"
+	"sonic/netcap/internal/resolve"
+	"sonic/netcap/internal/service"
+	"sonic/netcap/internal/tlsx"
 )
 
 // Tunnel addresses the app gives the VPN interface; queries to the DNS ones go to the phone's DNS servers.

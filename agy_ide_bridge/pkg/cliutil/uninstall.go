@@ -268,7 +268,7 @@ func FormatBytes(n int64) string {
 }
 
 // ValidateRemovePath verifies that path is safe to delete: absolute, not a root/protected directory
-// (such as $HOME, $PREFIX, ~/.local, ~/.config, ~/.antigem, ~/.antigem_bridge), and has no intermediate
+// (such as $HOME, $PREFIX, ~/.local, ~/.config, ~/.sonic, ~/.sonic_bridge), and has no intermediate
 // symlink inside home/prefix that would redirect deletion outside its intended tree.
 func ValidateRemovePath(home, prefix, path string) error {
 	if strings.TrimSpace(path) == "" {
@@ -300,8 +300,8 @@ func ValidateRemovePath(home, prefix, path string) error {
 			filepath.Join(ch, ".local", "state"),
 			filepath.Join(ch, ".config"),
 			filepath.Join(ch, ".cache"),
-			filepath.Join(ch, ".antigem"),
-			filepath.Join(ch, ".antigem_bridge"),
+			filepath.Join(ch, ".sonic"),
+			filepath.Join(ch, ".sonic_bridge"),
 		)
 	}
 	if prefix != "" {

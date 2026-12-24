@@ -17,17 +17,17 @@ import (
 	"sync"
 	"time"
 
-	"antigem/netcap/internal/analyze"
-	"antigem/netcap/internal/apis"
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/intercept"
-	"antigem/netcap/internal/netsim"
-	"antigem/netcap/internal/query"
-	"antigem/netcap/internal/resolve"
-	"antigem/netcap/internal/rules"
-	"antigem/netcap/internal/script"
-	"antigem/netcap/internal/store"
-	"antigem/netcap/internal/tlsx"
+	"sonic/netcap/internal/analyze"
+	"sonic/netcap/internal/apis"
+	"sonic/netcap/internal/flow"
+	"sonic/netcap/internal/intercept"
+	"sonic/netcap/internal/netsim"
+	"sonic/netcap/internal/query"
+	"sonic/netcap/internal/resolve"
+	"sonic/netcap/internal/rules"
+	"sonic/netcap/internal/script"
+	"sonic/netcap/internal/store"
+	"sonic/netcap/internal/tlsx"
 )
 
 // Platform is what the device side provides (Android: the app over the control socket). Nil on a PC.
@@ -64,7 +64,7 @@ type Options struct {
 	// Resolver looks up names for the engine's own connections (nil = resolve.Default, whose servers the control
 	// channel sets).
 	Resolver *resolve.Resolver
-	// APIsDir is the APIs tab's folder (default: "apis" next to DataDir, i.e. ~/.antigem/apis).
+	// APIsDir is the APIs tab's folder (default: "apis" next to DataDir, i.e. ~/.sonic/apis).
 	APIsDir string
 	// Version of the engine (shown by the GUI).
 	Version string
